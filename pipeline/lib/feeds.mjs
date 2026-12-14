@@ -148,3 +148,44 @@ export async function findOgImage(url) {
     return null;
   }
 }
+
+// The site shows every picture through the wsrv.nl resizer (see site/app.js).
+// Some sources link full-resolution originals that it cannot process (one NASA
+// cover was a 93 MB, 34,188 px JPEG), so check each picture the same way the
+// browser will load it, and fall back to a smaller size listed in the article's
+// srcset. Returns a URL that works, or null when none does.
+export const resized = (url, w) => `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=${w}&we&q=78&output=webp`;
+
+async function resizes(url) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 45000);
+  try {
+    const res = await fetch(resized(url, 64), { headers: { 'User-Agent': UA }, signal: ctrl.signal });
+    return res.ok && (res.headers.get('content-type') || '').startsWith('image/');
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function usableImage(imageUrl, pageUrl) {
+  if (!imageUrl) return null;
+  if (await resizes(imageUrl)) return imageUrl;
+  let candidates = [];
+  try {
+    const html = await get(pageUrl, { timeout: 15000 });
+    const base = imageUrl.split('?')[0];
+    for (const set of html.match(/srcset=["'][^"']+["']/gi) || []) {
+      for (const part of set.slice(8, -1).split(',')) {
+        const [u, w] = part.trim().split(/\s+/);
+        const abs = new URL(u.replace(/&amp;/g, '&'), pageUrl).href;
+        const width = parseInt(w, 10);
+        if (abs.split('?')[0] === base && width && width <= 2400) candidates.push({ abs, width });
+      }
+    }
+  } catch { /* page unavailable */ }
+  candidates = [...new Map(candidates.map((c) => [c.abs, c])).values()].sort((a, b) => b.width - a.width);
+  for (const c of candidates.slice(0, 3)) if (await resizes(c.abs)) return c.abs;
+  return null;
+}

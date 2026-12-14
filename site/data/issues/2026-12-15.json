@@ -12,45 +12,8 @@
   },
   "items": [
     {
-      "id": "6tae0u",
-      "role": "cover",
-      "url": "https://www.nasa.gov/image-detail/heavyweight-stars-at-the-heart-of-the-carina-nebula/",
-      "source": {
-        "name": "NASA Image of the Day",
-        "lang": "en",
-        "home": "https://www.nasa.gov/"
-      },
-      "also": [],
-      "image": {
-        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/55689088597-268d47a2b4-o.jpg",
-        "credit": "NASA"
-      },
-      "published": "2026-12-09T17:10:00.000Z",
-      "topics": [
-        "deep-sky"
-      ],
-      "title": {
-        "zh": "韋伯望遠鏡近紅外線影像 凸顯重量級恆星",
-        "en": "Webb's Infrared View Reveals Heavyweight Stars in Carina",
-        "ja": "ウェッブ望遠鏡の近赤外線で見る、巨大な恒星たち",
-        "ko": "웹 망원경의 근적외선으로 본 무거운 별들"
-      },
-      "summary": {
-        "zh": "ESA/Webb 最新的每月天文圖片呈現了船底座星雲的朦朧全景，這座星雲距離地球約7,500光年，位於船底座（又稱龍骨）之中。這張影像採用近紅外線拍攝，波長略長於人眼可見的光，凸顯了星雲中的重量級恆星。",
-        "en": "The latest ESA/Webb Picture of the Month offers a misty panorama of the Carina Nebula, about 7,500 light-years away in the constellation Carina, also known as the Keel. It was captured in near-infrared light, a wavelength just beyond what human eyes can see, and it highlights the heavyweight stars within the nebula.",
-        "ja": "ESA/ウェッブの今月の写真の最新作は、約7,500光年離れたりゅうこつ座のカリーナ星雲をかすんだパノラマで捉えています。近赤外線で撮影されており、人の目に見える光のすぐ外側の波長を使って、星雲の中の大質量の恒星を際立たせています。",
-        "ko": "ESA/웹 이달의 사진으로 공개된 최신 이미지는 약 7,500광년 떨어진 용골자리의 카리나 성운을 안개처럼 흐릿한 파노라마로 보여 줍니다. 인간의 눈에 보이는 빛보다 살짝 긴 파장인 근적외선으로 찍어, 성운 속 무거운 별들을 잘 드러냅니다."
-      },
-      "pull": {
-        "zh": "韋伯的近紅外線之眼，讓遙遠星雲化為重量級恆星的朦朧全景。",
-        "en": "Webb's near-infrared eye turns a distant nebula into a misty panorama of heavyweight stars.",
-        "ja": "ウェッブの近赤外線の目が、遠い星雲を大質量の恒星たちのかすんだ風景へと変えます。",
-        "ko": "웹의 근적외선 시선은 먼 성운을 무거운 별들의 몽환적인 풍경으로 바꿔 놓습니다."
-      }
-    },
-    {
       "id": "1825e8t",
-      "role": "plate",
+      "role": "cover",
       "url": "https://www.nasa.gov/image-detail/iss075e0292191/",
       "source": {
         "name": "NASA Image of the Day",
@@ -250,6 +213,40 @@
         "en": "A decade-long watch of the southern sky has already turned up almost 50,000 new asteroids.",
         "ja": "十年がかりの南天観測で、すでに約5万個の新小惑星が見つかっています。",
         "ko": "10년에 걸친 남반구 하늘 관측으로 거의 5만 개의 새 소행성이 이미 발견되었습니다."
+      }
+    },
+    {
+      "id": "6tae0u",
+      "role": "dispatch",
+      "url": "https://www.nasa.gov/image-detail/heavyweight-stars-at-the-heart-of-the-carina-nebula/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-09T17:10:00.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "韋伯望遠鏡近紅外線影像 凸顯重量級恆星",
+        "en": "Webb's Infrared View Reveals Heavyweight Stars in Carina",
+        "ja": "ウェッブ望遠鏡の近赤外線で見る、巨大な恒星たち",
+        "ko": "웹 망원경의 근적외선으로 본 무거운 별들"
+      },
+      "summary": {
+        "zh": "ESA/Webb 最新的每月天文圖片呈現了船底座星雲的朦朧全景，這座星雲距離地球約7,500光年，位於船底座（又稱龍骨）之中。這張影像採用近紅外線拍攝，波長略長於人眼可見的光，凸顯了星雲中的重量級恆星。",
+        "en": "The latest ESA/Webb Picture of the Month offers a misty panorama of the Carina Nebula, about 7,500 light-years away in the constellation Carina, also known as the Keel. It was captured in near-infrared light, a wavelength just beyond what human eyes can see, and it highlights the heavyweight stars within the nebula.",
+        "ja": "ESA/ウェッブの今月の写真の最新作は、約7,500光年離れたりゅうこつ座のカリーナ星雲をかすんだパノラマで捉えています。近赤外線で撮影されており、人の目に見える光のすぐ外側の波長を使って、星雲の中の大質量の恒星を際立たせています。",
+        "ko": "ESA/웹 이달의 사진으로 공개된 최신 이미지는 약 7,500광년 떨어진 용골자리의 카리나 성운을 안개처럼 흐릿한 파노라마로 보여 줍니다. 인간의 눈에 보이는 빛보다 살짝 긴 파장인 근적외선으로 찍어, 성운 속 무거운 별들을 잘 드러냅니다."
+      },
+      "pull": {
+        "zh": "韋伯的近紅外線之眼，讓遙遠星雲化為重量級恆星的朦朧全景。",
+        "en": "Webb's near-infrared eye turns a distant nebula into a misty panorama of heavyweight stars.",
+        "ja": "ウェッブの近赤外線の目が、遠い星雲を大質量の恒星たちのかすんだ風景へと変えます。",
+        "ko": "웹의 근적외선 시선은 먼 성운을 무거운 별들의 몽환적인 풍경으로 바꿔 놓습니다."
       }
     },
     {

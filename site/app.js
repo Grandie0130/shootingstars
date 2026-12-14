@@ -25,6 +25,9 @@
   const isUntranslated = (it) => !tx(it.title, S.p);
   const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
   const fontVar = (l) => `var(--f-${l})`;
+  // Sources often hand us full-resolution originals (one NASA cover was 34,188 px wide).
+  // Serve every picture through a resizing CDN at the size it is shown, as WebP.
+  const img = (url, w) => esc(`https://wsrv.nl/?url=${encodeURIComponent(url)}&w=${w}&we&q=78&output=webp`);
 
   async function getJson(path, fresh) {
     const res = await fetch(path + (fresh ? '?t=' + Date.now() : ''), { cache: fresh ? 'no-store' : 'default' });
@@ -127,7 +130,7 @@
     const plateNo = (i) => ROMAN[(i + 2) % ROMAN.length] || String(i + 2);
     main.innerHTML = `
       <section class="cover" aria-label="${esc(u('coverStory'))}">
-        ${cover.image ? `<img class="pic" src="${esc(cover.image.url)}" alt="${esc(prim(cover.title, cover))}" referrerpolicy="no-referrer">` : ''}
+        ${cover.image ? `<img class="pic" src="${img(cover.image.url, 1800)}" alt="${esc(prim(cover.title, cover))}" fetchpriority="high" referrerpolicy="no-referrer">` : ''}
         <div class="scrim"></div>
         <div class="masthead"><div class="name">SIDEREAL</div>
           <div class="issue"><span>VOL. ${issue.vol} · NO. ${issue.no} · ${dateLabel(issue.date)}</span>${moonIcon(issue.date)}</div></div>
@@ -142,11 +145,11 @@
       <div class="wrap">
         <section class="contents" aria-label="${esc(u('contents'))}">
           <div class="intro"><div class="en">Contents</div><div class="kicker" style="margin-top:16px">${esc(u('contents'))}</div><p>${esc(u('intro'))}</p></div>
-          <nav class="toc">${toc.map((r) => `<a href="#" data-jump="${r.href}"><span class="n">${String(r.n).padStart(2, '0')}</span><span class="tw"><span class="t">${esc(prim(r.it.title, r.it))}</span>${sec(r.it.title, r.it) ? `<span class="second">${esc(sec(r.it.title, r.it))}</span>` : ''}</span><span class="cat">${esc(r.cat)}</span>${r.it.image ? `<img class="thumb pic" src="${esc(r.it.image.url)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</a>`).join('')}</nav>
+          <nav class="toc">${toc.map((r) => `<a href="#" data-jump="${r.href}"><span class="n">${String(r.n).padStart(2, '0')}</span><span class="tw"><span class="t">${esc(prim(r.it.title, r.it))}</span>${sec(r.it.title, r.it) ? `<span class="second">${esc(sec(r.it.title, r.it))}</span>` : ''}</span><span class="cat">${esc(r.cat)}</span>${r.it.image ? `<img class="thumb pic" src="${img(r.it.image.url, 240)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</a>`).join('')}</nav>
         </section>
 
         <section class="feature" id="feature" aria-label="${esc(u('feature'))}">
-          ${cover.image ? `<div class="frame focus"><img class="pic" src="${esc(cover.image.url)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>` : ''}
+          ${cover.image ? `<div class="frame focus"><img class="pic" src="${img(cover.image.url, 1400)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>` : ''}
           <div class="body">
             <div class="kicker">Feature · ${esc(u('feature'))}</div>
             <h2 class="p-title">${esc(prim(cover.title, cover))}${untr(cover)}</h2>
@@ -161,7 +164,7 @@
           <div class="section-head"><span class="en">Plates</span><span class="loc">${esc(u('plates'))}</span><span class="aside">${plateNo(0)} – ${plateNo(plates.length - 1)}</span></div>
           <div class="plate-grid">${plates.map((it, i) => `
             <figure class="plate" id="i-${it.id}">
-              <div class="mat focus"><img class="pic" src="${esc(it.image.url)}" alt="${esc(prim(it.title, it))}" loading="lazy" referrerpolicy="no-referrer"></div>
+              <div class="mat focus"><img class="pic" src="${img(it.image.url, 900)}" alt="${esc(prim(it.title, it))}" loading="lazy" referrerpolicy="no-referrer"></div>
               <figcaption><div class="meta"><span>PL. ${plateNo(i)}</span><span>${esc(dateLabel(it.published.slice(0, 10)))}</span></div>
                 <h3 class="p-title">${esc(prim(it.title, it))}${untr(it)}</h3>${secLine(it.title, it)}
                 <p>${esc(prim(it.summary, it))}</p>
@@ -178,7 +181,7 @@
               <h3 class="p-title">${esc(prim(it.title, it))}${untr(it)}</h3>${secLine(it.title, it)}
               <p>${esc(prim(it.summary, it))}</p>
               ${actions(it)}${sourceLine(it)}</div>
-              ${it.image ? `<img class="pic" src="${esc(it.image.url)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
+              ${it.image ? `<img class="pic" src="${img(it.image.url, 300)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
             </article>`).join('')}</div>
         </section>` : ''}
 
@@ -225,7 +228,14 @@
   }
   main.addEventListener('click', async (e) => {
     const jump = e.target.closest('[data-jump]');
-    if (jump) { e.preventDefault(); document.getElementById(jump.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (jump) {
+      e.preventDefault();
+      const el = document.getElementById(jump.dataset.jump); if (!el) return;
+      // Glide only for short hops; long ones go straight there.
+      const far = Math.abs(el.getBoundingClientRect().top) > innerHeight * 1.5;
+      el.scrollIntoView({ behavior: far ? 'instant' : 'smooth', block: 'start' });
+      return;
+    }
     const sv = e.target.closest('[data-save]');
     if (sv) {
       const f = findItem(sv.dataset.save); if (!f) return;
@@ -313,9 +323,9 @@
       <div class="section-head"><span class="en">Archive</span><span class="loc">${esc(u('archive'))}</span></div>
       <div class="constel">${constellationSvg(y, m, lit)}<div style="margin-top:12px">${esc(u('constellation', { m, n: lit.size }))}</div><div class="label" style="letter-spacing:.04em;margin-top:4px">${esc(u('constellationHint'))}</div></div>
       <h2 class="kicker" style="margin-top:56px;font-weight:400">${esc(u('backIssues'))}</h2>
-      <div class="issues">${idx.issues.map((i) => `<a class="issue-card" href="#/issue/${i.date}"><div class="ph">${i.cover ? `<img class="pic" src="${esc(i.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<div class="m">SIDEREAL</div></div><div class="no">NO. ${i.no} · ${esc(dateLabel(i.date))}</div><div class="tt">${esc(tx(i.title, S.p) || Object.values(i.title || {}).find(Boolean) || '')}</div></a>`).join('') || `<p class="empty">${esc(u('noIssue'))}</p>`}</div>
+      <div class="issues">${idx.issues.map((i) => `<a class="issue-card" href="#/issue/${i.date}"><div class="ph">${i.cover ? `<img class="pic" src="${img(i.cover, 600)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<div class="m">SIDEREAL</div></div><div class="no">NO. ${i.no} · ${esc(dateLabel(i.date))}</div><div class="tt">${esc(tx(i.title, S.p) || Object.values(i.title || {}).find(Boolean) || '')}</div></a>`).join('') || `<p class="empty">${esc(u('noIssue'))}</p>`}</div>
       <h2 class="kicker" style="margin-top:56px;font-weight:400">${esc(u('specimen'))} · ${specs.length}</h2>
-      ${specs.length ? `<div class="specimens">${specs.map((s, i) => `<div class="specimen">${s.image ? `<img class="pic" src="${esc(s.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<div class="k">PL. ${ROMAN[(i % 20) + 1]} · NO. ${s.no}</div><div class="tt">${esc(tx(s.title, S.p) || tx(s.title, s.lang))}</div><div class="row"><a href="#/issue/${s.date}/${s.id}">${esc(u('readIssue'))}</a><button data-unsave="${s.id}">${esc(u('remove'))}</button></div></div>`).join('')}</div>` : `<p class="empty">${esc(u('specimenEmpty'))}</p>`}
+      ${specs.length ? `<div class="specimens">${specs.map((s, i) => `<div class="specimen">${s.image ? `<img class="pic" src="${img(s.image, 500)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<div class="k">PL. ${ROMAN[(i % 20) + 1]} · NO. ${s.no}</div><div class="tt">${esc(tx(s.title, S.p) || tx(s.title, s.lang))}</div><div class="row"><a href="#/issue/${s.date}/${s.id}">${esc(u('readIssue'))}</a><button data-unsave="${s.id}">${esc(u('remove'))}</button></div></div>`).join('')}</div>` : `<p class="empty">${esc(u('specimenEmpty'))}</p>`}
     </div>`;
   }
 
@@ -366,6 +376,9 @@
       } else cache.latest = l;
     } catch { /* offline */ }
   }
+
+  // If the resizer is unreachable, leave an empty frame rather than a broken-image icon.
+  document.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden'; }, true);
 
   applySettings();
   route();
