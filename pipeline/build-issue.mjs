@@ -25,6 +25,11 @@ async function pool(items, n, fn) {
 }
 
 async function main() {
+  // A second run on the same day would only find leftovers (today's stories are already in seen.json).
+  if (fs.existsSync(path.join(DATA, 'issues', `${today}.json`)) && !args.includes('--force')) {
+    console.log(`Issue ${today} already exists; nothing to build (use --force to rebuild).`);
+    return;
+  }
   const { sources } = readJson(path.join(ROOT, 'config', 'sources.json'));
   const { topics } = readJson(path.join(ROOT, 'config', 'topics.json'));
   const seenPath = path.join(DATA, 'seen.json');
