@@ -6,7 +6,7 @@ on:
   workflow_dispatch:        # "Run workflow" button for a manual issue
   push:
     branches: [main]
-    paths: ['site/**', '!site/data/**']   # site design changes redeploy without a new issue
+    paths: ['site/**', '!site/data/**', '.github/workflows/**']   # design or workflow changes redeploy without a new issue
 
 permissions:
   contents: write
@@ -20,9 +20,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -49,5 +46,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+
+  # Publishing runs as its own job, as in GitHub's Pages template; deploying
+  # from the job that uploaded the site failed to find the upload.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v5
