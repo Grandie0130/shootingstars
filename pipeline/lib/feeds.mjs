@@ -1,0 +1,150 @@
+// Fetches and normalises items from RSS 2.0, RSS 1.0 (RDF), Atom, NASA APOD and NOAA Kp.
+import { XMLParser } from 'fast-xml-parser';
+
+const UA = 'Mozilla/5.0 (compatible; SiderealBot/0.1; +https://github.com/)';
+const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@', textNodeName: '#text', cdataPropName: false, processEntities: true, htmlEntities: true });
+
+export async function get(url, { timeout = 25000, as = 'text' } = {}) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeout);
+  try {
+    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: '*/*' }, signal: ctrl.signal, redirect: 'follow' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return as === 'json' ? await res.json() : await res.text();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const arr = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
+const text = (x) => {
+  if (x == null) return '';
+  if (typeof x === 'string' || typeof x === 'number') return String(x);
+  if (Array.isArray(x)) return text(x[0]);
+  return text(x['#text'] ?? '');
+};
+export function stripHtml(html) {
+  return String(html || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&#8217;/g, '’').replace(/&#8230;|\[&#8230;\]|\[…\]/g, '…')
+    .replace(/The post .* appeared first on .*$/s, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+const firstImg = (html) => (String(html || '').match(/<img[^>]+src=["']([^"']+)["']/i) || [])[1] || null;
+const isImg = (u) => /\.(jpe?g|png|webp|gif)(\?|$)/i.test(u || '');
+
+function pickImage(it) {
+  for (const e of arr(it.enclosure)) if (e['@url'] && (/image/.test(e['@type'] || '') || isImg(e['@url']))) return e['@url'];
+  for (const m of arr(it['media:content'])) if (m['@url'] && (m['@medium'] === 'image' || /image/.test(m['@type'] || '') || isImg(m['@url']))) return m['@url'];
+  for (const m of arr(it['media:group'])) { const c = arr(m['media:content'])[0]; if (c && c['@url']) return c['@url']; }
+  const th = arr(it['media:thumbnail'])[0]; if (th && th['@url']) return th['@url'];
+  return firstImg(text(it['content:encoded'])) || firstImg(text(it.content)) || firstImg(text(it.description)) || null;
+}
+
+function atomLink(entry) {
+  const links = arr(entry.link);
+  const alt = links.find((l) => !l['@rel'] || l['@rel'] === 'alternate') || links[0];
+  return alt ? alt['@href'] || text(alt) : '';
+}
+
+export function parseFeed(xml) {
+  const doc = parser.parse(xml);
+  if (doc.rss) {
+    return arr(doc.rss.channel?.item).map((it) => ({
+      title: stripHtml(text(it.title)),
+      url: text(it.link) || text(it.guid),
+      text: stripHtml(text(it.description) || text(it['content:encoded'])),
+      published: text(it.pubDate) || text(it['dc:date']),
+      image: pickImage(it),
+    }));
+  }
+  if (doc['rdf:RDF']) {
+    return arr(doc['rdf:RDF'].item).map((it) => ({
+      title: stripHtml(text(it.title)),
+      url: text(it.link) || it['@rdf:about'],
+      text: stripHtml(text(it.description)),
+      published: text(it['dc:date']),
+      image: pickImage(it),
+    }));
+  }
+  if (doc.feed) {
+    return arr(doc.feed.entry).map((e) => ({
+      title: stripHtml(text(e.title)),
+      url: atomLink(e),
+      text: stripHtml(text(e.summary) || text(e.content)),
+      published: text(e.published) || text(e.updated),
+      image: pickImage(e),
+    }));
+  }
+  return [];
+}
+
+async function fetchApod(source) {
+  const key = process.env.NASA_API_KEY || 'DEMO_KEY';
+  const d = await get(`https://api.nasa.gov/planetary/apod?api_key=${encodeURIComponent(key)}&thumbs=true`, { as: 'json', timeout: 30000 });
+  const [y, m, dd] = d.date.split('-');
+  const image = d.media_type === 'image' ? d.url : d.thumbnail_url || null;
+  return [{
+    title: d.title,
+    url: `https://apod.nasa.gov/apod/ap${y.slice(2)}${m}${dd}.html`,
+    text: d.explanation,
+    published: d.date + 'T12:00:00Z',
+    image,
+    // APOD images that carry a copyright line are not public domain: link only, never show.
+    imageAllowed: !d.copyright,
+    credit: d.copyright ? d.copyright.trim() : 'NASA APOD',
+  }];
+}
+
+export async function fetchKp(source) {
+  const rows = await get(source.url, { as: 'json' });
+  const last = rows[rows.length - 1];
+  const kp = Number(Array.isArray(last) ? last[1] : last.Kp);
+  return { kp, time: Array.isArray(last) ? last[0] : last.time_tag, source: source.home };
+}
+
+/** Returns normalised candidate items for one source. Never throws: errors come back in `error`. */
+export async function fetchSource(source, { maxAgeDays = 4, perSource = 8 } = {}) {
+  try {
+    let items;
+    if (source.type === 'apod') items = await fetchApod(source);
+    else items = parseFeed(await get(source.url));
+    const cutoff = Date.now() - maxAgeDays * 864e5;
+    items = items
+      .filter((it) => it.title && /^https?:\/\//.test(it.url || ''))
+      .map((it) => ({ ...it, ts: Date.parse(it.published) || Date.now() }))
+      .filter((it) => it.ts >= cutoff)
+      .sort((a, b) => b.ts - a.ts)
+      .slice(0, perSource)
+      .map((it) => ({
+        sourceId: source.id,
+        source: source.name,
+        lang: source.lang,
+        home: source.home,
+        title: it.title,
+        url: it.url.trim(),
+        text: (it.text || '').slice(0, 900),
+        published: new Date(it.ts).toISOString(),
+        image: source.images === 'show' && it.imageAllowed !== false ? it.image || null : null,
+        imageCredit: source.images === 'show' ? it.credit || source.credit || source.name : null,
+        mayShowImage: source.images === 'show' && it.imageAllowed !== false,
+      }));
+    return { items };
+  } catch (err) {
+    return { items: [], error: String(err.message || err) };
+  }
+}
+
+/** Looks up og:image on an article page, used only for sources whose images may be shown. */
+export async function findOgImage(url) {
+  try {
+    const html = await get(url, { timeout: 15000 });
+    const m = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
+    return m ? new URL(m[1], url).href : null;
+  } catch {
+    return null;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_note": "Sources the daily pipeline reads. images: 'show' = images may be shown with credit (public domain or CC BY); 'none' = link and text only, never copy the picture.",
+  "sources": [
+    { "id": "apod", "name": "NASA APOD", "lang": "en", "type": "apod", "home": "https://apod.nasa.gov/", "images": "show", "credit": "NASA APOD" },
+    { "id": "nasa-iotd", "name": "NASA Image of the Day", "lang": "en", "type": "rss", "url": "https://www.nasa.gov/feeds/iotd-feed/", "home": "https://www.nasa.gov/", "images": "show", "credit": "NASA" },
+    { "id": "nasa-science", "name": "NASA Science", "lang": "en", "type": "rss", "url": "https://science.nasa.gov/feed/", "home": "https://science.nasa.gov/", "images": "show", "credit": "NASA" },
+    { "id": "esa", "name": "ESA", "lang": "en", "type": "rss", "url": "https://www.esa.int/rssfeed/Our_Activities/Space_Science", "home": "https://www.esa.int/", "images": "show", "credit": "ESA" },
+    { "id": "esa-webb", "name": "ESA/Webb", "lang": "en", "type": "rss", "url": "https://esawebb.org/news/feed/", "home": "https://esawebb.org/", "images": "show", "credit": "ESA/Webb" },
+    { "id": "esa-hubble", "name": "ESA/Hubble", "lang": "en", "type": "rss", "url": "https://esahubble.org/news/feed/", "home": "https://esahubble.org/", "images": "show", "credit": "ESA/Hubble" },
+    { "id": "eso", "name": "ESO", "lang": "en", "type": "rss", "url": "https://www.eso.org/public/news/feed/", "home": "https://www.eso.org/", "images": "show", "credit": "ESO" },
+    { "id": "noirlab", "name": "NOIRLab", "lang": "en", "type": "rss", "url": "https://www.noirlab.edu/public/news/feed/", "home": "https://www.noirlab.edu/", "images": "show", "credit": "NOIRLab/NSF/AURA" },
+    { "id": "universetoday", "name": "Universe Today", "lang": "en", "type": "rss", "url": "https://www.universetoday.com/feed/", "home": "https://www.universetoday.com/", "images": "none" },
+    { "id": "space-com", "name": "Space.com", "lang": "en", "type": "rss", "url": "https://www.space.com/feeds/all", "home": "https://www.space.com/", "images": "none" },
+
+    { "id": "pansci", "name": "泛科學", "lang": "zh", "type": "rss", "url": "https://pansci.asia/feed", "home": "https://pansci.asia/", "images": "none" },
+    { "id": "technews-space", "name": "科技新報", "lang": "zh", "type": "rss", "url": "https://technews.tw/category/science/space/feed/", "home": "https://technews.tw/", "images": "none" },
+
+    { "id": "naoj", "name": "国立天文台", "lang": "ja", "type": "rss", "url": "https://www.nao.ac.jp/atom.xml", "home": "https://www.nao.ac.jp/", "images": "none" },
+    { "id": "jaxa", "name": "JAXA", "lang": "ja", "type": "rss", "url": "https://www.jaxa.jp/rss/press_j.rdf", "home": "https://www.jaxa.jp/", "images": "none" },
+    { "id": "sorae", "name": "sorae", "lang": "ja", "type": "rss", "url": "https://sorae.info/feed", "home": "https://sorae.info/", "images": "none" },
+
+    { "id": "astronomer", "name": "더 사이언스 플러스 천문", "lang": "ko", "type": "rss", "url": "https://www.astronomer.rocks/rss/allArticle.xml", "home": "https://www.astronomer.rocks/", "images": "none" },
+    { "id": "hellodd", "name": "대덕넷", "lang": "ko", "type": "rss", "url": "https://www.hellodd.com/rss/allArticle.xml", "home": "https://www.hellodd.com/", "images": "none" },
+
+    { "id": "swpc", "name": "NOAA SWPC", "lang": "en", "type": "kp", "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json", "home": "https://www.swpc.noaa.gov/", "images": "none" }
+  ]
+}

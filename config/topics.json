@@ -1,0 +1,10 @@
+{
+  "_note": "Shared topics. Everyone sees the same list. 'by' is the nickname of whoever added it.",
+  "topics": [
+    { "id": "deep-sky", "by": "Sidereal", "name": { "zh": "深空影像", "en": "Deep sky", "ja": "深宇宙の画像", "ko": "심우주 이미지" }, "keywords": ["nebula", "galaxy", "cluster", "JWST", "Hubble", "星雲", "星系"] },
+    { "id": "solar-system", "by": "Sidereal", "name": { "zh": "太陽系", "en": "Solar System", "ja": "太陽系", "ko": "태양계" }, "keywords": ["planet", "moon", "Mars", "Jupiter", "Saturn", "comet", "asteroid"] },
+    { "id": "sun-aurora", "by": "Sidereal", "name": { "zh": "太陽活動與極光", "en": "The Sun & aurora", "ja": "太陽活動とオーロラ", "ko": "태양 활동과 오로라" }, "keywords": ["sunspot", "solar flare", "CME", "aurora", "geomagnetic storm", "Kp"] },
+    { "id": "missions", "by": "Sidereal", "name": { "zh": "太空任務", "en": "Missions", "ja": "宇宙ミッション", "ko": "우주 임무" }, "keywords": ["launch", "spacecraft", "rover", "probe", "telescope", "JAXA", "KASA"] },
+    { "id": "skywatching", "by": "Sidereal", "name": { "zh": "觀星指南", "en": "Skywatching", "ja": "星空観察", "ko": "별 관측" }, "keywords": ["meteor shower", "eclipse", "conjunction", "occultation", "流星雨", "流星群", "유성우"] }
+  ]
+}

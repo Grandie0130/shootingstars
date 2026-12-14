@@ -1,0 +1,20 @@
+{
+  "name": "sidereal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A daily, image-first astronomy magazine in Chinese, English, Japanese and Korean.",
+  "scripts": {
+    "build:issue": "node pipeline/build-issue.mjs",
+    "build:dry": "node pipeline/build-issue.mjs --no-ai",
+    "serve": "node pipeline/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "fast-xml-parser": "^4.5.0",
+    "zod": "^4.6.7"
+  }
+}
