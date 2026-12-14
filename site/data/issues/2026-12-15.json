@@ -1,0 +1,626 @@
+{
+  "date": "2026-12-15",
+  "vol": 2026,
+  "no": 349,
+  "generatedAt": "2026-12-14T22:28:39.223Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 2.33,
+    "time": "2026-12-14T18:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "6tae0u",
+      "role": "cover",
+      "url": "https://www.nasa.gov/image-detail/heavyweight-stars-at-the-heart-of-the-carina-nebula/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/55689088597-268d47a2b4-o.jpg",
+        "credit": "NASA"
+      },
+      "published": "2026-12-09T17:10:00.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "韋伯望遠鏡近紅外線影像 凸顯重量級恆星",
+        "en": "Webb's Infrared View Reveals Heavyweight Stars in Carina",
+        "ja": "ウェッブ望遠鏡の近赤外線で見る、巨大な恒星たち",
+        "ko": "웹 망원경의 근적외선으로 본 무거운 별들"
+      },
+      "summary": {
+        "zh": "ESA/Webb 最新的每月天文圖片呈現了船底座星雲的朦朧全景，這座星雲距離地球約7,500光年，位於船底座（又稱龍骨）之中。這張影像採用近紅外線拍攝，波長略長於人眼可見的光，凸顯了星雲中的重量級恆星。",
+        "en": "The latest ESA/Webb Picture of the Month offers a misty panorama of the Carina Nebula, about 7,500 light-years away in the constellation Carina, also known as the Keel. It was captured in near-infrared light, a wavelength just beyond what human eyes can see, and it highlights the heavyweight stars within the nebula.",
+        "ja": "ESA/ウェッブの今月の写真の最新作は、約7,500光年離れたりゅうこつ座のカリーナ星雲をかすんだパノラマで捉えています。近赤外線で撮影されており、人の目に見える光のすぐ外側の波長を使って、星雲の中の大質量の恒星を際立たせています。",
+        "ko": "ESA/웹 이달의 사진으로 공개된 최신 이미지는 약 7,500광년 떨어진 용골자리의 카리나 성운을 안개처럼 흐릿한 파노라마로 보여 줍니다. 인간의 눈에 보이는 빛보다 살짝 긴 파장인 근적외선으로 찍어, 성운 속 무거운 별들을 잘 드러냅니다."
+      },
+      "pull": {
+        "zh": "韋伯的近紅外線之眼，讓遙遠星雲化為重量級恆星的朦朧全景。",
+        "en": "Webb's near-infrared eye turns a distant nebula into a misty panorama of heavyweight stars.",
+        "ja": "ウェッブの近赤外線の目が、遠い星雲を大質量の恒星たちのかすんだ風景へと変えます。",
+        "ko": "웹의 근적외선 시선은 먼 성운을 무거운 별들의 몽환적인 풍경으로 바꿔 놓습니다."
+      }
+    },
+    {
+      "id": "1825e8t",
+      "role": "plate",
+      "url": "https://www.nasa.gov/image-detail/iss075e0292191/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/iss075e0292191orig.jpg",
+        "credit": "NASA"
+      },
+      "published": "2026-12-09T18:52:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "國際太空站眼中的繽紛東南亞夜景",
+        "en": "Colorful Lights of Southeast Asia Seen from Space",
+        "ja": "国際宇宙ステーションから見たカラフルな夜景",
+        "ko": "국제우주정거장에서 본 화려한 빛의 풍경"
+      },
+      "summary": {
+        "zh": "這張長曝光照片由國際太空站拍攝，記錄了太空站飛越地球上空時，東南亞各地漁船與城市的彩色燈光。長曝光是指讓相機快門開啟較長時間，使微弱的光線累積成清楚的光跡。",
+        "en": "This long exposure photograph was taken from the International Space Station as it orbited above Earth. It shows the colorful lights of fishing boats and cities across Southeast Asia. A long exposure keeps the camera shutter open for an extended time, so faint light builds up in the image.",
+        "ja": "この長時間露光写真は、地球の上空を周回する国際宇宙ステーションから撮影されたものです。東南アジア各地の漁船や都市の色とりどりの明かりが写っています。長時間露光とは、カメラのシャッターを長く開けて、弱い光を積み重ねて写す撮影方法です。",
+        "ko": "이 장노출 사진은 지구 상공을 도는 국제우주정거장에서 촬영되었습니다. 동남아시아 곳곳의 어선과 도시에서 나오는 다채로운 불빛이 담겨 있습니다. 장노출은 카메라 셔터를 오래 열어 약한 빛을 모아 담는 촬영 방식입니다."
+      },
+      "pull": {
+        "zh": "從太空俯瞰，東南亞的漁船與城市燈火閃爍著繽紛色彩。",
+        "en": "Seen from orbit, fishing boats and cities glow across Southeast Asia.",
+        "ja": "宇宙から見ると、東南アジアの漁船と都市の光が鮮やかに輝いています。",
+        "ko": "우주에서 보면 동남아시아의 어선과 도시 불빛이 선명하게 빛납니다."
+      }
+    },
+    {
+      "id": "1n5en1f",
+      "role": "plate",
+      "url": "https://www.nasa.gov/image-detail/nasa-reveals-first-roman-space-telescopeimages-at-agu-2026/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [
+        {
+          "name": "ESA",
+          "lang": "en",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/first-images-from-roman-space-telescope-unveiled"
+        }
+      ],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/acd26-0161-022.jpg",
+        "credit": "NASA"
+      },
+      "published": "2026-12-07T23:13:00.000Z",
+      "topics": [
+        "deep-sky",
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA公開羅曼太空望遠鏡首批影像",
+        "en": "NASA Reveals First Images From Roman Space Telescope",
+        "ja": "NASA、ローマン宇宙望遠鏡の初画像を公開",
+        "ko": "NASA, 로먼 우주망원경 첫 이미지 공개"
+      },
+      "summary": {
+        "zh": "NASA在舊金山莫斯康中心舉行的美國地球物理聯合會（AGU）2026年年會上，首次公開南希·格雷斯·羅曼太空望遠鏡的首批影像。AGU是地球與太空科學領域的重要會議，這次亮相讓這台新望遠鏡受到大型研究社群的關注。",
+        "en": "NASA revealed the first images from the Nancy Grace Roman Space Telescope at the American Geophysical Union (AGU) 2026 annual meeting in San Francisco. AGU is a leading conference for Earth and space science, so the debut put the new telescope in front of a major research audience.",
+        "ja": "NASAは、サンフランシスコのモスコーンセンターで開かれた米国地球物理学連合（AGU）2026年年次総会で、ナンシー・グレース・ローマン宇宙望遠鏡の初めての画像を公開しました。AGUは地球と宇宙の科学を代表する会議で、新しい望遠鏡の披露は多くの研究者の注目を集める場となりました。",
+        "ko": "NASA는 샌프란시스코 모스콘 센터에서 열린 미국지구물리연맹(AGU) 2026년 연례 회의에서 낸시 그레이스 로먼 우주망원경의 첫 이미지를 공개했습니다. AGU는 지구과학과 우주과학을 대표하는 학회로, 이번 공개는 새 망원경을 많은 연구자에게 알리는 자리가 되었습니다."
+      },
+      "pull": {
+        "zh": "新望遠鏡的首批影像，在地球與太空科學的重要舞台上亮相。",
+        "en": "The telescope's first images debuted on one of Earth and space science's biggest stages.",
+        "ja": "地球と宇宙の科学の大舞台で、新望遠鏡の初画像がお目見えしました。",
+        "ko": "지구과학과 우주과학의 큰 무대에서 새 망원경의 첫 이미지가 공개되었습니다."
+      }
+    },
+    {
+      "id": "l466sv",
+      "role": "plate",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+      "source": {
+        "name": "ESA",
+        "lang": "en",
+        "home": "https://www.esa.int/"
+      },
+      "also": [
+        {
+          "name": "ESA",
+          "lang": "en",
+          "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+        },
+        {
+          "name": "JAXA",
+          "lang": "ja",
+          "url": "https://www.jaxa.jp/press/2026/12/20261214-1_j.html"
+        }
+      ],
+      "image": {
+        "url": "https://media.esa.int/global/public/common/misc/2026/12/403033/image-thumb__403033__fit_large/bepicolombo-mpo-simbio-sys-first-mercury-image-2026-10-18.ded0b972.webp",
+        "credit": "ESA"
+      },
+      "published": "2026-12-10T09:40:00.000Z",
+      "topics": [
+        "solar-system",
+        "missions"
+      ],
+      "title": {
+        "zh": "BepiColombo 抵達水星，兩艘軌道器同在水星軌道",
+        "en": "BepiColombo Arrives at Mercury With Two Orbiters",
+        "ja": "BepiColombo、水星に到着　二機の周回機がそろう",
+        "ko": "BepiColombo 수성 도착, 궤도선 두 대 확보"
+      },
+      "summary": {
+        "zh": "歐洲太空總署與日本JAXA合作的BepiColombo任務，歷經八年飛行和數月的抵達機動後，現在已有兩艘軌道器（繞行天體的探測器）在水星。歐洲的水星行星軌道器（MPO）與日本的Mio軌道器已於2026年12月9日夜間彼此分離。同一任務中兩艘獨立太空船都在水星，這在任務史上是首次。",
+        "en": "After eight years of travel through the inner Solar System and months of arrival manoeuvres, the ESA/JAXA BepiColombo mission now has two orbiters (spacecraft that circle a planet) at Mercury. ESA's Mercury Planetary Orbiter (MPO) and JAXA's Mio separated from each other on the night of 9 December 2026. It is the first time one mission has two independent spacecraft at Mercury.",
+        "ja": "八年間の太陽系内部への飛行と、数か月に及ぶ到着のための軌道投入operationsを経て、ESAとJAXAのBepiColomboミッションは水星に二機の周回機（惑星のまわりを回る探査機）を配置しました。ESAの水星惑星周回機（MPO）とJAXAのMioは、2026年12月9日の夜に分離しました。一つのミッションで独立した二機の宇宙船が水星にあるのは、今回が初めてです。",
+        "ko": "태양계 안쪽을 8년간 여행하고 수개월에 걸친 도착 기동을 거친 끝에, ESA와 JAXA의 BepiColombo 임무는 이제 수성에 궤도선(행성 주위를 도는 탐사선) 두 대를 두게 되었습니다. ESA의 수성 행성 궤도선(MPO)과 JAXA의 Mio는 2026년 12월 9일 밤에 서로 분리되었습니다. 하나의 임무에서 독립된 우주선 두 대가 수성에 함께 있는 것은 이번이 처음입니다."
+      },
+      "pull": {
+        "zh": "同一任務，兩艘獨立探測器，都已抵達水星。",
+        "en": "One mission, two independent spacecraft, both now at Mercury.",
+        "ja": "一つのミッション、独立した二機が、いま水星にそろいました。",
+        "ko": "하나의 임무, 독립된 두 우주선이 이제 모두 수성에 있습니다."
+      }
+    },
+    {
+      "id": "6qrt0n",
+      "role": "plate",
+      "url": "https://www.nasa.gov/image-detail/pair-of-supermassive-black-holes/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/doubleagn-illus-labeled.jpg",
+        "credit": "NASA"
+      },
+      "published": "2026-12-11T15:18:00.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "錢德拉X射線天文台證實緊密繞行的黑洞對",
+        "en": "Chandra Confirms Tightly Orbiting Black Hole Pair",
+        "ja": "チャンドラが近接して周回するブラックホール対を確認",
+        "ko": "찬드라, 가까이 공전하는 블랙홀 쌍 확인"
+      },
+      "summary": {
+        "zh": "天文學家利用美國太空總署的錢德拉X射線天文台，找到年輕宇宙中軌道最緊密的一對超大質量黑洞的直接證據，相關研究於週三發表。超大質量黑洞是質量極大的黑洞。",
+        "en": "Astronomers used NASA's Chandra X-ray Observatory to find direct evidence of the tightest orbiting pair of supermassive black holes in the young universe, according to new research published Wednesday. Supermassive black holes are extremely massive black holes.",
+        "ja": "天文学者はNASAのチャンドラX線観測衛星を使い、若い宇宙で最も密接に周回する超大質量ブラックホールの対について直接的な証拠を見つけました。この成果は水曜日に発表された新しい研究によるものです。超大質量ブラックホールとは、非常に質量の大きいブラックホールのことです。",
+        "ko": "천문학자들은 NASA의 찬드라 X선 천문대를 이용해 젊은 우주에서 가장 가깝게 공전하는 초대질량 블랙홀 쌍에 대한 직접적인 증거를 찾아냈습니다. 이 내용은 수요일에 발표된 새 연구에 담겨 있습니다. 초대질량 블랙홀은 질량이 매우 큰 블랙홀을 말합니다."
+      },
+      "pull": {
+        "zh": "錢德拉望遠鏡在年輕宇宙中捕捉到一對緊密繞行的黑洞。",
+        "en": "Chandra caught a tight pair of black holes in the young universe.",
+        "ja": "若い宇宙で、チャンドラが密接に回り合うブラックホールの対を捉えました。",
+        "ko": "젊은 우주에서 찬드라가 서로 가깝게 도는 블랙홀 쌍을 포착했습니다."
+      }
+    },
+    {
+      "id": "wn59w6",
+      "role": "plate",
+      "url": "http://noirlab.edu/public/news/noirlab2631/",
+      "source": {
+        "name": "NOIRLab",
+        "lang": "en",
+        "home": "https://www.noirlab.edu/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2631a.jpg",
+        "credit": "NOIRLab/NSF/AURA"
+      },
+      "published": "2026-12-11T21:56:33.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "維拉·C·魯賓天文台於智利正式啟用",
+        "en": "Vera C. Rubin Observatory Officially Inaugurated in Chile",
+        "ja": "ヴェラ・C・ルービン天文台、チリで正式開所",
+        "ko": "베라 C. 루빈 천문대, 칠레에서 공식 개소"
+      },
+      "summary": {
+        "zh": "NSF–DOE 維拉·C·魯賓天文台今天在智利山頂基地正式落成啟用，這是背後國際合作計畫的重要里程碑，也是其為期十年的南天巡天計畫的一大進展。近期成果包括發現近五萬顆新小行星，小行星是繞太陽運行的小型岩質天體。",
+        "en": "The NSF–DOE Vera C. Rubin Observatory was officially inaugurated today at its mountaintop site in Chile. The milestone marks a major step for the international effort behind the observatory and its decade-long survey of the southern sky. Early successes already include the discovery of almost 50,000 new asteroids, small rocky bodies that orbit the Sun.",
+        "ja": "NSF–DOE ヴェラ・C・ルービン天文台が本日、チリの山頂の拠点で正式に開所しました。国際協力によるこの取り組みと、十年間にわたる南天の観測サーベイにとって大きな節目です。最近の成果には、約5万個の新しい小惑星の発見も含まれます。小惑星は太陽の周りを回る小さな岩石質の天体です。",
+        "ko": "NSF–DOE 베라 C. 루빈 천문대가 오늘 칠레 산꼭대기 부지에서 공식 개소했습니다. 이는 천문대를 뒷받침하는 국제 협력과 10년 기간의 남반구 하늘 관측 사업에 중요한 이정표입니다. 최근의 성과로는 거의 5만 개에 달하는 새로운 소행성 발견이 포함됩니다. 소행성은 태양 주위를 도는 작은 암석 천체입니다."
+      },
+      "pull": {
+        "zh": "為期十年的南天巡天，已發現近五萬顆新小行星。",
+        "en": "A decade-long watch of the southern sky has already turned up almost 50,000 new asteroids.",
+        "ja": "十年がかりの南天観測で、すでに約5万個の新小惑星が見つかっています。",
+        "ko": "10년에 걸친 남반구 하늘 관측으로 거의 5만 개의 새 소행성이 이미 발견되었습니다."
+      }
+    },
+    {
+      "id": "qrkguy",
+      "role": "dispatch",
+      "url": "https://www.eso.org/public/news/eso2615/",
+      "source": {
+        "name": "ESO",
+        "lang": "en",
+        "home": "https://www.eso.org/"
+      },
+      "also": [
+        {
+          "name": "Universe Today",
+          "lang": "en",
+          "url": "https://www.universetoday.com/articles/this-galaxy-has-lots-of-gas-but-refuses-to-form-stars"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.eso.org/images/screen/eso2615a.jpg",
+        "credit": "ESO"
+      },
+      "published": "2026-12-10T08:00:00.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "「死亡」星系仍含氣體，宇宙謎團更深",
+        "en": "'Dead' galaxy still holds gas, deepening a cosmic mystery",
+        "ja": "「死んだ」銀河にまだガス、宇宙の謎がさらに深まる",
+        "ko": "'죽은' 은하에 아직 가스가 남아, 우주의 수수께끼 깊어져"
+      },
+      "summary": {
+        "zh": "天文學家發現，一個在宇宙尚年輕時就停止運作的星系，其實仍保有大量氣體。團隊利用阿塔卡馬大型毫米波／亞毫米波陣列（ALMA）找到這些氣體，它們正是形成新恆星所需的原料。然而這個星系如今不再產生任何新恆星，因此這項發現引出疑問：是什麼讓星系在形成後這麼快就停止運作？",
+        "en": "Astronomers found that a galaxy which shut down when the Universe was still young still contains a large reservoir of gas. Using the Atacama Large Millimeter/submillimeter Array (ALMA), the team detected this gas, which is the raw material needed to form new stars. Yet the galaxy creates no new stars, so the finding raises questions about what causes galaxies to shut down so soon after forming.",
+        "ja": "天文学者は、宇宙がまだ若い時期に活動を停止した銀河に、実は大量のガスが残っていることを発見しました。チームはアタカマ大型ミリ波・サブミリ波干渉計（ALMA）を使ってこのガスを見つけました。ガスは新しい星を作る材料ですが、この銀河は新しい星を一つも生んでいません。そのため、銀河が形成直後にどうして活動を止めるのかという疑問が生まれています。",
+        "ko": "천문학자들은 우주가 아직 젊었을 때 활동을 멈춘 은하에 사실 많은 양의 가스가 남아 있다는 것을 발견했습니다. 연구팀은 아타카마 대형 밀리미터/서브밀리미터 전파망원경(ALMA)을 이용해 이 가스를 찾아냈습니다. 이 가스는 새로운 별을 만드는 데 필요한 원료이지만, 이 은하는 새로운 별을 전혀 만들지 않고 있습니다. 이 발견은 은하가 형성된 직후 이렇게 빨리 활동을 멈추는 원인이 무엇인지에 대한 의문을 낳습니다."
+      },
+      "pull": {
+        "zh": "燃料充足的星系卻已沉寂，原因至今仍是謎。",
+        "en": "A galaxy with plenty of fuel has gone quiet, and no one yet knows why.",
+        "ja": "燃料は十分あるのに沈黙した銀河、その理由はまだ謎です。",
+        "ko": "연료는 충분한데 멈춰 선 은하, 그 이유는 아직 수수께끼입니다."
+      }
+    },
+    {
+      "id": "1trraly",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/the-jwst-spots-exomoons-and-other-oddities-in-orion",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-14T20:08:44.000Z",
+      "topics": [
+        "deep-sky",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "韋伯望遠鏡在獵戶座的意外發現",
+        "en": "JWST Finds Young Candidate Planets and Variable Worlds in Orion",
+        "ja": "ウェッブ望遠鏡がオリオン座で見つけた意外な発見",
+        "ko": "웹 망원경이 오리온에서 찾은 뜻밖의 발견"
+      },
+      "summary": {
+        "zh": "天文學家利用詹姆斯·韋伯太空望遠鏡觀測獵戶座星雲星團，發現三個新的系外行星候選天體，也就是可能繞其他恆星運行的行星。它們非常年輕，可能仍保有原始大氣層。研究還發現了會變化的行星，這是過去沒有天文學家想過要去尋找的現象。",
+        "en": "Astronomers using the James Webb Space Telescope (JWST) examined the Orion Nebula Cluster and found three new exoplanet candidates, meaning possible planets orbiting other stars. They are so young that they may still keep their primordial atmospheres. The team also found variable planets, a kind of object no astronomer had thought to search for.",
+        "ja": "天文学者たちはジェームズ・ウェッブ宇宙望遠鏡を使ってオリオン星雲の星団を調べ、三つの新しい系外惑星の候補を見つけました。系外惑星とは他の恒星を回る惑星のことです。どれも非常に若く、原始的な大気をまだ保っているかもしれません。さらに、変化する惑星も見つかりましたが、これは天文学者がこれまで探そうとも考えなかったものです。",
+        "ko": "천문학자들은 제임스 웹 우주망원경으로 오리온 성운 성단을 관측해 세 개의 새로운 외계행성 후보를 찾아냈습니다. 외계행성은 다른 별을 도는 행성을 말합니다. 이들은 매우 젊어서 원시 대기를 아직 간직하고 있을 수도 있습니다. 또 변하는 행성도 발견되었는데, 이는 어떤 천문학자도 찾아볼 생각조차 하지 못했던 것입니다."
+      },
+      "pull": {
+        "zh": "年輕行星或仍保有原始大氣，意外景象超出預期。",
+        "en": "Webb found planets so young they may still hold their original atmospheres.",
+        "ja": "若い惑星はまだ原始の大気を保っているかもしれません。",
+        "ko": "오리온에서 웹 망원경은 예상하지 못한 행성들을 보여주었습니다."
+      }
+    },
+    {
+      "id": "18mxrno",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/chinese-probe-collects-sample-from-rocky-asteroid-so-whats-next",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-12T02:05:59.000Z",
+      "topics": [
+        "solar-system",
+        "missions"
+      ],
+      "title": {
+        "zh": "中國天問二號採回小行星樣本",
+        "en": "China's Tianwen-2 Gathers Samples From a Rocky Asteroid",
+        "ja": "中国の天問2号、小惑星から試料を採取",
+        "ko": "중국 톈원2호, 소행성 암석 시료 채취"
+      },
+      "summary": {
+        "zh": "中國成為第三個採集小行星樣本的國家。天問二號太空船與一顆名為卡莫阿萊瓦的太空岩石會合，完成這項任務。不過後續還有更多工作等著進行。",
+        "en": "China has become the third nation to collect samples from an asteroid. The Tianwen-2 spacecraft met up with a space rock called Kamoʻoalewa to make it happen. Much more work is still ahead for the mission.",
+        "ja": "中国は小惑星から試料を採取した3番目の国になりました。探査機「天問2号」が、カモオアレワと呼ばれる岩石の小惑星とランデブーして実現しました。ただ、この先にもまだ多くの作業が控えています。",
+        "ko": "중국은 소행성에서 시료를 채취한 세 번째 나라가 되었습니다. 톈원2호 우주선이 카모오알레와라는 암석 소행성과 만나 이뤄낸 성과입니다. 하지만 앞으로 더 많은 일이 남아 있습니다."
+      },
+      "pull": {
+        "zh": "中國加入小行星採樣的少數國家之列，真正的工作才剛開始。",
+        "en": "China joins an exclusive club of asteroid sample collectors, and the real work is just beginning.",
+        "ja": "中国は小惑星の試料採取に成功した国の仲間入りを果たし、本番はこれからです。",
+        "ko": "중국이 소행성 시료 채취국 대열에 올랐고, 본격적인 과정은 이제 시작입니다."
+      }
+    },
+    {
+      "id": "bri1dd",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-fires-up-super-heavy-welcomes-different-starship-booster-to-florida-for-1st-space-coast-launch-video-photos",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-14T20:36:19.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "SpaceX 試射超重型火箭助推器，星艦即將首次從佛州發射",
+        "en": "SpaceX Test-Fires Super Heavy Ahead of Starship's Florida Debut",
+        "ja": "SpaceX、スーパーヘビーを地上で試験点火 スターシップのフロリダ初打ち上げに備え",
+        "ko": "SpaceX, 슈퍼 헤비 시험 점화…스타십 플로리다 첫 발사 준비"
+      },
+      "summary": {
+        "zh": "SpaceX 已試射超重型（Super Heavy）助推器，為下一次星艦測試飛行做準備，該飛行最快可能在 12 月 20 日進行。公司也正準備星艦首次從佛羅里達發射。「試射」是指火箭留在地面、點燃引擎進行測試。",
+        "en": "SpaceX test-fired its Super Heavy booster ahead of the next Starship test flight, which could happen as soon as Dec. 20. The company is also preparing for the first Starship launch from Florida. A test fire means lighting the engines while the rocket stays on the ground.",
+        "ja": "SpaceXは次のスターシップ試験飛行に先立ち、スーパーヘビー・ブースターの試験点火を行いました。この飛行は早ければ12月20日に行われる可能性があります。同社はフロリダからの初のスターシップ打ち上げにも準備を進めています。「試験点火」とは、機体を地上につないだままエンジンに火を入れて試すことです。",
+        "ko": "SpaceX는 다음 스타십 시험 비행에 앞서 슈퍼 헤비 부스터의 시험 점화를 진행했습니다. 이 비행은 빠르면 12월 20일에 이뤄질 수 있습니다. 회사는 플로리다에서 처음으로 스타십을 발사하는 준비도 하고 있습니다. '시험 점화'는 로켓을 땅에 고정한 채 엔진에 불을 붙여 보는 것을 말합니다."
+      },
+      "pull": {
+        "zh": "SpaceX 正在地面試射引擎，星艦也邁向首次佛州發射。",
+        "en": "SpaceX is test-firing engines on the ground as Starship prepares for its first Florida launch.",
+        "ja": "地上でエンジンに火を入れ、スターシップはフロリダ初打ち上げへ近づいています。",
+        "ko": "지상에서 엔진에 불을 붙이며, 스타십은 플로리다 첫 발사를 향해 나아가고 있습니다."
+      }
+    },
+    {
+      "id": "y0udzl",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/rocket-lab-electron-surprise-launch-confidential-customer-insight-in-shining-armor",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-14T17:06:23.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "火箭實驗室發射神秘衛星，客戶身分保密",
+        "en": "Rocket Lab launches mystery satellite for confidential customer",
+        "ja": "ロケット・ラボ、機密顧客の地球観測衛星を打ち上げ",
+        "ko": "로켓 랩, 기밀 고객의 지구 관측 위성 발사"
+      },
+      "summary": {
+        "zh": "火箭實驗室於12月14日清晨，為一位身分保密的客戶將一顆對地成像衛星送入軌道。這次發射出人意料，外界是事後才得知。對地成像衛星是從太空拍攝地球影像的衛星。",
+        "en": "Rocket Lab launched an Earth-imaging satellite into orbit on the morning of December 14 for a confidential customer. The liftoff was a surprise, and the public only learned about it after the fact. An Earth-imaging satellite is one that takes pictures of our planet from space.",
+        "ja": "ロケット・ラボは12月14日の朝、機密顧客のために地球観測衛星を軌道へ打ち上げました。打ち上げは予想外のもので、人々が知ったのは後になってからでした。地球観測衛星とは、宇宙から地球を撮影する衛星のことです。",
+        "ko": "로켓 랩은 12월 14일 아침, 기밀 고객을 위해 지구 관측 위성을 궤도에 쏘아 올렸습니다. 이번 발사는 예상을 뒤엎은 깜짝 소식이었고, 사람들은 나중에서야 이를 알게 되었습니다. 지구 관측 위성은 우주에서 지구를 촬영하는 위성입니다."
+      },
+      "pull": {
+        "zh": "發射悄然升空，客戶身分依舊保密。",
+        "en": "A surprise launch, and the customer stays a secret.",
+        "ja": "打ち上げは驚きでしたが、顧客はまだ明かされていません。",
+        "ko": "깜짝 발사였지만, 고객의 정체는 여전히 비밀입니다."
+      }
+    },
+    {
+      "id": "1nmk6b1",
+      "role": "dispatch",
+      "url": "https://www.space.com/astronomy/venus/venus-may-have-once-been-habitable-but-for-10-times-shorter-than-we-thought",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-14T17:00:00.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "金星或曾適合居住，但時間比想像短十倍",
+        "en": "Venus may have been habitable, but for far less time than thought",
+        "ja": "金星はかつて居住可能だった可能性があるが、期間は想定の10分の1",
+        "ko": "금성은 한때 생명이 살 수 있었을지도 모르지만, 기간은 생각보다 10배 짧다"
+      },
+      "summary": {
+        "zh": "若金星曾經存在生命，它可能只持續了約3億年，且發生在這顆行星的早期歷史。這比過去的估計短了約十倍。",
+        "en": "If life ever existed on Venus, it may have lasted only about 300 million years, early in the planet's history. That is roughly ten times shorter than previously thought.",
+        "ja": "金星に生命が存在したとすれば、それは惑星の初期の約3億年間だけだった可能性があります。これは従来考えられていた期間の約10分の1です。",
+        "ko": "금성에 생명이 존재했다면, 그것은 행성 초기의 약 3억 년 동안만 이어졌을 수 있습니다. 이는 기존에 생각했던 기간보다 약 10배 짧은 것입니다."
+      },
+      "pull": {
+        "zh": "金星的宜居窗口，可能只開在它的早年。",
+        "en": "Venus may have offered life only a brief window, early on.",
+        "ja": "金星の「生命の窓」は、初期のごく短い期間だけだったかもしれません。",
+        "ko": "금성의 생명 가능성은 초기의 짧은 시기에만 열려 있었을지도 모릅니다."
+      }
+    },
+    {
+      "id": "19krr9k",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/mars-rovers/sprawling-panorama-reveals-curiositys-big-year-on-mars-space-photo-of-the-day-for-dec-14-2026",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-14T15:00:00.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "好奇號的壯闊全景，回顧火星上的重要一年",
+        "en": "Curiosity's Sprawling Panorama Reveals a Big Year on Mars",
+        "ja": "好奇心号が捉えた広大なパノラマ、火星での大きな一年",
+        "ko": "큐리오시티가 담은 광활한 파노라마, 화성에서의 큰 한 해"
+      },
+      "summary": {
+        "zh": "NASA的好奇號火星車拍下火星上名為「Mishe Mokwa」地點的壯闊全景照片。這張寬廣的畫面呈現了好奇號在火星上忙碌的一年，讓人一眼看見探測車的工作成果。",
+        "en": "NASA's Curiosity rover captured a sprawling panorama of a Martian site called \"Mishe Mokwa.\" The wide view shows what the headline calls Curiosity's big year on Mars, giving beginners a single image to see the rover's work.",
+        "ja": "NASAの火星探査車キュリオシティが、火星の「Mishe Mokwa」と呼ばれる場所の広大なパノラマを撮影しました。この広い視野の一枚から、キュリオシティが火星で過ごした充実した一年の様子をひと目で感じ取ることができます。",
+        "ko": "NASA의 화성 탐사차 큐리오시티가 화성의 \"Mishe Mokwa\"라는 지역을 담은 광활한 파노라마를 촬영했습니다. 이 넓은 시야의 사진은 큐리오시티가 화성에서 보낸 바쁜 한 해를 한 장으로 보여 줍니다."
+      },
+      "pull": {
+        "zh": "一張寬廣的全景，就能讀出探測車在火星上的一年。",
+        "en": "One wide panorama can tell the story of a rover's year on Mars.",
+        "ja": "広いパノラマ一枚で、探査車が火星で過ごした一年がわかります。",
+        "ko": "넓은 파노라마 한 장이 탐사차가 화성에서 보낸 한 해를 들려줍니다."
+      }
+    },
+    {
+      "id": "xoyxa3",
+      "role": "dispatch",
+      "url": "http://www.hellodd.com/news/articleView.html?idxno=114239",
+      "source": {
+        "name": "대덕넷",
+        "lang": "ko",
+        "home": "https://www.hellodd.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-14T17:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "大韓民國工程師獎 七位工程師獲獎",
+        "en": "Seven Engineers Named Korea Engineer Award Winners",
+        "ja": "大韓民国エンジニア賞に7人のエンジニアが選ばれる",
+        "ko": "대한민국 엔지니어상 수상자 7인 선정"
+      },
+      "summary": {
+        "zh": "科學技術資訊通信部與韓國產業技術振興協會選出7位工程師，作為2026年12月的大韓民國工程師獎得主。得獎者包括KAIST裴中勉教授、韓國航空宇宙研究院柳承佑責任研究員，以及ETRI新創企業Y-Matics的方俊成代表。裴教授的技術是在一般柴油中，透過白金與釕等異種金屬觸媒（能加速化學反應的物質），高效率地萃取氫氣。",
+        "en": "The Ministry of Science and ICT and the Korea Industrial Technology Association named seven engineers as winners of the Korea Engineer Award for December 2026. Honorees include KAIST professor Bae Jung-myeon, Korea Aerospace Research Institute principal researcher Yu Seung-woo, and Bang Jun-sung of Y-Matics, an ETRI spin-off. Bae's recognized work extracts hydrogen efficiently from ordinary diesel using a catalyst (a substance that speeds up a reaction) made of platinum and ruthenium.",
+        "ja": "科学技術情報通信部と韓国産業技術振興協会は、2026年12月の「大韓民国エンジニア賞」の受賞者として7人のエンジニアを選びました。KAISTのペ・ジュンミョン教授、韓国航空宇宙研究院のユ・スンウ責任研究員、ETRI発の新興企業Y-Matics代表のバン・ジュンソン氏らが含まれます。ペ教授は、一般のディーゼル燃料から白金とルテニウムなどの異種金属触媒（反応を速める物質）を使い、高い効率で水素を取り出す技術で評価されました。",
+        "ko": "과학기술정보통신부와 한국산업기술진흥협회는 2026년 12월 대한민국 엔지니어상 수상자로 엔지니어 7명을 선정했습니다. 수상자에는 KAIST 배중면 교수, 한국항공우주연구원 유승우 책임연구원, ETRI 창업기업 와이매틱스의 방준성 대표 등이 포함됐습니다. 배 교수는 일반 디젤에서 백금과 루테늄 같은 이종금속 촉매(반응을 돕는 물질)로 수소를 고효율로 추출하는 기술로 주목받았습니다."
+      },
+      "pull": {
+        "zh": "從燃料電池到火箭發射，七位工程師的努力值得被看見",
+        "en": "Seven engineers honored for fuel cells, rocket launches and AI safety systems.",
+        "ja": "燃料電池からロケット発射、AI安全まで、7人の技術が認められました",
+        "ko": "연료전지부터 누리호 발사, AI 치안까지 7인의 공로가 인정됐습니다"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 6,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 4,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 5,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "jaxa",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 0,
+      "error": "HTTP 403"
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}
