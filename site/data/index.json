@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-16",
+      "vol": 2026,
+      "no": 350,
+      "cover": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2018/03/separation_of_mercury_magnetospheric_orbiter4/17405666-2-eng-GB/208298/image-thumb__208298__fit_large/Separation_of_Mercury_Magnetospheric_Orbiter.70670267.webp",
+      "title": {
+        "zh": "BepiColombo 即將抵達水星",
+        "en": "BepiColombo Arrives at Mercury",
+        "ja": "BepiColombo、水星へ到着へ",
+        "ko": "BepiColombo, 수성 도착 앞둬"
+      }
+    },
+    {
       "date": "2026-12-15",
       "vol": 2026,
       "no": 349,

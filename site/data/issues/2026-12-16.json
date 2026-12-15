@@ -1,0 +1,499 @@
+{
+  "date": "2026-12-16",
+  "vol": 2026,
+  "no": 350,
+  "generatedAt": "2026-12-15T22:18:34.363Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 2,
+    "time": "2026-12-15T18:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "1gyltdt",
+      "role": "cover",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+      "source": {
+        "name": "ESA",
+        "lang": "en",
+        "home": "https://www.esa.int/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2018/03/separation_of_mercury_magnetospheric_orbiter4/17405666-2-eng-GB/208298/image-thumb__208298__fit_large/Separation_of_Mercury_Magnetospheric_Orbiter.70670267.webp",
+        "credit": "ESA"
+      },
+      "published": "2026-12-10T09:00:00.000Z",
+      "topics": [
+        "missions",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "BepiColombo 即將抵達水星",
+        "en": "BepiColombo Arrives at Mercury",
+        "ja": "BepiColombo、水星へ到着へ",
+        "ko": "BepiColombo, 수성 도착 앞둬"
+      },
+      "summary": {
+        "zh": "經過八年穿越太陽系內側的旅程，BepiColombo 探測器即將抵達水星。ESA 將在抵達過程中持續更新最新進展，讓讀者跟著這段旅程一起關注。",
+        "en": "After eight years of travelling through the inner Solar System, the BepiColombo spacecraft is arriving at Mercury. ESA will post the latest updates on the page throughout the arrival.",
+        "ja": "8年にわたり太陽系の内側を旅してきたBepiColomboが、水星に到着しようとしています。ESAは到着の様子を、このページで最新情報として順次伝えていきます。",
+        "ko": "8년 동안 태양계 안쪽을 여행해 온 BepiColombo가 수성에 도착하고 있습니다. ESA는 도착 과정의 최신 소식을 이 페이지에서 계속 전합니다."
+      },
+      "pull": {
+        "zh": "八年的旅程，即將在水星抵達終點。",
+        "en": "After eight years of travel, BepiColombo reaches Mercury.",
+        "ja": "8年の旅を経て、BepiColomboが水星にたどり着きます。",
+        "ko": "8년의 여정 끝에 BepiColombo가 수성에 닿습니다."
+      }
+    },
+    {
+      "id": "tf1amx",
+      "role": "plate",
+      "url": "https://science.nasa.gov/blogs/muse/2026/12/15/nasas-muse-targets-late-2027-launch-assembles-key-instruments/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/muse/MUSE%20Spectrograph.jpg?w=975&amp;h=533&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-15T18:43:15.000Z",
+      "topics": [
+        "sun-aurora",
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA的MUSE太陽任務瞄準2027年底發射",
+        "en": "NASA's MUSE Targets Late 2027 Launch",
+        "ja": "NASAのMUSE、2027年末の打ち上げを目指す",
+        "ko": "NASA 태양 탐사선 MUSE, 2027년 말 발사 목표"
+      },
+      "summary": {
+        "zh": "NASA瞄準最早2027年底發射MUSE（多狹縫太陽探測器）任務。團隊近期完成重要的開發里程碑，組裝了太空船的儀器，並成功對焦任務的光譜儀。光譜儀是把光拆開分析的儀器，這項校準是確保觀測台能拍出極為清晰影像的關鍵步驟。",
+        "en": "NASA is aiming for a launch of its MUSE (Multi-slit Solar Explorer) mission no earlier than late 2027. The team recently assembled the spacecraft's instruments and successfully focused the mission's spectrograph, an instrument that splits light to reveal what it is made of. This calibration step is critical to ensuring the observatory can capture exceptionally sharp images.",
+        "ja": "NASAは、MUSE（多スリット太陽探査機）ミッションの打ち上げを2027年末以降として目指しています。チームは最近、探査機の観測装置を組み上げ、ミッションの分光器の焦点合わせに成功しました。分光器は光を分解して成分を調べる装置で、この調整は観測機器が非常に鮮明な画像を捉えられるようにするための重要な段階です。",
+        "ko": "NASA는 MUSE(다중 슬릿 태양 탐사선) 임무의 발사를 2027년 말 이후로 목표하고 있습니다. 팀은 최근 우주선의 관측 장비를 조립하고 임무의 분광기 초점 맞추기에 성공했습니다. 분광기는 빛을 나누어 성분을 분석하는 장치이며, 이 보정은 관측기기가 매우 선명한 이미지를 포착할 수 있도록 하는 중요한 단계입니다."
+      },
+      "pull": {
+        "zh": "讓光譜儀對焦，是拍出清晰影像的關鍵一步。",
+        "en": "Getting the spectrograph in focus is a key step toward sharp images.",
+        "ja": "分光器の焦点を合わせることは、鮮明な画像への重要な一歩です。",
+        "ko": "분광기의 초점을 맞추는 것은 선명한 이미지를 향한 핵심 단계입니다."
+      }
+    },
+    {
+      "id": "gcaymm",
+      "role": "plate",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/how-did-a-secret-dust-help-blindly-test-bepicolombo-s-instruments",
+      "source": {
+        "name": "ESA",
+        "lang": "en",
+        "home": "https://www.esa.int/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://media.esa.int/global/public/common/image/2026/12/403107/image-thumb__403107__fit_large/mercury-y-sample.0ddde972.webp",
+        "credit": "ESA"
+      },
+      "published": "2026-12-14T14:00:00.000Z",
+      "topics": [
+        "missions",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "一種神秘塵埃如何幫助盲測BepiColombo的儀器",
+        "en": "How a secret dust helped blindly test BepiColombo's instruments",
+        "ja": "秘密の塵がBepiColomboの機器の目隠し試験にどう役立ったか",
+        "ko": "비밀 먼지가 BepiColombo 장비의 블라인드 시험에 어떻게 도움이 되었을까"
+      },
+      "summary": {
+        "zh": "代號「Mercury Y」的神秘塵埃在德國製成，並寄往全球多間實驗室進行盲測。關鍵在於實驗室能否判斷它的成分，以及這結果如何套用到距離我們1億5500萬公里的儀器上。",
+        "en": "A secret dust called Mercury Y was created in Germany and sent to laboratories around the world for blind testing. The question is whether they could identify its content, and how that result applies to instruments 155 million km away.",
+        "ja": "「Mercury Y」と呼ばれる秘密の塵がドイツで作られ、世界各地の研究所に送られて目隠し試験が行われました。研究所が中身を特定できたのか、その結果が1億5500万km離れた機器にどう当てはまるのかが問われています。",
+        "ko": "'Mercury Y'라는 비밀 먼지가 독일에서 만들어져 전 세계 실험실로 보내져 블라인드 시험을 받았습니다. 실험실들이 그 성분을 알아낼 수 있었는지, 그리고 그 결과가 1억 5500만 km 떨어진 장비에 어떻게 적용되는지가 핵심 질문입니다."
+      },
+      "pull": {
+        "zh": "最好的測試，是連答案都不知道的盲測。",
+        "en": "The best test is one where nobody knows the answer.",
+        "ja": "最良の試験とは、答えを誰も知らないまま行うものです。",
+        "ko": "가장 좋은 시험은 아무도 답을 모르는 상태에서 치르는 시험입니다."
+      }
+    },
+    {
+      "id": "xn2qoi",
+      "role": "plate",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/15/cosmic-particle-detector-spacesuits-keep-station-crew-focused/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-iss075e0302068.jpg?w=1536",
+        "credit": "NASA"
+      },
+      "published": "2026-12-15T20:53:43.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "太空站機組維護宇宙粒子偵測器與太空衣",
+        "en": "Station Crew Services Cosmic Particle Detector and Spacesuits",
+        "ja": "宇宙粒子検出器と宇宙服を整備する宇宙ステーションの乗組員",
+        "ko": "우주정거장 승무원, 우주 입자 검출기와 우주복 점검"
+      },
+      "summary": {
+        "zh": "週二，國際太空站的第75期考察組機組人員把焦點放在站上安裝的宇宙粒子偵測器與太空衣的維護。他們同時處理了肌肉細胞樣本，並架設閃電成像硬體。美國太空總署飛行工程師傑西卡·沃特金斯與盧克·德萊尼研究了與阿爾法磁譜儀-2（AMS-02）相關的工具。宇宙粒子是來自太空的高能量粒子。",
+        "en": "On Tuesday, the Expedition 75 crew aboard the International Space Station focused on a cosmic particle detector installed there and on maintaining spacesuits. They also handled muscle cell samples and set up lightning imaging hardware. NASA flight engineers Jessica Watkins and Luke Delaney studied tools related to the Alpha-Magnetic Spectrometer-2 (AMS-02); cosmic particles are high-energy particles that arrive from space.",
+        "ja": "火曜日、国際宇宙ステーションの第75次長期滞在クルーは、ステーションに設置された宇宙粒子検出器と宇宙服の整備に取り組みました。筋肉細胞のサンプルも扱い、雷の撮像装置も設置しました。NASAのフライトエンジニア、ジェシカ・ワトキンスとルーク・デラニーは、アルファ磁気分光器2（AMS-02）に関連する道具を調べました。宇宙粒子とは、宇宙から飛来する高エネルギーの粒子のことです。",
+        "ko": "화요일, 국제우주정거장의 제75차 탐사대 승무원들은 정거장에 설치된 우주 입자 검출기와 우주복 정비에 집중했습니다. 근육 세포 샘플도 처리했고 번개 영상 장비도 설치했습니다. NASA 비행 엔지니어 제시카 왓킨스와 루크 델레이니는 알파 자기 분광기-2(AMS-02)와 관련된 도구를 살펴봤습니다. 우주 입자는 우주에서 날아오는 고에너지 입자를 말합니다."
+      },
+      "pull": {
+        "zh": "從粒子偵測器到太空衣，站上的一天忙碌而專注。",
+        "en": "A busy Tuesday aboard the station, from particle detectors to spacesuits.",
+        "ja": "粒子検出器から宇宙服まで、宇宙ステーションの一日は忙しく続く。",
+        "ko": "입자 검출기에서 우주복까지, 정거장의 하루는 분주하다."
+      }
+    },
+    {
+      "id": "1h833ju",
+      "role": "dispatch",
+      "url": "https://www.space.com/astronomy/nasas-next-generation-roman-space-telescope-arrives-at-its-orbital-parking-spot-to-start-unveiling-the-cosmos",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-15T18:00:00.000Z",
+      "topics": [
+        "deep-sky",
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA羅曼太空望遠鏡抵達深空軌道停泊點",
+        "en": "NASA's Roman Space Telescope Reaches Its Deep-Space Parking Spot",
+        "ja": "NASA、次世代のローマ宇宙望遠鏡が深宇宙の定位置に到着",
+        "ko": "NASA 차세대 로만 우주망원경, 심우주 궤도 정위치에 도착"
+      },
+      "summary": {
+        "zh": "美國太空總署（NASA）新一代的羅曼太空望遠鏡已抵達預定的深空目的地，也就是軌道上的「停泊點」。它才剛發回令人驚艷的首批影像，這次抵達標誌著它即將開始揭示宇宙的工作。",
+        "en": "NASA's next-generation Roman Space Telescope has reached its destination in deep space, an orbital “parking spot.” It has just released incredible first images, and its arrival marks the start of its work to reveal the cosmos.",
+        "ja": "NASAの次世代望遠鏡「ローマ宇宙望遠鏡」が、目的地である深宇宙の軌道上の「駐機地点」に到着しました。最初の驚くべき画像を公開したばかりで、これから宇宙の姿を明らかにする観測が始まります。",
+        "ko": "NASA의 차세대 로만 우주망원경이 목적지인 심우주의 궤도상 “주차 지점”에 도착했습니다. 놀라운 첫 이미지들을 공개한 직후여서, 이제 우주의 모습을 드러내는 본격적인 관측이 시작될 예정입니다."
+      },
+      "pull": {
+        "zh": "新一代望遠鏡已在深空就位，準備開始揭開宇宙的面貌。",
+        "en": "A new telescope has parked in deep space, ready to start showing us the cosmos.",
+        "ja": "新しい望遠鏡が深宇宙に到着し、宇宙の姿を見せ始める準備が整いました。",
+        "ko": "새 망원경이 심우주에 자리를 잡고, 우주의 모습을 보여줄 준비를 마쳤습니다."
+      }
+    },
+    {
+      "id": "17toofs",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/a-super-long-nights-moon-yule-moon",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-15T19:42:00.000Z",
+      "topics": [
+        "skywatching"
+      ],
+      "title": {
+        "zh": "超級長夜裡的聖誕滿月，為2026畫下句點",
+        "en": "A Long-Night Yule Moon Closes Out 2026",
+        "ja": "長い夜に昇るユールの満月が2026年を締めくくる",
+        "ko": "긴 겨울밤의 율 보름달, 2026년을 마무리하다"
+      },
+      "summary": {
+        "zh": "下週將出現一次超級月亮，這是三次接連靠近近地點的滿月中的第二次。近地點是月球在軌道上最靠近地球的位置。這次滿月落在冬至之後、聖誕節之前，北半球的觀測者會看到聖誕滿月高掛冬季夜空。",
+        "en": "Next week brings a supermoon, the second of three Full Moons in a row that occur near perigee. Perigee is the point in the Moon's orbit where it is closest to Earth. Arriving just after the December solstice and before Christmas, the Full Yule Moon will ride high in the winter sky for northern hemisphere observers.",
+        "ja": "来週、スーパームーンが訪れます。近地点付近で起きる満月が三回続く周期の二回目にあたります。近地点とは、月が軌道上で地球に最も近づく地点のことです。冬至の直後でクリスマスの直前のため、北半球では冬の夜空に高く昇るユールの満月が見られます。",
+        "ko": "다음 주에는 슈퍼문이 찾아옵니다. 근지점 부근에서 일어나는 보름달이 연달아 세 번 이어지는 주기의 두 번째입니다. 근지점은 달이 궤도에서 지구에 가장 가까이 오는 지점입니다. 동지 직후이자 크리스마스 직전이라, 북반구에서는 겨울 하늘 높이 떠 있는 율 보름달을 볼 수 있습니다."
+      },
+      "pull": {
+        "zh": "聖誕滿月靠近地球，在北半球冬夜高掛天際。",
+        "en": "The Full Yule Moon arrives close to Earth and rides high for northern skies.",
+        "ja": "冬の北半球の空高く、ユールの満月が輝きます。",
+        "ko": "북반구의 겨울 하늘 높이, 율 보름달이 떠오릅니다."
+      }
+    },
+    {
+      "id": "1x65oav",
+      "role": "dispatch",
+      "url": "https://www.space.com/astronomy/mars/a-dead-nasa-mars-orbiter-could-help-find-a-holy-grail-in-the-search-for-red-planet-life",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-15T22:00:00.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "已停止運作的火星奧德賽號 或助尋火星生命",
+        "en": "Odyssey's 25 Years of Data May Help Hunt for Mars Life",
+        "ja": "運用を終えたNASA火星周回機、火星生命の探索に期待",
+        "ko": "운용이 끝난 NASA 화성 궤도선, 화성 생명 탐색의 단서 될까"
+      },
+      "summary": {
+        "zh": "NASA的火星奧德賽號軌道探測器已經停止運作，但它25年來累積的資料仍可能派上用場。這些資料或能找出具有潛在宜居條件的熱點，也就是可能適合生命存在的區域，是尋找紅色星球生命的重要線索。在火星上找到生命並非必然，但搜尋工作仍將持續。",
+        "en": "NASA's Mars Odyssey orbiter is no longer working, but its 25 years of data could still help. The records may reveal hotspots with potentially habitable conditions, meaning places that could support life. Finding life on Mars is not guaranteed, but the search goes on.",
+        "ja": "NASAの火星探査機「オデッセイ」は運用を終えていますが、25年間に蓄積したデータには、居住可能な環境の可能性がある「ホットスポット」の証拠が含まれているかもしれません。火星に生命がいるとは限りませんが、探索は続けられています。",
+        "ko": "NASA의 화성 오디세이 궤도선은 운용이 끝났지만, 25년간 쌓인 데이터에는 거주 가능한 환경이 있을 수 있는 핫스폿의 증거가 담겨 있을 수 있습니다. 화성에 생명이 있다는 보장은 없지만, 탐색은 계속됩니다."
+      },
+      "pull": {
+        "zh": "火星是否有生命不能保證，但我們仍會持續搜尋。",
+        "en": "Finding life on Mars is not guaranteed, but the search goes on.",
+        "ja": "火星に生命がいるとは限らなくても、探索は続けられます。",
+        "ko": "화성에 생명이 있다는 보장은 없지만, 우리는 계속 찾고 있습니다."
+      }
+    },
+    {
+      "id": "yh4qva",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/20261215-artemis-accords-79.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/space-exploration/artemis/kazakhstan-home-of-baikonur-cosmodrome-signs-us-led-artemis-accords-for-moon-exploration"
+        }
+      ],
+      "image": null,
+      "published": "2026-12-14T23:45:43.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "阿提米斯協議簽署國增至79國 擁有拜科努爾基地的哈薩克加入",
+        "en": "Artemis Accords Reach 79 Nations as Kazakhstan Signs",
+        "ja": "アルテミス合意、署名国が79か国に　バイコヌール基地のカザフスタンも",
+        "ko": "아르테미스 약정 서명국 79개국으로 늘어... 카자흐스탄 합류"
+      },
+      "summary": {
+        "zh": "NASA於2026年12月13日宣布，哈薩克已簽署「阿提米斯協議」，這是一項關於太空探索合作的國際協議。隨著哈薩克加入，署名國總數增至79國。哈薩克境內有著名的拜科努爾宇宙基地。",
+        "en": "NASA announced on December 13, 2026 that Kazakhstan has signed the Artemis Accords, an international agreement on cooperation in space exploration. With this signature, the total number of signatory countries has risen to 79. Kazakhstan is home to the Baikonur Cosmodrome.",
+        "ja": "NASA（アメリカ航空宇宙局）は2026年12月13日、カザフスタンが「アルテミス合意」に署名したと発表しました。アルテミス合意は宇宙探査での国際協力に関する取り決めです。これにより署名国は合計79か国となりました。カザフスタンにはバイコヌール宇宙基地があります。",
+        "ko": "NASA는 2026년 12월 13일 카자흐스탄이 '아르테미스 약정'에 서명했다고 발표했습니다. 아르테미스 약정은 우주 탐사 협력에 관한 국제 약정입니다. 이로써 서명국은 총 79개국이 되었습니다. 카자흐스탄에는 바이코누르 우주기지가 있습니다."
+      },
+      "pull": {
+        "zh": "擁有拜科努爾基地的哈薩克加入，署名國增至79國。",
+        "en": "A country home to Baikonur now joins the Artemis Accords, bringing the total to 79.",
+        "ja": "バイコヌール宇宙基地のあるカザフスタンの署名で、合意は79か国に広がりました。",
+        "ko": "바이코누르 우주기지가 있는 카자흐스탄이 서명하며, 서명국은 79개국이 되었습니다."
+      }
+    },
+    {
+      "id": "1rlv5ee",
+      "role": "dispatch",
+      "url": "https://www.jaxa.jp/press/2026/12/20261214-1_j.html",
+      "source": {
+        "name": "JAXA",
+        "lang": "ja",
+        "home": "https://www.jaxa.jp/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-14T08:30:00.000Z",
+      "topics": [
+        "missions",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "水星磁氣圈探測器「みお」分離結果公布",
+        "en": "Mercury Magnetospheric Orbiter Mio Separation Results Released",
+        "ja": "水星磁気圏探査機「みお」の分離結果を公表",
+        "ko": "수성 자기권 탐사선 '미오' 분리 결과 발표"
+      },
+      "summary": {
+        "zh": "日本宇宙航空研究開發機構（JAXA）公布了水星磁氣圈探測器「みお」的分離結果。分離於2026年12月10日日本標準時間7時47分，在水星周回軌道上進行，與Mercury Planetary Orbiter（MPO）分開。磁氣圈是指行星磁場影響所及的周圍空間。",
+        "en": "The Japan Aerospace Exploration Agency (JAXA) has released the separation results for the Mercury Magnetospheric Orbiter 'Mio'. The separation took place on 10 December 2026 at 07:47 Japan Standard Time, in orbit around Mercury, from the Mercury Planetary Orbiter (MPO). A magnetosphere is the region of space around a planet shaped by its magnetic field.",
+        "ja": "宇宙航空研究開発機構（JAXA）は、水星磁気圏探査機「みお」の分離結果を発表しました。分離は2026年12月10日7時47分（日本標準時）、水星周回軌道上で行われ、Mercury Planetary Orbiter（MPO）から分かれました。磁気圏とは、惑星の磁場が及ぶ周囲の空間のことです。",
+        "ko": "일본 우주항공연구개발기구(JAXA)는 수성 자기권 탐사선 '미오'의 분리 결과를 발표했습니다. 분리는 2026년 12월 10일 일본 표준시 7시 47분, 수성 주회 궤도에서 이루어졌으며, Mercury Planetary Orbiter(MPO)에서 분리되었습니다. 자기권은 행성의 자기장이 미치는 주변 공간을 뜻합니다."
+      },
+      "pull": {
+        "zh": "「みお」已在水星軌道上完成分離。",
+        "en": "Mio has separated from MPO in orbit around Mercury.",
+        "ja": "「みお」が水星周回軌道で分離しました。",
+        "ko": "'미오'가 수성 궤도에서 분리되었습니다."
+      }
+    },
+    {
+      "id": "xoyx9w",
+      "role": "dispatch",
+      "url": "http://www.hellodd.com/news/articleView.html?idxno=114232",
+      "source": {
+        "name": "대덕넷",
+        "lang": "ko",
+        "home": "https://www.hellodd.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-15T18:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "替韓國首座月球著陸器找最佳路線",
+        "en": "Finding the Best Route for Korea's First Lunar Lander",
+        "ja": "韓国初の月着陸機のための最適な航路を探る",
+        "ko": "한국 최초 달 착륙선, 최적의 길을 찾아라"
+      },
+      "summary": {
+        "zh": "韓國正在開發的月球著陸器，預計抵達月球表面後執行約12天的任務，美國與印度的探測器也類似。原因是月球白天結束、進入夜晚後，就很難靠太陽光供電。要規劃從地球到月球、長達數億公里的路線，還得考量燃料、飛行時間、與發射火箭分離時可能產生的誤差，以及太空中的重力，才能完成精準的路徑。",
+        "en": "Korea's lunar lander is planned to work on the Moon's surface for about 12 days, and landers from the US and India are similar. The short mission is due to the lunar night, when sunlight can no longer easily power the lander. Planning the route from Earth to the Moon, hundreds of millions of kilometers, must account for fuel, travel time, errors when the spacecraft separates from its launch rocket, and gravity in space.",
+        "ja": "韓国が開発中の月着陸機は、月面到着後およそ12日間の任務を行う計画です。アメリカやインドの探査機も同様です。月の昼が終わって夜が来ると、太陽光による電力確保が難しくなるためです。地球から月までの数億kmの道のりは、燃料や移動時間、発射ロケットから分離する際の誤差、宇宙空間の重力まで考慮して、ようやく精密な航路が完成します。",
+        "ko": "우리나라가 개발 중인 달 착륙선은 달 표면에 도착한 뒤 약 12일간 임무를 수행하도록 계획되어 있습니다. 미국과 인도 등도 비슷합니다. 달의 낮이 지나고 밤이 오면 햇빛으로 전력을 얻기 어렵기 때문입니다. 지구에서 달까지 수억km의 길은 연료, 이동 시간, 발사체 분리 때의 오차, 우주 공간의 중력까지 고려해야 정교하게 완성됩니다."
+      },
+      "pull": {
+        "zh": "任務雖短，通往月球的路線卻需要精密規劃。",
+        "en": "A short mission still needs a very long, carefully planned route.",
+        "ja": "任務は短くても、月への道筋は緻密に設計されます。",
+        "ko": "임무는 짧아도, 달로 가는 길은 정교하게 설계해야 합니다."
+      }
+    },
+    {
+      "id": "1qz6sr",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261214-galactic-center-meerkat.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-14T08:20:37.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "MeerKAT電波望遠鏡拍下銀河中心最新影像 偵測數百個小型電波源",
+        "en": "MeerKAT Radio Telescope Captures Latest Milky Way Core Image",
+        "ja": "MeerKATが捉えた天の川銀河中心部の最新画像 電波源を数百個検出",
+        "ko": "MeerKAT이 포착한 은하수 중심부 최신 영상, 작은 전파원 수백 개 발견"
+      },
+      "summary": {
+        "zh": "南非的電波望遠鏡MeerKAT觀測了天之川銀河的中心部，位於人馬座方向，距離地球約2萬7000光年。畫面的顏色代表電波強度，電波越強的地方顏色越深褐。這張最新影像中偵測到數百個小型電波源。",
+        "en": "South Africa's MeerKAT radio telescope has observed the center of the Milky Way, in the direction of Sagittarius, about 27,000 light-years from Earth. Colors in the image show radio intensity, with stronger radio emission appearing in darker brown. Hundreds of small radio sources were detected.",
+        "ja": "南アフリカの電波望遠鏡MeerKATが、いて座の方向にある天の川銀河の中心部を観測しました。地球から約2万7000光年先の領域です。画像の色は電波の強さを表し、電波が強い部分ほど濃い褐色で示されています。小さな電波源が数百個検出されました。",
+        "ko": "남아프리카공화국의 전파망원경 MeerKAT(미어캣)이 궁수자리 방향의 은하수 중심부를 관측했습니다. 지구에서 약 2만 7000광년 떨어진 곳입니다. 영상의 색은 전파의 세기를 나타내며, 전파가 강한 곳일수록 진한 갈색으로 표시됩니다. 이번 영상에서 작은 전파원 수백 개가 검출되었습니다."
+      },
+      "pull": {
+        "zh": "用電波看銀河中心，能見到數百個小型電波源。",
+        "en": "Seen through radio waves, the galactic center reveals hundreds of small radio sources.",
+        "ja": "電波で見た銀河中心には、数百個の小さな電波源が潜んでいます。",
+        "ko": "전파로 보면 은하수 중심에는 작은 전파원이 수백 개나 숨어 있습니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "This operation was aborted"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 6,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 3,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 5,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "jaxa",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}
