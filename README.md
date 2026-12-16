@@ -5,7 +5,7 @@
 ## 怎麼運作
 
 ```
-GitHub Actions（每天 06:00）
+GitHub Actions（每天約 06:00，另有三次備援）
   ├─ pipeline/build-issue.mjs   抓取 config/sources.json 裡的來源
   ├─ Claude 挑選當天內容並寫中英日韓摘要
   └─ 存到 site/data/issues/日期.json，提交回 repo

@@ -13,7 +13,7 @@ const NO_AI = args.includes('--no-ai');
 const readJson = (p, fallback) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return fallback; } };
 const writeJson = (p, v) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n'); };
 
-// Issue date in Taiwan time; the workflow runs at 06:00 Taipei.
+// Issue date in Taiwan time; scheduled runs start around 06:00 Taipei.
 const today = (args.find((a) => a.startsWith('--date=')) || '').slice(7) ||
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const dayOfYear = (d) => { const t = new Date(d + 'T00:00:00Z'); return Math.round((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5) + 1; };
