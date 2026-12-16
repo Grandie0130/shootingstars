@@ -1,0 +1,540 @@
+{
+  "date": "2026-12-17",
+  "vol": 2026,
+  "no": 351,
+  "generatedAt": "2026-12-16T23:39:31.186Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 1.67,
+    "time": "2026-12-16T18:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "lpagej",
+      "role": "cover",
+      "url": "https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a010000/a015100/a015123/Roman_banner.png?w=2048&amp;h=1246&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-16T21:08:26.000Z",
+      "topics": [
+        "deep-sky",
+        "missions"
+      ],
+      "title": {
+        "zh": "美國太空總署羅曼太空望遠鏡下週公布首批影像",
+        "en": "NASA's Roman Space Telescope Unveils First Images Next Week",
+        "ja": "NASAのローマン宇宙望遠鏡、来週初画像を公開",
+        "ko": "NASA 로만 우주망원경, 다음 주 첫 이미지 공개"
+      },
+      "summary": {
+        "zh": "美國太空總署的羅曼太空望遠鏡即將公布首批影像。它寬廣的視野（指望遠鏡一次能拍攝的天空範圍）讓宇宙呈現前所未見的全景細節。這些達到科學品質的首批影像，展現了它探索暗能量與遙遠世界等謎團的能力。",
+        "en": "NASA's Roman Space Telescope is about to release its first images. Its wide field of view, meaning the area of sky it can capture in a single image, is showing the cosmos in panoramic detail never seen before. These science-quality images showcase the telescope's power to explore mysteries from dark energy to distant worlds.",
+        "ja": "NASAのローマン宇宙望遠鏡が、来週初めての画像を公開します。広い視野（望遠鏡が一度に捉えられる空の範囲）により、これまで見たことのないパノラマ級の細部で宇宙が映し出されています。科学観測に使える品質の初画像は、暗黒エネルギーから遠くの世界まで、宇宙の謎に挑む力を示しています。",
+        "ko": "NASA의 로만 우주망원경이 다음 주 첫 이미지를 공개합니다. 넓은 시야(망원경이 한 번에 담을 수 있는 하늘의 범위) 덕분에 이전에 본 적 없는 파노라마 수준의 세부 모습으로 우주를 보여주고 있습니다. 과학 연구에 쓸 수 있는 품질의 첫 이미지는 암흑 에너지부터 먼 세계까지 우주의 미스터리를 풀 수 있는 망원경의 능력을 보여줍니다."
+      },
+      "pull": {
+        "zh": "羅曼望遠鏡的首批影像，讓宇宙以前所未見的全景細節呈現。",
+        "en": "Roman's first images show the cosmos in panoramic detail never seen before.",
+        "ja": "ローマンの初画像は、これまで見られなかったパノラマの細部で宇宙を見せてくれます。",
+        "ko": "로만의 첫 이미지는 이전에 본 적 없는 파노라마 세부로 우주를 보여줍니다."
+      }
+    },
+    {
+      "id": "wn59x1",
+      "role": "plate",
+      "url": "http://noirlab.edu/public/news/noirlab2632/",
+      "source": {
+        "name": "NOIRLab",
+        "lang": "en",
+        "home": "https://www.noirlab.edu/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://storage.noirlab.edu/media/archives/images/screen/noirlab2632a.jpg",
+        "credit": "NOIRLab/NSF/AURA"
+      },
+      "published": "2026-12-16T16:00:00.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "天文學家發現迄今化學成分最原始的星系",
+        "en": "Astronomers Find Most Chemically Pristine Galaxy Ever Seen",
+        "ja": "天文学者、観測史上最も化学的に原始的な銀河を発見",
+        "ko": "천문학자들, 지금까지 관측된 가장 화학적으로 원초적인 은하 발견"
+      },
+      "summary": {
+        "zh": "由國際天文團隊利用智利的雙子星南望遠鏡，發現了迄今化學成分最原始的星系，命名為UMP-DLA-1。它的成分幾乎全由宇宙大爆炸時產生的氫和氦組成。這是新類別中的第一個星系，可用來研究恆星如何在如此原始的環境中形成。",
+        "en": "An international team using the Gemini South telescope in Chile has discovered the most chemically pristine galaxy ever observed, named UMP-DLA-1. Its chemical makeup is almost entirely hydrogen and helium, the elements created in the Big Bang. As the first galaxy of this brand-new category, it can be studied to learn how stars form in such primitive environments.",
+        "ja": "国際研究チームが、チリのジェミニ南望遠鏡を使い、観測史上最も化学的に原始的な銀河を発見しました。UMP-DLA-1と名付けられたこの銀河は、ほぼ全体がビッグバンで生まれた水素とヘリウムで構成されています。新しいカテゴリーの最初の銀河であり、このような原始的環境で星がどのように形成されるかを研究できます。",
+        "ko": "국제 천문학자 팀이 칠레의 제미니 남쪽 망원경을 이용해 지금까지 관측된 가장 화학적으로 원초적인 은하를 발견했습니다. UMP-DLA-1로 명명된 이 은하는 거의 전부 빅뱅에서 만들어진 수소와 헬륨으로 이루어져 있습니다. 이는 완전히 새로운 범주의 첫 번째 은하로, 이런 원시적 환경에서 별이 어떻게 생기는지 연구할 수 있습니다."
+      },
+      "pull": {
+        "zh": "幾乎由大爆炸留下的氫與氦構成的星系。",
+        "en": "A galaxy built almost entirely from Big Bang hydrogen and helium.",
+        "ja": "ほぼビッグバンの水素とヘリウムだけでできた銀河です。",
+        "ko": "거의 빅뱅의 수소와 헬륨만으로 이루어진 은하입니다."
+      }
+    },
+    {
+      "id": "lxtn90",
+      "role": "plate",
+      "url": "https://science.nasa.gov/blog/perseverance-update-thirty-scientists-two-maps-one-crater-rim/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/mars2020/2026/perseverance-rover-updates/Perseverance_Mars2020_blog_infographic_12-07-2026-jgre70427-fig-0003-m.jpg?w=2048&amp;h=2048&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-16T23:03:19.000Z",
+      "topics": [
+        "solar-system",
+        "missions"
+      ],
+      "title": {
+        "zh": "毅力號更新：三十位科學家、兩幅地圖、一道火口邊緣",
+        "en": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim",
+        "ja": "パーサピアランス最新情報：30人の科学者、2枚の地図、ひとつのクレーターの縁",
+        "ko": "퍼서비어런스 업데이트: 과학자 30명, 지도 2장, 크레이터 가장자리 하나"
+      },
+      "summary": {
+        "zh": "2024年8月，NASA的火星車毅力號開始穿越傑澤羅火口的邊緣。攀爬之前，團隊需要一張「脈絡地圖」（context map，即呈現周遭環境的廣域地圖），協助挑選火星車想要探測的目標。",
+        "en": "In August 2024, NASA's Mars 2020 Perseverance rover began traversing the rim of Jezero crater. Before its climb, the team needed a context map, a wide map of the surroundings, to help identify targets of interest for the rover to investigate.",
+        "ja": "2024年8月、NASAの火星探査車パーサピアランス（毅力号）がジェゼロ・クレーターの縁の走行を始めました。登り始める前に、チームは探査対象を見定めるため、周辺環境を示す広域地図「コンテキストマップ」を必要としていました。",
+        "ko": "2024년 8월, NASA의 화성 탐사차 퍼서비어런스가 제제로 크레이터의 가장자리를 따라 이동하기 시작했습니다. 오르기 전에 팀은 탐사 목표를 찾아내기 위해, 주변 환경을 보여 주는 광역 지도인 컨텍스트 맵이 필요했습니다."
+      },
+      "pull": {
+        "zh": "火星車要往上爬之前，團隊得先有一張地圖，知道該往哪裡看。",
+        "en": "Before the rover could climb, its team first needed a map to find where to look.",
+        "ja": "登り始める前に、まず探す場所を決める地図が必要でした。",
+        "ko": "오르기 전에, 팀에게는 어디를 살펴볼지 정할 지도가 먼저 필요했습니다."
+      }
+    },
+    {
+      "id": "1h6hjcd",
+      "role": "plate",
+      "url": "https://www.nasa.gov/envia-tu-nombre-con-artemis/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [
+        {
+          "name": "NASA Science",
+          "lang": "en",
+          "url": "https://www.nasa.gov/send-your-name-with-artemis/"
+        }
+      ],
+      "image": {
+        "url": "https://images-assets.nasa.gov/image/art002e009288/art002e009288~large.jpg?w=1920&#038;h=1280&#038;fit=clip&#038;crop=faces%2Cfocalpoint",
+        "credit": "NASA"
+      },
+      "published": "2026-12-16T21:35:34.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "把你的名字送上阿提米絲任務",
+        "en": "Send Your Name Aboard Artemis",
+        "ja": "あなたの名前をアルテミス計画へ",
+        "ko": "아르테미스에 당신의 이름을 실어 보내세요"
+      },
+      "summary": {
+        "zh": "全球已有數百萬人把名字送上阿提米絲任務的航程。這個頁面會公布搭乘阿提米絲三號（2027年）及後續任務送出名字的機會。追蹤官方帳號，就不會錯過最新消息。",
+        "en": "Millions of people around the world have already sent their names to travel aboard the Artemis missions. NASA's page will list new chances to send a name aboard Artemis III in 2027 and later Artemis missions. Follow the official account to catch every update.",
+        "ja": "世界中の何百万人もの人々が、すでにアルテミス計画のミッションに名前を乗せて送り出しています。このページでは、2027年のアルテミスIII号や今後のアルテミス計画で名前を送る機会が案内されます。公式アカウントをフォローすれば、最新情報を見逃しません。",
+        "ko": "전 세계 수백만 명이 이미 아르테미스 임무에 탑승할 자신의 이름을 보냈습니다. 이 페이지에서는 2027년 아르테미스 III와 이후 아르테미스 임무에 이름을 보낼 기회를 확인할 수 있습니다. 공식 계정을 팔로우하면 새 소식을 놓치지 않습니다."
+      },
+      "pull": {
+        "zh": "數百萬人已把名字送上旅程，下一個可以是你。",
+        "en": "Millions have already sent their names; yours could be next.",
+        "ja": "すでに何百万人もの名前が旅に加わっています。次はあなたの番かもしれません。",
+        "ko": "이미 수백만 명의 이름이 여정에 함께했습니다. 다음은 당신일 수 있습니다."
+      }
+    },
+    {
+      "id": "s13pxo",
+      "role": "plate",
+      "url": "https://www.nasa.gov/image-detail/earth-from-distance-ega/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/stowcam-ega-image-index1842.png",
+        "credit": "NASA"
+      },
+      "published": "2026-12-16T16:56:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "OSIRIS-APEX 從遠處拍下地球",
+        "en": "OSIRIS-APEX Sees Earth from a Distance",
+        "ja": "OSIRIS-APEX、遠くから地球を捉える",
+        "ko": "OSIRIS-APEX, 멀리서 바라본 지구"
+      },
+      "summary": {
+        "zh": "NASA 的 OSIRIS-APEX 於 2025 年 9 月 23 日經過地球上空約 2,100 英里處時，為地球拍下影像。這張照片從遠處呈現我們的星球，讓讀者換個角度認識自己的家園。",
+        "en": "NASA's OSIRIS-APEX imaged Earth on September 23, 2025, while passing about 2,100 miles above the planet's surface. The picture shows our world from far above, offering a different view of home.",
+        "ja": "NASAのOSIRIS-APEXは、2025年9月23日に地球の表面から約2,100マイル上空を通過した際、地球の画像を撮影しました。遠くから捉えたこの一枚は、私たちの星を別の視点から見せてくれます。",
+        "ko": "NASA의 OSIRIS-APEX는 2025년 9월 23일 지구 표면에서 약 2,100마일 떨어진 상공을 지나며 지구를 촬영했습니다. 멀리서 찍힌 이 사진은 우리의 행성을 다른 시점에서 보여줍니다."
+      },
+      "pull": {
+        "zh": "從約 2,100 英里外，回望我們的家園。",
+        "en": "Seen from about 2,100 miles away, our home is caught in a single frame.",
+        "ja": "約2,100マイルの高さから見た、私たちの故郷です。",
+        "ko": "지표면에서 약 2,100마일 떨어진 곳에서 본 우리의 행성입니다."
+      }
+    },
+    {
+      "id": "qd9rrn",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/20261216-starship-16.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-16T03:11:04.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "SpaceX 星艦第16次飛行試驗 預計日本時間12月21日實施 目標首次全段捕獲",
+        "en": "SpaceX Readies Starship Flight 16, Aims for First Full-Stack Catch",
+        "ja": "スペースX、スターシップ第16回飛行試験へ　初の全段キャッチ目指す",
+        "ko": "스페이스X, 스타십 16차 비행시험 준비…첫 전 단계 포획 도전"
+      },
+      "summary": {
+        "zh": "SpaceX於2026年12月14日宣布，正為開發中的大型火箭「星艦」第16次飛行試驗做準備。試驗預計於日本時間12月21日實施，目標是首次捕獲整枚火箭的全段。",
+        "en": "SpaceX announced on December 14, 2026 that it is preparing the 16th flight test of Starship, a large rocket still in development. The test is planned for December 21 Japan time, and the goal is the first attempt to catch the entire stack.",
+        "ja": "SpaceX社は2026年12月14日、開発中の大型ロケット「スターシップ」による第16回飛行試験に向けて準備を進めていると発表しました。日本時間12月21日にも実施される予定で、ロケットの全段を初めてキャッチすることを目指しています。",
+        "ko": "스페이스X는 2026년 12월 14일 개발 중인 대형 로켓 '스타십'의 16차 비행시험을 준비하고 있다고 발표했습니다. 일본 시간 12월 21일에 시험이 실시될 예정이며, 로켓 전 단계를 처음으로 포획하는 것을 목표로 하고 있습니다."
+      },
+      "pull": {
+        "zh": "星艦即將挑戰首次全段捕獲，第16次試飛備受矚目。",
+        "en": "Starship is aiming to catch its entire stack for the first time.",
+        "ja": "初の全段キャッチへ、スターシップが次の試験に挑みます。",
+        "ko": "스타십이 처음으로 전 단계 포획에 도전합니다."
+      }
+    },
+    {
+      "id": "1oq3yty",
+      "role": "dispatch",
+      "url": "https://sorae.info/ssn/20261216-kinetica-1-y16.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-16T07:46:19.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "中國CAS Space力箭一號第二次海上發射成功",
+        "en": "CAS Space's Kinetica 1 Succeeds in Second Sea Launch",
+        "ja": "中国CAS Space、力箭1号の2回目の洋上打ち上げに成功",
+        "ko": "중국 CAS Space, 키네티카 1호 두 번째 해상 발사 성공"
+      },
+      "summary": {
+        "zh": "中國商業太空企業中科宇航（CAS Space）於日本時間2026年12月16日，在山東日照附近海域以「力箭一號（Kinetica 1）」火箭進行第二次洋上發射，並將「泰景6號」與「中國移動03星」兩顆衛星送入預定軌道。海上發射是指從海面而非陸地升空的火箭發射方式。",
+        "en": "Chinese commercial space company CAS Space launched its Kinetica 1 rocket from the sea near Rizhao, Shandong, on December 16, 2026 (Japan time), in its second sea launch. The rocket carried two satellites, Taijing-6 and China Mobile 03, toward their planned orbit. A sea launch means lifting a rocket off from the ocean rather than from land.",
+        "ja": "中国の商業宇宙企業CAS Space（中科宇航）は日本時間2026年12月16日、山東省日照市付近の海上から「力箭1号（Kinetica 1）」ロケットを打ち上げ、2回目の洋上発射に成功しました。ロケットは「泰景6号」「中国移動03星」の2機の衛星を所定の軌道へ送り届けました。洋上打ち上げとは、陸上ではなく海上からロケットを打ち上げることです。",
+        "ko": "중국 상업 우주기업 CAS Space(중커항톈)는 일본 시간 2026년 12월 16일 산둥성 르자오시 인근 해상에서 키네티카 1호 로켓을 발사해 두 번째 해상 발사에 성공했습니다. 로켓은 '타이징 6호'와 '차이나모바일 03성' 두 위성을 예정 궤도로 보냈습니다. 해상 발사는 육지가 아닌 바다에서 로켓을 쏘아 올리는 것을 말합니다."
+      },
+      "pull": {
+        "zh": "同一款火箭，第二次從海上升空成功。",
+        "en": "Launching from the sea, the rocket succeeded for a second time.",
+        "ja": "同じロケットが、海から空へ2度目の成功を収めました。",
+        "ko": "바다에서 쏘아 올린 로켓이 두 번째 성공을 거두었습니다."
+      }
+    },
+    {
+      "id": "1vilhbh",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261216-didymos-dimorphos-hera.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-16T00:06:35.000Z",
+      "topics": [
+        "solar-system",
+        "missions"
+      ],
+      "title": {
+        "zh": "雙小惑星上的影子：赫拉探測器拍下迪迪莫斯",
+        "en": "Shadow of One Asteroid Crosses Another in ESA Hera Image",
+        "ja": "小惑星を横切る影 ヘラが撮影したディディモス",
+        "ko": "소행성 표면을 가로지른 또 다른 소행성의 그림자"
+      },
+      "summary": {
+        "zh": "歐洲太空總署（ESA）的雙小惑星探測器「赫拉」拍下小惑星迪迪莫斯與迪莫爾佛斯。畫面中可見其中一顆小惑星的影子橫越另一顆的表面，讓人一眼看出兩者的位置關係。",
+        "en": "ESA's double-asteroid probe Hera photographed the asteroids Didymos and Dimorphos. In the image, the shadow of one asteroid stretches across the surface of the other, offering a striking view of a double-asteroid pair.",
+        "ja": "ESAの二重小惑星探査機「ヘラ」が、小惑星ディディモスとディモルフォスを撮影しました。画像には、一方の小惑星の影がもう一方の表面を横切る様子が写っており、二重小惑星の位置関係をとらえた一枚です。",
+        "ko": "유럽우주국(ESA)의 이중소행성 탐사선 헤라가 소행성 디디모스와 디모르포스를 촬영했습니다. 한 소행성의 그림자가 다른 소행성의 표면을 가로지르는 모습이 담겨 있어, 두 천체가 짝을 이룬 이중소행성계의 모습을 보여 줍니다."
+      },
+      "pull": {
+        "zh": "兩顆小惑星，一道橫越的影子。",
+        "en": "Two asteroids, one shadow, captured in a single image.",
+        "ja": "二つの小惑星が作る、一つの影。",
+        "ko": "두 소행성이 만든 하나의 그림자."
+      }
+    },
+    {
+      "id": "875o1i",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/trappist-1-system-could-be-plagued-by-false-positive-biosignatures-says-paper",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/astronomy/exoplanets/a-distant-alien-worlds-could-be-faking-signs-of-habitability-fooling-scientists-in-the-hunt-for-life"
+        }
+      ],
+      "image": null,
+      "published": "2026-12-15T10:01:09.000Z",
+      "topics": [],
+      "title": {
+        "zh": "TRAPPIST-1 系統恐有假陽性生物特徵",
+        "en": "TRAPPIST-1 System May Mislead Hunt for Life Signs",
+        "ja": "TRAPPIST-1系は生命の痕跡探しを惑わすおそれ",
+        "ko": "TRAPPIST-1 행성계, 생명 신호 탐색을 오도할 수도"
+      },
+      "summary": {
+        "zh": "一篇新論文指出，在TRAPPIST-1系外行星系統中尋找可靠的生物特徵（生命存在的化學或其他跡象），很可能充滿假陽性結果，也就是看似有生命、實際上並非如此的訊號。這提醒天文學家，在判讀系外行星的資料時必須格外謹慎。",
+        "en": "A new paper says that the search for genuine biosignatures, signs of life such as particular chemicals in a planet's atmosphere, on a world in the TRAPPIST-1 exoplanetary system could be full of false positives. These are signals that look like life but are not. The finding is a reminder that astronomers must read exoplanet data with great care.",
+        "ja": "新しい論文によると、系外惑星系TRAPPIST-1の惑星で本物の生体指標（生命の存在を示す化学的な兆候など）を見つけようとする試みは、偽陽性に満ちている可能性があるという。偽陽性とは、生命があるように見えて実はそうではない信号のことだ。天文学者は系外惑星のデータを慎重に読み解く必要があることを示している。",
+        "ko": "새 논문에 따르면, TRAPPIST-1 외계행성계의 한 행성에서 진짜 생체지표(행성 대기의 특정 화학물질처럼 생명의 존재를 보여주는 흔적)를 찾는 일은 거짓 양성 신호로 가득할 수 있다. 거짓 양성이란 생명이 있는 것처럼 보이지만 실제로는 그렇지 않은 신호다. 천문학자들이 외계행성 자료를 매우 신중하게 해석해야 한다는 점을 일깨워 준다."
+      },
+      "pull": {
+        "zh": "看似生命的訊號，未必真的來自生命。",
+        "en": "A sign that looks like life may not be life.",
+        "ja": "生命に見える信号が、必ずしも生命とは限らない。",
+        "ko": "생명처럼 보이는 신호가 꼭 생명은 아니다."
+      }
+    },
+    {
+      "id": "1f1mikf",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/could-hungry-martian-microbes-be-breathing-in-the-red-planets-thin-air",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-16T20:58:44.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "飢餓的火星微生物，會不會在呼吸稀薄的空氣？",
+        "en": "Could Hungry Martian Microbes Be Breathing the Thin Air?",
+        "ja": "腹をすかせた火星の微生物は、薄い大気を呼吸しているのか？",
+        "ko": "굶주린 화성 미생물이 희박한 대기를 숨 쉬고 있을까?"
+      },
+      "summary": {
+        "zh": "數十年來，NASA 尋找火星生命的準則是「追隨水源」，探測車走過乾涸的湖床與河流三角洲，至今幾乎一無所獲。天體生物學家 Jan Špaček 在 arXiv 發表的預印本論文（尚未經同儕審查）提出新假說，認為搜尋方向可能找錯了。他主張，火星微生物或許是在呼吸稀薄的大氣。",
+        "en": "For decades NASA's search for Martian life has followed the water, with rovers exploring dried lakebeds and river deltas that have so far effectively yielded nothing. Astrobiologist Jan Špaček's new hypothesis, in a preprint (a paper not yet peer-reviewed) posted on arXiv, suggests the search may be looking for the wrong things. It proposes that Martian microbes could be breathing the planet's thin air.",
+        "ja": "NASAは数十年にわたり「水を追え」を火星生命探査の方針としてきました。探査車は干上がった湖底や川の三角州を調べてきましたが、これまでほぼ何も見つかっていません。天体生物学者のJan Špačekは、arXivに掲載された査読前の論文（プレプリント）で、探し方そのものが間違っているのかもしれないという新しい仮説を示しました。それによると、火星の微生物は薄い大気を呼吸している可能性があるといいます。",
+        "ko": "NASA는 수십 년 동안 '물을 따라가라'는 원칙으로 화성 생명체를 찾아왔습니다. 탐사차는 말라붙은 호수 바닥과 강 삼각주를 누볐지만 지금까지 사실상 아무것도 찾지 못했습니다. 천체생물학자 얀 슈파체크(Jan Špaček)는 arXiv에 올린 동료 심사 전 논문(프리프린트)에서, 찾는 대상이 잘못되었을지도 모른다는 새로운 가설을 제시했습니다. 그 가설에 따르면 화성 미생물은 희박한 대기를 호흡하고 있을 수도 있습니다."
+      },
+      "pull": {
+        "zh": "也許我們一直在火星上找錯了東西。",
+        "en": "Perhaps we have been searching for the wrong things on Mars all along.",
+        "ja": "もしかすると、火星では探すものを間違えてきたのかもしれません。",
+        "ko": "어쩌면 우리는 화성에서 엉뚱한 것을 찾아 왔는지도 모릅니다."
+      }
+    },
+    {
+      "id": "n8rut9",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/the-importance-of-finding-carbon-in-a-prestellar-core",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/astronomy/exoplanets/astronomers-discover-chemically-unique-star-that-could-help-hunt-for-the-building-blocks-of-life"
+        }
+      ],
+      "image": null,
+      "published": "2026-12-16T16:37:19.000Z",
+      "topics": [],
+      "title": {
+        "zh": "恆星誕生處發現碳環分子",
+        "en": "Carbon-Ring Molecule Found Where a Star System Will Form",
+        "ja": "恒星誕生の現場で炭素環分子を発見",
+        "ko": "별이 태어나는 곳에서 찾은 탄소 고리 분자"
+      },
+      "summary": {
+        "zh": "科學家首次在正在收縮、即將孕育新恆星系統的高密度分子雲核心中，偵測到大型碳環分子苯甲腈。它可作為苯的指標，而苯是碳化學鏈中的重要一環，最終促成地球等行星上的碳。",
+        "en": "For the first time, scientists have identified benzonitrile, a large molecule built on a carbon ring, in a dense cloud core that is contracting to form a new star system. It serves as a proxy for benzene, a key step in the carbon chemistry that eventually leads to carbon on planets like Earth.",
+        "ja": "科学者たちは、新しい恒星系が生まれようとして収縮している高密度分子雲コアで、大型の炭素環分子ベンゾニトリルを初めて確認しました。ベンゼンの代わりとなる指標で、ベンゼンは地球のような惑星に炭素をもたらす炭素化学の連鎖で重要な役割を果たします。",
+        "ko": "과학자들은 새로운 항성계가 만들어지려고 수축 중인 고밀도 분자운 핵에서, 큰 탄소 고리 분자인 벤조니트릴을 처음으로 확인했습니다. 벤젠을 대신하는 지표로, 벤젠은 결국 지구 같은 행성의 탄소로 이어지는 탄소 화학 과정에서 중요한 단계입니다."
+      },
+      "pull": {
+        "zh": "在恆星的搖籃裡找到碳環，是理解地球碳從何而來的線索。",
+        "en": "A carbon ring found where stars are born is a clue to Earth's carbon story.",
+        "ja": "恒星の産室で見つかった炭素の環は、地球の炭素がどこから来たのかを探る手がかりです。",
+        "ko": "별이 태어나는 곳에서 발견된 탄소 고리는 지구의 탄소가 어디서 왔는지 알려 주는 단서입니다。"
+      }
+    },
+    {
+      "id": "1ereyca",
+      "role": "dispatch",
+      "url": "https://www.nao.ac.jp/news/blog/2026/20261211-gc.html",
+      "source": {
+        "name": "国立天文台",
+        "lang": "ja",
+        "home": "https://www.nao.ac.jp/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-11T04:36:11.000Z",
+      "topics": [],
+      "title": {
+        "zh": "以公民科學連結宇宙好奇心",
+        "en": "Citizen Science Links Curiosity to the Cosmos",
+        "ja": "宇宙への好奇心を市民科学でつなぐ",
+        "ko": "시민과학으로 잇는 우주에 대한 호기심"
+      },
+      "summary": {
+        "zh": "國立天文台自2019年起運營市民天文學計畫「GALAXY CRUISE」。該計畫於2025年10月結束任務，一年後，隨著「公民科學」（由一般民眾參與的科學研究）受到越來越多關注，天文台回顧了這段歷程。",
+        "en": "The National Astronomical Observatory of Japan ran the citizen astronomy project GALAXY CRUISE starting in 2019. The mission ended in October 2025, and a year later, as citizen science gains attention, the project's journey is being looked back on. Citizen science means research that ordinary people take part in.",
+        "ja": "国立天文台は2019年から市民天文学プロジェクト「GALAXY CRUISE」を運用してきました。2025年10月にミッションを終えてから1年、注目が高まるシチズンサイエンス（市民が参加する科学研究）の広がりの中で、その歩みが振り返られています。",
+        "ko": "국립천문대는 2019년부터 시민 천문학 프로젝트 「GALAXY CRUISE」를 운영해 왔습니다. 이 프로젝트는 2025년 10월 임무를 마쳤고, 이로부터 1년이 지난 지금 주목받는 시민과학(일반 시민이 참여하는 과학 연구)의 확산 속에서 그 발자취를 돌아보고 있습니다."
+      },
+      "pull": {
+        "zh": "讓每個人都能參與，走進宇宙研究",
+        "en": "Citizen science invites anyone to share in our curiosity about the cosmos.",
+        "ja": "市民が参加する科学が、宇宙への好奇心をつないでいます。",
+        "ko": "시민이 함께하는 과학이 우주를 향한 호기심을 잇고 있습니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 5,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 3,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 6,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "jaxa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}

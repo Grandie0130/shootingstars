@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-17",
+      "vol": 2026,
+      "no": 351,
+      "cover": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a010000/a015100/a015123/Roman_banner.png?w=2048&amp;h=1246&amp;fit=clip",
+      "title": {
+        "zh": "美國太空總署羅曼太空望遠鏡下週公布首批影像",
+        "en": "NASA's Roman Space Telescope Unveils First Images Next Week",
+        "ja": "NASAのローマン宇宙望遠鏡、来週初画像を公開",
+        "ko": "NASA 로만 우주망원경, 다음 주 첫 이미지 공개"
+      }
+    },
+    {
       "date": "2026-12-16",
       "vol": 2026,
       "no": 350,
