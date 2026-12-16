@@ -188,14 +188,13 @@
         <section class="fin" id="fin">
           <div class="en">Fin.</div><div class="kicker" style="margin-top:14px">${esc(u('fin'))}</div>
           <div class="label" style="margin-top:56px">${esc(u('next'))} · NO. ${issue.no + 1}</div>
-          <div class="count" id="countdown">--:--:--</div>
+          <div class="count">${esc(u('nextWhen'))}</div>
           <div class="note">${esc(u('aiNote'))}${issue.model ? ` (${esc(issue.model)})` : ''}<br>${esc(u('sourcesNote'))}：${esc([...new Set(items.map((i) => i.source.name))].join(' · '))}</div>
         </section>
       </div>`;
 
     main.dataset.issue = issue.date;
     watchFocus();
-    startCountdown();
     const fin = $('#fin');
     if (fin && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { readDays[issue.date] = true; store.set('read', readDays); io.disconnect(); } }, { threshold: .4 });
@@ -204,17 +203,6 @@
     if (focusId) requestAnimationFrame(() => document.getElementById('i-' + focusId)?.scrollIntoView({ block: 'start' }));
   }
 
-  function startCountdown() {
-    const el = $('#countdown'); if (!el) return;
-    const tick = () => {
-      const now = Date.now(); const d = new Date(now);
-      let next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 22, 0, 0); // 06:00 Taipei
-      if (next <= now) next += 864e5;
-      const s = Math.floor((next - now) / 1000);
-      el.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((n) => String(n).padStart(2, '0')).join(' : ');
-    };
-    tick(); timers.push(setInterval(tick, 1000));
-  }
   function watchFocus() {
     const els = main.querySelectorAll('.focus');
     if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('seen')); return; }
