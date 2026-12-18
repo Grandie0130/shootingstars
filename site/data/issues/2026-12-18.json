@@ -1,0 +1,497 @@
+{
+  "date": "2026-12-18",
+  "vol": 2026,
+  "no": 352,
+  "generatedAt": "2026-12-18T01:01:16.584Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 2.33,
+    "time": "2026-12-17T21:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "3gkzod",
+      "role": "cover",
+      "url": "https://www.nasa.gov/image-detail/northern-coalsack-nebula/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/55708937897-df7c818d76-o.jpg",
+        "credit": "NASA"
+      },
+      "published": "2026-12-17T17:15:00.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "哈伯望遠鏡捕捉罕見的恆星誕生區",
+        "en": "Hubble Spotlights a Rarely Seen Star-Forming Nebula",
+        "ja": "ハッブル、めったに見られない星形成領域を捉える",
+        "ko": "허블, 좀처럼 보기 드문 별 생성 지역을 포착"
+      },
+      "summary": {
+        "zh": "歐洲太空總署（ESA）與哈伯望遠鏡的「每月一圖」在2026年的最後一期，介紹了北煤袋星雲。這是一處罕見的恆星形成區，最早是在哈伯太空望遠鏡的影像中被辨識出來。恆星形成，指的是氣體與塵埃雲團聚集、進而誕生新恆星的過程。",
+        "en": "The final ESA/Hubble Picture of the Month of 2026 features the Northern Coalsack Nebula, a rarely seen site of star formation. It was first identified in images from the Hubble Space Telescope. Star formation is the process by which clouds of gas and dust gather and give birth to new stars.",
+        "ja": "欧州宇宙機関（ESA）とハッブルの「今月の一枚」、2026年最後の回では、北部コールサック星雲が取り上げられました。めったに見られない星形成の現場で、最初はハッブル宇宙望遠鏡の画像で確認されました。星形成とは、ガスやチリの雲が集まり、新しい星が生まれる過程のことです。",
+        "ko": "ESA/허블의 '이달의 사진' 2026년 마지막 편은 북쪽 콜색 성운을 소개합니다. 좀처럼 보기 드문 별 생성 지역으로, 처음에는 허블 우주망원경 이미지에서 확인되었습니다. 별 생성이란 가스와 먼지 구름이 뭉쳐 새로운 별이 태어나는 과정을 말합니다."
+      },
+      "pull": {
+        "zh": "哈伯最早辨識出的罕見恆星搖籃，為2026年畫下句點。",
+        "en": "A rarely seen cradle of new stars, first spotted by Hubble, closes out 2026.",
+        "ja": "ハッブルが最初に捉えた、めったに見られない星の産声の現場。",
+        "ko": "허블이 처음 알아본, 좀처럼 보기 드문 새로운 별의 요람."
+      }
+    },
+    {
+      "id": "1ib6u97",
+      "role": "plate",
+      "url": "https://science.nasa.gov/exoplanet-catalog/hd-85801-b/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/06/dusty-universe.png?w=320",
+        "credit": "NASA"
+      },
+      "published": "2026-12-17T23:48:58.000Z",
+      "topics": [],
+      "title": {
+        "zh": "HD 85801 b：繞恆星運行的氣態巨行星",
+        "en": "HD 85801 b: A Gas Giant Orbiting Its Star",
+        "ja": "HD 85801 b：恒星を周回する巨大ガス惑星",
+        "ko": "HD 85801 b: 별을 도는 거대 가스 행성"
+      },
+      "summary": {
+        "zh": "HD 85801 b 是一顆氣態巨行星，質量為木星的24倍。它繞著所屬恆星運行一圈需要4.4年，軌道距離為1天文單位（即地球到太陽的平均距離）。這顆行星的發現於2026年公布。",
+        "en": "HD 85801 b is a gas giant exoplanet with 24 times the mass of Jupiter. It takes 4.4 years to complete one orbit of its star, at a distance of 1 AU (an astronomical unit, the average Earth-Sun distance). Its discovery was announced in 2026.",
+        "ja": "HD 85801 b は、質量が木星の24倍ある巨大ガス惑星です。恒星を一周するのに4.4年かかり、恒星からの距離は1天文単位（地球と太陽の平均距離にあたる長さ）です。この惑星の発見は2026年に発表されました。",
+        "ko": "HD 85801 b는 질량이 목성의 24배에 이르는 가스 거성 외계행성입니다. 모항성을 한 바퀴 도는 데 4.4년이 걸리며, 별로부터의 거리는 1천문단위(지구와 태양 사이의 평균 거리)입니다. 이 행성의 발견은 2026년에 발표되었습니다."
+      },
+      "pull": {
+        "zh": "一顆質量為木星24倍的氣態巨行星，4.4年繞行一次恆星。",
+        "en": "A gas giant 24 times Jupiter's mass circles its star every 4.4 years.",
+        "ja": "木星の24倍の質量をもつ巨大ガス惑星が、4.4年かけて恒星を一周します。",
+        "ko": "목성 질량의 24배인 거대 가스 행성이 4.4년마다 별을 한 바퀴 돕니다."
+      }
+    },
+    {
+      "id": "yf5wal",
+      "role": "plate",
+      "url": "https://science.nasa.gov/exoplanet-catalog/toi-1699-a-c/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/06/dusty-universe.png?w=320",
+        "credit": "NASA"
+      },
+      "published": "2026-12-17T23:48:55.000Z",
+      "topics": [],
+      "title": {
+        "zh": "TOI-1699 A c：一顆108.8天繞行一圈的氣態巨行星",
+        "en": "TOI-1699 A c: A Gas Giant With a 108.8-Day Orbit",
+        "ja": "TOI-1699 A c：108.8日で恒星を周回する巨大ガス惑星",
+        "ko": "TOI-1699 A c: 108.8일 만에 별을 도는 가스 거성"
+      },
+      "summary": {
+        "zh": "TOI-1699 A c 是一顆氣態巨行星，屬於太陽系以外的系外行星，質量為木星的5.54倍。它繞行所屬恆星一圈需要108.8天，與恆星相距0.4445天文單位（AU，即地球與太陽的平均距離）。這顆行星的發現已於2026年公布。",
+        "en": "TOI-1699 A c is a gas giant exoplanet, a planet outside our solar system, with a mass of 5.54 Jupiters. It completes one orbit of its star in 108.8 days, sitting 0.4445 AU away, where 1 AU is the average Earth-Sun distance. Its discovery was announced in 2026.",
+        "ja": "TOI-1699 A cは、質量が木星の5.54倍あるガス惑星で、太陽系外にある系外惑星です。恒星の周りを108.8日かけて一周し、恒星から0.4445 AU（地球と太陽の平均距離を1とする単位）離れています。この発見は2026年に発表されました。",
+        "ko": "TOI-1699 A c는 질량이 목성의 5.54배인 가스 거성으로, 태양계 밖에 있는 외계행성입니다. 이 행성은 108.8일에 한 번 별을 공전하며, 별로부터 0.4445 AU(지구와 태양 평균 거리를 1로 하는 단위) 떨어져 있습니다. 이 발견은 2026년에 발표되었습니다."
+      },
+      "pull": {
+        "zh": "一顆質量超過木星五倍的行星，108.8天就繞恆星一圈。",
+        "en": "A giant planet circling its star in just 108.8 days.",
+        "ja": "木星の5倍以上の質量をもつ惑星が、108.8日で恒星を一周します。",
+        "ko": "목성 다섯 배가 넘는 행성이 108.8일 만에 별을 한 바퀴 돕니다."
+      }
+    },
+    {
+      "id": "17n9ga5",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/most-small-near-earth-asteroids-are-spinning-wildly-fast",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-17T20:39:47.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "多數近地小行星自轉極快",
+        "en": "Most Small Near-Earth Asteroids Spin Extremely Fast",
+        "ja": "近地球の小型小惑星の大半は猛烈な速さで自転している",
+        "ko": "지구 근처 작은 소행성 대부분은 매우 빠르게 자전한다"
+      },
+      "summary": {
+        "zh": "人們通常把小行星想像成緩慢穩定漂移的岩石，對較大的小行星來說，這個印象大致正確。但在較小的尺度上，規則似乎完全改變了。發表於《Astronomy & Astrophysics》的一項研究，利用西班牙泰德天文台新啟用的兩公尺雙子望遠鏡（TTT）進行觀測，發現絕大多數近地小行星自轉極快。",
+        "en": "Asteroids are usually pictured as slow, steady rocks, and for the bigger ones that image is largely correct. At smaller scales, however, the rules appear to change completely. A study in Astronomy & Astrophysics, using the newly commissioned Two-meter Twin Telescope at Spain's Teide Observatory, found that the vast majority of small near-Earth asteroids rotate extremely quickly.",
+        "ja": "小惑星は、ゆっくりと安定して動く岩石というイメージで描かれることが多く、大きなものではおおむね正しい。しかし、小さなサイズでは法則が大きく変わるようだ。スペインのテイデ天文台に新たに稼働した「2メートル双子望遠鏡（TTT）」を使った研究によると、地球近傍の小さな小惑星の大多数は極めて速く自転している。",
+        "ko": "소행성은 느리고 묵묵히 우주를 떠도는 바위로 흔히 그려지며, 큰 소행성에는 대체로 들어맞는 모습이다. 하지만 작은 크기에서는 규칙이 완전히 달라지는 것으로 보인다. 스페인 테이데 천문대에 새로 가동된 2미터 쌍둥이 망원경(TTT)을 이용한 연구에 따르면, 지구 근처의 작은 소행성 대다수가 매우 빠르게 자전하고 있다."
+      },
+      "pull": {
+        "zh": "小行星變小之後，多數都轉得極快。",
+        "en": "Small near-Earth asteroids are not stoic rocks; most of them spin extremely fast.",
+        "ja": "小さな小惑星の大半は、想像以上の速さで自転している。",
+        "ko": "작은 소행성 대부분은 우리가 생각한 것과 달리 매우 빠르게 자전한다."
+      }
+    },
+    {
+      "id": "1drj4lm",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/these-smbh-are-really-close-together-and-could-merge-in-2-billion-years",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-17T18:43:50.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "兩個超大質量黑洞相距僅570光年",
+        "en": "Two Supermassive Black Holes Sit Just 570 Light Years Apart",
+        "ja": "二つの超大質量ブラックホール、わずか570光年の距離",
+        "ko": "초대질량 블랙홀 두 개, 불과 570광년 거리"
+      },
+      "summary": {
+        "zh": "經過多年觀測，使用NASA錢德拉X射線天文台的天文學家證實了一項先前只有線索的發現：一對超大質量黑洞（SMBH）各約為1000萬個太陽質量，彼此僅相距約570光年。這對黑洞被觀測到時，宇宙年齡只有約20億年。它們如此接近，因此備受關注，未來可能會合併。",
+        "en": "After years of observations, astronomers using NASA's Chandra X-ray Observatory have confirmed a pair of supermassive black holes (SMBH), each about 10 million times the mass of the Sun, only about 570 light years apart. The pair was seen when the Universe was only about 2 billion years old. Such close partners are interesting because they could eventually merge.",
+        "ja": "NASAのチャンドラX線天文台を使う天文学者たちが、長年の観測の末、これまで示唆されるにとどまっていたことを確認しました。太陽約1000万個分の質量を持つ超大質量ブラックホール（SMBH）の一対が、わずか約570光年しか離れていないことがわかりました。この二つが観測されたのは、宇宙がまだ約20億年の頃でした。これほど近い二つは、将来合体する可能性があり注目されています。",
+        "ko": "수년간의 관측 끝에 NASA의 찬드라 X선 천문대를 활용한 천문학자들이 그동안 암시만 되었던 사실을 확인했습니다. 태양 질량의 약 1000만 배에 이르는 초대질량 블랙홀(SMBH) 한 쌍이 불과 약 570광년 떨어져 있는 것으로 나타났습니다. 이 쌍이 관측된 것은 우주가 약 20억 살이었을 때입니다. 이렇게 가까운 두 블랙홀은 언젠가 합쳐질 수 있어 주목받고 있습니다."
+      },
+      "pull": {
+        "zh": "如此靠近的兩個黑洞，未來或許會合而為一。",
+        "en": "Two supermassive black holes this close may one day become one.",
+        "ja": "これほど近い二つのブラックホールは、いつか一つになるかもしれません。",
+        "ko": "이토록 가까운 두 블랙홀은 언젠가 하나가 될지도 모릅니다."
+      }
+    },
+    {
+      "id": "qtbyc6",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/nasa-targeting-jan-19-for-bounceback-launch-of-boeings-starliner-astronaut-taxi",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/ula-starts-preparing-atlas-v-rocket-for-new-starliner-mission-to-the-iss"
+        }
+      ],
+      "image": null,
+      "published": "2026-12-18T00:04:09.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA 鎖定1月19日 波音星際客機再次發射",
+        "en": "NASA Targets Jan. 19 for Boeing Starliner's Next Launch",
+        "ja": "NASA、ボーイング スターライナーの次回打ち上げを1月19日に目標設定",
+        "ko": "NASA, 보잉 스타라이너 차기 발사 1월 19일 목표"
+      },
+      "summary": {
+        "zh": "NASA於12月17日宣布，目標將波音星際客機（Starliner）的下一次發射定在1月19日。此次任務為無人駕駛，將前往國際太空站。",
+        "en": "NASA announced on Dec. 17 that it is targeting Jan. 19 for the next launch of Boeing's Starliner spacecraft. The flight will be an uncrewed mission to the International Space Station, so no astronauts will be on board.",
+        "ja": "NASAは12月17日、ボーイングの宇宙船スターライナーの次回打ち上げを1月19日に目指すと発表しました。今回は無人の任務で、国際宇宙ステーションへ向かいます。",
+        "ko": "NASA는 12월 17일 보잉 우주선 스타라이너의 다음 발사를 1월 19일로 목표하고 있다고 발표했습니다. 이 임무는 무인으로 진행되며 국제우주정거장으로 향합니다."
+      },
+      "pull": {
+        "zh": "星際客機將再度升空，這次不載人。",
+        "en": "Starliner is set to fly again, this time without a crew.",
+        "ja": "スターライナーは今回、乗員なしで再び宇宙へ飛び立ちます。",
+        "ko": "스타라이너가 이번에는 승무원 없이 다시 하늘로 날아오릅니다."
+      }
+    },
+    {
+      "id": "em850u",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-17T17:29:07.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "Ariane 6 火箭今晚發射歐洲氣象衛星",
+        "en": "Ariane 6 Rocket Set to Launch European Weather Satellite Tonight",
+        "ja": "欧州の気象衛星、Ariane 6ロケットが今夜打ち上げへ",
+        "ko": "유럽 기상위성 싣고 아리안 6 로켓 오늘 밤 발사"
+      },
+      "summary": {
+        "zh": "歐洲的 Ariane 6 重型運載火箭預定於今晚（12 月 17 日）發射 Metop-SGB1 氣象衛星進入軌道，民眾可以現場直播觀看這次發射。",
+        "en": "Europe's Ariane 6 heavy-lift rocket is scheduled to launch the Metop-SGB1 weather satellite into orbit this evening, December 17. Viewers can watch the launch live.",
+        "ja": "欧州の重量物運搬ロケット「Ariane 6」が、今夜（12月17日）気象衛星「Metop-SGB1」を軌道へ打ち上げる予定です。ライブ中継で視聴することができます。",
+        "ko": "유럽의 중량물 운반 로켓 아리안 6가 오늘 저녁(12월 17일) 기상위성 Metop-SGB1을 궤도에 올릴 예정입니다. 시청자는 발사 과정을 실시간으로 지켜볼 수 있습니다."
+      },
+      "pull": {
+        "zh": "重型火箭今晚將把一顆歐洲氣象衛星送入軌道。",
+        "en": "A heavy-lift rocket is set to carry a European weather satellite into orbit tonight.",
+        "ja": "重量級ロケットが、欧州の気象衛星を今夜軌道へ運びます。",
+        "ko": "중량급 로켓이 유럽의 기상위성을 오늘 밤 궤도로 실어 나릅니다."
+      }
+    },
+    {
+      "id": "1l3v7tg",
+      "role": "dispatch",
+      "url": "https://www.jaxa.jp/press/2026/12/20261216-1_j.html",
+      "source": {
+        "name": "JAXA",
+        "lang": "ja",
+        "home": "https://www.jaxa.jp/"
+      },
+      "also": [
+        {
+          "name": "sorae",
+          "lang": "ja",
+          "url": "https://sorae.info/space/2021218-mmx-shv.html"
+        }
+      ],
+      "image": null,
+      "published": "2026-12-16T02:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "JAXA公開火星衛星探測器MMX超高畫質相機拍攝影像",
+        "en": "JAXA Releases Images From the MMX Probe's Super Hi-Vision Camera",
+        "ja": "MMX搭載スーパーハイビジョンカメラの撮影画像を公開",
+        "ko": "MMX 탑재 슈퍼 하이비전 카메라 촬영 이미지 공개"
+      },
+      "summary": {
+        "zh": "日本宇宙航空研究開發機構（JAXA）公開了火星衛星探測器（MMX）搭載的超高畫質相機「スーパーハイビジョン」所拍攝的影像。MMX於2026年10月20日由H3火箭10號機從種子島宇宙中心發射升空。超高畫質（Super Hi-Vision）是一種解析度極高的影像規格。",
+        "en": "JAXA has released images taken by the Super Hi-Vision camera aboard the Martian Moons eXploration (MMX) probe. MMX launched on October 20, 2026, from Tanegashima Space Center on H3 rocket flight 10. Super Hi-Vision is an ultra-high-definition video format, so its footage is far sharper than standard video.",
+        "ja": "宇宙航空研究開発機構（JAXA）は、火星衛星探査機（MMX）に搭載したスーパーハイビジョンカメラで撮影した画像を公開しました。MMXは2026年10月20日に種子島宇宙センターからH3ロケット10号機で打ち上げられました。スーパーハイビジョンは、非常に高精細な映像を撮影できるカメラの規格です。",
+        "ko": "일본 우주항공연구개발기구(JAXA)는 화성위성탐사선(MMX)에 탑재된 슈퍼 하이비전 카메라로 촬영한 이미지를 공개했습니다. MMX는 2026년 10월 20일 다네가시마 우주센터에서 H3 로켓 10호기로 발사되었습니다. 슈퍼 하이비전은 매우 고화질의 영상을 찍는 카메라 규격입니다."
+      },
+      "pull": {
+        "zh": "從種子島升空的探測器，已拍下超高畫質的影像。",
+        "en": "A probe launched from Tanegashima has now produced ultra-sharp images.",
+        "ja": "種子島から打ち上げられた探査機が、超高精細な画像を公開しました。",
+        "ko": "다네가시마에서 발사된 탐사선이 초고화질 이미지를 공개했습니다."
+      }
+    },
+    {
+      "id": "1cq75j7",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261217-v3101-cyg.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [
+        {
+          "name": "Universe Today",
+          "lang": "en",
+          "url": "https://www.universetoday.com/articles/a-dead-white-dwarf-and-a-failed-brown-dwarf-make-an-unlikely-pair"
+        }
+      ],
+      "image": null,
+      "published": "2026-12-17T12:42:23.000Z",
+      "topics": [],
+      "title": {
+        "zh": "伴星一開始就是褐色矮星？",
+        "en": "Was the Companion of V3101 Cyg Always a Brown Dwarf?",
+        "ja": "激変星V3101 Cygの伴星は最初から褐色矮星だった？",
+        "ko": "격변성 V3101 Cyg의 동반성은 처음부터 갈색왜성이었을까?"
+      },
+      "summary": {
+        "zh": "由英國華威大學的Sergio Ramírez領導的研究團隊，針對2019年觀測到增光的連星V3101 Cyg展開研究，探討其伴星原本是否就是恆星。激變星指的是亮度會突然變化的連星，伴星的來歷正是這項研究想釐清的重點。",
+        "en": "A team led by Sergio Ramírez of the University of Warwick studied whether the companion star of V3101 Cyg, a binary whose brightening was observed in 2019, was originally a star. Cataclysmic variables are binary systems whose brightness changes suddenly, so the companion's origin is the key question.",
+        "ja": "ウォーリック大学のSergio Ramírez氏を筆頭とする研究チームは、2019年に増光が観測された連星「V3101 Cyg」の伴星が、もともと恒星だったのかを調べました。激変星とは、明るさが急に変わる連星のことです。",
+        "ko": "워릭 대학교의 Sergio Ramírez가 이끄는 연구팀은 2019년 밝기 증가가 관측된 쌍성 V3101 Cyg의 동반성이 원래 항성이었는지 조사했습니다. 격변성은 밝기가 급격히 변하는 쌍성계를 뜻합니다."
+      },
+      "pull": {
+        "zh": "伴星的身世，正是這顆激變星的謎題。",
+        "en": "The companion's origin is the question behind this cataclysmic binary.",
+        "ja": "伴星がもともと何だったのか、それがこの研究の問いです。",
+        "ko": "동반성이 원래 무엇이었는지가 이 연구의 질문입니다."
+      }
+    },
+    {
+      "id": "1ik0cwq",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261217-arp-143.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-17T11:14:09.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "哈伯望遠鏡觀測相互作用銀河 Arp 143，年輕星勾勒三角形輪廓",
+        "en": "Hubble Captures Triangular Galaxy Arp 143 Shaped by Young Stars",
+        "ja": "ハッブル、若い星が描く三角形の銀河 Arp 143 を観測",
+        "ko": "허블, 젊은 별들이 그린 삼각형 은하 Arp 143 관측"
+      },
+      "summary": {
+        "zh": "哈伯太空望遠鏡觀測到相互作用銀河 Arp 143，位於天貓座方向，距離地球約1億9100萬光年。相互作用銀河是指彼此受重力影響，形狀與結構都被改變的銀河。畫面中由年輕星勾勒出的三角形外形格外醒目。",
+        "en": "The Hubble Space Telescope observed Arp 143, an interacting galaxy in the direction of Lynx, about 191 million light-years from Earth. Interacting galaxies are galaxies whose shapes and structures are affected by each other's gravity. Young stars give the galaxy a striking triangular form.",
+        "ja": "ハッブル宇宙望遠鏡が観測した相互作用銀河「Arp 143」は、やまねこ座の方向、地球から約1億9100万光年先にあります。相互作用銀河とは、互いの重力によって形や構造に影響を及ぼし合っている銀河のことです。若い星々が描く三角形のフォルムも特徴です。",
+        "ko": "허블 우주망원경이 관측한 상호작용 은하 'Arp 143'은 지구에서 약 1억 9100만 광년 떨어진 살쾡이자리 방향에 있습니다. 상호작용 은하는 서로의 중력 때문에 모양과 구조가 영향을 받는 은하를 말합니다. 젊은 별들이 그린 삼각형 모양이 눈에 띕니다."
+      },
+      "pull": {
+        "zh": "彼此的重力，讓銀河的形狀悄悄改變。",
+        "en": "Gravity between neighbours is quietly reshaping these galaxies.",
+        "ja": "互いの重力が、銀河の形をそっと変えています。",
+        "ko": "서로의 중력이 은하의 모양을 조금씩 바꾸고 있습니다."
+      }
+    },
+    {
+      "id": "xoyxea",
+      "role": "dispatch",
+      "url": "http://www.hellodd.com/news/articleView.html?idxno=114285",
+      "source": {
+        "name": "대덕넷",
+        "lang": "ko",
+        "home": "https://www.hellodd.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-17T18:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "政府與企業攜手打造「韓國型太空高速公路」",
+        "en": "Government and Industry Team Up on a Korean Space Highway",
+        "ja": "政府と企業が連携し「韓国型宇宙高速道路」構築へ",
+        "ko": "정부·기업 맞손, '한국형 우주고속도로' 건설"
+      },
+      "summary": {
+        "zh": "韓國已掌握自主研發的發射火箭技術，如今政府與業界合作，目標不只是自立，更要爭取太空運輸的主導權。政府將公共衛星發射需求與國內火箭連結並擴充發射設施，業界也加速開發與量產。若以努里號發射256顆自主低軌通訊衛星K-LEO，光是初期佈署就需要128次發射，而衛星壽命有限，還得持續替換。",
+        "en": "South Korea has its own launch rocket technology, and now its government and companies are working together to win leadership in space transport, not just self-reliance. The government plans to link public satellite launches to domestic rockets and expand launch facilities, while industry speeds up development and mass production. If the planned 256-satellite K-LEO low-orbit communications network were launched on the Nuri rocket, initial deployment alone would require 128 launches, and limited satellite lifespans would mean ongoing replacements.",
+        "ja": "韓国は独自の打ち上げロケット技術を確保し、政府と企業が連携して、自立にとどまらず宇宙輸送の主導権獲得を目指しています。政府は公共衛星の打ち上げ需要を国内ロケットと結びつけ、発射インフラを拡充します。仮に独自の低軌道通信網K-LEOの256機をヌリ号で打ち上げるとすると、初期配置だけで128回の打ち上げが必要になり、衛星には寿命があるため継続的な交換も欠かせません。",
+        "ko": "대한민국은 독자 발사체 기술을 확보했으며, 정부와 기업이 손잡고 자립을 넘어 우주수송 주도권 확보에 나섰습니다. 정부는 공공 위성 발사 수요를 국내 발사체와 연계하고 발사 인프라를 확충하며, 산업계는 개발과 양산 체계 구축에 속도를 내고 있습니다. 독자 저궤도 통신망 K-LEO 256기를 누리호로 발사한다고 가정하면 초기 배치에만 128번의 발사가 필요하며, 위성 수명 때문에 지속적인 교체도 필요합니다."
+      },
+      "pull": {
+        "zh": "能自己發射衛星，才能掌握太空交通的主導權。",
+        "en": "Launching its own rockets lets Korea lead, not just follow, in space.",
+        "ja": "自前でロケットを打ち上げてこそ、宇宙での主導権を握れます。",
+        "ko": "스스로 발사할 수 있어야 우주에서 주도권을 쥘 수 있습니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 5,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 6,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "jaxa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}

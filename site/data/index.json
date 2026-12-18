@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-18",
+      "vol": 2026,
+      "no": 352,
+      "cover": "https://www.nasa.gov/wp-content/uploads/2026/12/55708937897-df7c818d76-o.jpg",
+      "title": {
+        "zh": "哈伯望遠鏡捕捉罕見的恆星誕生區",
+        "en": "Hubble Spotlights a Rarely Seen Star-Forming Nebula",
+        "ja": "ハッブル、めったに見られない星形成領域を捉える",
+        "ko": "허블, 좀처럼 보기 드문 별 생성 지역을 포착"
+      }
+    },
+    {
       "date": "2026-12-17",
       "vol": 2026,
       "no": 351,
