@@ -1,0 +1,466 @@
+{
+  "date": "2026-12-19",
+  "vol": 2026,
+  "no": 353,
+  "generatedAt": "2026-12-19T00:55:57.637Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 0.67,
+    "time": "2026-12-18T21:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "8r8ws8",
+      "role": "cover",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/webb/evidence-stacks-up-webb-details-some-of-first-stars-to-form",
+      "source": {
+        "name": "ESA",
+        "lang": "en",
+        "home": "https://www.esa.int/"
+      },
+      "also": [
+        {
+          "name": "ESA/Webb",
+          "lang": "en",
+          "url": "https://esawebb.org/news/weic2623/"
+        },
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/astronomy/james-webb-space-telescope/the-james-webb-space-telescope-is-finally-leading-astronomers-to-the-universes-first-stars"
+        }
+      ],
+      "image": {
+        "url": "https://media.esa.int/global/public/common/image/2026/11/402477/image-thumb__402477__fit_large/weic2623a.e1f794fa.webp",
+        "credit": "ESA"
+      },
+      "published": "2026-12-18T13:00:00.000Z",
+      "topics": [
+        "deep-sky",
+        "missions"
+      ],
+      "title": {
+        "zh": "韋伯望遠鏡揭示宇宙最早恆星的線索",
+        "en": "Webb Finds Evidence of the Universe's First Stars",
+        "ja": "ウェッブ、宇宙最初期の星の形成を裏付ける",
+        "ko": "웹 망원경, 우주 최초 별 형성의 증거 포착"
+      },
+      "summary": {
+        "zh": "長久以來，天文學家推測，大爆炸後留下的巨大原始氫氦氣雲曾靜靜存在數億年，之後才塌縮形成自己的恆星。詹姆斯·韋伯太空望遠鏡的觀測首次為這個理論提供證據。研究人員發現，存在於宇宙僅4.4億年時的原始星系赫柏，含有大量與宇宙最早恆星相似的恆星。",
+        "en": "For a long time, astronomers have theorised that vast clouds of primordial hydrogen and helium gas, left over from the Big Bang, sat undisturbed for hundreds of millions of years before collapsing to form stars. For the first time, observations from the James Webb Space Telescope support this idea. Hebe, a pristine galaxy that existed when the Universe was just 440 million years old, contains a large fraction of stars like the very first ones to form.",
+        "ja": "天文学者は長年、ビッグバン後の数億年間、水素とヘリウムからなる巨大な原始ガス雲が手つかずのまま漂い、その後に収縮して自ら星を形成したと考えてきました。ジェームズ・ウェッブ宇宙望遠鏡の観測により、この理論を初めて裏付ける証拠が得られました。研究者らは、宇宙がわずか4億4000万年だった頃に存在した原始的な銀河「ヘーベ」に、宇宙最初期の星に似た星が多く含まれていることを発見しました。",
+        "ko": "천문학자들은 오래전부터 빅뱅 이후 수억 년 동안 수소와 헬륨으로 이루어진 거대한 원시 가스 구름이 교란되지 않은 채 머물다가, 나중에야 붕괴해 스스로 별을 만들었다고 추론해 왔습니다. 제임스 웹 우주망원경의 관측으로 이 이론을 뒷받침하는 증거가 처음 확보되었습니다. 연구진은 우주의 나이가 4억 4천만 년에 불과했을 때 존재한 원시 은하 헤베에 우주 최초의 별과 닮은 별이 큰 비율로 포함되어 있음을 발견했습니다."
+      },
+      "pull": {
+        "zh": "韋伯望遠鏡證據顯示，宇宙最早的恆星誕生於古老而未受擾動的氣體雲。",
+        "en": "Webb's evidence suggests the Universe's earliest stars were born from ancient, undisturbed gas clouds.",
+        "ja": "ウェッブの証拠は、宇宙最初の星が古く手つかずのガス雲から生まれたことを示唆しています。",
+        "ko": "웹 망원경의 증거는 우주 최초의 별이 오래되고 교란되지 않은 가스 구름에서 태어났음을 시사합니다."
+      }
+    },
+    {
+      "id": "1ixm8cg",
+      "role": "plate",
+      "url": "https://www.nasa.gov/image-detail/iss075e0311075/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/iss075e0311075orig.jpg",
+        "credit": "NASA"
+      },
+      "published": "2026-12-18T17:10:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "國際太空站上的節日合影",
+        "en": "Festive Portrait Aboard the Space Station",
+        "ja": "国際宇宙ステーションでの祝祭の集合写真",
+        "ko": "국제우주정거장에서 찍은 명절 기념사진"
+      },
+      "summary": {
+        "zh": "第75次長期任務的4位飛行工程師，在國際太空站的團結號（Unity）艙段內擺出節日合影。艙段是組成太空站的密閉空間，這張照片讓人一窺太空站上的節慶氣氛。",
+        "en": "Four Expedition 75 flight engineers posed for a festive holiday portrait inside the Unity module of the International Space Station. A module is a sealed section that makes up the station, and this photo offers a glimpse of holiday cheer in orbit.",
+        "ja": "第75次長期任務の飛行工程師4名が、国際宇宙ステーションのユニティモジュール内で祝祭の集合写真に納まりました。モジュールとは、宇宙ステーションを構成する与圧された区画のことです。",
+        "ko": "제75차 장기 임무 비행엔지니어 4명이 국제우주정거장의 유니티 모듈 안에서 명절 기념사진을 찍었습니다. 모듈은 우주정거장을 이루는 밀폐된 공간 단위를 뜻합니다."
+      },
+      "pull": {
+        "zh": "遠在太空，節日的氣氛也留在合影裡。",
+        "en": "Even in orbit, the holiday spirit made it into the photo.",
+        "ja": "宇宙でも、祝祭の空気は写真にしっかり残っています。",
+        "ko": "우주에서도 명절의 분위기는 사진 속에 그대로 담겼습니다."
+      }
+    },
+    {
+      "id": "qrkgvt",
+      "role": "plate",
+      "url": "https://www.eso.org/public/news/eso2616/",
+      "source": {
+        "name": "ESO",
+        "lang": "en",
+        "home": "https://www.eso.org/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://cdn.eso.org/images/screen/eso2616a.jpg",
+        "credit": "ESO"
+      },
+      "published": "2026-12-18T11:00:00.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "古老恆星的獨特化學組成，透露宇宙第一代恆星線索",
+        "en": "Ancient star's unique chemistry hints at the Universe's first stars",
+        "ja": "古い星の特異な化学組成が、宇宙最初の星の手がかりに",
+        "ko": "오래된 별의 독특한 화학 조성, 우주 첫 별의 단서를 보여주다"
+      },
+      "summary": {
+        "zh": "天文學家利用包括歐洲南方天文台甚大望遠鏡（VLT）在內的多台望遠鏡，發現一顆名為DESI 1917的古老恆星。它所含的鐵不到太陽的百萬分之一，是已知鐵最少的恆星之一；同時卻含有大量較重的元素，這種組合前所未見。研究認為DESI 1917可能是宇宙第一代恆星的直接後代，但它為何會有這樣的化學組成，仍是個謎。",
+        "en": "Astronomers, using a fleet of telescopes including ESO's Very Large Telescope, identified an ancient star called DESI 1917. It contains less than one-millionth of the Sun's iron, making it one of the most iron-poor stars ever observed, yet it has high amounts of heavier elements, a combination never seen before. DESI 1917 is thought to be a direct descendant of the first stars in the Universe, but how it got this chemical pattern remains a mystery.",
+        "ja": "天文学者は、欧州南天天文台の超大型望遠鏡（VLT）を含む複数の望遠鏡を使い、DESI 1917と名付けられた古い星を発見しました。この星の鉄は太陽の百万分の一未満で、観測された中で最も鉄の少ない星の一つです。一方で重い元素は多く含まれ、この組み合わせは今までに見られたことがありません。DESI 1917は宇宙最初の星の直接の子孫と考えられていますが、どのようにしてこの化学的特徴を得たのかは謎のままです。",
+        "ko": "천문학자들은 유럽남방천문대의 초대형 망원경(VLT)을 포함한 여러 망원경을 이용해 DESI 1917이라는 고대 별을 찾아냈습니다. 이 별의 철 함량은 태양의 100만분의 1 미만이며, 관측된 별 가운데 철이 가장 적은 별 중 하나입니다. 그런데도 무거운 원소는 많이 들어 있어, 이런 조합은 지금까지 본 적이 없습니다. DESI 1917은 우주 최초의 별들의 직계 후손으로 여겨지지만, 어떻게 이런 화학적 특징을 갖게 되었는지는 아직 수수께끼입니다."
+      },
+      "pull": {
+        "zh": "鐵極少、重元素卻多，古老恆星藏著第一代恆星的線索",
+        "en": "Iron-poor yet heavy-element-rich, this ancient star hints at the first stars.",
+        "ja": "鉄がきわめて少なく重い元素が多い古い星は、宇宙最初の星の手がかりです。",
+        "ko": "철은 극히 적고 무거운 원소는 많은 이 오래된 별은 우주 첫 별의 단서입니다."
+      }
+    },
+    {
+      "id": "1k6hbem",
+      "role": "plate",
+      "url": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/f-c6767.jpg?w=2048",
+        "credit": "NASA"
+      },
+      "published": "2026-12-18T20:21:49.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA支持任務 測試超低溫推進劑技術",
+        "en": "NASA-Backed Mission to Test Cryogenic Propellant Technologies",
+        "ja": "NASA支援の任務、極低温推進剤技術を試験へ",
+        "ko": "NASA 지원 임무, 극저온 추진제 기술 시험"
+      },
+      "summary": {
+        "zh": "一項即將從紐西蘭發射的任務將搭載一個由NASA支持的酬載，名為LOXSAT（液氧飛行示範）。它將在近地軌道上進行為期九個月的測試，驗證多種低溫，也就是超低溫的流體管理技術。這些技術的目標是推進深空探索所需的推進能力，此酬載由Eta Space與NASA合作開發。",
+        "en": "An upcoming launch from New Zealand will carry a NASA-supported payload called LOXSAT, the Liquid Oxygen Flight Demonstration. Over nine months in low Earth orbit, it will test several cryogenic, or super-cold, fluid management technologies. The goal is to advance propulsion needed for deep space exploration, and the payload was developed by Eta Space with NASA.",
+        "ja": "ニュージーランドから間もなく打ち上げられる予定の機材には、NASAが支援するペイロード「LOXSAT（液体酸素飛行実証）」が搭載されます。低地球軌道で9か月間、極低温、つまり超低温の流体管理技術を複数試験します。深宇宙探査に必要な推進技術を前進させることが目的で、Eta SpaceがNASAと協力して開発しました。",
+        "ko": "뉴질랜드에서 곧 발사될 예정인 탑재체에는 NASA가 지원하는 LOXSAT(액체 산소 비행 시연)가 실립니다. 저궤도에서 9개월에 걸쳐 극저온, 즉 초저온 유체 관리 기술 여러 가지를 시험합니다. 심우주 탐사에 필요한 추진 기술을 발전시키는 것이 목적이며, Eta Space가 NASA와 협력해 개발했습니다."
+      },
+      "pull": {
+        "zh": "超低溫燃料管理，是通往深空的關鍵一步。",
+        "en": "Super-cold fuel handling is a key step toward deep space travel.",
+        "ja": "超低温の推進剤管理は、深宇宙へ進むための重要な一歩です。",
+        "ko": "초저온 추진제를 다루는 기술은 심우주로 가는 중요한 한 걸음입니다."
+      }
+    },
+    {
+      "id": "aacmsx",
+      "role": "dispatch",
+      "url": "https://www.space.com/technology/aerospace/nasa-tests-skyfall-mars-helicopters-in-wind-tunnel-ahead-of-daring-midair-deployment-video",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-18T21:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA 在風洞測試 SkyFall 火星直升機",
+        "en": "NASA Tests SkyFall Mars Helicopters in Wind Tunnel",
+        "ja": "NASA、SkyFall火星ヘリコプターを風洞で試験",
+        "ko": "NASA, 화성 헬기 SkyFall 풍동 시험"
+      },
+      "summary": {
+        "zh": "NASA 正在風洞中測試 SkyFall 計畫的火星直升機，這些直升機之後將在空中被投放。SkyFall 沿用了 Ingenuity 直升機的設計，目標是讓它們在火星上飛得更遠。風洞是一種用強風吹送測試模型、檢驗飛行性能的設施。",
+        "en": "NASA is testing SkyFall, a plan for three helicopters on Mars, in a wind tunnel before they are deployed midair. SkyFall builds on the design of the Ingenuity helicopter, aiming to let these craft soar even farther across the Red Planet. A wind tunnel blows air over test models to check how they would fly.",
+        "ja": "NASAは、火星で3機のヘリコプターを飛ばす構想「SkyFall」の機体を風洞で試験しています。機体は空中での展開を予定しています。SkyFallはIngenuityヘリコプターの設計を生かし、火星でより遠くまで飛ぶことを目指しています。風洞とは、模型に強い風を当てて飛行性能を確かめる施設のことです。",
+        "ko": "NASA는 화성에서 세 대의 헬기를 띄우려는 SkyFall 계획의 헬기를 풍동에서 시험하고 있습니다. 이 헬기들은 공중에서 배치될 예정입니다. SkyFall은 인저뉴이티 헬기의 설계를 바탕으로 화성에서 더 멀리 비행하는 것을 목표로 합니다. 풍동은 시험 모델에 바람을 불어 비행 성능을 확인하는 시설입니다."
+      },
+      "pull": {
+        "zh": "三架直升機將接續 Ingenuity 的設計，目標是在火星上飛得更遠。",
+        "en": "Three helicopters aim to carry Ingenuity's design farther on Mars.",
+        "ja": "3機のヘリコプターが、Ingenuityの設計を生かして火星でさらに遠くへ飛ぶことを目指します。",
+        "ko": "세 대의 헬기가 인저뉴이티의 설계를 이어 화성에서 더 멀리 날기를 노립니다."
+      }
+    },
+    {
+      "id": "1f0zjrg",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-launch-double-landing-test-what-time-full-timeline",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-18T20:51:42.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "SpaceX星艦第16飛行 12月20日挑戰雙重降落",
+        "en": "SpaceX Plans Starship Flight 16 Double Landing Test on Dec. 20",
+        "ja": "スターシップ飛行16回目、12月20日に二重着陸へ挑戦",
+        "ko": "스타십 16차 비행, 12월 20일 이중 착륙 도전"
+      },
+      "summary": {
+        "zh": "SpaceX 2026年最後一次星艦飛行預定12月20日發射，任務將嘗試達成具歷史意義的雙重降落。這項測試備受太空愛好者關注。",
+        "en": "SpaceX's last Starship flight of 2026 is scheduled to launch on December 20. The mission will attempt a historic double landing, a test that is drawing attention from space watchers.",
+        "ja": "SpaceXが2026年最後となるスターシップの飛行を12月20日に打ち上げる予定です。歴史的な二重着陸に挑戦するため、宇宙ファンの注目を集めています。",
+        "ko": "SpaceX가 2026년 마지막 스타십 비행을 12월 20일에 발사할 예정입니다. 이번 임무는 역사적인 이중 착륙에 도전하며 우주 팬들의 관심을 모으고 있습니다."
+      },
+      "pull": {
+        "zh": "2026年最後一次星艦飛行，目標是完成歷史性的雙重降落。",
+        "en": "A historic double landing is the goal of SpaceX's final Starship flight of 2026.",
+        "ja": "2026年最後のスターシップ飛行は、歴史的な二重着陸への挑戦です。",
+        "ko": "2026년 마지막 스타십 비행이 역사적인 이중 착륙에 도전합니다."
+      }
+    },
+    {
+      "id": "18ybgxa",
+      "role": "dispatch",
+      "url": "https://www.space.com/astronomy/saturn/a-precursor-to-the-building-blocks-of-life-has-turned-up-in-the-atmosphere-of-saturns-moon-titan",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-18T18:00:00.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "土衛六大氣中發現生命積木的前驅物",
+        "en": "A Precursor to Life's Building Blocks Found in Titan's Atmosphere",
+        "ja": "タイタンの大気で生命の材料となる前駆物質を発見",
+        "ko": "타이탄 대기에서 생명 구성 요소의 전구물질 발견"
+      },
+      "summary": {
+        "zh": "土衛六是土星最大的衛星，也是太陽系中已知唯一擁有大氣層的衛星。ALMA 在它的大氣中發現了與生命密切相關的化學物質的前驅物，也就是生命積木形成之前的前一步物質。這顯示在遙遠的衛星上，也正進行著與生命相關的化學反應。",
+        "en": "Titan, Saturn's largest moon, is the only moon in the solar system known to have an atmosphere. ALMA has found a precursor, a substance that comes before the building blocks of life, in that atmosphere. It shows that chemistry essential to life is happening even on a distant moon.",
+        "ja": "土星最大の衛星タイタンは、太陽系で大気をもつことが知られている唯一の衛星です。ALMAによる観測で、生命に欠かせない化学物質の前駆物質が、この大気の中に見つかりました。前駆物質とは、生命の材料となる物質へ至る前段階の物質のことです。",
+        "ko": "토성 최대의 위성 타이탄은 태양계에서 대기가 있는 것으로 알려진 유일한 위성입니다. ALMA 관측으로 이 대기에서 생명에 필수적인 화학 물질의 전구물질이 발견되었습니다. 전구물질이란 생명의 구성 요소가 되기 전 단계의 물질을 뜻합니다."
+      },
+      "pull": {
+        "zh": "遙遠的衛星大氣中，也正進行與生命相關的化學反應。",
+        "en": "Even a distant moon with an atmosphere is cooking up chemistry linked to life.",
+        "ja": "遠い衛星の大気でも、生命につながる化学が進んでいます。",
+        "ko": "먼 위성의 대기에서도 생명과 이어지는 화학이 일어나고 있습니다."
+      }
+    },
+    {
+      "id": "gmiv69",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/the-hubble-probes-a-dark-nebula-and-finds-freggs",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-17T15:50:43.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "哈伯望遠鏡在暗星雲中發現「frEGGs」",
+        "en": "Hubble Spots frEGGs Inside a Dark Nebula",
+        "ja": "ハッブル望遠鏡、暗黒星雲の中に「frEGGs」を発見",
+        "ko": "허블, 암흑성운 속에서 frEGGs 발견"
+      },
+      "summary": {
+        "zh": "多數星雲照片都是被附近恆星照亮的明亮雲氣，但有些星雲不發光，因為它們厚實的氣體與塵埃會擋住光線，被稱為暗星雲。哈伯望遠鏡觀測了北煤袋星雲的一部分，發現一對自由漂浮的蒸發氣態球狀體，簡稱 frEGGs。這些緻密的氣體與塵埃團能抵擋附近大質量恆星的恆星風與輻射，並可在其緻密的繭中孕育年輕的原恆星，也就是仍在形成中的恆星。",
+        "en": "Most nebula images show glowing clouds lit by nearby stars, but dark nebulae are not lit because their thick gas and dust block the light. Hubble examined part of the Northern Coalsack Nebula and found a pair of free-floating Evaporating Gaseous Globules, or frEGGs. These dense clumps can withstand stellar winds and radiation from nearby massive stars, and can harbour young protostars (stars still forming) in their dense cocoons.",
+        "ja": "多くの星雲写真は近くの星に照らされて明るく輝いていますが、暗黒星雲は厚いガスやチリが光を遮るため照らされていません。ハッブル望遠鏡は北部コールサック星雲の一部を調べ、自由に漂う「蒸発性ガス球状体（frEGGs）」の一対を見つけました。frEGGsは密度の高いガスとチリのかたまりで、近くの大質量星からの恒星風や放射に耐えることができ、濃密な繭の中で若い原始星（まだ形成途中の星）を育むことがあります。",
+        "ko": "대부분의 성운 사진은 근처 별빛을 받아 빛나는 모습이지만, 암흑성운은 두꺼운 가스와 먼지가 빛을 가려 빛을 받지 못합니다. 허블 망원경은 북부 석탄자루 성운(Northern Coalsack Nebula)의 한 부분을 관측해, 떠도는 증발 기체 구상체, 즉 frEGGs 한 쌍을 발견했습니다. frEGGs는 주변 대질량 별의 항성풍과 복사에도 버틸 수 있는 밀도 높은 가스와 먼지 덩어리이며, 조밀한 고치 안에서 어린 원시별(아직 형성 중인 별)을 품을 수 있습니다."
+      },
+      "pull": {
+        "zh": "有些雲團強到連大質量恆星的吹襲都吹不散。",
+        "en": "Some clouds are too tough to be blown away, even next to massive stars.",
+        "ja": "大質量星の近くでも吹き飛ばされずに残る、したたかな雲があります。",
+        "ko": "대질량 별 곁에서도 날아가지 않고 버티는 구름이 있습니다."
+      }
+    },
+    {
+      "id": "1ppbzjk",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/the-latest-signatory-to-the-artemis-accords-is-kazakhstan",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-17T22:45:19.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "哈薩克成為第79個簽署阿提米斯協議的國家",
+        "en": "Kazakhstan Becomes the 79th Artemis Accords Signatory",
+        "ja": "カザフスタン、アルテミス合意の第79番目の署名国に",
+        "ko": "카자흐스탄, 아르테미스 협정 79번째 서명국 된다"
+      },
+      "summary": {
+        "zh": "哈薩克共和國成為第79個簽署《阿提米斯協議》的國家，加入與美國合作推動月球探索與開發的國家聯盟。該協議的目標是讓這項工作以安全且透明的方式進行。",
+        "en": "The Republic of Kazakhstan has become the 79th signatory to the Artemis Accords, joining a coalition of nations working with the U.S. on lunar exploration and development. The accords aim for this work to be carried out safely and transparently.",
+        "ja": "カザフスタン共和国が、アルテミス合意の79番目の署名国となりました。米国とともに、月の探査と開発を安全かつ透明性の高い方法で進める国々の連合に加わります。",
+        "ko": "카자흐스탄공화국이 아르테미스 협정의 79번째 서명국이 되었습니다. 미국과 함께 달 탐사와 개발을 안전하고 투명하게 추진하는 국가 연합에 합류한 것입니다."
+      },
+      "pull": {
+        "zh": "又一個國家加入，共同以安全透明的方式探索月球。",
+        "en": "Another nation joins the push to explore the Moon safely and openly.",
+        "ja": "月の探査を安全で透明に進める輪に、また一つの国が加わりました。",
+        "ko": "달 탐사를 안전하고 투명하게 이끄는 대열에 또 한 나라가 합류했습니다."
+      }
+    },
+    {
+      "id": "1f921k8",
+      "role": "dispatch",
+      "url": "https://www.space.com/stargazing/want-to-see-more-of-the-night-sky-try-this-counterintuitive-stargazing-trick",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-18T17:00:00.000Z",
+      "topics": [
+        "skywatching"
+      ],
+      "title": {
+        "zh": "想看到更多夜空？試試這個反直覺的觀星技巧",
+        "en": "Want to See More of the Night Sky? Try Looking Away",
+        "ja": "もっと夜空を見たい？直感に反する観星のコツ",
+        "ko": "밤하늘을 더 보고 싶다면? 직관에 반하는 별 보기 요령"
+      },
+      "summary": {
+        "zh": "有時候，想在夜空中看見某個東西，最好的方法反而是把目光移開。這種叫做「邊緣視覺」（averted vision）的技巧，能讓你發現藏在眼前、原本不易察覺的天文奇景。",
+        "en": "Sometimes the best way to spot something in the night sky is to look away. This technique, called averted vision, uses the side of your gaze to reveal faint celestial wonders hiding in plain sight.",
+        "ja": "夜空で何かを見つけたいとき、あえて視線をそらすのが一番という場合があります。「アバーテッド・ビジョン（視線をずらして見る方法）」と呼ばれるこの技法で、目の前に隠れている天体の美しさに気づけます。",
+        "ko": "밤하늘에서 무언가를 보고 싶을 때는 오히려 시선을 돌리는 것이 가장 좋은 방법일 때가 있습니다. '시선 비껴보기(averted vision)'라고 불리는 이 기법으로 눈에 보이지만 놓치기 쉬운 천문의 아름다움을 발견할 수 있습니다."
+      },
+      "pull": {
+        "zh": "有時夜空的奇景，要把目光移開才會現身。",
+        "en": "Sometimes the sky shows its wonders only when you stop looking straight at it.",
+        "ja": "夜空の奇跡は、まっすぐ見つめるのをやめたとき現れることがある。",
+        "ko": "밤하늘의 경이는 똑바로 바라보기를 멈출 때 비로소 드러나기도 합니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "This operation was aborted"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 5,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 7,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "jaxa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 0,
+      "error": "HTTP 403"
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}

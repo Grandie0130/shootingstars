@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-19",
+      "vol": 2026,
+      "no": 353,
+      "cover": "https://media.esa.int/global/public/common/image/2026/11/402477/image-thumb__402477__fit_large/weic2623a.e1f794fa.webp",
+      "title": {
+        "zh": "韋伯望遠鏡揭示宇宙最早恆星的線索",
+        "en": "Webb Finds Evidence of the Universe's First Stars",
+        "ja": "ウェッブ、宇宙最初期の星の形成を裏付ける",
+        "ko": "웹 망원경, 우주 최초 별 형성의 증거 포착"
+      }
+    },
+    {
       "date": "2026-12-18",
       "vol": 2026,
       "no": 352,
