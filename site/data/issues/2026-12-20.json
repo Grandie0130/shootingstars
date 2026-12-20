@@ -1,0 +1,431 @@
+{
+  "date": "2026-12-20",
+  "vol": 2026,
+  "no": 354,
+  "generatedAt": "2026-12-20T00:02:42.939Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 1.33,
+    "time": "2026-12-19T21:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "1p9e4zx",
+      "role": "cover",
+      "url": "https://esawebb.org/news/weic2623/",
+      "source": {
+        "name": "ESA/Webb",
+        "lang": "en",
+        "home": "https://esawebb.org/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://cdn.esawebb.org/archives/images/screen/weic2623a.jpg",
+        "credit": "ESA/Webb"
+      },
+      "published": "2026-12-18T13:00:00.000Z",
+      "topics": [
+        "deep-sky",
+        "missions"
+      ],
+      "title": {
+        "zh": "韋伯望遠鏡找到最早恆星形成的證據",
+        "en": "Webb Finds Evidence of the First Stars in Galaxy Hebe",
+        "ja": "ウェッブ、最初期の星の形成を示す証拠を発見",
+        "ko": "웹, 최초 별의 형성을 보여주는 증거 포착"
+      },
+      "summary": {
+        "zh": "天文學家長久以來認為，大霹靂之後，由氫和氦組成的原始氣體雲曾在數億年間幾乎不受干擾地靜置，之後才塌縮形成恆星。詹姆斯·韋伯太空望遠鏡首次提供了支持此理論的證據。研究人員發現，宇宙只有4億4000萬年歷史時就已存在的原始星系赫柏（Hebe），含有大量與宇宙最初恆星相似的恆星。",
+        "en": "Astronomers have long theorised that vast clouds of leftover primordial gas, made of hydrogen and helium, sat undisturbed for hundreds of millions of years after the big bang before collapsing to form stars. For the first time, the James Webb Space Telescope has provided evidence supporting this idea. Researchers found that Hebe, a pristine galaxy that existed when the Universe was only 440 million years old, contains a large fraction of stars like the first ones ever formed.",
+        "ja": "天文学者は長年、ビッグバンの後に水素とヘリウムからなる巨大な「取り残された」原始ガス雲が、数億年にわたって乱されずに漂い、その後に崩壊して星を作ったと考えてきました。ジェームズ・ウェッブ宇宙望遠鏡によって、この理論を裏付ける証拠が初めて得られました。研究者らは、宇宙がわずか4億4000万年だった頃に存在していた原始的な銀河ヘーベに、宇宙で最初に生まれた星々に似た星が多く含まれていることを発見しました。",
+        "ko": "천문학자들은 빅뱅 이후 수소와 헬륨으로 이루어진 거대한 '남겨진' 원시 가스 구름이 수억 년 동안 방해받지 않고 머물다가 나중에 붕괴해 별을 만들었다고 오래전부터 이론화해 왔습니다. 제임스 웹 우주망원경이 이 이론을 뒷받침하는 증거를 처음으로 제시했습니다. 연구진은 우주가 겨우 4억 4천만 년이었을 때 존재한 원시 은하 헤베에 우주에서 처음 형성된 별과 같은 별이 상당한 비율로 들어 있다는 것을 발견했습니다."
+      },
+      "pull": {
+        "zh": "宇宙第一代恆星的證據，終於開始浮現。",
+        "en": "The first stars are leaving evidence behind, and Webb is reading it.",
+        "ja": "宇宙最初の星の証拠が、ついに見え始めました。",
+        "ko": "우주 최초의 별들이 남긴 증거가 드러나기 시작했습니다."
+      }
+    },
+    {
+      "id": "1lwr0v5",
+      "role": "plate",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/FisheyeSolargraphyPanorama360Milovanova.jpg?w=4397&amp;h=4397&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-19T05:05:00.000Z",
+      "topics": [
+        "sun-aurora"
+      ],
+      "title": {
+        "zh": "APOD 每日天文圖：針孔全景太陽軌跡照片",
+        "en": "APOD: Pinhole Panorama Solargraph",
+        "ja": "APOD：ピンホール全景ソーラーグラフ",
+        "ko": "APOD: 핀홀 파노라마 솔라그래프"
+      },
+      "summary": {
+        "zh": "NASA 每日天文圖（APOD）於 2026 年 12 月 19 日刊登了一張針孔全景太陽軌跡照片。太陽軌跡照片是以簡單針孔相機長時間曝光拍成，能把太陽在天空中的移動路徑記錄在同一張底片上。",
+        "en": "This entry from NASA's Astronomy Picture of the Day, dated December 19, features a pinhole panorama solargraph. A solargraph is a long-exposure photo made with a simple pinhole camera, recording the paths of the Sun across the sky over time.",
+        "ja": "NASAの天文写真「今日の一枚」（APOD）の2026年12月19日版は、ピンホール全景ソーラーグラフを取り上げています。ソーラーグラフとは、簡単なピンホールカメラで長時間露光して撮影し、太陽が空を動く軌跡を一枚に記録した写真のことです。",
+        "ko": "NASA의 천문 사진 'APOD'(오늘의 천문 사진) 2026년 12월 19일 편은 핀홀 파노라마 솔라그래프를 소개합니다. 솔라그래프는 간단한 핀홀 카메라로 오랫동안 노출해 찍은 사진으로, 시간이 지나며 태양이 하늘을 가로지르는 길을 한 장에 기록합니다."
+      },
+      "pull": {
+        "zh": "一個簡單的針孔相機，就能把太陽的移動軌跡留在一張照片裡。",
+        "en": "A pinhole camera can capture the Sun's journey across the sky in one picture.",
+        "ja": "簡単なピンホールカメラでも、太陽が空を渡る軌跡を一枚に残せます。",
+        "ko": "간단한 핀홀 카메라로도 태양이 하늘을 지나는 길을 한 장에 담을 수 있습니다."
+      }
+    },
+    {
+      "id": "1lv6gre",
+      "role": "plate",
+      "url": "https://www.nasa.gov/people/carlos-paradis/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/carlos-v-paradis.jpg?w=500",
+        "credit": "NASA"
+      },
+      "published": "2026-12-18T23:23:39.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA研究員卡洛斯·帕拉迪斯打造月球基地智慧系統",
+        "en": "NASA Researcher Carlos Paradis Develops Smart Systems for Moon Base",
+        "ja": "NASA研究者カルロス・パラディス、月面基地の知能システムを開発",
+        "ko": "NASA 연구원 카를로스 파라디스, 달 기지용 지능형 시스템 개발"
+      },
+      "summary": {
+        "zh": "卡洛斯·帕拉迪斯博士在 NASA 艾姆斯研究中心開發航太用的智慧系統技術。他擔任 MIRA 計畫的共同主持人，該計畫隸屬 NASA 月球基地表面移動辦公室，主要研究多模態檢測、推理與評估。他也負責月球基地電力微電網健康監測使用者介面的研發，微電網是能在小範圍內自主分配電力的供電網路。",
+        "en": "Dr. Carlos Paradis develops intelligent-systems technologies for aerospace applications at NASA Ames Research Center. He is Co-Principal Investigator on MIRA, a multi-modal inspection, reasoning, and assessment effort within NASA's Moon Base Surface Mobility Office, and he leads work on a health-monitoring interface for a Moon Base power microgrid. A microgrid is a small network that distributes electricity locally.",
+        "ja": "カルロス・パラディス博士は、NASAエイムズ研究センターで航空宇宙分野向けの知能システム技術を開発しています。月面基地の表面移動性事務所に属するMIRA（多様なモダリティによる点検・推論・評価）の共同主任研究者を務め、月面基地の電力マイクログリッドの健全性監視インターフェースの研究開発も率いています。マイクログリッドとは、限られた範囲で電力を自律的に配る小規模な電力網のことです。",
+        "ko": "카를로스 파라디스 박사는 NASA 에임스 연구센터에서 항공우주 분야를 위한 지능형 시스템 기술을 개발하고 있습니다. 그는 달 기지 표면 이동성 사무소 소속 MIRA(다중 모드 점검, 추론 및 평가) 연구의 공동 책임연구원이며, 달 기지 전력 마이크로그리드의 상태 모니터링 사용자 인터페이스 연구개발도 이끌고 있습니다. 마이크로그리드는 제한된 지역 안에서 전기를 자체적으로 나눠 공급하는 소규모 전력망입니다."
+      },
+      "pull": {
+        "zh": "月球基地的智慧系統，正在 NASA 艾姆斯研究中心逐步成形。",
+        "en": "Intelligent systems for future Moon bases are taking shape at NASA Ames.",
+        "ja": "月面基地の知能システムが、NASAエイムズで形になりつつあります。",
+        "ko": "달 기지를 위한 지능형 시스템이 NASA 에임스에서 만들어지고 있습니다."
+      }
+    },
+    {
+      "id": "1c56b1w",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/nasas-new-sun-watching-quartet-just-nailed-a-solar-storm-arrival-time-to-within-30-minutes",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-19T12:41:52.000Z",
+      "topics": [
+        "sun-aurora"
+      ],
+      "title": {
+        "zh": "NASA新任務PUNCH 將太陽風暴抵達時間鎖定在30分鐘內",
+        "en": "NASA's PUNCH Mission Narrows Solar Storm Arrival to 30 Minutes",
+        "ja": "NASAのPUNCH、太陽嵐の到達時刻を約30分以内に絞り込む",
+        "ko": "NASA PUNCH, 태양폭풍 도착 시간을 약 30분 이내로 좁혀"
+      },
+      "summary": {
+        "zh": "太陽風暴可能是來自太空最危險的現象之一，但長久以來我們很難追蹤它。過去數十年，預報人員的觀測視野既小又模糊，無法精確預測嚴重太陽風暴何時抵達地球。SwRI的Craig DeForest與共同作者投稿至期刊《Space Weather》的新論文指出，NASA的PUNCH任務能把抵達時間縮小到約30分鐘內，讓電網與衛星營運者多一些寶貴時間做準備。",
+        "en": "Solar storms may be among the most hazardous things arriving from space, yet they have long been hard to track. For decades, forecasters could not predict exactly when a severe storm would reach Earth, because their view was small and blurry. A new paper by Craig DeForest of the Southwest Research Institute and colleagues, submitted to the journal Space Weather, shows that NASA's PUNCH mission can narrow arrival time to within roughly 30 minutes, giving grid and satellite operators more time to prepare.",
+        "ja": "太陽嵐は宇宙から地球に届く最も危険な現象の一つとされますが、その追跡は長年難しい課題でした。何十年もの間、予報官は狭くぼやけた観測窓しか持てず、激しい太陽嵐がいつ地球に到達するかを正確に予測できませんでした。SwRIのCraig DeForestらが学術誌『Space Weather』に投稿した新しい論文では、NASAのPUNCHミッションが到達時刻を約30分以内まで絞り込めることが示され、電力網や衛星の運用者が大規模な嵐に備える貴重な時間が増えます。",
+        "ko": "태양폭풍은 우주에서 지구로 올 수 있는 가장 위험한 현상 중 하나일 수 있지만, 그동안 추적하기는 매우 어려웠습니다. 수십 년 동안 예보관들은 흐리고 좁은 관측 창만 가지고 있어서 강한 태양폭풍이 지구에 정확히 언제 도달할지 예측하지 못했습니다. 사우스웨스트 리서치 인스티튜트(SwRI)의 Craig DeForest와 공동 저자들이 학술지 『Space Weather』에 제출한 새 논문은 NASA의 PUNCH 임무가 도착 시간을 약 30분 이내로 좁힐 수 있음을 보여주었으며, 이는 전력망과 위성 운영자들에게 대형 폭풍에 대비할 소중한 시간을 더 준다는 뜻입니다."
+      },
+      "pull": {
+        "zh": "把抵達時間鎖定在30分鐘內，為電網與衛星爭取寶貴準備時間。",
+        "en": "Knowing arrival within 30 minutes buys precious time to prepare.",
+        "ja": "到達時刻が約30分以内にわかれば、備える貴重な時間が生まれます。",
+        "ko": "도착 시간을 30분 이내로 좁히면 대비할 소중한 시간이 생깁니다."
+      }
+    },
+    {
+      "id": "13guxg1",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos"
+        },
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-19-2026-starship-launch-double-landing-attempt"
+        }
+      ],
+      "image": null,
+      "published": "2026-12-19T13:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "SpaceX 計畫 12 月 20 日發射星艦第 16 次測試飛行",
+        "en": "SpaceX Plans Starship Flight 16 Launch on Dec. 20",
+        "ja": "スペースX、12月20日に スターシップ第16次試験飛行を計画",
+        "ko": "스페이스X, 12월 20일 스타십 16차 시험비행 계획"
+      },
+      "summary": {
+        "zh": "SpaceX 計畫於 12 月 20 日星期日下午，發射旗下巨型火箭星艦的第 16 次測試飛行。測試飛行是實際飛上天、檢驗火箭表現的試驗，民眾可以現場直播觀看。",
+        "en": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon, December 20. A test flight is a trial run that checks how a rocket performs in real flight, and the launch can be watched live.",
+        "ja": "スペースXは、同社の巨大ロケット「スターシップ」の第16次試験飛行を、12月20日（日曜）午後に打ち上げる計画です。試験飛行とは、実際に飛ばして性能を確かめる試みのことで、打ち上げはライブ中継で見ることができます。",
+        "ko": "스페이스X는 12월 20일 일요일 오후 자사의 초대형 로켓 스타십의 16차 시험비행을 발사할 계획입니다. 시험비행은 실제로 띄워 로켓의 성능을 확인하는 비행을 뜻하며, 발사는 생중계로 지켜볼 수 있습니다."
+      },
+      "pull": {
+        "zh": "測試飛行的每一步，都能即時追看。",
+        "en": "A rocket test you can watch as it happens.",
+        "ja": "試験飛行の一部始終を、ライブで見届けられます。",
+        "ko": "시험비행의 순간을 실시간으로 함께 지켜볼 수 있습니다."
+      }
+    },
+    {
+      "id": "1f18k6j",
+      "role": "dispatch",
+      "url": "https://www.space.com/stargazing/auroras/will-we-ever-be-able-to-accurately-predict-the-northern-lights",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-19T15:00:00.000Z",
+      "topics": [
+        "sun-aurora"
+      ],
+      "title": {
+        "zh": "我們能準確預測北極光嗎？",
+        "en": "Can We Ever Predict the Northern Lights Accurately?",
+        "ja": "オーロラの予報は、いつか正確になるのか？",
+        "ko": "북극광을 정확히 예측할 날이 올까?"
+      },
+      "summary": {
+        "zh": "科學家其實已經知道如何改善極光預報。真正的關鍵在於是否投資太空任務，以蒐集預報模型（包括AI）所需的資料。",
+        "en": "Scientists already know how to make aurora forecasts better. The real bottleneck is funding for space missions that gather the data forecasting models need, including AI-based ones.",
+        "ja": "科学者たちは、オーロラ予報を改善する方法をすでに知っています。しかし、予測モデル（AIを含む）に必要なデータを集める宇宙ミッションへの投資が、カギを握っています。",
+        "ko": "과학자들은 오로라 예보를 개선하는 방법을 이미 알고 있습니다. 하지만 예측 모델(AI 포함)에 필요한 데이터를 모으는 우주 임무에 대한 투자가 관건입니다."
+      },
+      "pull": {
+        "zh": "極光預報的瓶頸不在知識，而在於是否投資太空任務。",
+        "en": "The know-how for better aurora forecasts exists; what is missing is investment in space data.",
+        "ja": "オーロラ予報の課題は知識ではなく、宇宙からのデータへの投資にあります。",
+        "ko": "오로라 예보의 열쇠는 지식이 아니라 우주 임무에 대한 투자에 있습니다."
+      }
+    },
+    {
+      "id": "1aj0483",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261219-northern-coalsack-hubble.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-19T07:16:25.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "哈伯太空望遠鏡拍下正在孕育恆星的小暗星雲",
+        "en": "Hubble Spots a Small Dark Nebula Beginning to Form Stars",
+        "ja": "ハッブルが捉えた、星を宿しつつある小さな暗黒星雲",
+        "ko": "별을 품어 가는 작은 암흑 성운, 허블이 포착"
+      },
+      "summary": {
+        "zh": "哈伯太空望遠鏡觀測了天鵝座「Northern Coalsack Nebula」的一角。暗星雲是擋住後方光線的塵埃雲，這片小星雲正逐漸孕育恆星。在日本，它也被稱為「北のコールサック」或「北の石炭袋」。",
+        "en": "The Hubble Space Telescope observed a corner of the Northern Coalsack Nebula in the constellation Cygnus. A dark nebula is a cloud of dust that blocks the light behind it, and this small one is beginning to harbor stars. In Japan it is also called 北のコールサック or 北の石炭袋.",
+        "ja": "ハッブル宇宙望遠鏡が、はくちょう座の「Northern Coalsack Nebula」の一角を観測しました。暗黒星雲とは後ろの光をさえぎる塵のかたまりのことで、この小さな星雲は星を宿しつつあります。日本では「北のコールサック」や「北の石炭袋」とも呼ばれています。",
+        "ko": "허블 우주망원경이 백조자리의 'Northern Coalsack Nebula'(북쪽 콜색 성운) 한 부분을 관측했습니다. 암흑 성운은 뒤쪽 빛을 가리는 먼지 구름으로, 이 작은 성운은 별을 품어 가고 있습니다. 일본에서는 「北のコールサック」 또는 「北の石炭袋」라고도 부릅니다."
+      },
+      "pull": {
+        "zh": "在天鵝座的暗雲裡，新的恆星正悄悄成形。",
+        "en": "A dark cloud in Cygnus is quietly beginning to hold new stars.",
+        "ja": "はくちょう座の暗い雲の中で、新しい星が静かに芽生えつつあります。",
+        "ko": "백조자리의 어두운 구름 속에서 새로운 별이 조용히 자라고 있습니다."
+      }
+    },
+    {
+      "id": "bvl1ol",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/2021218-mmx-shv.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-18T00:17:13.000Z",
+      "topics": [
+        "missions",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "JAXA火星衛星探測器MMX 首度公開火星影像",
+        "en": "JAXA's MMX Probe Releases First Images of Mars",
+        "ja": "JAXAの火星衛星探査機MMX、初の火星撮影画像を公開",
+        "ko": "JAXA 화성위성 탐사선 MMX, 화성 첫 촬영 사진 공개"
+      },
+      "summary": {
+        "zh": "JAXA與NHK於2026年12月16日公開，火星衛星探測器MMX打上太空後首次拍攝的影像，使用的是兩者共同開發的超高畫質攝影機SHV。SHV是一種超高畫質的影像拍攝系統。在旅途中先看見目標火星的樣貌，讓人對這趟任務多了一分期待。",
+        "en": "On December 16, 2026, JAXA and NHK released the first images taken after launch by the Mars moons probe MMX, using SHV, a Super Hi-Vision camera the two organizations developed together. Super Hi-Vision is an ultra-high-definition camera format. Seeing Mars during the journey gives an early look at the destination.",
+        "ja": "JAXAとNHKは2026年12月16日、火星衛星探査機「MMX」が打ち上げ後に初めて撮影した画像を公開しました。使われたのは両者が共同開発したスーパーハイビジョンカメラ「SHV」で、超高精細の映像を撮るカメラです。目指す火星の姿を旅の途中で一足早く見られる、貴重な画像です。",
+        "ko": "JAXA와 NHK는 2026년 12월 16일, 화성위성 탐사선 MMX가 발사 후 처음으로 촬영한 사진을 공개했습니다. 두 기관이 함께 개발한 슈퍼 하이비전 카메라 SHV로 찍은 사진이며, 이 카메라는 초고화질 영상을 담는 장비입니다. 목적지인 화성의 모습을 여정 중에 미리 볼 수 있다는 점에서 흥미롭습니다."
+      },
+      "pull": {
+        "zh": "探測器還未抵達，已先讓我們看見火星。",
+        "en": "Even before arriving, the probe has given us its first look at Mars.",
+        "ja": "探査機はまだ火星に着く前に、火星の最初の姿を届けてくれました。",
+        "ko": "탐사선은 아직 화성에 도착하기 전에 화성의 첫 모습을 보여주었습니다."
+      }
+    },
+    {
+      "id": "d5h8zr",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/20261218-skyfall-rotor-test.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-18T08:15:43.000Z",
+      "topics": [
+        "missions",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "NASA完成SkyFall火星直升機旋翼風洞試驗第一階段",
+        "en": "NASA Completes First Phase of Rotor Wind Tunnel Tests for SkyFall Mars Mission",
+        "ja": "NASA、火星探査「スカイフォール」ローターの風洞試験第1段階を完了",
+        "ko": "NASA, 화성 탐사 'SkyFall' 헬리콥터 로터 풍동 시험 1단계 완료"
+      },
+      "summary": {
+        "zh": "NASA宣布，為火星探測任務SkyFall所規劃的小型直升機所用旋翼，風洞試驗第一階段已經完成。風洞是讓空氣吹過測試對象、用來觀察其在氣流中表現的設施。這是直升機旋翼開發向前推進的一步。",
+        "en": "NASA has announced that the first phase of wind tunnel testing is complete for the rotors of a small helicopter planned for the SkyFall Mars exploration mission. A wind tunnel is a facility that blows air over a test object to study how it performs in airflow. The news marks a step forward in developing the helicopter.",
+        "ja": "NASAは、火星探査ミッション「SkyFall」の小型ヘリコプターに使うローターについて、風洞試験の第1段階が完了したと発表しました。風洞とは、試験対象に空気を流して気流の中での働きを調べる施設です。ヘリコプターの開発が一歩進んだことを示す発表です。",
+        "ko": "NASA는 화성 탐사 임무 'SkyFall'의 소형 헬리콥터에 쓰일 로터에 대한 풍동 시험 1단계를 마쳤다고 발표했습니다. 풍동은 시험 대상에 공기를 흘려 기류 속에서의 성능을 살펴보는 시설입니다. 헬리콥터 개발이 한 걸음 나아갔음을 보여주는 소식입니다."
+      },
+      "pull": {
+        "zh": "旋翼過風洞，是SkyFall火星直升機向前邁進的一步。",
+        "en": "Testing the rotors in a wind tunnel is a key step for SkyFall's Mars helicopter.",
+        "ja": "ローターの風洞試験は、スカイフォールのヘリコプター開発の一歩です。",
+        "ko": "로터의 풍동 시험은 SkyFall 헬리콥터 개발의 한 걸음입니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 5,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 7,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "jaxa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}

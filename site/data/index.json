@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-20",
+      "vol": 2026,
+      "no": 354,
+      "cover": "https://cdn.esawebb.org/archives/images/screen/weic2623a.jpg",
+      "title": {
+        "zh": "韋伯望遠鏡找到最早恆星形成的證據",
+        "en": "Webb Finds Evidence of the First Stars in Galaxy Hebe",
+        "ja": "ウェッブ、最初期の星の形成を示す証拠を発見",
+        "ko": "웹, 최초 별의 형성을 보여주는 증거 포착"
+      }
+    },
+    {
       "date": "2026-12-19",
       "vol": 2026,
       "no": 353,
