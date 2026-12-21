@@ -1,0 +1,505 @@
+{
+  "date": "2026-12-21",
+  "vol": 2026,
+  "no": 355,
+  "generatedAt": "2026-12-21T00:45:46.251Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 3,
+    "time": "2026-12-20T21:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "cizkb",
+      "role": "cover",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/SunsetsCal_Wilhelm_2211.jpg?w=2048&amp;h=2048&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-20T05:05:00.000Z",
+      "topics": [
+        "skywatching"
+      ],
+      "title": {
+        "zh": "至日：一年的加州日落",
+        "en": "Solstice: A Year of California Sunsets",
+        "ja": "至点：一年のカリフォルニアの日没",
+        "ko": "지점(至點): 캘리포니아의 한 해 일몰"
+      },
+      "summary": {
+        "zh": "這則每日天文圖（APOD）標註日期為 2026 年 12 月 20 日，主題是「至日：一年的加州日落」。至日是太陽在天空中走到南北最遠端的時刻，也是值得留意的天文節點。",
+        "en": "This Astronomy Picture of the Day, dated December 20, 2026, is titled \"Solstice: A Year of California Sunsets.\" A solstice is the moment the Sun reaches its farthest point north or south in the sky during the year.",
+        "ja": "この天文写真「今日の一枚（APOD）」は2026年12月20日付で、「至点：一年のカリフォルニアの日没」と題されています。至点とは、太陽が一年のうちに空で最も北または南に寄る瞬間のことです。",
+        "ko": "이 천문 사진(APOD)은 2026년 12월 20일자로, \"지점(至點): 캘리포니아의 한 해 일몰\"이라는 제목으로 소개됩니다. 지점은 태양이 일 년 중 하늘에서 북쪽이나 남쪽으로 가장 멀리 이르는 순간을 말합니다."
+      },
+      "pull": {
+        "zh": "一次至日，與一年的加州日落。",
+        "en": "A solstice, and a year of California sunsets.",
+        "ja": "一度の至点と、一年分のカリフォルニアの日没。",
+        "ko": "한 번의 지점, 그리고 캘리포니아의 한 해 일몰."
+      }
+    },
+    {
+      "id": "1sswsj7",
+      "role": "plate",
+      "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/cosmic-origins-at-aas-249-jan-2026/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [
+        {
+          "name": "NASA Science",
+          "lang": "en",
+          "url": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/aas-meeting-249-jan-2027/"
+        }
+      ],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/astro/programs/physics-of-the-cosmos/events/2026/aas_jan2026/NASA_Science5.png?w=720&amp;h=497&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-19T22:09:20.000Z",
+      "topics": [],
+      "title": {
+        "zh": "第249屆AAS年會將於鹽湖城舉行",
+        "en": "249th AAS Meeting Set for Salt Lake City",
+        "ja": "第249回AAS会議、ソルトレークシティで開催",
+        "ko": "제249회 AAS 회의, 솔트레이크시티에서 열려"
+      },
+      "summary": {
+        "zh": "第249屆AAS年會將於2027年1月10日至14日，在鹽湖城的鹽宮會議中心舉行，並與歷史天文學分會聯合舉辦。這是天文學界的一場重要聚會，日期與地點已經確定。",
+        "en": "The 249th AAS meeting will be held 10–14 January 2027 in Salt Lake City, at the Salt Palace Convention Center. It is joint with the Historical Astronomy Division. The dates and location are already set.",
+        "ja": "第249回AAS会議は2027年1月10日から14日まで、ソルトレークシティのソルトパレス・コンベンションセンターで開かれます。歴史天文学部会と合同で行われます。日程と会場はすでに決まっています。",
+        "ko": "제249회 AAS 회의는 2027년 1월 10일부터 14일까지 솔트레이크시티의 솔트 팰리스 컨벤션 센터에서 열립니다. 역사천문학 분과와 공동으로 개최됩니다. 날짜와 장소는 이미 정해졌습니다."
+      },
+      "pull": {
+        "zh": "請先記下日期：2027年1月10日至14日，地點鹽湖城。",
+        "en": "Mark the calendar: 10–14 January 2027, Salt Lake City.",
+        "ja": "日程は2027年1月10日から14日、会場はソルトレークシティです。",
+        "ko": "일정은 2027년 1월 10일~14일, 장소는 솔트레이크시티입니다."
+      }
+    },
+    {
+      "id": "gt7wt2",
+      "role": "plate",
+      "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/fornax-initiative-at-aas-249-january-2027/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [
+        {
+          "name": "NASA Science",
+          "lang": "en",
+          "url": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/fornax-initiative-at-aas-249-jan-2027/"
+        }
+      ],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/mission/35th-anniversary/logo-aas.jpg?w=1024&amp;h=1024&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-19T22:09:06.000Z",
+      "topics": [],
+      "title": {
+        "zh": "Fornax計畫將在AAS 249介紹NASA天文資料的雲端流程",
+        "en": "Fornax Initiative Brings Cloud Workflows to NASA Astrophysics Data",
+        "ja": "Fornaxイニシアチブ、NASA天文データのクラウド活用法を紹介",
+        "ko": "Fornax 이니셔티브, NASA 천문 데이터의 클라우드 작업 흐름 소개"
+      },
+      "summary": {
+        "zh": "Fornax計畫將於2027年1月的AAS 249天文會議上舉辦一場分組會議（Splinter），向天文學家介紹雲端工作流程。內容涵蓋如何尋找、取得、視覺化與分析NASA的天文資料。所謂工作流程，指的是一連串依序完成的資料處理步驟，而雲端版本則是在網路上的遠端伺服器執行。",
+        "en": "The Fornax Initiative will hold a Splinter session at AAS 249 in January 2027 to introduce astronomers to cloud-based workflows. The session covers how to discover, access, visualize, and analyze NASA astrophysics data. A workflow is a series of steps for processing data, here carried out in the cloud.",
+        "ja": "Fornaxイニシアチブは2027年1月のAAS 249で、天文学者向けにクラウドベースのワークフローを紹介するスプリンターセッションを行います。NASA天文データの探索、アクセス、可視化、分析の方法が扱われます。ワークフローとは、データ処理の一連の作業手順のことです。",
+        "ko": "Fornax 이니셔티브는 2027년 1월 AAS 249에서 천문학자들에게 클라우드 기반 작업 흐름을 소개하는 스플린터 세션을 진행합니다. NASA 천문 데이터를 찾고, 접근하고, 시각화하고, 분석하는 방법을 다룹니다. 작업 흐름이란 데이터를 처리하는 일련의 단계를 뜻합니다."
+      },
+      "pull": {
+        "zh": "在AAS 249，天文學家將學習如何在雲端處理NASA的天文資料。",
+        "en": "At AAS 249, astronomers will learn how to work with NASA's astrophysics data in the cloud.",
+        "ja": "AAS 249では、NASAの天文データをクラウドで扱う方法が紹介されます。",
+        "ko": "AAS 249에서는 NASA 천문 데이터를 클라우드에서 다루는 방법을 소개합니다."
+      }
+    },
+    {
+      "id": "1ysd161",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261220-ngc-4710.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-20T02:10:13.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "哈伯太空望遠鏡拍到透鏡狀星系中心的「X」形",
+        "en": "Hubble Spots an X-Shaped Core in Lenticular Galaxy NGC 4710",
+        "ja": "ハッブル宇宙望遠鏡、レンズ状銀河NGC 4710の中心に「X」形を観測",
+        "ko": "허블, 렌즈형 은하 NGC 4710 중심의 'X' 모양 포착"
+      },
+      "summary": {
+        "zh": "哈伯太空望遠鏡觀測了透鏡狀星系 NGC 4710，它位於后髮座方向，距離地球約5500萬光年。影像中，星系中心呈現明亮的「X」形。透鏡狀星系是外形像扁平圓盤的星系類型。",
+        "en": "The Hubble Space Telescope observed the lenticular galaxy NGC 4710, which lies in the direction of Coma Berenices about 55 million light-years from Earth. Its center shows a bright X shape. A lenticular galaxy is a type of galaxy with a flattened, disk-like form.",
+        "ja": "ハッブル宇宙望遠鏡が、かみのけ座の方向、地球から約5500万光年先にあるレンズ状銀河「NGC 4710」を観測しました。銀河の中心には輝く「X」の形が見えます。レンズ状銀河とは、平たい円盤のような形をした銀河のタイプのことです。",
+        "ko": "허블 우주망원경이 머리털자리 방향, 지구에서 약 5500만 광년 떨어진 렌즈형 은하 NGC 4710을 관측했습니다. 은하 중심에는 밝게 빛나는 'X' 모양이 보입니다. 렌즈형 은하는 납작한 원반 같은 모양을 한 은하의 한 종류입니다."
+      },
+      "pull": {
+        "zh": "星系中心的「X」形，值得細細端詳。",
+        "en": "An X-shaped glow at a galaxy's heart, seen 55 million light-years away.",
+        "ja": "銀河の中心に浮かぶ「X」の形が、遠い宇宙の姿を物語ります。",
+        "ko": "은하 중심에 떠 있는 'X' 모양이 먼 우주의 모습을 보여 줍니다."
+      }
+    },
+    {
+      "id": "7oo5u4",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos"
+        },
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-20-2026-starship-launch-double-landing-attempt"
+        }
+      ],
+      "image": null,
+      "published": "2026-12-20T21:29:41.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "SpaceX 因發射台燃料洩漏取消星艦第16次試飛",
+        "en": "SpaceX Scrubs Starship Flight 16 Launch Over Pad Fuel Leak",
+        "ja": "燃料漏れでSpaceX、星艦第16回試験飛行の打ち上げを中止",
+        "ko": "연료 누출로 SpaceX, 스타십 16차 시험비행 발사 중단"
+      },
+      "summary": {
+        "zh": "SpaceX原定12月20日（週日）下午發射星艦巨型火箭的第16次試飛，但推進劑加注系統出現洩漏，讓這次發射計畫無法進行。推進劑是火箭升空前灌入的燃料與氧化劑，因此加注環節的問題會直接影響能否起飛。",
+        "en": "SpaceX was set to launch the 16th test flight of its Starship megarocket on Sunday afternoon, December 20. A leak in the propellant-loading system, which fills the rocket with fuel before liftoff, forced the launch to be called off.",
+        "ja": "SpaceXは、星艦巨大ロケットの第16回試験飛行を12月20日（日曜）午後に打ち上げる予定でしたが、推進剤の充填システムで漏れが見つかり、計画は取りやめになりました。推進剤とは、打ち上げ前にロケットへ入れる燃料と酸化剤のことです。",
+        "ko": "SpaceX는 12월 20일(일) 오후 스타십 거대 로켓의 16차 시험비행을 발사할 계획이었지만, 추진제 주입 시스템의 누출로 발사가 취소됐습니다. 추진제는 발사 전 로켓에 채우는 연료와 산화제를 뜻합니다."
+      },
+      "pull": {
+        "zh": "發射前的一處燃料洩漏，就足以讓巨型火箭留在地面。",
+        "en": "A leak in the fuel-loading system was enough to hold a megarocket on the ground.",
+        "ja": "打ち上げ前の燃料漏れが、巨大ロケットを地上にとどめました。",
+        "ko": "발사 직전의 연료 누출이 거대 로켓을 지상에 묶어 두었습니다."
+      }
+    },
+    {
+      "id": "eiypb",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/new-study-shows-that-3iatlas-is-similar-to-objects-in-the-solar-system",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-20T20:24:02.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "新研究顯示3I/ATLAS與太陽系天體相似",
+        "en": "New Study Finds 3I/ATLAS Resembles Solar System Objects",
+        "ja": "新研究、3I/ATLASは太陽系の天体に似ていると判明",
+        "ko": "새 연구, 3I/ATLAS가 태양계 천체와 닮았음을 보여줘"
+      },
+      "summary": {
+        "zh": "CSIC團隊比較了這顆彗星反射的光，以及NASA一顆原始隕石（保留較多早期太陽系物質的石塊）反射的光。這顆彗星在2025年7月至11月間可從地球觀測到。研究結果顯示，它與太陽系中的天體相似。",
+        "en": "A CSIC team compared the light reflected by the comet, visible from Earth between July and November 2025, with that of one of NASA's primitive meteorites, a type of space rock. The results show the comet is similar to objects found in our Solar System.",
+        "ja": "CSICの研究チームが、2025年7月から11月にかけて地球から見えたこの彗星が反射する光を、NASAの始原隕石（太陽系初期の物質を保つとされる岩石）の一つと比較しました。研究によると、この彗星は太陽系の天体に似ています。",
+        "ko": "CSIC 연구팀은 2025년 7월부터 11월까지 지구에서 볼 수 있었던 이 혜성이 반사하는 빛을, NASA의 원시 운석(태양계 초기 물질을 간직한 것으로 여겨지는 암석) 중 하나가 반사하는 빛과 비교했습니다. 연구 결과 이 혜성은 태양계의 천체들과 비슷한 것으로 나타났습니다."
+      },
+      "pull": {
+        "zh": "這顆彗星反射的光，竟與太陽系內的天體相似。",
+        "en": "Light from this visitor comet bears a resemblance to objects in our own Solar System.",
+        "ja": "この彗星の光は、太陽系の天体と似ているのです。",
+        "ko": "이 혜성이 내는 빛은 태양계 천체와 닮아 있습니다."
+      }
+    },
+    {
+      "id": "ml5n50",
+      "role": "dispatch",
+      "url": "https://www.space.com/stargazing/meteor-showers/dont-miss-the-ursid-meteor-shower-peak-overnight-on-dec-21-22-heres-what-to-expect",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-20T11:00:00.000Z",
+      "topics": [
+        "skywatching",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "小熊座流星雨將於12月21至22日夜間達到高峰",
+        "en": "Ursid Meteor Shower Peaks Overnight on Dec. 21-22",
+        "ja": "こぐま座流星群、12月21～22日の夜に極大へ",
+        "ko": "작은곰자리 유성우, 12월 21~22일 밤 절정"
+      },
+      "summary": {
+        "zh": "小熊座流星雨將於12月21日至22日夜間達到高峰，因為地球正穿越彗星8P/Tuttle留下的碎屑流。碎屑流是彗星沿軌道遺留的塵埃與小顆粒帶，地球穿過時便會有流星出現。",
+        "en": "The Ursid meteor shower reaches its peak overnight on December 21 to 22, as Earth passes through a stream of debris from Comet 8P/Tuttle. A debris stream is the trail of dust and small particles a comet leaves along its orbit, and crossing it produces the meteors we see.",
+        "ja": "こぐま座流星群は12月21日から22日にかけての夜に極大を迎えます。このとき地球は、彗星8P/タットルが残した塵の流れ（ダストストリーム）の中を通過します。ダストストリームとは、彗星が軌道上に残した塵や小さな粒子の帯のことです。",
+        "ko": "작은곰자리 유성우는 12월 21일부터 22일 사이 밤에 절정에 달합니다. 이 시기에 지구는 혜성 8P/Tuttle이 남긴 잔해의 흐름을 통과합니다. 잔해의 흐름은 혜성이 궤도를 따라 남긴 먼지와 작은 입자의 띠를 말합니다."
+      },
+      "pull": {
+        "zh": "地球穿越彗星的殘留碎屑，小熊座流星雨就是這場相遇的景象。",
+        "en": "Earth plunges through a comet's leftover debris, and the Ursid meteors are the show.",
+        "ja": "地球が彗星の残した塵の中を通り抜け、こぐま座流星群がその証となります。",
+        "ko": "지구가 혜성이 남긴 잔해를 뚫고 지나가며, 그 장면이 작은곰자리 유성우입니다."
+      }
+    },
+    {
+      "id": "qj0ynu",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261220-3c-111.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-20T12:00:10.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "活動銀河3C 111的噴流中 捕捉到電漿團相撞、電波增強",
+        "en": "Plasma Blobs Collide in the Jet of Active Galaxy 3C 111",
+        "ja": "活動銀河「3C 111」のジェットで プラズマの塊が衝突、電波が強まる",
+        "ko": "활동은하 3C 111 제트에서 플라즈마 덩어리 충돌 포착"
+      },
+      "summary": {
+        "zh": "電氣通信大學研究生院的河村謙藏所帶領的研究團隊宣布，他們在活動銀河「3C 111」中巨大黑洞噴出的噴流裡，捕捉到電漿團彼此碰撞的現象。碰撞的同時，電波也隨之增強。這個觀測為理解噴流內部的變化提供了線索。",
+        "en": "A research team led by Kenzo Kawamura of the University of Electro-Communications reports capturing a collision between blobs of plasma in a jet blasting from the giant black hole of active galaxy 3C 111. The clash coincided with a strengthening of radio waves, offering clues to what happens inside such jets.",
+        "ja": "電気通信大学大学院の河村謙蔵氏を筆頭とする研究チームは、活動銀河「3C 111」の巨大ブラックホールから噴き出すジェットで、プラズマの塊どうしが衝突する様子を捉えたと発表しました。衝突とともに電波が強まる様子も観測され、ジェット内部で何が起きているのかを知る手がかりになります。",
+        "ko": "전기통신대학교 대학원의 가와무라 겐조 연구팀은 활동은하 '3C 111'의 거대 블랙홀에서 뿜어져 나오는 제트에서 플라즈마 덩어리들이 충돌하는 장면을 포착했다고 발표했습니다. 이 충돌과 함께 전파가 강해지는 모습이 관측되어, 제트 내부에서 무슨 일이 벌어지는지 살펴볼 단서가 됩니다."
+      },
+      "pull": {
+        "zh": "電漿團相撞，讓噴流的電波變強。",
+        "en": "Colliding plasma blobs made a black hole's jet glow brighter in radio waves.",
+        "ja": "プラズマの塊がぶつかり、ジェットの電波が強まりました。",
+        "ko": "플라즈마 덩어리의 충돌이 제트의 전파를 강하게 만들었습니다."
+      }
+    },
+    {
+      "id": "dfleoh",
+      "role": "dispatch",
+      "url": "https://sorae.info/ssn/20261219-haste.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-19T04:29:03.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "火箭實驗室極超音速試驗火箭「HASTE」發射成功",
+        "en": "Rocket Lab's HASTE Hypersonic Test Rocket Launches Successfully",
+        "ja": "ロケットラボ、極超音速試験ロケット「HASTE」打ち上げ成功",
+        "ko": "로켓 랩, 극초음속 시험 로켓 'HASTE' 발사 성공"
+      },
+      "summary": {
+        "zh": "火箭實驗室於日本時間2026年12月17日，從美國維吉尼亞州的瓦洛普斯島發射了次軌道火箭「HASTE」。這是為美國太空軍執行的任務，也是雙方大型合約的首次任務。次軌道火箭是飛行後不會進入繞地軌道的火箭。",
+        "en": "Rocket Lab launched its suborbital rocket HASTE from Wallops Island, Virginia, on December 17, 2026 (Japan time). The flight was a mission for the US Space Force and the first mission under a large contract with the service. A suborbital rocket is one that does not go into orbit around Earth.",
+        "ja": "Rocket Labは日本時間2026年12月17日、アメリカ・バージニア州のワロップス島から準軌道ロケット「HASTE」を打ち上げました。アメリカ宇宙軍向けのミッションで、大型契約の初回ミッションにあたります。準軌道ロケットとは、地球を周回する軌道には入らないロケットのことです。",
+        "ko": "로켓 랩은 일본 시간 2026년 12월 17일 미국 버지니아주 워롭스 섬에서 준궤도 로켓 'HASTE'를 발사했습니다. 미국 우주군을 위한 임무이며, 우주군과 맺은 대형 계약의 첫 임무이기도 합니다. 준궤도 로켓은 지구를 도는 궤도에는 들어가지 않는 로켓을 말합니다."
+      },
+      "pull": {
+        "zh": "大型合約的第一步，由一枚不進入軌道的火箭踏出。",
+        "en": "A suborbital rocket marks the first step in a major Space Force contract.",
+        "ja": "大型契約の初回ミッションが、準軌道ロケットの打ち上げで幕を開けました。",
+        "ko": "대형 계약의 첫 임무가 준궤도 로켓 발사로 막을 올렸습니다."
+      }
+    },
+    {
+      "id": "xoyxyt",
+      "role": "dispatch",
+      "url": "http://www.hellodd.com/news/articleView.html?idxno=114310",
+      "source": {
+        "name": "대덕넷",
+        "lang": "ko",
+        "home": "https://www.hellodd.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-20T17:40:13.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "衛星營運分散各部，宇宙航空廳推動統合運營",
+        "en": "Korea Aerospace Administration moves to run national satellites in one system",
+        "ja": "衛星運営を一本化、宇宙航空庁が統合運営へ",
+        "ko": "흩어진 위성운영 하나로···우주청, 국가위성 통합운영 추진"
+      },
+      "summary": {
+        "zh": "韓國宇宙航空廳計畫從明年起，統一管理並直接運營日益增多的國家衛星的管制與營運體系。明年新事業的國家衛星統合運營預算162億4800萬韓元已經確定。過去各部會各自編列預算、委託韓國航空宇宙研究院營運，現在改由宇宙航空廳下屬的國家衛星運營中心直接執行，並整合分散在各部會的預算，包括低軌道國家衛星的運營費用。",
+        "en": "The Korea Aerospace Administration plans to consolidate control and operation of South Korea's growing number of national satellites from next year and run them directly. A budget of 162.48 billion won for integrated national satellite operation has been confirmed as a new project for next year. Previously each ministry budgeted separately and entrusted operations to the Korea Aerospace Research Institute; now the National Satellite Operations Center under the agency will handle the work directly, pooling funds scattered across ministries, including the operating costs of low Earth orbit satellites.",
+        "ja": "宇宙航空庁は来年から増え続ける国家衛星の管制・運営体制を一本化し、直接運営に乗り出します。来年度の新規事業として、国家衛星統合運営の予算162億4800万ウォンが確定しました。これまで各省庁が予算を組んで韓国航空宇宙研究院に委託していた業務を、宇宙航空庁傘下の国家衛星運営センターが直接担う方式に切り替えます。",
+        "ko": "우주항공청은 내년부터 늘어나는 국가위성의 관제·운영체계를 일원화하고 직접 운영에 나설 예정입니다. 내년도 신규사업인 국가위성 통합운영 예산 162억4800만원이 확정됐습니다. 그동안 각 부처가 예산을 편성해 한국항공우주연구원에 위탁하던 위성 운영 업무를 우주청 소속 국가위성운영센터가 직접 맡게 되며, 저궤도 위성 운영비 등 흩어진 예산을 한데 모읍니다."
+      },
+      "pull": {
+        "zh": "分散各部會的衛星營運，正走向一體化。",
+        "en": "Satellites run by separate ministries are moving toward one shared system.",
+        "ja": "バラバラだった衛星運営が、一つにまとまろうとしています。",
+        "ko": "흩어져 있던 위성 운영이 한곳으로 모이기 시작합니다."
+      }
+    },
+    {
+      "id": "1pluj8a",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/heres-what-happened-the-last-time-a-massive-galaxy-collided-with-the-milky-way",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-19T01:21:05.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "上一次巨大星系撞上銀河系時發生了什麼事",
+        "en": "What Happened the Last Time a Massive Galaxy Hit the Milky Way",
+        "ja": "前回、巨大な銀河が天の川銀河と衝突したとき何が起きたのか",
+        "ko": "과거 거대 은하가 은하수와 충돌했을 때 무슨 일이 있었나"
+      },
+      "summary": {
+        "zh": "遙遠的未來，仙女座星系預計將與銀河系相撞。與太陽吞噬地球、宇宙熱寂等其他令天文愛好者憂心的終極情境不同，星系碰撞過去已經發生過。一項新研究揭示了那次碰撞的一些有趣細節。",
+        "en": "Far in the future, the Andromeda Galaxy is expected to collide with the Milky Way. Unlike other cosmic doomsday scenarios, such as the Sun swallowing the Earth, galactic collisions have already happened before. A new study has revealed interesting details about what one of those past collisions was like.",
+        "ja": "遠い未来、アンドロメダ銀河が天の川銀河と衝突すると予想されています。太陽による地球の飲み込みや宇宙の熱的死など、天文ファンが抱く終末シナリオとは違い、銀河同士の衝突は過去にも実際に起きていました。新しい研究が、その過去の衝突の様子についての興味深い詳細を明らかにしています。",
+        "ko": "아주 먼 미래에 안드로메다 은하가 우리 은하수와 충돌할 것으로 예상됩니다. 태양이 지구를 삼키는 일이나 우주의 열적 죽음 같은 다른 종말 시나리오와 달리, 은하 충돌은 과거에도 실제로 일어났습니다. 새로운 연구는 그 과거 충돌이 어떤 모습이었는지에 대한 흥미로운 세부 사항을 밝혀냈습니다."
+      },
+      "pull": {
+        "zh": "星系碰撞不只是未來的擔憂，過去早已發生過。",
+        "en": "Galaxy collisions are not just a future fear; they have happened before.",
+        "ja": "銀河の衝突は未来だけの心配ではなく、過去にも実際に起きていたのです。",
+        "ko": "은하 충돌은 미래의 걱정만이 아니라 이미 과거에도 일어났습니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 5,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "jaxa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}

@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-21",
+      "vol": 2026,
+      "no": 355,
+      "cover": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/SunsetsCal_Wilhelm_2211.jpg?w=2048&amp;h=2048&amp;fit=clip",
+      "title": {
+        "zh": "至日：一年的加州日落",
+        "en": "Solstice: A Year of California Sunsets",
+        "ja": "至点：一年のカリフォルニアの日没",
+        "ko": "지점(至點): 캘리포니아의 한 해 일몰"
+      }
+    },
+    {
       "date": "2026-12-20",
       "vol": 2026,
       "no": 354,
