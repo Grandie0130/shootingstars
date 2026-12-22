@@ -1,0 +1,493 @@
+{
+  "date": "2026-12-22",
+  "vol": 2026,
+  "no": 356,
+  "generatedAt": "2026-12-22T02:54:03.095Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 1.33,
+    "time": "2026-12-21T21:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "1ozsgig",
+      "role": "cover",
+      "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/msl/2026/curiosity-rover-updates/december/https___mars.nasa.gov_msl-raw-images_proj_msl_redops_ods_surface_sol_05109_opgs_edr_fcam_FRB_851049762EDR_F1271740FHAZ00302M_.JPG?w=1024&amp;h=1024&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-21T23:43:48.000Z",
+      "topics": [
+        "solar-system",
+        "missions"
+      ],
+      "title": {
+        "zh": "好奇號攀登 Valle Grande 拍攝沉積岩層",
+        "en": "Curiosity Climbs Valle Grande to Image Rock Layers",
+        "ja": "キュリオシティ、ヴァレ・グランデを登り堆積構造を撮影",
+        "ko": "큐리오시티, 발레 그란데 오르며 퇴적 구조 촬영"
+      },
+      "summary": {
+        "zh": "美國太空總署的火星車好奇號本週持續攀登蓋爾撞擊坑中名為 Valle Grande 的地形，並拍攝岩石中的沉積特徵。沉積特徵是岩層沉積物留下的痕跡，能幫助我們了解岩石如何形成。由於火星正值冬季，任務團隊在規劃時必須審慎考量可用的電力。",
+        "en": "NASA's Curiosity rover this week kept climbing a feature called Valle Grande in Gale crater, imaging sedimentary features in the rocks. Sedimentary features are traces left by layers of sediment, clues to how the rock formed. Since it is winter on Mars, the team had to plan carefully around the power available.",
+        "ja": "NASAの火星探査車キュリオシティは今週、ゲール・クレーター内のValle Grandeと呼ばれる地形を登り続け、岩石の堆積構造を撮影しました。堆積構造とは、堆積物が積み重なって残した痕跡のことで、岩石がどのようにできたかの手がかりになります。火星は冬のため、チームは利用できる電力を考慮して計画を立てています。",
+        "ko": "NASA의 화성 탐사차 큐리오시티는 이번 주 게일 분화구의 '발레 그란데' 지형을 계속 오르며 암석의 퇴적 구조를 촬영했습니다. 퇴적 구조란 쌓인 퇴적물이 남긴 흔적으로, 암석이 어떻게 만들어졌는지 알려주는 단서입니다. 화성은 지금 겨울이어서, 팀은 사용할 수 있는 전력을 고려해 계획을 세우고 있습니다."
+      },
+      "pull": {
+        "zh": "火星進入冬季，好奇號仍持續攀登，解讀岩層的故事。",
+        "en": "Even in Martian winter, Curiosity keeps climbing to read Gale crater's rock layers.",
+        "ja": "火星の冬でも、キュリオシティは岩層の記録を読み解くため登り続けています。",
+        "ko": "화성의 겨울에도 큐리오시티는 암석층의 기록을 읽기 위해 계속 오르고 있습니다."
+      }
+    },
+    {
+      "id": "108bmdv",
+      "role": "plate",
+      "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/original-bd5248a0-b286-4945-b85d-57d5fce5cb6e.jpeg?w=1024",
+        "credit": "NASA"
+      },
+      "published": "2026-12-21T21:27:20.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "NASA「月球之喜」展覽 把 Artemis II 帶到奧蘭多機場",
+        "en": "NASA's ‘Moon Joy’ Exhibit Brings Artemis II to Orlando Airport",
+        "ja": "NASA「ムーン・ジョイ」展、アルテミスII の旅をオーランド空港へ",
+        "ko": "NASA ‘문 조이’ 전시, 아르테미스 II를 올랜도 공항으로"
+      },
+      "summary": {
+        "zh": "在佛羅里達州奧蘭多國際機場的旅客，現在可以透過 Artemis II 太空人的眼睛看見月球。NASA 這檔新攝影展「月球之喜」（Moon Joy）展出由組員親自挑選的影像，並附上他們的個人感想。",
+        "en": "Travelers passing through Orlando International Airport in Florida can now see the Moon through the eyes of the Artemis II astronauts. The new NASA photography exhibit, “Moon Joy,” features images chosen by the crew, each paired with their personal reflections.",
+        "ja": "フロリダ州のオーランド国際空港を利用する人々は、アルテミスII の宇宙飛行士たちの目を通して月を見ることができます。NASA の新しい写真展「ムーン・ジョイ（Moon Joy）」では、乗組員が選んだ写真と、それぞれに添えられた個人的な感想を紹介しています。",
+        "ko": "플로리다주 올랜도 국제공항을 찾는 사람들은 이제 아르테미스 II 우주비행사들의 눈을 통해 달을 볼 수 있습니다. NASA의 새 사진 전시 ‘문 조이(Moon Joy)’에는 승무원들이 직접 고른 사진과 각자의 개인적인 소감이 함께 실려 있습니다."
+      },
+      "pull": {
+        "zh": "透過 Artemis II 太空人的眼睛，看見月球。",
+        "en": "The Moon, seen through the eyes of the Artemis II astronauts.",
+        "ja": "アルテミスII の宇宙飛行士の目を通して見る、月の姿。",
+        "ko": "아르테미스 II 우주비행사들의 눈으로 바라본 달."
+      }
+    },
+    {
+      "id": "yf6qx2",
+      "role": "plate",
+      "url": "https://www.nasa.gov/image-detail/spacex-super-heavy-booster-24-transport-at-kennedy/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq20261217-admin-0004orig.jpg",
+        "credit": "NASA"
+      },
+      "published": "2026-12-21T19:57:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "SpaceX超重型助推器運往發射台",
+        "en": "SpaceX Super Heavy Booster Heads to Launch Pad",
+        "ja": "SpaceX、スーパーヘビーブースターが発射台へ向かう",
+        "ko": "SpaceX 슈퍼 헤비 부스터, 발사대로 이동"
+      },
+      "summary": {
+        "zh": "SpaceX的超重型助推器24號於2026年12月17日（週四）在佛羅里達州甘迺迪太空中心運往39A發射複合體。助推器是火箭提供起飛推力的主要段落，這張照片記錄了它即將進入發射準備的一刻。",
+        "en": "SpaceX's Super Heavy Booster 24 was photographed during transport to Launch Complex 39A at NASA's Kennedy Space Center in Florida on Thursday, December 17, 2026. A booster is the part of a rocket that provides the main thrust needed to lift off, so this move marks a step toward launch preparations.",
+        "ja": "SpaceXのスーパーヘビー・ブースター24号機が、2026年12月17日（木曜）にフロリダ州のケネディ宇宙センターで、発射複合施設39Aへ運搬される様子が撮影されました。ブースターとは、ロケットが離陸するために主な推力を生み出す部分のことで、この移動は打ち上げ準備に向けた一歩といえます。",
+        "ko": "SpaceX의 슈퍼 헤비 부스터 24가 2026년 12월 17일(목요일) 플로리다주 케네디 우주센터에서 39A 발사 복합시설로 운송되는 모습이 포착되었습니다. 부스터는 로켓이 이륙하는 데 필요한 주된 추력을 내는 부분으로, 이번 이동은 발사 준비를 향한 한 단계입니다."
+      },
+      "pull": {
+        "zh": "助推器已經上路，朝發射台前進。",
+        "en": "The booster is on its way to the pad, one step closer to launch.",
+        "ja": "ブースターは発射台へ向けて移動中です。",
+        "ko": "부스터가 발사대를 향해 이동 중입니다."
+      }
+    },
+    {
+      "id": "1o0qees",
+      "role": "plate",
+      "url": "https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/lro/Fuel%20Graph%202040.png?w=1228&amp;h=861&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-21T20:28:21.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA 學會讓太空船靠同一箱燃料飛行數十年",
+        "en": "NASA Learns to Fly Spacecraft for Decades on One Fuel Tank",
+        "ja": "NASA、一つの燃料タンクで数十年飛ばす方法を習得",
+        "ko": "NASA, 연료 탱크 하나로 수십 년 우주선을 운용하는 법 습득"
+      },
+      "summary": {
+        "zh": "NASA 的月球勘測軌道器（LRO）幾乎不再需要啟動推進器來執行一項關鍵機動，而過去這項機動佔了太空船大部分的燃料消耗。這代表同一箱燃料可以支撐更長的任務，對想了解太空船如何省油的初學者來說，這是很值得一看的進展。",
+        "en": "NASA's Lunar Reconnaissance Orbiter (LRO) has nearly eliminated the need to fire its thrusters for a critical maneuver that once used most of the spacecraft's fuel. That means a single tank can support a much longer mission. It is a useful example of how spacecraft save fuel.",
+        "ja": "NASAの月探査機LRO（月周回偵察機）は、これまで宇宙機の燃料消費の大半を占めていた重要な操作のために、スラスタを噴射する必要をほぼなくしました。同じ燃料タンクでより長い任務を支えられるということで、宇宙機がどのように燃料を節約するかを知る良い例です。",
+        "ko": "NASA의 달 정찰 궤도선 LRO(Lunar Reconnaissance Orbiter)는 이전에는 우주선 연료 사용량의 대부분을 차지하던 핵심 기동을 위해 추진기를 점화할 필요를 거의 없앴습니다. 연료 탱크 하나로 훨씬 긴 임무를 수행할 수 있다는 뜻이며, 우주선이 연료를 아끼는 방식을 보여 주는 좋은 사례입니다."
+      },
+      "pull": {
+        "zh": "省下的燃料，就是任務能走得更遠的時間。",
+        "en": "Saving fuel is how a spacecraft buys itself more time.",
+        "ja": "節約した燃料は、宇宙機がより長く飛べる時間になる。",
+        "ko": "아낀 연료만큼 우주선은 더 오래 임무를 이어갈 수 있다."
+      }
+    },
+    {
+      "id": "2hs0mg",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [
+        {
+          "name": "Universe Today",
+          "lang": "en",
+          "url": "https://www.universetoday.com/articles/spacex-catches-starship-booster-setting-stage-for-a-rocket-milestone"
+        }
+      ],
+      "image": null,
+      "published": "2026-12-21T21:48:39.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "SpaceX 星艦超級火箭回收一級助推器，挑戰歷史性雙重接取",
+        "en": "SpaceX Recovers Starship Booster, Eyes Historic Double Catch",
+        "ja": "SpaceX、星艦の巨大ブースターを回収　歴史的な二重キャッチに挑戦",
+        "ko": "SpaceX, 스타십 거대 부스터 회수… 역사적 이중 포획 도전"
+      },
+      "summary": {
+        "zh": "SpaceX 時隔近兩年，再次回收其星艦超級火箭的第一級。第一級是火箭底部負責起飛推進的部分，目前有機會在明天（12月22日）完成歷史性的雙重接取。",
+        "en": "SpaceX has recovered the first stage of its Starship megarocket for the first time in nearly two years. The first stage is the lower section that provides the initial push off the ground, and it now has a chance to complete a historic double catch on December 22.",
+        "ja": "SpaceXは、約2年ぶりに超大型ロケット「スターシップ」の第1段を回収しました。第1段は打ち上げ初期の推進を担うロケットの下部で、明日（12月22日）には歴史的な二重キャッチを達成するチャンスがあります。",
+        "ko": "SpaceX가 약 2년 만에 초대형 로켓 스타십의 1단 추진체를 회수했습니다. 1단은 발사 초기 추진을 맡는 로켓의 아랫부분이며, 내일(12월 22일) 역사적인 이중 포획을 완성할 기회를 갖고 있습니다."
+      },
+      "pull": {
+        "zh": "近兩年後，巨型火箭的助推器再次被接回。",
+        "en": "After nearly two years, SpaceX has caught its giant booster again.",
+        "ja": "約2年ぶり、巨大ブースターが再び回収されました。",
+        "ko": "약 2년 만에, 거대한 부스터가 다시 회수되었습니다."
+      }
+    },
+    {
+      "id": "1o52za0",
+      "role": "dispatch",
+      "url": "https://www.space.com/astronomy/hubble-space-telescope/hubble-watches-a-star-explode-space-photo-of-the-day-for-dec-21-2026",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-21T15:00:00.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "哈伯望遠鏡拍下 ESO 480-G11 星系中的超新星",
+        "en": "Hubble Photographs a Supernova Inside Galaxy ESO 480-G11",
+        "ja": "ハッブル、銀河ESO 480-G11の中の超新星を撮影",
+        "ko": "허블, 은하 ESO 480-G11 속 초신성을 포착"
+      },
+      "summary": {
+        "zh": "哈伯太空望遠鏡拍攝到位於星系 ESO 480-G11 內的超新星 2023ONO。超新星是恆星生命末期發生的劇烈爆炸。",
+        "en": "The Hubble Space Telescope has imaged supernova 2023ONO inside the galaxy ESO 480-G11. A supernova is a violent explosion that marks the end of a star's life.",
+        "ja": "ハッブル宇宙望遠鏡が、銀河ESO 480-G11の中にある超新星2023ONOを撮影した画像です。超新星とは、恒星が生涯の終わりに起こす激しい爆発のことです。",
+        "ko": "허블 우주망원경이 은하 ESO 480-G11 안에 있는 초신성 2023ONO를 촬영한 이미지입니다. 초신성은 별의 생애 끝에서 일어나는 격렬한 폭발입니다."
+      },
+      "pull": {
+        "zh": "一顆恆星的爆炸，被哈伯望遠鏡拍了下來。",
+        "en": "A single star's explosion, caught by Hubble inside its home galaxy.",
+        "ja": "一つの恒星の爆発を、ハッブルが銀河の中で捉えました。",
+        "ko": "한 별의 폭발을 허블이 자신의 은하 속에서 포착했습니다."
+      }
+    },
+    {
+      "id": "14e06ft",
+      "role": "dispatch",
+      "url": "https://www.jaxa.jp/press/2026/12/20261222-1_j.html",
+      "source": {
+        "name": "JAXA",
+        "lang": "ja",
+        "home": "https://www.jaxa.jp/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-22T02:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "H3火箭12號機將發射SDA衛星",
+        "en": "H3 Rocket No. 12 to Launch SDA Satellite",
+        "ja": "H3ロケット12号機によるSDA衛星の打上げ予定",
+        "ko": "H3 로켓 12호기, SDA 위성 발사 예정"
+      },
+      "summary": {
+        "zh": "JAXA宣布，將以H3火箭12號機發射SDA衛星，預定發射日為2027年2月27日（週六）。這是日本太空機構公布的發射安排，原文未提供完整的發射時間。",
+        "en": "JAXA has announced that its H3 Rocket No. 12 will launch an SDA satellite, with the launch scheduled for Saturday, February 27, 2027. The source notice does not give the full launch time.",
+        "ja": "JAXAは、H3ロケット12号機によるSDA衛星の打上げを実施すると発表しました。打上げ予定日は2027年2月27日（土）です。原文には打上げ予定時間が十分に記載されていません。",
+        "ko": "JAXA는 H3 로켓 12호기로 SDA 위성을 발사한다고 발표했습니다. 발사 예정일은 2027년 2월 27일(토요일)입니다. 발표문에는 발사 예정 시간이 전부 나와 있지 않습니다."
+      },
+      "pull": {
+        "zh": "H3火箭12號機預定於2027年2月27日出發，將SDA衛星送往太空。",
+        "en": "H3 Rocket No. 12 is set to lift off on February 27, 2027, carrying an SDA satellite.",
+        "ja": "H3ロケット12号機は2027年2月27日に打ち上げ予定で、SDA衛星を宇宙へ送ります。",
+        "ko": "H3 로켓 12호기는 2027년 2월 27일 발사를 앞두고 있으며, SDA 위성을 우주로 보냅니다."
+      }
+    },
+    {
+      "id": "17n058a",
+      "role": "dispatch",
+      "url": "https://www.jaxa.jp/press/2026/12/20261221-1_j.html",
+      "source": {
+        "name": "JAXA",
+        "lang": "ja",
+        "home": "https://www.jaxa.jp/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-21T06:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "小型月著陸實證機SLIM科學成果登上《Science》與《Science Advances》",
+        "en": "SLIM Moon Lander's Science Results Published in Two Journals",
+        "ja": "小型月着陸実証機（SLIM）の科学成果、「Science」と「Science Advances」に掲載",
+        "ko": "소형 달 착륙 실증기 SLIM의 과학 성과, 「Science」·「Science Advances」에 게재"
+      },
+      "summary": {
+        "zh": "日本宇宙航空研究開發機構（JAXA）表示，總結小型月著陸實證機（SLIM）科學觀測成果的論文，已分別刊登於美國科學期刊《Science》與《Science Advances》。這代表SLIM的觀測成果已正式以學術論文發表。",
+        "en": "JAXA reports that papers summarizing the scientific observation results of the Small Lunar Lander demonstrator, SLIM, were published in the US journals Science and Science Advances. The papers make SLIM's findings formally public through academic journals.",
+        "ja": "JAXAによると、小型月着陸実証機（SLIM）の科学観測成果をまとめた論文が、米国の科学誌「Science」と「Science Advances」にそれぞれ掲載されました。研究成果が学術誌に正式に発表された形です。",
+        "ko": "JAXA에 따르면 소형 달 착륙 실증기 SLIM의 과학 관측 성과를 정리한 논문이 미국 과학지 「Science」와 「Science Advances」에 각각 게재되었습니다. 연구 성과가 학술지를 통해 정식으로 공개된 것입니다."
+      },
+      "pull": {
+        "zh": "小型月著陸機的觀測成果，已正式登上科學期刊。",
+        "en": "SLIM's observations are now formally published in two science journals.",
+        "ja": "小型月着陸機の観測成果が、科学誌に正式に載りました。",
+        "ko": "소형 달 착륙기의 관측 성과가 과학지에 정식으로 실렸습니다."
+      }
+    },
+    {
+      "id": "gdplru",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/asteroid-bennu-delivered-the-missing-pieces-of-lifes-energy-molecule",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-21T16:47:34.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "小行星貝努帶來生命能量分子缺失的拼圖",
+        "en": "Asteroid Bennu Supplies Missing Pieces of Life's Energy Molecule",
+        "ja": "小惑星ベンヌが生命のエネルギー分子に欠けていたピースを届けた",
+        "ko": "소행성 베누, 생명 에너지 분자의 빠진 조각을 전하다"
+      },
+      "summary": {
+        "zh": "2023年9月返回地球的小行星貝努（Bennu）樣本，本月又帶來兩篇重要論文。一項研究找到了製造三磷酸腺苷（ATP）的最後一塊拼圖，ATP是細胞用來儲存與運輸能量的分子。另一項研究則發現了一類名為磷酸酯的化學物質。",
+        "en": "Samples from the asteroid Bennu, returned to Earth in September 2023, have produced two more landmark papers this month. One team found the last missing piece needed to make adenosine triphosphate (ATP), the molecule cells use to store and move energy. Another team found a class of chemicals called phosphoesters.",
+        "ja": "2023年9月に地球へ持ち帰られた小惑星ベンヌの試料から、今月も2本の重要な論文が発表されました。一方の研究チームは、アデノシン三リン酸（ATP）を作るための最後のピースを見つけました。ATPは細胞がエネルギーを蓄え、運ぶために使う分子です。もう一方の研究では、ホスホエステルと呼ばれる種類の化学物質が見つかりました。",
+        "ko": "2023년 9월 지구로 돌아온 소행성 베누의 시료에서 이번 달 두 편의 중요한 논문이 더 나왔습니다. 한 연구팀은 아데노신 삼인산(ATP)을 만드는 데 필요한 마지막 조각을 찾았습니다. ATP는 세포가 에너지를 저장하고 이동시키는 데 쓰는 분자입니다. 다른 연구팀은 포스포에스터라고 불리는 화학물질 부류를 발견했습니다."
+      },
+      "pull": {
+        "zh": "返回的小行星樣本，正在拼湊生命能量分子的完整拼圖。",
+        "en": "Returned asteroid samples are filling in the puzzle of life's energy molecule.",
+        "ja": "持ち帰られた小惑星の試料が、生命のエネルギー分子の欠けた最後のピースを埋めつつあります。",
+        "ko": "돌아온 소행성 시료가 생명 에너지 분자의 퍼즐을 채우고 있습니다."
+      }
+    },
+    {
+      "id": "1d2s7mn",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/samples-suggest-that-meteorite-im1-was-part-of-an-interstellar-object",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-21T22:31:53.000Z",
+      "topics": [],
+      "title": {
+        "zh": "樣本顯示隕石IM1可能來自星際天體",
+        "en": "Samples Suggest Meteorite IM1 May Be Interstellar",
+        "ja": "試料から、隕石IM1は星間天体の一部だった可能性",
+        "ko": "시료, 운석 IM1이 성간 천체의 일부였을 가능성 시사"
+      },
+      "summary": {
+        "zh": "哈佛大學伽利略計畫（Galileo Project）的研究人員，在太平洋中靠近首次被報告為星際流星體IM1的地點附近，採集到的亞毫米級小球體中發現異常大的同位素異常，也就是各種原子形式比例的明顯偏離。這些結果暗示，地球上發現的某些經過分異的岩質物質，可能來自太陽系之外。這項發現也為直接在實驗室研究其他行星系統的物質開啟了新途徑。",
+        "en": "Researchers with Harvard's Galileo Project found unusually large isotopic anomalies, meaning unusual shifts in the mix of atomic variants, in tiny spherules collected from the Pacific Ocean near the site of IM1, the first reported interstellar meteor. The results suggest that some differentiated rocky material found on Earth may have an extrasolar origin. The finding also opens a new way to study materials from other planetary systems directly in the laboratory.",
+        "ja": "ハーバード大学のガリレオ・プロジェクトの研究者らは、初めて報告された星間流星体IM1の地点付近の太平洋で採取された微小な球体から、異常に大きな同位体異常を見つけました。同位体異常とは、原子の種類の割合が通常と大きくずれていることを指します。この結果は、地球で見つかった一部の分化した岩石質物質が太陽系外に由来する可能性を示唆しています。また、他の惑星系の物質を研究室で直接調べる新たな道も開かれました。",
+        "ko": "하버드 대학교 갈릴레오 프로젝트 연구진은 처음 보고된 성간 유성체 IM1의 지점 부근 태평양에서 수집한 미세한 구형 입자에서 이례적으로 큰 동위원소 이상을 발견했습니다. 동위원소 이상은 원자 종류의 비율이 평소와 크게 다른 것을 뜻합니다. 이 결과는 지구에서 발견된 일부 분화된 암석 물질이 태양계 밖에서 왔을 가능성을 시사합니다. 또한 다른 행성계의 물질을 실험실에서 직접 연구할 새로운 길도 열렸습니다."
+      },
+      "pull": {
+        "zh": "太平洋的微小球體，或許帶來了太陽系之外的物質。",
+        "en": "Tiny spherules from the Pacific may carry material from beyond our solar system.",
+        "ja": "太平洋で見つかった微小な球体が、太陽系の外から来た物質を運んできた可能性があります。",
+        "ko": "태평양에서 나온 미세한 구형 입자가 태양계 밖에서 온 물질을 품고 있을지도 모릅니다."
+      }
+    },
+    {
+      "id": "54qfx2",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-21-2026",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-21T19:59:48.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "阿波羅8號首次載人飛向月球",
+        "en": "Apollo 8 Makes the First Crewed Flight to the Moon",
+        "ja": "アポロ8号、人類初の有人月飛行を実施",
+        "ko": "아폴로 8호, 인류 최초의 유인 달 비행"
+      },
+      "summary": {
+        "zh": "1968年12月21日，NASA發射阿波羅8號任務，送三名太空人前往月球再返回地球。這是人類首次載人月球飛行，因此意義重大。",
+        "en": "On December 21, 1968, NASA launched the Apollo 8 mission, sending three astronauts to the moon and back. It was the first crewed lunar flight, which is why it mattered.",
+        "ja": "1968年12月21日、NASAのアポロ8号ミッションが3人の宇宙飛行士を月へ送り、地球へ帰還させました。人類初の有人月飛行という歴史的な出来事でした。",
+        "ko": "1968년 12월 21일 NASA는 아폴로 8호 임무를 발사해 우주비행사 3명을 달까지 보냈다가 지구로 귀환시켰습니다. 인류 최초의 유인 달 비행이라는 점에서 역사적인 사건이었습니다."
+      },
+      "pull": {
+        "zh": "阿波羅8號，是人類首次載人飛往月球。",
+        "en": "Apollo 8 was the first time people flew to the moon.",
+        "ja": "アポロ8号は、人類が初めて有人で月へ向かった飛行でした。",
+        "ko": "아폴로 8호는 인류가 처음으로 사람을 태우고 달에 다녀온 비행이었습니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "This operation was aborted"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 5,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 7,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "jaxa",
+      "items": 3,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 0,
+      "error": "HTTP 403"
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}
