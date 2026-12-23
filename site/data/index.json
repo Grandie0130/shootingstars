@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-23",
+      "vol": 2026,
+      "no": 357,
+      "cover": "https://www.nasa.gov/wp-content/uploads/2026/12/stsci-01m912a0qa0jkbn3a99gavhwzq.jpg",
+      "title": {
+        "zh": "羅曼太空望遠鏡拍下大麥哲倫星雲",
+        "en": "Roman Space Telescope Images the Large Magellanic Cloud",
+        "ja": "ローマン宇宙望遠鏡が大マゼラン雲を撮影",
+        "ko": "로먼 우주망원경, 대마젤란은하를 포착"
+      }
+    },
+    {
       "date": "2026-12-22",
       "vol": 2026,
       "no": 356,

@@ -1,0 +1,509 @@
+{
+  "date": "2026-12-23",
+  "vol": 2026,
+  "no": 357,
+  "generatedAt": "2026-12-23T01:47:36.482Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 0.67,
+    "time": "2026-12-22T21:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "1qvdnuz",
+      "role": "cover",
+      "url": "https://www.nasa.gov/image-detail/lmc-bar/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/stsci-01m912a0qa0jkbn3a99gavhwzq.jpg",
+        "credit": "NASA"
+      },
+      "published": "2026-12-22T15:57:00.000Z",
+      "topics": [
+        "deep-sky",
+        "missions"
+      ],
+      "title": {
+        "zh": "羅曼太空望遠鏡拍下大麥哲倫星雲",
+        "en": "Roman Space Telescope Images the Large Magellanic Cloud",
+        "ja": "ローマン宇宙望遠鏡が大マゼラン雲を撮影",
+        "ko": "로먼 우주망원경, 대마젤란은하를 포착"
+      },
+      "summary": {
+        "zh": "美國太空總署的南希·格蕾斯·羅曼太空望遠鏡拍攝了大麥哲倫星雲。它是銀河系的衛星星系，也就是圍繞較大星系運行的小型星系。",
+        "en": "NASA's Nancy Grace Roman Space Telescope has imaged the Large Magellanic Cloud. It is a satellite galaxy of our Milky Way, meaning a smaller galaxy that orbits a larger one.",
+        "ja": "NASAのナンシー・グレース・ローマン宇宙望遠鏡が、大マゼラン雲を撮影しました。大マゼラン雲は天の川銀河の衛星銀河、つまり天の川銀河のまわりを公転する小さな銀河です。",
+        "ko": "미국 항공우주국(NASA)의 낸시 그레이스 로먼 우주망원경이 대마젤란은하를 촬영했습니다. 대마젤란은하는 우리 은하수의 위성 은하, 즉 은하수 주변을 도는 작은 은하입니다."
+      },
+      "pull": {
+        "zh": "銀河系也有自己的鄰居，這次被羅曼望遠鏡看見了。",
+        "en": "Our Milky Way has a galaxy companion, and Roman has taken a look.",
+        "ja": "天の川銀河にも伴う銀河があり、ローマン望遠鏡がその姿をとらえました。",
+        "ko": "우리 은하에도 곁을 도는 이웃 은하가 있고, 로먼 망원경이 그 모습을 담았습니다."
+      }
+    },
+    {
+      "id": "1ny63h5",
+      "role": "plate",
+      "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://images-assets.nasa.gov/image/KSC-20261026-PH-FMX01_0018/KSC-20261026-PH-FMX01_0018~large.jpg?w=1920&#038;h=1280&#038;fit=clip&#038;crop=faces%2Cfocalpoint",
+        "credit": "NASA"
+      },
+      "published": "2026-12-22T22:28:49.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "阿特蜜斯三號火箭將移至發射台進行加注測試",
+        "en": "NASA Moves Artemis III Rocket to Pad for Tanking Test",
+        "ja": "アルテミス3号ロケット、推進剤充填試験へ発射台へ移動",
+        "ko": "아르테미스 3호 로켓, 연료 주입 시험 위해 발사대로 이동"
+      },
+      "summary": {
+        "zh": "NASA 正為阿特蜜斯三號任務的下一步做準備。SLS（太空發射系統）火箭將滾運至 39B 發射台，在佛羅里達州甘迺迪太空中心進行加注測試，也就是模擬裝填推進劑的演練。最早將於美國東部時間 12 月 28 日週一早上 6 點開始，整段約 4 英里的滾運需要數小時。",
+        "en": "NASA is preparing the SLS (Space Launch System) rocket for another step toward the Artemis III mission. The rocket will roll to Launch Pad 39B at Kennedy Space Center in Florida for a tanking test, a practice run of loading propellant. The earliest start is 6 a.m. EST on Monday, Dec. 28, and the roughly 4-mile rollout will take several hours.",
+        "ja": "NASAはアルテミス3号ミッションに向けた次の段階を進めています。SLS（スペース・ローンチ・システム）ロケットを発射台39Bへ移動させ、フロリダ州のケネディ宇宙センターで推進剤充填試験を行う予定です。米東部時間12月28日（月）午前6時以降に開始の予定で、約4マイルの移動には数時間かかります。",
+        "ko": "NASA는 아르테미스 3호 임무를 향한 또 하나의 단계를 준비하고 있습니다. SLS(우주 발사 시스템) 로켓을 플로리다주 케네디 우주센터의 39B 발사대로 옮겨 추진제 주입 시험을 진행할 예정입니다. 이동은 미 동부시간 12월 28일 월요일 오전 6시 이후에 시작될 수 있으며, 약 4마일을 이동하는 데 여러 시간이 걸립니다."
+      },
+      "pull": {
+        "zh": "阿特蜜斯三號又往前一步，火箭正駛向發射台。",
+        "en": "Artemis III takes another step as its rocket rolls toward the pad.",
+        "ja": "アルテミス3号へ向けて、ロケットがまた一歩前に進みます。",
+        "ko": "아르테미스 3호를 향한 로켓이 한 걸음 더 나아갑니다."
+      }
+    },
+    {
+      "id": "12phjes",
+      "role": "plate",
+      "url": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/voyager/images/1_Voyager_artist_concept.jpg?w=2048&amp;h=2048&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-22T20:21:04.000Z",
+      "topics": [
+        "solar-system",
+        "missions"
+      ],
+      "title": {
+        "zh": "旅行者1號再次回傳科學資料",
+        "en": "Voyager 1 Returns Science Data to Earth Again",
+        "ja": "ボイジャー1号、科学データの送信を再開",
+        "ko": "보이저 1호, 과학 데이터를 지구로 다시 전송"
+      },
+      "summary": {
+        "zh": "旅行者1號已有一個多月未傳回科學資料，如今再次把資料送回地球。任務團隊於12月17日下令探測器開始傳送科學儀器的資料，首批資料於12月19日抵達NASA的深空網路。",
+        "en": "For the first time in more than a month, NASA's Voyager 1 is sending science data back to controllers on Earth. The mission team commanded the spacecraft to begin transmitting on Dec. 17, and the first of that data reached NASA's Deep Space Network on Dec. 19.",
+        "ja": "ボイジャー1号が、1か月以上ぶりに科学データを地球の管制チームへ送り返しています。チームは12月17日に科学機器のデータ送信を開始するよう命令し、最初のデータは12月19日にNASAのディープ・スペース・ネットワークに届きました。",
+        "ko": "보이저 1호가 한 달 넘게 만에 처음으로 과학 데이터를 지구의 관제팀에 다시 보내고 있습니다. 임무팀은 12월 17일 과학 장비의 데이터 송신을 시작하라고 명령했고, 그 데이터의 첫 부분은 12월 19일 NASA의 심우주 통신망(Deep Space Network)에 도착했습니다."
+      },
+      "pull": {
+        "zh": "隔了一個多月，旅行者1號又開始把科學資料傳回地球。",
+        "en": "After more than a month, Voyager 1 is sending science data home again.",
+        "ja": "1か月以上の時を経て、ボイジャー1号が再び科学データを地球へ届けています。",
+        "ko": "한 달 넘는 공백 끝에, 보이저 1호가 과학 데이터를 다시 지구로 보내고 있습니다."
+      }
+    },
+    {
+      "id": "1nkptgy",
+      "role": "plate",
+      "url": "https://science.nasa.gov/blogs/roman/2026/12/22/nasas-roman-coronagraph-achieves-key-goal/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/web-images/1-main-image.jpg?w=2048&amp;h=1368&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-22T18:11:58.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "羅曼太空望遠鏡日冕儀達成關鍵里程碑",
+        "en": "NASA's Roman Coronagraph Reaches Key Milestone",
+        "ja": "ローマン宇宙望遠鏡のコロナグラフ、重要な目標を達成",
+        "ko": "로먼 우주망원경 코로나그래프, 핵심 목표 달성"
+      },
+      "summary": {
+        "zh": "NASA南茜·格雷斯·羅曼太空望遠鏡上的日冕儀已通過一項關鍵里程碑。這台儀器能抑制遠方恆星的光線，讓繞行其周圍的微弱行星顯現出來。它阻擋某顆恆星的光線達一千萬倍以上，超越NASA要求的最低成就標準。",
+        "en": "The Coronagraph Instrument on NASA's Nancy Grace Roman Space Telescope has passed a key milestone. It suppresses the light from distant stars so that faint planets around them can be revealed. It blocked the light from one star by a factor of more than 10 million, surpassing the minimum level NASA requires.",
+        "ja": "NASAのナンシー・グレース・ローマン宇宙望遠鏡に搭載されたコロナグラフ装置が、重要な節目を通過しました。この装置は遠くの恒星の光を抑え、その周りにある淡い惑星を浮かび上がらせます。ある恒星の光を1000万倍以上遮断し、NASAが求める最低限の水準を上回りました。",
+        "ko": "NASA 낸시 그레이스 로먼 우주망원경에 탑재된 코로나그래프 장비가 중요한 이정표를 통과했습니다. 이 장비는 먼 별의 빛을 억제해 주변의 희미한 행성을 드러냅니다. 한 별의 빛을 1000만 배 이상 차단해, NASA가 요구하는 최소 수준을 뛰어넘었습니다."
+      },
+      "pull": {
+        "zh": "擋下超過一千萬倍的星光，才看得見身旁微弱的行星。",
+        "en": "Blocking starlight by more than 10 million times reveals what hides beside it.",
+        "ja": "星の光を1000万倍以上遮ることで、その隣にある淡い惑星が見えてきます。",
+        "ko": "별빛을 1000만 배 넘게 가려야, 그 곁의 희미한 행성이 보입니다."
+      }
+    },
+    {
+      "id": "1pvdyyf",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/20261223-starship-16.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [
+        {
+          "name": "Universe Today",
+          "lang": "en",
+          "url": "https://www.universetoday.com/articles/spacex-completes-starship-double-catch-for-the-first-time-ushering-in-full-rocket-reusability"
+        },
+        {
+          "name": "Universe Today",
+          "lang": "en",
+          "url": "https://www.universetoday.com/articles/spacex-catches-starship-booster-setting-stage-for-a-rocket-milestone"
+        },
+        {
+          "name": "sorae",
+          "lang": "ja",
+          "url": "https://sorae.info/space/20261222-starship-16.html"
+        }
+      ],
+      "image": null,
+      "published": "2026-12-23T00:27:22.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "SpaceX「星艦」第16次飛行測試 太空船也被接住 首次完整回收",
+        "en": "SpaceX Catches Starship Spacecraft After Booster in Flight Test 16",
+        "ja": "スペースXのスターシップ第16回飛行試験、ブースターに続き宇宙船もキャッチ 初の完全回収",
+        "ko": "스페이스X 스타십 제16차 비행시험, 부스터에 이어 우주선도 포획 성공"
+      },
+      "summary": {
+        "zh": "美國SpaceX公司的再使用型火箭Starship在第16次飛行測試中，繼前一次測試後，再度成功以機械臂接住第二級的Starship太空船，並達成首次完整回收。能把火箭的各段都接回來，對於降低發射成本、實現重複使用很重要。",
+        "en": "In SpaceX's 16th flight test of its reusable Starship rocket, the company caught the second-stage Starship spacecraft after catching the booster, following up on the previous test. This was the first time the whole rocket was fully recovered, which matters because reusing rocket parts is key to lowering launch costs.",
+        "ja": "スペースX社の再使用型ロケット「スターシップ」の第16回飛行試験で、前回の試験に続き2段目のスターシップ宇宙船のキャッチに成功し、初の完全回収を達成しました。ロケットの各部を回収して再利用できることは、打ち上げコストを下げるうえで重要です。",
+        "ko": "스페이스X의 재사용 로켓 스타십 제16차 비행시험에서, 앞선 시험에 이어 2단계 스타십 우주선을 포획하는 데 성공하며 첫 완전 회수를 달성했습니다. 로켓 부품을 회수해 재사용하는 것은 발사 비용을 낮추는 데 중요합니다."
+      },
+      "pull": {
+        "zh": "火箭的兩段都接得回來，重複使用又更近一步。",
+        "en": "Both parts of the rocket came back, a key step toward reuse.",
+        "ja": "ロケットの両段が戻ってきた。再利用へ向けた大きな一歩です。",
+        "ko": "로켓의 두 단계가 모두 돌아왔습니다. 재사용을 향한 중요한 한 걸음입니다."
+      }
+    },
+    {
+      "id": "sysw5k",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/scientists-release-first-3d-images-of-solar-wind",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-22T20:58:00.000Z",
+      "topics": [
+        "sun-aurora",
+        "missions"
+      ],
+      "title": {
+        "zh": "科學家公開PUNCH任務拍攝的太陽風首批三維影像",
+        "en": "Scientists Release First 3D Images of Solar Wind From PUNCH Mission",
+        "ja": "PUNCHミッションが捉えた太陽風の初の3D画像が公開",
+        "ko": "PUNCH 임무가 촬영한 태양풍의 첫 3D 이미지 공개"
+      },
+      "summary": {
+        "zh": "美國太空總署（NASA）的PUNCH任務釋出新影像，以創新的三維成像技術讓太陽風變得可見。這些影像由西南研究所（SwRI）製作。太陽風是從太陽向外流出的物質流。",
+        "en": "NASA's PUNCH mission has released new visuals that make the solar wind visible. The images use novel three-dimensional imaging produced by the Southwest Research Institute (SwRI). The solar wind is the stream of material flowing outward from the Sun.",
+        "ja": "NASAのPUNCHミッションが、太陽風を目に見える形で示す新たな映像を公開しました。この映像は南西研究所（SwRI）が手がけた新しい三次元イメージング技術によるものです。太陽風とは、太陽から外へ流れ出る物質の流れのことです。",
+        "ko": "NASA의 PUNCH 임무가 태양풍을 눈에 보이게 하는 새로운 영상을 공개했습니다. 이 영상은 사우스웨스트 리서치 인스티튜트(SwRI)가 만든 새로운 3차원 영상 기법으로 제작되었습니다. 태양풍은 태양에서 바깥쪽으로 흘러나오는 물질의 흐름입니다."
+      },
+      "pull": {
+        "zh": "太陽風第一次能以三維的樣貌被看見。",
+        "en": "Now the solar wind can be seen in three dimensions.",
+        "ja": "太陽風が三次元の姿で見えるようになりました。",
+        "ko": "이제 태양풍을 입체적인 모습으로 볼 수 있습니다."
+      }
+    },
+    {
+      "id": "xoyvxu",
+      "role": "dispatch",
+      "url": "http://www.hellodd.com/news/articleView.html?idxno=114098",
+      "source": {
+        "name": "대덕넷",
+        "lang": "ko",
+        "home": "https://www.hellodd.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-22T18:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "韓國版「太空計程車」起飛，航太研究院三人組押注引擎與整體設計",
+        "en": "Korea's 'Space Taxi' Takes Off as Three KARI Researchers Bet on Engines",
+        "ja": "韓国版「宇宙タクシー」始動、航空宇宙研究院の3人が挑むエンジンから設計まで",
+        "ko": "한국형 '우주택시' 뜬다, 항우연 연구자 3명이 엔진부터 설계까지 승부수"
+      },
+      "summary": {
+        "zh": "2024年，負責小型火箭研發的韓國航空宇宙研究院三名研究員集體遞出辭呈，這在院內相當罕見。他們為了開發「軌道運輸船」，於當年4月成立InterGravity（인터그래비티）。公司在成立八個月後獲得24億韓元的種子投資，團隊也從3人成長到約30人。",
+        "en": "In 2024, three researchers at the Korea Aerospace Research Institute (KARI), who had worked on small rocket development, resigned together, which was rare even within the institute. They founded InterGravity in April that year to build an orbital transport ship, and eight months later it raised 2.4 billion won in seed investment, an early funding round. The team has grown from three people to about 30.",
+        "ja": "2024年、小型ロケットの開発を担当していた韓国航空宇宙研究院の研究者3人が、そろって辞表を提出しました。研究機関では異例のことでした。彼らは「軌道輸送船」を作るため、同年4月にインターグラビティを設立しました。設立8カ月後には24億ウォンのシード投資を受け、人員は3人から約30人に増えています。",
+        "ko": "2024년 소형 발사체를 개발하던 한국항공우주연구원 연구자 3명이 함께 사직서를 냈습니다. 원내에서도 이례적인 일이었습니다. 이들은 궤도 수송선을 개발하겠다며 같은 해 4월 인터그래비티를 세웠고, 설립 8개월 만에 24억원 규모의 시드 투자를 받았습니다. 현재 인원은 3명에서 약 30명으로 늘었습니다."
+      },
+      "pull": {
+        "zh": "三名研究員放下穩定工作，要打造能把貨物送上軌道的太空船。",
+        "en": "Three researchers left a stable job to build a ship that carries cargo to orbit.",
+        "ja": "安定した職を離れ、貨物を軌道まで運ぶ宇宙船を作る道を選びました。",
+        "ko": "안정적인 연구원 생활을 뒤로하고, 우주에 화물을 실어 나를 배를 만들기로 했습니다."
+      }
+    },
+    {
+      "id": "148yijw",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261222-slim-result1.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-22T09:15:40.000Z",
+      "topics": [
+        "missions",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "SLIM月探測器首度在月面發現疑似月球地函岩石",
+        "en": "SLIM Lander Spots Possible Lunar Mantle Rock",
+        "ja": "JAXAの月探査機SLIM、月のマントル由来の岩石を初観測",
+        "ko": "JAXA 달 탐사선 SLIM, 달 맨틀 유래 암석 첫 관측"
+      },
+      "summary": {
+        "zh": "JAXA等單位宣布，小型月著陸實證機「SLIM」觀測的岩石中，含有被認為來自月球地函的橄欖石礦物塊。這是首次在月面上觀測到疑似來自月幔的物質。",
+        "en": "JAXA and partners announced that rock observed by the SLIM lunar lander contained chunks of olivine, a mineral thought to come from the Moon's mantle. It is the first time such mantle-derived material has been observed on the lunar surface.",
+        "ja": "JAXAなどは、小型月着陸実証機「SLIM」が観測した岩石に、月のマントル由来とみられる鉱物「かんらん石」の塊が含まれていたと発表しました。月面でマントル由来とみられる物質が観測されたのは初めてです。",
+        "ko": "JAXA 등은 소형 달 착륙 실증기 SLIM이 관측한 암석에 달 맨틀 유래로 보이는 광물 감람석 덩어리가 포함되어 있었다고 발표했습니다. 달 표면에서 맨틀 유래로 보이는 물질이 관측된 것은 이번이 처음입니다."
+      },
+      "pull": {
+        "zh": "月面岩石中的橄欖石，可能來自月球內部。",
+        "en": "Olivine on the Moon's surface may come from deep inside it.",
+        "ja": "月面の岩石に、月の内部由来とみられる鉱物が含まれていました。",
+        "ko": "달 표면의 암석에서 달 내부 유래로 보이는 광물이 발견되었습니다."
+      }
+    },
+    {
+      "id": "zyptsu",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/top-skywatching-events-for-2027",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-22T14:45:00.000Z",
+      "topics": [
+        "skywatching",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "2027年最值得期待的觀星活動",
+        "en": "Top Skywatching Events for 2027",
+        "ja": "2027年の注目の天体観測イベント",
+        "ko": "2027년 주요 천체 관측 이벤트"
+      },
+      "summary": {
+        "zh": "《Universe Today》再次整理出即將到來的一年全球最值得看的觀星活動。日食、行星動態與月球穿越天空的過程都是可靠的看點，流星雨與太陽活動則可能比預期更強或更弱。一顆明亮的「世紀彗星」也可能隨時出現。",
+        "en": "Universe Today has once again picked out the best skywatching events worldwide for the coming calendar year. Eclipses, planetary movements and the Moon's journey across the sky are reliable highlights, while meteor showers and solar activity can be stronger or weaker than expected. A bright 'comet of the century' could also appear at any time.",
+        "ja": "『Universe Today』が、今後一年に世界で見られる注目の観測イベントを改めてまとめました。日食、惑星の動き、空を渡る月の移動は確実な見どころですが、流星群や太陽活動は予想より強くも弱くもなりえます。明るい「世紀の彗星」も、いつ現れるかはわかりません。",
+        "ko": "Universe Today가 다가오는 한 해 전 세계에서 가장 볼만한 천체 관측 이벤트를 다시 정리했습니다. 일식, 행성의 움직임, 하늘을 가로지르는 달의 여정은 확실한 볼거리이지만, 유성우와 태양 활동은 예상보다 강하거나 약할 수 있습니다. 밝은 '세기의 혜성'도 언제든 나타날 수 있습니다."
+      },
+      "pull": {
+        "zh": "天空的節奏穩定可靠，但驚喜總讓人想抬頭看。",
+        "en": "The sky's clockwork is reliable, but its surprises keep us looking up.",
+        "ja": "空の時計は正確に動くが、予想外の驚きがまた私たちを空へ誘う。",
+        "ko": "하늘의 시계는 정확하게 돌아가지만, 예측할 수 없는 순간이 우리를 다시 올려다보게 합니다."
+      }
+    },
+    {
+      "id": "ddwtxx",
+      "role": "dispatch",
+      "url": "https://www.space.com/astronomy/stars/this-newly-discovered-ancient-star-is-a-mysterious-christmas-present-for-astronomers",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-22T13:00:00.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "新發現的古老恆星，成為天文學家的神秘聖誕禮物",
+        "en": "A Newly Found Ancient Star Is a Mystery Gift for Astronomers",
+        "ja": "新たに見つかった古代の星、天文学者への謎のクリスマスプレゼント",
+        "ko": "새로 발견된 고대 별, 천문학자들에게 주어진 신비한 크리스마스 선물"
+      },
+      "summary": {
+        "zh": "天文學家新偵測到一顆古老恆星，它有望揭示第一代恆星如何誕生，以及宇宙如何演化。這顆恆星的神秘之處，讓它像一份等待拆開的聖誕禮物。",
+        "en": "Astronomers have detected a newly found ancient star that could reveal how the first stars were born and how the universe evolved. Its mysterious nature makes it a gift that scientists are eager to unwrap.",
+        "ja": "天文学者が新たに見つけた古代の星は、最初の星がどのように生まれ、宇宙がどのように進化したのかを明らかにするかもしれません。その謎めいた性質から、まるで開けるのが待ち遠しいクリスマスプレゼントのようです。",
+        "ko": "천문학자들은 새로 발견된 고대 별을 찾아냈으며, 이 별은 최초의 별들이 어떻게 탄생했고 우주가 어떻게 진화했는지 밝혀줄 수 있습니다. 그 신비로운 성격 때문에 마치 열어 볼 것을 기다리는 크리스마스 선물 같습니다."
+      },
+      "pull": {
+        "zh": "一顆神秘的古老恆星，或許能解開第一代恆星如何誕生的謎題。",
+        "en": "A mysterious ancient star could help unlock how the first stars were born.",
+        "ja": "謎めいた古代の星が、最初の星の誕生の秘密を解く手がかりになるかもしれません。",
+        "ko": "신비로운 고대 별 하나가 최초의 별들이 태어난 비밀을 푸는 열쇠가 될지도 모릅니다."
+      }
+    },
+    {
+      "id": "kfidvu",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261222-ngc-602-jwst.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-22T11:47:48.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "若星雕出直徑百光年空洞 韋伯望遠鏡拍下NGC 602",
+        "en": "Young Stars Carved a 100-Light-Year Cavity, Webb Shows NGC 602",
+        "ja": "若い星々が直径100光年の空洞を削り出す ウェッブ望遠鏡がNGC 602を観測",
+        "ko": "젊은 별들이 지름 100광년의 빈 공간을 깎아내다 제임스 웹 망원경, 산개성단 NGC 602 관측"
+      },
+      "summary": {
+        "zh": "韋伯太空望遠鏡觀測了水蛇座方向、距離地球約20萬光年的散開星團「NGC 602」及其周邊。散開星團是一群星星鬆散聚集的星團。這些年輕星體削出了直徑約100光年的空洞，本影像則以中間紅外線觀測裝置MIRI拍攝。",
+        "en": "The James Webb Space Telescope observed the open cluster NGC 602 and its surroundings, about 200,000 light-years away in the direction of Hydrus. An open cluster is a loose group of stars. The young stars here have carved out a cavity about 100 light-years across, which is what makes this view striking.",
+        "ja": "ジェームズ・ウェッブ宇宙望遠鏡が、みずへび座の方向で地球から約20万光年先にある散開星団「NGC 602」とその周辺を観測しました。散開星団とは、星がゆるく集まった星団のことです。この若い星々が直径約100光年の空洞を削り出したことが注目されます。",
+        "ko": "제임스 웹 우주망원경이 물뱀자리 방향, 지구에서 약 20만 광년 떨어진 산개성단 NGC 602와 그 주변을 관측했습니다. 산개성단은 별들이 느슨하게 모여 있는 성단을 뜻합니다. 이 젊은 별들이 지름 약 100광년의 빈 공간을 깎아낸 점이 흥미롭습니다."
+      },
+      "pull": {
+        "zh": "年輕的星星，削出了百光年的空洞。",
+        "en": "Young stars carved a cavity 100 light-years across.",
+        "ja": "若い星々が、100光年の空洞を削り出しました。",
+        "ko": "젊은 별들이 100광년 크기의 빈 공간을 깎아냈습니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "This operation was aborted"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 5,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "jaxa",
+      "items": 3,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}
