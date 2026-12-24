@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-24",
+      "vol": 2026,
+      "no": 358,
+      "cover": "https://www.nasa.gov/wp-content/uploads/2026/12/hzwa3loxqaax3kf.jpg",
+      "title": {
+        "zh": "來自近地軌道的聖誕問候",
+        "en": "Christmas Greetings from Low Earth Orbit",
+        "ja": "低軌道から届いたクリスマスの便り",
+        "ko": "저궤도에서 보내온 크리스마스 인사"
+      }
+    },
+    {
       "date": "2026-12-23",
       "vol": 2026,
       "no": 357,

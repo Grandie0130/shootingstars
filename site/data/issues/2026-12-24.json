@@ -1,0 +1,529 @@
+{
+  "date": "2026-12-24",
+  "vol": 2026,
+  "no": 358,
+  "generatedAt": "2026-12-24T01:57:07.708Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 3.67,
+    "time": "2026-12-23T18:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "1rquior",
+      "role": "cover",
+      "url": "https://www.nasa.gov/image-detail/menon-beginning-to-look-like-christmas/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/hzwa3loxqaax3kf.jpg",
+        "credit": "NASA"
+      },
+      "published": "2026-12-23T15:55:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "來自近地軌道的聖誕問候",
+        "en": "Christmas Greetings from Low Earth Orbit",
+        "ja": "低軌道から届いたクリスマスの便り",
+        "ko": "저궤도에서 보내온 크리스마스 인사"
+      },
+      "summary": {
+        "zh": "NASA太空人阿尼爾·梅農於2026年12月17日在X平台分享一張照片，附上文字「看起來越來越有聖誕節的感覺了」。低地球軌道是離地球較近的太空區域，太空人在此飛行，這則貼文讓人窺見遠離地面的節日氣氛。",
+        "en": "NASA astronaut Anil Menon posted an image to X on December 17, 2026, captioned 'It's beginning to look a lot like Christmas in low Earth orbit.' Low Earth orbit is the region of space close to our planet where astronauts fly, so the post offers a festive glimpse of life far above the ground.",
+        "ja": "NASAの宇宙飛行士アニル・メノンさんは2026年12月17日、Xに写真を投稿しました。キャプションは「低軌道でも、だんだんクリスマスらしくなってきました」です。低軌道は地球に近い宇宙の領域で、宇宙飛行士が飛行する場所です。地上から遠く離れた場所でも季節の雰囲気が伝わる投稿です。",
+        "ko": "NASA 우주비행사 아닐 메논이 2026년 12월 17일 X에 사진을 올렸습니다. 함께 쓴 글은 '저궤도에서도 점점 크리스마스 분위기가 나고 있어요'라는 내용입니다. 저궤도는 지구에서 가까운 우주 영역으로, 우주비행사들이 비행하는 곳입니다. 지상에서 멀리 떨어진 곳에서도 명절 분위기가 전해지는 게시물입니다."
+      },
+      "pull": {
+        "zh": "就連在太空，節日的氣氛也會飄上來。",
+        "en": "Even in orbit, the holiday spirit finds its way up.",
+        "ja": "宇宙にいても、クリスマスの気分は届くものです。",
+        "ko": "우주에서도 크리스마스 분위기는 전해집니다."
+      }
+    },
+    {
+      "id": "1hsd1hw",
+      "role": "plate",
+      "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/msl/2026/curiosity-rover-updates/december/https___mars.nasa.gov_msl-raw-images_proj_msl_redops_ods_surface_sol_05109_opgs_edr_ncam_NLB_851051066EDR_F1271740NCAM00269M_.JPG?w=1024&amp;h=1024&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-23T22:42:08.000Z",
+      "topics": [
+        "missions",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "好奇號火星車的假期：14個火星日的規劃",
+        "en": "Curiosity Plans 14 Sols of Holiday Activities on Mars",
+        "ja": "火星探査車キュリオシティ、年末の14ソルの活動計画",
+        "ko": "화성 큐리오시티, 연말 14솔의 활동 계획"
+      },
+      "summary": {
+        "zh": "火星車好奇號的團隊規劃了年末假期期間14個火星日（sol）的活動。資深研究科學家露西·湯普森在今年最後一篇部落格中分享了這些計畫，並回顧好奇號與科學、工程團隊忙碌又精彩的一年。「sol」指火星上的一天。",
+        "en": "The Curiosity rover team has planned 14 sols of activities for the holiday season. In the last blog of the year, Senior Research Scientist Lucy Thompson shares those plans and looks back on a busy year for the rover and its science and engineering teams. A sol is one day on Mars.",
+        "ja": "火星探査車キュリオシティのチームは、年末の休暇期間に14ソル分の活動を計画しています。今年最後のブログで、上級研究科学者のルーシー・トンプソンがその計画を紹介し、探査車と科学・工学チームにとって忙しかった一年を振り返っています。ソルとは火星での一日のことです。",
+        "ko": "화성 탐사차 큐리오시티의 팀은 연말 휴가 기간 동안 14솔의 활동을 계획했습니다. 시니어 연구 과학자 루시 톰슨은 올해 마지막 블로그에서 이 계획을 소개하며, 탐사차와 과학·공학 팀에게 바빴던 한 해를 돌아봅니다. '솔'은 화성에서의 하루를 뜻합니다."
+      },
+      "pull": {
+        "zh": "好奇號的假期，仍有14個火星日的活動安排。",
+        "en": "Even over the holidays, Curiosity has 14 sols of work ahead.",
+        "ja": "休暇中も、キュリオシティには14ソルの活動が続きます。",
+        "ko": "연휴에도 큐리오시티에게는 14솔의 활동이 이어집니다."
+      }
+    },
+    {
+      "id": "1wlzto",
+      "role": "plate",
+      "url": "https://www.nasa.gov/blogs/missions/2026/12/23/nasa-advances-artemis-iii-rocket-test-preparations-spacecraft-build/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/ksc-20261223-ph-csh01-0014.jpg?w=2048",
+        "credit": "NASA"
+      },
+      "published": "2026-12-23T19:20:32.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA 阿提米絲三號火箭準備移往發射台",
+        "en": "NASA Readies Artemis III Rocket for Launch Pad Rollout",
+        "ja": "NASA、アルテミスIII計画のロケット移送準備が前進",
+        "ko": "NASA, 아르테미스 III 로켓 발사대 이송 준비 진전"
+      },
+      "summary": {
+        "zh": "在美國佛羅里達州的甘迺迪太空中心，工作人員正為 SLS（太空發射系統）火箭及其兩枚固態火箭助推器做準備，將由車輛裝配大樓運往 39B 發射台。技術人員近日完成核心級與助推器的工程測試，確認硬體之間能正常通訊。",
+        "en": "At NASA's Kennedy Space Center in Florida, teams are preparing the SLS (Space Launch System) rocket and its twin solid rocket boosters to roll out from the Vehicle Assembly Building to Launch Pad 39B. Technicians recently finished engineering tests on the core stage and boosters to confirm that the hardware communicates properly.",
+        "ja": "フロリダ州のケネディ宇宙センターでは、SLS（スペース・ローンチ・システム）ロケットとその双子の固体ロケットブースターを、車両組立棟から発射台39Bへ移送（ロールアウト）するための準備が進んでいます。技術者らは最近、コア・ステージとブースターの工学試験を完了し、機器同士が正しく通信できることを確認しました。",
+        "ko": "플로리다주 케네디 우주센터에서는 SLS(우주 발사 시스템) 로켓과 쌍둥이 고체 로켓 부스터를 차량 조립 건물에서 39B 발사대로 옮기는 준비가 이어지고 있습니다. 기술진은 최근 코어 스테이지와 부스터의 공학 시험을 마쳐 장비들이 제대로 통신하는지 확인했습니다."
+      },
+      "pull": {
+        "zh": "火箭升空前，每個零件都得先證明能彼此溝通。",
+        "en": "Before launch, every part must first prove it can talk to the rest.",
+        "ja": "打ち上げ前に、すべての部品はまず互いに通信できることを証明しなければなりません。",
+        "ko": "발사 전에 모든 부품은 먼저 서로 통신할 수 있음을 증명해야 합니다."
+      }
+    },
+    {
+      "id": "cxjro2",
+      "role": "plate",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/23/expedition-75-crew-prepares-for-christmas-eve-spacewalk/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://images-assets.nasa.gov/image/iss075e0311075/iss075e0311075~large.jpg?w=1920&#038;h=1440&#038;fit=clip&#038;crop=faces%2Cfocalpoint",
+        "credit": "NASA"
+      },
+      "published": "2026-12-23T17:35:11.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "第75期任務組備戰聖誕夜太空漫步",
+        "en": "Expedition 75 Crew Prepares for Christmas Eve Spacewalk",
+        "ja": "第75次長期滞在クルー、聖誕夜の宇宙遊泳に備える",
+        "ko": "제75차 탑승팀, 크리스마스이브 우주유영 준비"
+      },
+      "summary": {
+        "zh": "第75期任務組正準備兩次太空漫步，以更換一個故障的外部泵浦模組。這個模組負責循環氨，用來為國際太空站的各項系統降溫。第一次太空漫步將於聖誕夜進行，由兩名太空人前往真空的太空中執行這項熱控維修工作。",
+        "en": "Expedition 75 is getting ready for two spacewalks to replace a failed external pump module. The pump circulates ammonia, which cools the International Space Station's systems. The first walk, on Christmas Eve, sends two astronauts into the vacuum of space to carry out this thermal maintenance job.",
+        "ja": "第75次長期滞在クルーは、故障した外部ポンプモジュールを交換するため、2回の宇宙遊泳を準備しています。このモジュールはアンモニアを循環させ、国際宇宙ステーションのシステムを冷却する役割を担っています。最初の宇宙遊泳では、クリスマスイブに2人の宇宙飛行士が宇宙空間に出て、この熱制御の作業を行う予定です。",
+        "ko": "제75차 장기 체류 탑승팀은 고장 난 외부 펌프 모듈을 교체하기 위해 두 차례의 우주유영을 준비하고 있습니다. 이 모듈은 암모니아를 순환시켜 국제우주정거장의 시스템을 식히는 역할을 합니다. 첫 우주유영은 크리스마스이브에 두 우주비행사가 진공의 우주로 나가 이 열 관리 작업을 수행하는 것입니다."
+      },
+      "pull": {
+        "zh": "讓太空站保持涼爽，連聖誕夜都得出艙工作。",
+        "en": "Keeping the station cool takes spacewalks, even on Christmas Eve.",
+        "ja": "宇宙ステーションを冷やし続けるため、クリスマスイブも宇宙へ。",
+        "ko": "우주정거장을 시원하게 유지하려면 크리스마스이브에도 밖으로 나가야 합니다."
+      }
+    },
+    {
+      "id": "2w3vkj",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/a-dark-matter-dominated-galaxy-could-explain-why-those-around-it-have-little-to-none",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-24T01:28:18.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "暗物質主導的星系，或可解釋鄰近星系為何暗物質稀少",
+        "en": "Dark Matter-Dominated Galaxy May Explain Its Dark Matter-Poor Neighbors",
+        "ja": "暗黒物質が優勢な銀河、周囲の銀河が乏しい理由を説明か",
+        "ko": "암흑물질 우세 은하, 주변 은하들의 암흑물질 부족을 설명할 수도"
+      },
+      "summary": {
+        "zh": "天文學家利用凱克天文台發現一個由暗物質主導的星系，它位於一串先前被發現暗物質不足的星系末端。這項發現為這些特殊星系可能如何形成，提供了新線索。",
+        "en": "Astronomers using the W. M. Keck Observatory found a galaxy dominated by dark matter, at the end of a trail of galaxies previously found to be short on it. The discovery offers new clues about how these unusual galaxies may have formed.",
+        "ja": "ケック天文台を使う天文学者が、暗黒物質が優勢な銀河を発見しました。この銀河は、暗黒物質が少ないと以前に分かっていた銀河の列の端に位置しています。この発見は、こうした風変わりな銀河がどのように形成されたのかについて、新たな手がかりを与えます。",
+        "ko": "켁 천문대를 이용한 천문학자들이 암흑물질이 우세한 은하를 발견했습니다. 이 은하는 이전에 암흑물질이 부족한 것으로 밝혀진 은하들이 줄지어 있는 끝자락에 위치해 있습니다. 이 발견은 이런 특이한 은하들이 어떻게 형성되었을지에 대한 새로운 단서를 제공합니다."
+      },
+      "pull": {
+        "zh": "一個暗物質主導的星系，或許藏著鄰居為何如此稀少的線索。",
+        "en": "One dark matter-rich galaxy may hold clues to why its neighbors have so little.",
+        "ja": "暗黒物質の多い銀河ひとつが、周囲の銀河になぜ乏しいのかを解く手がかりになるかもしれません。",
+        "ko": "암흑물질이 많은 은하 하나가 주변 은하들이 왜 암흑물질이 거의 없는지 설명할 단서를 줄 수 있습니다."
+      }
+    },
+    {
+      "id": "tdwkrr",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/asteroid-ryugu-once-harbored-an-underground-almost-freshwater-ocean-perfect-for-prebiotic-chemistry",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-23T19:44:19.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "小行星龍宮曾擁有近乎淡水的地下海洋",
+        "en": "Asteroid Ryugu Once Held a Nearly Freshwater Underground Ocean",
+        "ja": "小惑星リュウグウにはかつて、ほぼ淡水の地下海があった",
+        "ko": "소행성 류구에 한때 거의 담수인 지하 바다가 있었다"
+      },
+      "summary": {
+        "zh": "日本研究人員 Takahiro Kawai、Keisuke Fukushi 與 Yoshio Takahashi 在《Nature Communications》發表的新論文指出，小行星龍宮（Ryugu）的水比原先預測的更淡，也更偏鹼性。這表示這片古老的地下海洋很適合前生物化學，也就是生命出現之前的化學反應。鹼性是指水的酸鹼值較高。",
+        "en": "A new paper in Nature Communications by Japanese researchers Takahiro Kawai, Keisuke Fukushi and Yoshio Takahashi suggests that water on asteroid Ryugu was fresher and more alkaline than first predicted. That makes this ancient underground ocean look well suited to prebiotic chemistry, the chemistry that came before life. Alkaline means the water has a high pH, the opposite of acidic.",
+        "ja": "日本の研究者、Takahiro Kawai、Keisuke Fukushi、Yoshio Takahashiによる論文がNature Communicationsに掲載され、小惑星リュウグウの水は従来の予測より淡水に近く、よりアルカリ性が強かったことが示されました。このため、この地下の海は前生物化学に適していたと考えられます。前生物化学とは、生命が誕生する前に起きた化学反応のことです。",
+        "ko": "일본 연구자 Takahiro Kawai, Keisuke Fukushi, Yoshio Takahashi의 논문이 Nature Communications에 실렸으며, 소행성 류구의 물이 처음 예측보다 더 담수에 가깝고 더 알칼리성이었다고 밝혔습니다. 이는 이 지하 바다가 생명 이전의 화학 반응, 즉 전생물화학에 적합했음을 보여줍니다. 알칼리성은 산성의 반대로, pH 값이 높은 상태를 뜻합니다."
+      },
+      "pull": {
+        "zh": "小行星的地下海洋，比我們想像的更接近淡水。",
+        "en": "An asteroid's hidden ocean was fresher than anyone expected.",
+        "ja": "小惑星の地下の海は、予想より淡水に近かったようです。",
+        "ko": "소행성 속 지하 바다는 예상보다 담수에 가까웠습니다."
+      }
+    },
+    {
+      "id": "1so3tra",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/spacex-completes-starship-double-catch-for-the-first-time-ushering-in-full-rocket-reusability",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-22T21:30:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "SpaceX 首次完成星艦雙重回收 邁向火箭全面重複使用",
+        "en": "SpaceX Catches Both Starship Stages, a First for Reusable Rockets",
+        "ja": "SpaceX、スターシップの二重キャッチに初成功 ロケット完全再利用へ",
+        "ko": "스페이스X, 스타십 이중 포획 첫 성공…로켓 완전 재사용 시대 열다"
+      },
+      "summary": {
+        "zh": "SpaceX 成功以機械臂在德州發射塔捕獲星艦上級，並同時捕獲超重型助推器。這是軌道發射系統的主要組件首次全部被回收，公司稱之為「火箭界的聖杯」。所有主要部件都能回收，代表火箭重複使用又向前一大步。",
+        "en": "SpaceX caught a Starship upper stage and a Super Heavy booster. Mechanical arms at its Texas launch tower captured the upper stage, the first time all major elements of an orbital launch system have been recovered. The company calls this the \"holy grail of rocketry.\"",
+        "ja": "SpaceXは、スターシップの上段とスーパーヘビーのブースターを捕獲しました。テキサスの発射塔でメカニカルアームが上段を捕らえ、軌道発射システムの主要な要素がすべて回収されたのは初めてです。同社はこれを「ロケット工学の聖杯」と呼んでいます。",
+        "ko": "스페이스X는 스타십 상단과 슈퍼 헤비 부스터를 포획했습니다. 텍사스 발사탑에서 기계식 팔이 상단을 붙잡았으며, 궤도 발사 시스템의 주요 요소가 모두 회수된 것은 이번이 처음입니다. 회사는 이를 '로켓 공학의 성배'라고 불렀습니다."
+      },
+      "pull": {
+        "zh": "主要部件全部回收，是火箭界的聖杯。",
+        "en": "Recovering every major part of a rocket is the holy grail of rocketry.",
+        "ja": "主要な部品をすべて回収することは、ロケット工学の聖杯です。",
+        "ko": "주요 부품을 모두 회수하는 것, 그것이 로켓 공학의 성배입니다."
+      }
+    },
+    {
+      "id": "1fpkflu",
+      "role": "dispatch",
+      "url": "https://www.space.com/stargazing/christmas-eve-supermoon-the-closest-full-moon-since-2018-rises-tonight-heres-what-to-expect",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream"
+        }
+      ],
+      "image": null,
+      "published": "2026-12-23T11:00:00.000Z",
+      "topics": [
+        "skywatching"
+      ],
+      "title": {
+        "zh": "平安夜超級月亮升起 為2018年以來最近的滿月",
+        "en": "Christmas Eve supermoon rises as closest full moon since 2018",
+        "ja": "クリスマスイブのスーパームーン、2018年以来最も近い満月",
+        "ko": "크리스마스이브 슈퍼문, 2018년 이후 가장 가까운 보름달"
+      },
+      "summary": {
+        "zh": "十二月的滿月今晚以超級月亮的姿態升起，是自2018年以來最接近地球的滿月。超級月亮指的是滿月時位於軌道上較接近地球的位置，因此看起來格外大、格外亮。",
+        "en": "The December full moon rises tonight as a spectacular supermoon, the closest full moon since 2018. A supermoon is a full moon that appears unusually large and bright because it sits near the point in its orbit closest to Earth.",
+        "ja": "12月の満月が今夜、スーパームーンとして昇ります。スーパームーンとは、軌道上で地球に最も近い位置の近くにある満月のことで、普段より大きく明るく見えます。2018年以来最も近い満月です。",
+        "ko": "12월 보름달이 오늘 밤 슈퍼문으로 떠오릅니다. 슈퍼문은 궤도상 지구에 가장 가까운 지점 근처에 있는 보름달로, 평소보다 크고 밝게 보입니다. 2018년 이후 가장 가까운 보름달입니다."
+      },
+      "pull": {
+        "zh": "今晚的超級月亮，是最亮眼的聖誕掛飾。",
+        "en": "Tonight's supermoon is the ultimate Christmas bauble.",
+        "ja": "今夜のスーパームーンは、究極のクリスマスオーナメントです。",
+        "ko": "오늘 밤의 슈퍼문은 궁극의 크리스마스 장식입니다."
+      }
+    },
+    {
+      "id": "qr86a4",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261223-slim-result2.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-23T09:58:34.000Z",
+      "topics": [
+        "solar-system",
+        "missions"
+      ],
+      "title": {
+        "zh": "月探測器SLIM發現五種岩石 或是月函“互換”的證據",
+        "en": "Five Rock Types Near SLIM Lander May Show Lunar Mantle Swap",
+        "ja": "SLIMの着陸地点で5種類の岩石 月のマントルの“入れ替わり”の証拠か",
+        "ko": "SLIM 착륙지점 부근서 암석 5종 발견…달 맨틀 ‘뒤바뀜’의 증거일까"
+      },
+      "summary": {
+        "zh": "立命館大學的佐伯和人教授領軍的研究團隊宣布，在JAXA小型月球著陸實證機「SLIM」的著陸點附近，確認了五種以上可能來自月球地殼或地函的岩石。地函是位於地殼之下的一層，研究團隊認為這些岩石或許是月函曾發生“入替”的線索。",
+        "en": "A research team led by Professor Kazuto Saiki of Ritsumeikan University reported finding five or more types of rock near the landing site of JAXA's small lunar lander SLIM. The rocks may come from the Moon's crust or mantle, the layer beneath the crust, which could be evidence of a “swap” inside the Moon.",
+        "ja": "立命館大学の佐伯和人教授を筆頭とする研究チームは、JAXAの小型月着陸実証機「SLIM」の着陸地点付近で、月の地殻やマントルに由来するとみられる5種類以上の岩石を確認したと発表しました。マントルとは地殻の下に広がる層のことで、これは月のマントルで“入れ替わり”が起きた可能性を示す証拠かもしれません。",
+        "ko": "리쓰메이칸대학의 사에키 가즈토 교수가 이끄는 연구팀은 JAXA의 소형 달 착륙 실증기 ‘SLIM’의 착륙 지점 부근에서 달의 지각이나 맨틀에서 왔을 것으로 보이는 암석 5종 이상을 확인했다고 발표했습니다. 맨틀은 지각 아래에 있는 층을 가리키며, 이는 달 맨틀에서 ‘뒤바뀜’이 일어났다는 증거일 수 있습니다."
+      },
+      "pull": {
+        "zh": "五種岩石，或許藏著月球內部的歷史。",
+        "en": "Five kinds of rock near one lander may reveal a swap deep inside the Moon.",
+        "ja": "5種類の岩石が、月の内部で起きた入れ替わりを語るかもしれません。",
+        "ko": "다섯 종류의 암석이 달 내부에서 일어난 변화를 말해줄지도 모릅니다."
+      }
+    },
+    {
+      "id": "1bjltm2",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/20261224-esa-hera-benguella.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-24T00:30:55.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "歐洲太空總署「赫拉」延長任務 將飛掠小行星「貝恩格拉」",
+        "en": "ESA's Hera Extends Mission to Flyby Asteroid Bengera",
+        "ja": "ESA、二重小惑星探査機ヘラが延長ミッションで小惑星ベンゲラへ",
+        "ko": "ESA 이중 소행성 탐사선 헤라, 소행성 벵게라 플라이바이 위해 임무 연장"
+      },
+      "summary": {
+        "zh": "歐洲太空總署（ESA）宣布，二重小行星探測器「赫拉」（Hera）的任務將延長。赫拉將離開目前探測的雙小行星系統，飛掠另一顆細節所知甚少的小行星「貝恩格拉」。所謂二重小行星，是指兩顆小行星互相繞行的天體。",
+        "en": "The European Space Agency (ESA) has announced that its binary asteroid probe Hera will have its mission extended. Hera will leave the binary asteroid it is currently studying and make a flyby of another asteroid, Bengera, about which little is known. A binary asteroid is a pair of asteroids that orbit each other.",
+        "ja": "欧州宇宙機関（ESA）は、二重小惑星探査機「ヘラ（Hera）」のミッションを延長すると発表しました。ヘラは現在探査している二重小惑星を離れ、詳しいことがほとんどわかっていない小惑星「ベンゲラ」にフライバイで接近する計画です。二重小惑星とは、2つの小惑星が互いに回り合う天体のことです。",
+        "ko": "유럽우주국(ESA)은 이중 소행성 탐사선 '헤라(Hera)'의 임무를 연장한다고 발표했습니다. 헤라는 현재 탐사 중인 이중 소행성을 떠나, 자세히 알려진 것이 거의 없는 소행성 '벵게라'에 플라이바이로 접근할 예정입니다. 이중 소행성은 두 개의 소행성이 서로를 도는 천체를 말합니다."
+      },
+      "pull": {
+        "zh": "赫拉將離開雙小行星，前往一顆所知甚少的小行星。",
+        "en": "Hera is leaving its binary asteroid for a world we know little about.",
+        "ja": "ヘラは二重小惑星を離れ、まだ謎の多い小惑星へ向かいます。",
+        "ko": "헤라는 이중 소행성을 떠나 아직 알려진 것이 적은 소행성으로 향합니다."
+      }
+    },
+    {
+      "id": "1hm0cw9",
+      "role": "dispatch",
+      "url": "https://www.space.com/astronomy/mars/5-253-days-nasas-curiosity-rover-is-now-the-longest-serving-rover-on-mars-and-its-not-done-yet",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-23T16:00:00.000Z",
+      "topics": [
+        "missions",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "好奇號火星車服役逾5,253天，成為火星上服役最久的漫遊車",
+        "en": "Curiosity Passes 5,253 Days as Mars' Longest-Serving Rover",
+        "ja": "「好奇号」、火星で最も長く活動するローバーに 運用5,253日",
+        "ko": "큐리오시티, 화성에서 가장 오래 활동한 로버로 5,253일 기록"
+      },
+      "summary": {
+        "zh": "美國太空總署（NASA）的好奇號火星車在火星上運作已超過5,200天，是火星上服役最久的漫遊車。它仍然狀況良好，並計畫向一座大山攀爬到更高處。漫遊車是能在行星表面自行移動的機器人車輛，它的長期運作顯示機器人探測器在遠離地球的環境中也能撐得很久。",
+        "en": "NASA's Curiosity rover has operated on Mars for more than 5,200 days, making it the longest-serving rover on the Red Planet. It is still going strong and plans to climb higher up a big mountain. A rover is a robotic vehicle that drives across a planet's surface, and its long run shows how well such explorers can last far from Earth.",
+        "ja": "NASAの探査車「キュリオシティ」は火星で5,200日以上活動を続けており、火星で最も長く運用されているローバーです。まだ元気で、大きな山をさらに高く登る計画もあります。ローバーとは、惑星の表面を走行できるロボット探査車のことで、長期間の運用は地球から遠い場所でもロボット探査機が長く働けることを示しています。",
+        "ko": "NASA의 큐리오시티 화성 탐사 로버는 화성에서 5,200일이 넘게 활동하며 화성에서 가장 오래 운용된 로버가 되었습니다. 여전히 건재하며 큰 산을 더 높이 오를 계획입니다. 로버는 행성 표면을 스스로 이동하는 로봇 탐사차로, 긴 운용 기간은 지구에서 먼 곳에서도 로봇 탐사기가 오래 버틸 수 있음을 보여줍니다."
+      },
+      "pull": {
+        "zh": "在火星上五千多天，好奇號仍在向上攀登。",
+        "en": "Five thousand days on Mars, and Curiosity is still climbing.",
+        "ja": "火星で5,000日以上、キュリオシティはなお登り続けています。",
+        "ko": "화성에서 5,000일을 넘긴 큐리오시티는 아직도 오르는 중입니다."
+      }
+    },
+    {
+      "id": "xoyxy7",
+      "role": "dispatch",
+      "url": "http://www.hellodd.com/news/articleView.html?idxno=114309",
+      "source": {
+        "name": "대덕넷",
+        "lang": "ko",
+        "home": "https://www.hellodd.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-23T17:00:00.000Z",
+      "topics": [],
+      "title": {
+        "zh": "在月球蓋房子：太空建築的核心難題",
+        "en": "Building Homes on the Moon: The Basics of Space Architecture",
+        "ja": "月に家を建てる、宇宙建築の基本課題",
+        "ko": "달에 집을 짓는다, 우주 건축의 기본 과제"
+      },
+      "summary": {
+        "zh": "太空建築的核心概念是「現地資源利用」（ISRU），也就是利用月球或火星上可取得的資源來蓋建築，因為把沉重的建材從地球運上太空十分困難。由於月球或火星上晝夜溫差極大，還有宇宙輻射與微小隕石撞擊，建築設計也必須與地球不同。NASA正推動名為「奧林帕斯」（Olympus）的計畫，目標是為人類打造居住空間與降落場。",
+        "en": "The core idea in space architecture is in-situ resource utilization (ISRU): using materials available on the Moon or Mars, since heavy building supplies are hard to launch from Earth. Extreme temperature swings between day and night, cosmic radiation, and micrometeoroid impacts mean buildings must be designed differently than on Earth. NASA is pursuing a project called Olympus to build human habitats and landing pads.",
+        "ja": "宇宙建築の中心となる考え方は、現地資源活用（ISRU）です。重い建築資材を地球から宇宙へ運ぶのは難しいため、月や火星で手に入る資源を使って建物を造る技術が必要になります。月や火星では昼と夜の温度差が激しく、宇宙放射線や微小隕石の衝突も考慮しなければならないため、設計も地球とは異なります。NASAは人が住む住居と着陸場の建設を目指す「オリンパス（Olympus）」計画を進めています。",
+        "ko": "우주 건축의 핵심 개념은 현지자원활용(ISRU)입니다. 무거운 건축자재를 지구에서 우주로 실어 나르기 어렵기 때문에, 달이나 화성에서 구할 수 있는 자원으로 건물을 짓는 기술이 필요합니다. 낮과 밤의 극심한 온도 차이, 우주방사선, 미세 운석 충돌 같은 우주환경을 고려해야 하므로 건축 설계도 지구와 달라져야 합니다. NASA는 인간이 거주할 주거지와 착륙장 건설을 위한 '올림포스(Olympus)' 프로젝트를 추진하고 있습니다."
+      },
+      "pull": {
+        "zh": "在太空蓋房子，第一步是學會就地取材。",
+        "en": "To build in space, you must first learn to use what is already there.",
+        "ja": "宇宙で家を建てるなら、まず現地の資源を使うことから始まります。",
+        "ko": "우주에 집을 지으려면 먼저 현지에서 자원을 구해야 합니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 5,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "jaxa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}
