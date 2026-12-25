@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-25",
+      "vol": 2026,
+      "no": 359,
+      "cover": "https://cdn.esahubble.org/archives/images/screen/heic2615a.jpg",
+      "title": {
+        "zh": "哈伯太空望遠鏡發現恆星正在剝離行星大氣",
+        "en": "Hubble Spots a Star Stripping a Planet's Air",
+        "ja": "ハッブル、恒星が惑星の大気を剥ぎ取る現場を観測",
+        "ko": "허블, 별이 행성의 대기를 벗겨내는 현장 포착"
+      }
+    },
+    {
       "date": "2026-12-24",
       "vol": 2026,
       "no": 358,

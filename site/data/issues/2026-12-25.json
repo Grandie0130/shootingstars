@@ -1,0 +1,424 @@
+{
+  "date": "2026-12-25",
+  "vol": 2026,
+  "no": 359,
+  "generatedAt": "2026-12-25T01:53:35.517Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 3.67,
+    "time": "2026-12-24T21:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "131kolf",
+      "role": "cover",
+      "url": "https://esahubble.org/news/heic2615/",
+      "source": {
+        "name": "ESA/Hubble",
+        "lang": "en",
+        "home": "https://esahubble.org/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://cdn.esahubble.org/archives/images/screen/heic2615a.jpg",
+        "credit": "ESA/Hubble"
+      },
+      "published": "2026-12-24T10:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "哈伯太空望遠鏡發現恆星正在剝離行星大氣",
+        "en": "Hubble Spots a Star Stripping a Planet's Air",
+        "ja": "ハッブル、恒星が惑星の大気を剥ぎ取る現場を観測",
+        "ko": "허블, 별이 행성의 대기를 벗겨내는 현장 포착"
+      },
+      "summary": {
+        "zh": "哈伯太空望遠鏡發現一顆系外行星，其大氣不只被母恆星吹散，還被恆星的磁場導向恆星方向。軌道貼近恆星的行星，可能承受強烈的輻射與風的壓力。這種現象稱為磁性虹吸，是前所未見的案例。",
+        "en": "Hubble has found an exoplanet whose atmosphere is not only being blown away by its host star but also funneled toward the star by the star's magnetic field. Planets in close orbits can face severe stress from powerful winds and radiation. Astronomers call this magnetic siphoning, and this is a never-before-seen example of it.",
+        "ja": "ハッブル宇宙望遠鏡は、系外惑星の大気が母星の強い風で吹き飛ばされるだけでなく、母星の磁場によって恒星の方へ引き寄せられていることを発見しました。恒星に近い軌道の惑星は、強い放射や風の影響を大きく受けることがあります。この現象は「磁気サイフォン」と呼ばれ、これまで見られなかった例です。",
+        "ko": "허블 우주망원경은 외계행성의 대기가 모항성의 강한 바람에 날아갈 뿐 아니라 모항성의 자기장에 의해 별 쪽으로 끌려가고 있는 행성을 발견했습니다. 별에 가까운 궤도의 행성은 강한 복사와 바람의 영향을 심하게 받을 수 있습니다. 이를 자기 사이펀 현상이라 부르며, 이런 사례는 전에 본 적이 없습니다."
+      },
+      "pull": {
+        "zh": "恆星的磁場能把行星大氣拉向自己，這是前所未見的景象。",
+        "en": "A star's magnetic field can siphon a planet's atmosphere toward it, a never-before-seen sight.",
+        "ja": "恒星の磁場が惑星の大気を引き寄せる、これまで見られなかった光景です。",
+        "ko": "별의 자기장이 행성의 대기를 별 쪽으로 끌어당기는, 전에 없던 장면입니다."
+      }
+    },
+    {
+      "id": "s69d45",
+      "role": "plate",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2021e064216-alt.jpg?w=2048",
+        "credit": "NASA"
+      },
+      "published": "2026-12-24T23:53:35.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA 更新太空漫步日期，以更換空間站泵浦模組",
+        "en": "NASA Sets New Spacewalk Dates to Replace Station Pump Module",
+        "ja": "NASA、宇宙ステーションのポンプモジュール交換に向け船外活動の日程を更新",
+        "ko": "NASA, 우주정거장 펌프 모듈 교체를 위한 우주유영 일정 갱신"
+      },
+      "summary": {
+        "zh": "美國太空總署將報導空間站第二次系列美國太空漫步的行動，最早於12月27日（週日）進行。這些行動旨在恢復國際太空站兩組外部冷卻迴路之一的功能，這類迴路協助調節溫度。其中一組迴路於12月21日意外關閉，因此修復工作格外受到關注。",
+        "en": "NASA will cover the second in a series of U.S. spacewalks, no earlier than Sunday, December 27, to restore one of the International Space Station's two external cooling loops. These loops help regulate temperatures, so their function matters for the station. One loop shut down unexpectedly on December 21, which is why the repair work is being scheduled.",
+        "ja": "NASAは、国際宇宙ステーションの二つある外部冷却ループの一つの機能を回復するため、米国による一連の船外活動の第2回を、12月27日（日）以降に中継します。この冷却ループは温度調節を助ける役割を持ちます。ループの一つは12月21日に予期せず停止したため、今回の作業が計画されています。",
+        "ko": "NASA는 국제우주정거장의 외부 냉각 루프 두 개 중 하나의 기능을 복구하기 위한 미국 우주유영 연작의 두 번째 행사를 12월 27일(일요일) 이후에 중계할 예정입니다. 이 냉각 루프는 온도를 조절하는 데 도움을 줍니다. 루프 하나가 12월 21일 예기치 않게 꺼져서 이번 작업이 계획되었습니다."
+      },
+      "pull": {
+        "zh": "太空漫步是讓空間站冷卻迴路重新運作的方法。",
+        "en": "Spacewalks are how the station's cooling loop gets back to work.",
+        "ja": "船外活動は、停止した冷却ループを再び動かすための作業です。",
+        "ko": "우주유영은 멈춘 냉각 루프를 다시 작동시키는 작업입니다."
+      }
+    },
+    {
+      "id": "az3zmg",
+      "role": "plate",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/space-exploration/international-space-station/astronauts-on-christmas-eve-spacewalk-begin-iss-cooling-system-fix-but-are-thwarted-by-stuck-fluid-line"
+        }
+      ],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-menon-useva-102-122426.jpg?w=1600",
+        "credit": "NASA"
+      },
+      "published": "2026-12-24T18:52:02.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "太空人完成首次熱控修復太空漫步",
+        "en": "Astronauts Complete First Spacewalk for Thermal Repairs",
+        "ja": "宇宙飛行士、熱制御の修理で初の船外活動を完了",
+        "ko": "우주비행사들, 열 관리 수리를 위한 첫 우주유영 마쳐"
+      },
+      "summary": {
+        "zh": "NASA太空人安尼爾·梅農與加拿大太空總署（CSA）太空人約書亞·庫特里克，結束了在國際太空站外的太空漫步。太空漫步的結束時間為東部標準時間下午1點42分。太空漫步是太空人在太空船外執行的工作，這次是首次為熱控修復而進行。",
+        "en": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk have concluded a spacewalk outside the International Space Station. The spacewalk ended at 1:42 p.m. EST. A spacewalk is work done by astronauts outside their spacecraft, and this one was the first made for thermal, or heat-related, repairs.",
+        "ja": "NASA宇宙飛行士のアニル・メノンとカナダ宇宙庁（CSA）宇宙飛行士のジョシュア・クトリクが、国際宇宙ステーションの外での船外活動を終えました。活動の終了は東部標準時で午後1時42分でした。船外活動とは宇宙飛行士が宇宙船の外で行う作業のことで、今回は熱制御の修理のための初の船外活動でした。",
+        "ko": "NASA 우주비행사 아닐 메논과 캐나다우주국(CSA) 우주비행사 조슈아 쿠트릭이 국제우주정거장 바깥에서의 우주유영을 마쳤습니다. 유영은 동부표준시 오후 1시 42분에 끝났습니다. 우주유영은 우주비행사가 우주선 밖에서 하는 작업을 말하며, 이번이 열 관리 수리를 위한 첫 유영입니다."
+      },
+      "pull": {
+        "zh": "首次為熱控修復走出太空站，兩位太空人在外太空完成工作。",
+        "en": "A first spacewalk for thermal repairs, done outside the station by two astronauts.",
+        "ja": "熱制御の修理のための初の船外活動を、二人の宇宙飛行士が宇宙ステーションの外で完了しました。",
+        "ko": "열 관리 수리를 위한 첫 우주유영을 두 우주비행사가 우주정거장 바깥에서 마쳤습니다."
+      }
+    },
+    {
+      "id": "mv2rtf",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261225-hebe.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-25T00:45:34.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "宇宙最初世代的星星？銀河「Hebe」出現有力線索",
+        "en": "Strong Hint of First-Generation Stars in Galaxy Hebe",
+        "ja": "宇宙最初の世代の星が輝いていた？銀河「Hebe」に有力な証拠か",
+        "ko": "우주 최초 세대의 별이 빛났을까? 은하 'Hebe'에서 유력한 증거"
+      },
+      "summary": {
+        "zh": "馬克斯·普朗克地球外物理學研究所的Hannah Übler與劍橋大學的Roberto Maiolino等研究團隊指出，在大爆炸後約4億4000萬年的銀河「Hebe（ヘーベー）」中，或許有宇宙最初世代星星的有力證據。這類最早的星星是理解宇宙起源的關鍵線索，因此這項發現相當受到矚目。",
+        "en": "A research team including Hannah Übler of the Max Planck Institute for Extraterrestrial Physics and Roberto Maiolino of the University of Cambridge reports strong evidence that the galaxy Hebe, seen about 440 million years after the Big Bang, may contain stars from the universe's first generation. The earliest stars are key to understanding how the cosmos began, which makes this possible finding especially exciting.",
+        "ja": "マックス・プランク地球外物理学研究所のHannah Übler氏やケンブリッジ大学のRoberto Maiolino氏らの研究チームは、ビッグバンから約4億4000万年後の銀河「Hebe（ヘーベー）」に、宇宙最初の世代の星が存在した有力な証拠を見つけた可能性があると報告しました。宇宙の始まりを理解する鍵となる最初期の星だけに、大きな注目を集めています。",
+        "ko": "막스 플랑크 지구외물리학연구소의 Hannah Übler 박사와 케임브리지 대학의 Roberto Maiolino 박사 등 연구팀은, 빅뱅 후 약 4억 4000만 년이 지난 은하 'Hebe(헤베)'에 우주 최초 세대의 별이 있었을 유력한 증거를 발견했을 가능성을 보고했습니다. 우주의 시작을 이해하는 열쇠가 될 최초기 별이라는 점에서 주목받고 있습니다."
+      },
+      "pull": {
+        "zh": "一個誕生於大爆炸後約4億4000萬年的銀河，或許藏著宇宙最初的星星。",
+        "en": "A galaxy 440 million years after the Big Bang may hold the universe's first stars.",
+        "ja": "ビッグバンから約4億4000万年後の銀河に、宇宙最初の星の痕跡がある可能性があります。",
+        "ko": "빅뱅 후 약 4억 4000만 년의 은하에 우주 최초의 별이 숨어 있을지도 모릅니다."
+      }
+    },
+    {
+      "id": "6y2v25",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/20261224-curiosity-longest-mission.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-24T09:27:31.000Z",
+      "topics": [
+        "solar-system",
+        "missions"
+      ],
+      "title": {
+        "zh": "火星探測車「好奇號」刷新火星表面最長運作紀錄",
+        "en": "Curiosity Rover Sets New Record for Longest Mars Surface Operation",
+        "ja": "火星探査車「キュリオシティ」、火星での最長稼働記録を更新",
+        "ko": "화성 탐사차 큐리오시티, 화성 표면 최장 가동 기록 경신"
+      },
+      "summary": {
+        "zh": "美國太空總署（NASA）於2026年12月23日宣布，火星探測車「好奇號」（Curiosity）刷新了在火星表面的最長運作紀錄。好奇號自2012年8月著陸以來，已歷經約14年4個月。NASA同時公開了5年來首張自拍照。",
+        "en": "On December 23, 2026, NASA announced that the Mars rover Curiosity has broken its record for the longest operating time on the Martian surface. It has been working since landing in August 2012, about 14 years and 4 months ago. NASA also released a selfie, its first in five years.",
+        "ja": "NASAは2026年12月23日、火星探査車「キュリオシティ（Curiosity）」が火星表面での最長稼働記録を更新したと発表しました。2012年8月の着陸から約14年4か月が経過しています。5年ぶりとなるセルフィーも公開されました。",
+        "ko": "NASA는 2026년 12월 23일 화성 탐사차 큐리오시티(Curiosity)가 화성 표면에서 가장 오래 가동한 기록을 경신했다고 발표했습니다. 2012년 8월 착륙 이후 약 14년 4개월이 지났습니다. 5년 만에 공개된 셀카도 함께 선보였습니다."
+      },
+      "pull": {
+        "zh": "登陸火星十四年多，好奇號仍在刷新紀錄。",
+        "en": "A rover that has kept working on Mars for over 14 years is still setting records.",
+        "ja": "2012年の着陸から14年以上、火星で働き続けるキュリオシティが記録を更新しました。",
+        "ko": "2012년 착륙 이후 14년 넘게 화성에서 일하며 기록을 새로 세운 큐리오시티입니다."
+      }
+    },
+    {
+      "id": "1r7q333",
+      "role": "dispatch",
+      "url": "https://sorae.info/ssn/20261224-loxsat.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-24T13:08:24.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "Rocket Lab 發射液氧實證衛星 LOXSAT，驗證太空推進劑補給技術",
+        "en": "Rocket Lab Launches LOXSAT to Test In-Space Propellant Resupply",
+        "ja": "ロケットラボ、液体酸素実証衛星LOXSATを打ち上げ 宇宙での推進剤補給技術を検証へ",
+        "ko": "로켓랩, 액체산소 실증위성 LOXSAT 발사…우주 추진제 보급 기술 검증"
+      },
+      "summary": {
+        "zh": "Rocket Lab 於日本時間 2026 年 12 月 23 日從紐西蘭發射 Electron 火箭，火箭載有美國 Eta Space 在 NASA 支援下開發的實證衛星 LOXSAT。這顆衛星會處理液氧，目的是驗證在太空中補給推進劑的技術。",
+        "en": "Rocket Lab launched an Electron rocket from New Zealand on December 23, 2026 (Japan time). It carried LOXSAT, a demonstration satellite that handles liquid oxygen, developed by US company Eta Space with support from NASA. The mission aims to verify technology for resupplying propellant in space.",
+        "ja": "ロケットラボは日本時間2026年12月23日、ニュージーランドから「Electron（エレクトロン）」ロケットを打ち上げました。搭載されたのは、アメリカのEta Spaceが NASA（アメリカ航空宇宙局）の支援を受けて開発した実証衛星「LOXSAT」で、液体酸素を扱います。宇宙で推進剤を補給する技術を検証することが目的です。",
+        "ko": "로켓랩은 2026년 12월 23일(일본 시간) 뉴질랜드에서 일렉트론 로켓을 발사했습니다. 로켓에는 미국 이타 스페이스가 NASA의 지원을 받아 개발한 실증위성 'LOXSAT'이 실렸으며, 이 위성은 액체산소를 다룹니다. 우주에서 추진제를 보급하는 기술을 검증하는 것이 목적입니다."
+      },
+      "pull": {
+        "zh": "在太空補充推進劑，即將接受實際驗證。",
+        "en": "Refuelling in orbit is about to be put to the test.",
+        "ja": "宇宙で燃料を補給する技術が、いよいよ実証の段階へ。",
+        "ko": "우주에서 연료를 보급하는 기술이 이제 실제 시험대에 오릅니다."
+      }
+    },
+    {
+      "id": "1ibnfk9",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/could-life-have-ever-existed-on-venus",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-23T22:22:50.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "金星曾經有過生命嗎？",
+        "en": "Could Life Have Existed on Venus?",
+        "ja": "金星にかつて生命は存在したのか？",
+        "ko": "금성에도 생명이 존재했을까?"
+      },
+      "summary": {
+        "zh": "金星、地球和火星是太陽系內側最可能孕育生命的三顆行星，但目前已知只有地球有生命。金星表面極熱、雲層有毒，看起來一點也不適合居住，科學家仍想知道它在遙遠的過去是否曾有生命。答案可能是肯定的，不過如果真有，那也是很久以前，當時這顆「地球孿生兄弟」的模樣與現在大不相同。",
+        "en": "Venus, Earth, and Mars are the three inner planets most likely to have hosted life, and only Earth is known to have it today. Venus now has a superheated surface and poisonous clouds, yet scientists still ask whether it could have harbored life in the distant past. The answer may be yes, but if so, it was long ago, when Earth's twin was a very different world.",
+        "ja": "金星、地球、火星は、太陽系の内側で生命が生まれた可能性が最も高い三つの惑星です。このうち生命が確認されているのは地球だけです。金星は表面が非常に高温で有毒な雲に覆われており、居住可能には見えませんが、科学者は遠い昔に生命があったのかを今も問い続けています。答えは「もしかすると」で、あったとすれば、地球の「双子」が今とはまったく違う姿だった太古のことです。",
+        "ko": "금성, 지구, 화성은 태양계 안쪽에서 생명이 생겼을 가능성이 가장 높은 세 행성입니다. 이 가운데 생명이 알려진 곳은 지구뿐입니다. 금성은 표면이 매우 뜨겁고 독성 구름이 있어 살기 좋은 행성으로 보이지 않지만, 과학자들은 먼 과거에 생명이 있었을지 여전히 궁금해합니다. 답은 '아마도'이며, 있었다면 지구의 '쌍둥이'가 지금과 아주 달랐던 아주 오래전일 것입니다."
+      },
+      "pull": {
+        "zh": "金星或許曾有生命，但那是它還很不一樣的時代。",
+        "en": "Venus may once have hosted life, but only when it was a very different world.",
+        "ja": "金星は太古に生命があったかもしれない。",
+        "ko": "금성에는 아주 오래전 생명이 있었을지도 모릅니다."
+      }
+    },
+    {
+      "id": "17ume80",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/nasa-moves-forward-on-phase-ii-design-for-a-kilometer-wide-super-telescope-on-the-moon",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-23T15:11:54.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA 推進月球上寬達一公里的「超級望遠鏡」設計",
+        "en": "NASA Advances Plan for Kilometer-Wide Moon Super Telescope",
+        "ja": "NASA、月面に幅1キロの「超大型望遠鏡」計画を前進",
+        "ko": "NASA, 달에 폭 1킬로미터 '초대형 망원경' 2단계 설계 추진"
+      },
+      "summary": {
+        "zh": "美國太空總署（NASA）的一項構想獲得「創新先進概念」（NIAC）第二階段經費，設計工作正式推進，目標是在月球上建造一座巨大的干涉儀。干涉儀是把多座望遠鏡組合成一台大型儀器的裝置。天文學家都想看清遙遠恆星的細節，但望遠鏡越大，在地球與太空中建造就越困難，月球或許能解決這些問題。",
+        "en": "NASA has moved forward on the design of a concept for a kilometer-wide telescope on the Moon after it received NIAC Phase II funding. An interferometer, a setup that combines several telescopes to work as one larger instrument, would be built there. Astronomers want sharper views of distant stars, but bigger telescopes are hard to build on Earth and in space, and the Moon could solve those challenges.",
+        "ja": "NASAは、月面に幅1キロメートル規模の望遠鏡を造る構想について、NIAC（先進概念）の第2段階の資金を得て設計を進めています。計画の中心は干渉計で、複数の望遠鏡を組み合わせて一つの大きな望遠鏡として働かせる装置です。遠くの星をより鮮明に見たい天文学者にとって、望遠鏡を大きくすることは地上でも宇宙でも難題であり、月面がその解決策になる可能性があります。",
+        "ko": "NASA는 달에 폭 1킬로미터 규모의 망원경을 세운다는 구상의 설계를 NIAC 2단계 자금을 받아 진전시키고 있습니다. 이 계획의 핵심은 여러 망원경을 묶어 하나의 큰 망원경처럼 작동하게 하는 간섭계입니다. 천문학자들은 먼 별을 더 선명하게 보고 싶어 하지만, 망원경이 커질수록 지구와 우주에서 만들기가 어려워 달이 그 해법이 될 수 있습니다."
+      },
+      "pull": {
+        "zh": "看得更清楚，需要更大的望遠鏡，月球或許是建造它的地方。",
+        "en": "Sharper views of distant stars need bigger telescopes, and the Moon could help build them.",
+        "ja": "遠い星を鮮明に見るには大望遠鏡が必要で、月がその場所かも。",
+        "ko": "더 선명하게 보려면 더 큰 망원경이 필요하고, 달이 그 답이 될 수 있습니다."
+      }
+    },
+    {
+      "id": "1ek4s37",
+      "role": "dispatch",
+      "url": "https://www.space.com/stargazing/my-favorite-christmas-star-is-back-but-why-is-it-flashing-red-and-blue",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-24T16:00:00.000Z",
+      "topics": [
+        "skywatching"
+      ],
+      "title": {
+        "zh": "「聖誕之星」回來了，為何閃著紅色與藍色光芒？",
+        "en": "The 'Christmas Star' Is Back, Flashing Red and Blue",
+        "ja": "「クリスマスの星」が戻った、赤と青に輝くのはなぜ？",
+        "ko": "'크리스마스 별'이 돌아왔다, 왜 빨강과 파랑으로 번쩍일까?"
+      },
+      "summary": {
+        "zh": "夜空中最亮的恆星天狼星，每年這個時節都會上演閃爍的精彩表演，閃著紅色與藍色的光芒。它是抬頭仰望星空時很值得一看的景象。",
+        "en": "Sirius, the brightest star in the night sky, puts on a scintillating show at this time of year, flashing red and blue. It is a sight worth watching for anyone who looks up.",
+        "ja": "夜空で最も明るい恒星シリウスは、この時期にきらめく光のショーを見せてくれます。赤と青にまたたく姿は、空を見上げる人にとって見どころです。",
+        "ko": "밤하늘에서 가장 밝은 별인 시리우스는 이맘때 반짝이는 쇼를 펼칩니다. 빨간색과 파란색으로 번쩍이는 모습은 밤하늘을 올려다보는 사람들에게 볼거리입니다."
+      },
+      "pull": {
+        "zh": "天狼星閃著紅與藍，是抬頭仰望者的季節限定秀。",
+        "en": "Sirius flashes red and blue, a seasonal show for anyone who looks up.",
+        "ja": "シリウスが赤と青に瞬く、この季節だけの星空ショー。",
+        "ko": "시리우스가 빨강과 파랑으로 빛나는, 이맘때만의 밤하늘 쇼."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "This operation was aborted"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 4,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 0,
+      "error": "This operation was aborted"
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "jaxa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}
