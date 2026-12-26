@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-26",
+      "vol": 2026,
+      "no": 360,
+      "cover": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/winter_sh2106.jpg?w=864&amp;h=627&amp;fit=clip",
+      "title": {
+        "zh": "S106恆星形成區：天空中的雪天使",
+        "en": "S106, a Star-Forming Region Nicknamed the Celestial Snow Angel",
+        "ja": "恒星形成領域S106、天空の「雪の天使」",
+        "ko": "별 형성 영역 S106, 하늘의 '눈 천사'"
+      }
+    },
+    {
       "date": "2026-12-25",
       "vol": 2026,
       "no": 359,

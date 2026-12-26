@@ -1,0 +1,504 @@
+{
+  "date": "2026-12-26",
+  "vol": 2026,
+  "no": 360,
+  "generatedAt": "2026-12-26T01:48:25.451Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 3,
+    "time": "2026-12-25T21:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "pfzmhd",
+      "role": "cover",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/winter_sh2106.jpg?w=864&amp;h=627&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-25T05:05:00.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "S106恆星形成區：天空中的雪天使",
+        "en": "S106, a Star-Forming Region Nicknamed the Celestial Snow Angel",
+        "ja": "恒星形成領域S106、天空の「雪の天使」",
+        "ko": "별 형성 영역 S106, 하늘의 '눈 천사'"
+      },
+      "summary": {
+        "zh": "NASA的「每日天文圖」今天介紹了恆星形成區S106，這是由氣體和塵埃組成、新恆星在其中誕生的區域。影像中的它被暱稱為「天界雪天使」。",
+        "en": "NASA's Astronomy Picture of the Day features S106, a star-forming region, a place where new stars are born from clouds of gas and dust. The featured image gives it the nickname Celestial Snow Angel.",
+        "ja": "NASAの「今日の天文写真」は、恒星形成領域S106を取り上げました。ここは、ガスとちりの雲の中で新しい星が生まれる場所です。画像では「天空の雪の天使」という愛称で呼ばれています。",
+        "ko": "NASA의 '오늘의 천문 사진'은 별 형성 영역 S106을 소개했습니다. 이곳은 가스와 먼지로 이루어진 구름 속에서 새로운 별이 태어나는 곳입니다. 이 사진에는 '천상의 눈 천사'라는 별명이 붙어 있습니다."
+      },
+      "pull": {
+        "zh": "新恆星誕生的地方，也有如此童趣的暱稱。",
+        "en": "Stars are born in places that earn a playful nickname.",
+        "ja": "星が生まれる場所にも、こんなに愛らしい愛称があります。",
+        "ko": "별이 태어나는 곳에도 이렇게 다정한 별명이 있습니다."
+      }
+    },
+    {
+      "id": "dxidzk",
+      "role": "plate",
+      "url": "https://science.nasa.gov/researchers/soma/standard-ao/simplification-archive/workshop/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [
+        {
+          "name": "NASA Science",
+          "lang": "en",
+          "url": "https://science.nasa.gov/researchers/soma/standard-ao/simplification-archive/workshop/agenda-and-presentations/"
+        },
+        {
+          "name": "NASA Science",
+          "lang": "en",
+          "url": "https://science.nasa.gov/researchers/soma/standard-ao/simplification-archive/final-agenda/"
+        },
+        {
+          "name": "NASA Science",
+          "lang": "en",
+          "url": "https://science.nasa.gov/researchers/soma/standard-ao/simplification-archive/"
+        }
+      ],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/soma/SMD_AstroBkgdsm.png?w=1200&amp;h=400&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-24T18:28:33.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA 檢討如何簡化任務提案公告",
+        "en": "NASA Reviews Lessons for Simpler Mission Proposal Calls",
+        "ja": "NASA、ミッション公募の簡素化に向けて経験を検討",
+        "ko": "NASA, 임무 공모 공고 간소화를 위한 경험 점검"
+      },
+      "summary": {
+        "zh": "NASA 科學任務理事會（SMD）於2008年2月28至29日舉辦經驗檢討研討會，探討如何簡化NASA的任務公告（AO，即徵求任務提案的公告）。研討會聚焦於Discovery、火星探測者（Mars Scout）與小型探測者（SMEX）計畫的經驗。此舉是SMD簡化AO整體努力的一部分。",
+        "en": "On February 28-29, 2008, NASA's Science Mission Directorate held a lessons-learned workshop on simplifying its Announcements of Opportunity (AOs), the calls that invite proposals for missions. The workshop focused on experience from the Discovery, Mars Scout and Small Explorer (SMEX) programs. It is part of a wider SMD effort to simplify these announcements.",
+        "ja": "2008年2月28日から29日にかけて、NASAの科学ミッション理事会（SMD）は、ミッションへの提案を募るAnnouncement of Opportunity（AO、公募文書）の簡素化をテーマにした教訓共有ワークショップを開催しました。ワークショップでは、ディスカバリー、マーズ・スカウト、小型探査機（SMEX）の各計画の経験が取り上げられました。これはSMDがAOを簡素化する取り組みの一環です。",
+        "ko": "2008년 2월 28~29일, NASA 과학임무총국(SMD)은 임무 제안을 요청하는 공고인 AO(Announcement of Opportunity)를 간소화하기 위한 교훈 워크숍을 열었습니다. 워크숍에서는 디스커버리, 마스 스카우트, 소형 탐사선(SMEX) 프로그램의 경험을 다뤘습니다. 이는 SMD가 AO를 단순화하려는 더 넓은 노력의 일부입니다."
+      },
+      "pull": {
+        "zh": "從過去的任務經驗中，NASA正尋求讓提案公告更簡單的方法。",
+        "en": "NASA is looking at what past missions taught it about making its proposal calls simpler.",
+        "ja": "過去の経験から学び、公募の手続きをより分かりやすくする試みが進んでいます。",
+        "ko": "과거의 경험에서 배워, NASA는 제안 공고를 더 간단하게 만들려 하고 있습니다."
+      }
+    },
+    {
+      "id": "hb1obi",
+      "role": "plate",
+      "url": "https://science.nasa.gov/researchers/soma/standard-ao/template/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/soma/SMD_AstroBkgdsm.png?w=1200&amp;h=400&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-24T17:58:26.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA如何透過公告徵求太空飛行任務提案",
+        "en": "How NASA Invites Proposals for Flight Missions",
+        "ja": "NASAはどのように宇宙飛行ミッションの提案を募るのか",
+        "ko": "NASA가 비행 임무 제안을 받는 방식"
+      },
+      "summary": {
+        "zh": "美國太空總署的科學任務理事會（SMD）會透過「機會公告」（AO）徵求飛行任務研究案的提案。每份徵求文件都是由SMD的標準框架文件客製化而來，相關採購原則則依循NASA聯邦採購法規補充條款。這個流程說明了NASA如何開啟新飛行任務的大門。",
+        "en": "NASA's Science Mission Directorate (SMD) asks for proposals for flight mission investigations through Announcements of Opportunity (AOs). Each solicitation is built by customizing a standard SMD framework document, and its rules follow the NASA Federal Acquisition Regulation Supplement. It shows how NASA opens the door to new flight missions.",
+        "ja": "NASAの科学ミッション理事会（SMD）は、「機会公告（AO）」を通じて飛行ミッションの研究提案を募集しています。各募集は、SMDの標準フレームワーク文書をカスタマイズして作成され、その調達には NASA連邦調達規則補足の原則が適用されます。新しい飛行ミッションへの扉がどのように開かれるかがわかる仕組みです。",
+        "ko": "NASA 과학임무본부(SMD)는 '기회 공고(AO)'를 통해 비행 임무 연구 제안을 요청합니다. 각 요청서는 SMD의 표준 틀 문서를 맞춤 수정해 만들어지며, 이러한 조달에 적용되는 원칙은 NASA 연방조달규정 보충 지침에 따릅니다. 새로운 비행 임무가 어떻게 제안의 문을 여는지 보여 주는 절차입니다."
+      },
+      "pull": {
+        "zh": "NASA以可客製化的標準框架，開啟飛行任務的提案大門。",
+        "en": "NASA opens flight missions to proposals through a standard, customizable framework.",
+        "ja": "NASAは、カスタマイズ可能な標準フレームワークで飛行ミッションへの提案の扉を開きます。",
+        "ko": "NASA는 맞춤형 표준 틀을 통해 비행 임무 제안의 문을 엽니다."
+      }
+    },
+    {
+      "id": "3zb3xr",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/nasa-selects-voyager-technologies-to-deliver-technology-demonstrator-for-their-moon-base",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-22T20:09:32.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA 選定 Voyager 運送月球基地技術示範載荷",
+        "en": "NASA Picks Voyager to Deliver Moon Base Demo Payload",
+        "ja": "NASA、月面基地の技術実証装置の輸送をVoyagerに委託",
+        "ko": "NASA, 달 기지 기술 시연 장비 수송사로 Voyager 선정"
+      },
+      "summary": {
+        "zh": "NASA 已將合約授予 Voyager Technologies，由其負責把 Northrop Grumman 研發的 LID-1（月球基礎設施示範-1）酬載運送至月球南極區域。這項任務是月球基地發展第一階段的一部分。技術示範酬載是用來確認新系統能否正常運作的裝置。",
+        "en": "NASA has awarded Voyager Technologies a contract to deliver LID-1, a payload developed by Northrop Grumman, to the Moon's South Pole region. The job is part of the first phase of Moon Base development. A technology demonstrator is a test payload that checks whether a new system works before it is relied on.",
+        "ja": "NASAは、Voyager Technologiesに契約を授与し、Northrop Grummanが開発したLID-1（月インフラ実証1号）のペイロードを月の南極域へ届けてもらうことになりました。これは月面基地開発の第1段階の一部です。技術実証ペイロードとは、新しいシステムが実際に機能するかを確かめるために搭載される装置のことです。",
+        "ko": "NASA는 Northrop Grumman이 개발한 LID-1(월 인프라 시연-1) 탑재체를 달 남극 지역까지 전달하는 계약을 Voyager Technologies에 맡겼습니다. 이 작업은 달 기지 개발 1단계의 일부입니다. 기술 시연 탑재체는 새로운 시스템이 제대로 작동하는지 확인하기 위해 실어 보내는 장비입니다."
+      },
+      "pull": {
+        "zh": "月球基地的第一步，是在月球南極測試關鍵技術。",
+        "en": "Testing the tools for a Moon base starts at the lunar South Pole.",
+        "ja": "月面基地づくりの第一歩は、月の南極で技術を試すことから始まります。",
+        "ko": "달 기지의 첫걸음은 달 남극에서 기술을 시험하는 것입니다."
+      }
+    },
+    {
+      "id": "1v5i9d3",
+      "role": "dispatch",
+      "url": "https://www.space.com/astronomy/james-webb-space-telescope/5-years-of-the-james-webb-space-telescope-see-5-cosmic-gifts-nasas-flagship-space-telescope-has-given-astronomers",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-25T13:00:00.000Z",
+      "topics": [
+        "deep-sky",
+        "missions"
+      ],
+      "title": {
+        "zh": "詹姆斯·韋伯望遠鏡滿五歲，帶來驚喜的宇宙禮物",
+        "en": "James Webb Space Telescope Turns Five With Surprise Cosmic Gifts",
+        "ja": "ジェームズ・ウェッブ宇宙望遠鏡、打ち上げから5年 驚きの宇宙の贈り物",
+        "ko": "제임스 웹 우주망원경 발사 5년, 천문학자들에게 전해진 놀라운 우주 선물"
+      },
+      "summary": {
+        "zh": "詹姆斯·韋伯太空望遠鏡於2021年聖誕節發射，五年來已為科學家帶來許多令人驚嘆的禮物。其中有些發現完全出乎意料。這座望遠鏡是美國太空總署的旗艦太空望遠鏡。",
+        "en": "The James Webb Space Telescope launched on Christmas Day 2021, and in the five years since, it has given scientists a series of incredible gifts. Some of these were complete surprises. It is NASA's flagship space telescope.",
+        "ja": "ジェームズ・ウェッブ宇宙望遠鏡は2021年のクリスマスに打ち上げられ、その後の5年間で科学者たちに数々の素晴らしい贈り物をもたらしてきました。そのなかには完全な驚きだったものもあります。NASAの旗艦宇宙望遠鏡です。",
+        "ko": "제임스 웹 우주망원경은 2021년 크리스마스에 발사되었고, 그 후 5년 동안 과학자들에게 놀라운 선물을 여러 차례 안겨 주었습니다. 그중 일부는 전혀 예상치 못한 것이었습니다. 이 망원경은 NASA의 대표 우주망원경입니다."
+      },
+      "pull": {
+        "zh": "五年過去，韋伯望遠鏡仍不斷送來宇宙禮物，有些完全出乎意料。",
+        "en": "Five years in, Webb keeps giving astronomers gifts, some of them complete surprises.",
+        "ja": "打ち上げから5年、ウェッブ望遠鏡は今も贈り物を届け続け、中には完全な驚きもあります。",
+        "ko": "발사 5년, 웹 망원경은 여전히 선물을 안겨 주며, 그중 일부는 완전한 놀라움이었습니다."
+      }
+    },
+    {
+      "id": "wxgxl9",
+      "role": "dispatch",
+      "url": "https://www.nao.ac.jp/news/blog/2026/20261225-releases.html",
+      "source": {
+        "name": "国立天文台",
+        "lang": "ja",
+        "home": "https://www.nao.ac.jp/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-25T01:00:00.000Z",
+      "topics": [
+        "deep-sky",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "國立天文台2026年值得關注的研究成果",
+        "en": "NAOJ's Standout Research Results of 2026",
+        "ja": "2026年に注目したい国立天文台の研究成果",
+        "ko": "2026년 주목할 국립천문대의 연구 성과"
+      },
+      "summary": {
+        "zh": "2026年國立天文台發表了許多研究成果。研究連攜主幹從使用望遠鏡與超級電腦（超級計算機）的研究中，挑選出幾項值得注意的成果，其中包括探索太陽系與太陽系外行星系生成歷程的研究。",
+        "en": "NAOJ, Japan's National Astronomical Observatory, published many research results in 2026. A research coordinator personally picked several highlights from work using its telescopes and supercomputers, including studies on how the Solar System and planetary systems beyond it came to be.",
+        "ja": "2026年も国立天文台から数々の研究成果が発表されました。研究連携主幹が、望遠鏡やスーパーコンピュータを使った研究の中から独自の判断で注目すべきものを選び、その中には太陽系や太陽系外の惑星系の生い立ちを探る研究も含まれています。",
+        "ko": "2026년에도 국립천문대에서 많은 연구 성과가 발표되었습니다. 연구연계주간이 망원경과 슈퍼컴퓨터를 활용한 연구 가운데 주목할 만한 성과를 자신의 판단으로 골랐으며, 태양계와 태양계 밖 행성계의 기원을 탐구하는 연구도 포함되어 있습니다."
+      },
+      "pull": {
+        "zh": "從望遠鏡到超級電腦，一起回溯行星系的來歷。",
+        "en": "Telescopes and supercomputers are tracing where planetary systems come from.",
+        "ja": "望遠鏡とスパコンで、惑星系の生い立ちをたどる。",
+        "ko": "망원경과 슈퍼컴퓨터로 행성계의 기원을 거슬러 올라간다."
+      }
+    },
+    {
+      "id": "bi73sy",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/20261225-voyager-1.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-25T13:37:16.000Z",
+      "topics": [
+        "missions",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "旅行者1號重新傳回科學資料 45年前的紀錄成為復原線索",
+        "en": "Voyager 1 Resumes Sending Science Data, 45-Year-Old Records Offer Clues",
+        "ja": "ボイジャー1号が科学データの送信を再開 45年前の記録が復旧の手がかりに",
+        "ko": "보이저 1호 과학 데이터 수신 재개, 45년 전 기록이 복구 단서로"
+      },
+      "summary": {
+        "zh": "NASA於2026年12月22日宣布，惑星探測器旅行者1號（Voyager 1）的科學資料已再度傳回地球。報導指出，45年前的紀錄成為這次復原的重要線索。",
+        "en": "On December 22, 2026, NASA announced that science data from the planetary probe Voyager 1 is arriving again. The report says records from 45 years ago became a clue to the recovery.",
+        "ja": "NASAは2026年12月22日付で、惑星探査機ボイジャー1号から科学データが再び届くようになったと発表しました。45年前の記録が復旧の手がかりになったとされています。",
+        "ko": "NASA는 2026년 12월 22일 행성 탐사선 보이저 1호의 과학 데이터가 다시 수신되고 있다고 발표했습니다. 45년 전의 기록이 복구의 단서가 되었다고 전해졌습니다."
+      },
+      "pull": {
+        "zh": "45年前的紀錄，成為探測器重新回傳資料的線索。",
+        "en": "Records from 45 years ago became the clue that helped bring the probe's data back.",
+        "ja": "45年前の記録が、探査機の復旧への手がかりになりました。",
+        "ko": "45년 전의 기록이 탐사선 복구의 단서가 되었습니다."
+      }
+    },
+    {
+      "id": "4c86di",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261225-haumea.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-25T07:52:04.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "矮行星妊神星內部分為冰質地函與岩石核心",
+        "en": "Dwarf Planet Haumea Has an Icy Mantle and a Rocky Core",
+        "ja": "準惑星ハウメアの内部は氷のマントルと岩石の核に分かれている",
+        "ko": "왜소행성 하우메아, 내부는 얼음 맨틀과 암석 핵으로 나뉘어"
+      },
+      "summary": {
+        "zh": "由中佛羅里達大學的Benjamin Proudfoot領軍的研究團隊發表成果，指出矮行星「妊神星」的內部已分成冰質地函與岩石核心。研究團隊是從它的衛星運動中確認這一點。這種內部分層稱為「分化」，是天體內部依密度分層的現象。",
+        "en": "A research team led by Benjamin Proudfoot of the University of Central Florida reports that the interior of dwarf planet Haumea has separated into an icy mantle and a rocky core. The team confirmed this from the motion of Haumea's moons. This layering, called differentiation, is how a body's interior sorts itself into layers.",
+        "ja": "セントラルフロリダ大学のBenjamin Proudfoot氏を筆頭とする研究チームは、準惑星「ハウメア」の内部がマントルと核に分化していることを、衛星の動きから確認したと発表しました。分化とは、内部が層に分かれる現象のことです。遠くの天体の内側を知る手がかりとなる研究です。",
+        "ko": "중앙플로리다대학교의 Benjamin Proudfoot 연구팀은 왜소행성 하우메아의 내부가 얼음 맨틀과 암석 핵으로 나뉘어 있다는 연구 결과를 발표했습니다. 연구팀은 위성의 움직임을 통해 이를 확인했습니다. 이처럼 천체 내부가 층으로 나뉘는 현상을 분화라고 합니다."
+      },
+      "pull": {
+        "zh": "衛星的運動，讓妊神星的內部層次現形。",
+        "en": "The motion of Haumea's moons reveals an icy mantle around a rocky core.",
+        "ja": "衛星の動きが、ハウメア内部の氷の層と岩石の核を教えてくれます。",
+        "ko": "위성의 움직임이 하우메아 내부의 얼음 맨틀과 암석 핵을 드러냅니다."
+      }
+    },
+    {
+      "id": "s1i63n",
+      "role": "dispatch",
+      "url": "https://sorae.info/ssn/20261225-yaogan-51-01-03.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-25T07:33:01.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "中國長征2號丙發射 三顆遙感51號衛星入軌",
+        "en": "China Launches Long March 2C With Three Yaogan 51 Satellites",
+        "ja": "中国「長征2号丙」打ち上げ 遥感51号3機を軌道へ",
+        "ko": "중국, 장정2호병으로 야오간 51호 위성 3기 발사"
+      },
+      "summary": {
+        "zh": "中國航天科技集團（CASC）於日本時間2026年12月24日，從四川省西昌衛星發射中心發射「長征2號丙」火箭。火箭搭載的遙感51號01至03星共三機，已全數送入所定軌道。火箭是把衛星送上太空的運載工具。",
+        "en": "China's CASC launched a Long March 2C rocket from the Xichang Satellite Launch Center in Sichuan Province on December 24, 2026, Japan time. The three satellites it carried, Yaogan 51-01 to 03, were all placed into their planned orbits. A rocket is the vehicle that lifts satellites into space.",
+        "ja": "中国航天科技集団（CASC）は日本時間2026年12月24日、四川省の西昌衛星発射センターから「長征2号丙」ロケットを打ち上げました。搭載していた「遥感51号01～03星」の3機は、いずれも所定の軌道に投入されました。ロケットは衛星を宇宙へ運ぶ乗り物です。",
+        "ko": "중국항천과기집단(CASC)은 일본 시간 2026년 12월 24일 쓰촨성 시창 위성발사센터에서 장정2호병(Long March 2C) 로켓을 발사했습니다. 로켓에 실린 야오간 51호 01~03 위성 3기는 모두 계획된 궤도에 진입했습니다. 로켓은 위성을 우주로 실어 나르는 발사체입니다."
+      },
+      "pull": {
+        "zh": "一次發射，三顆衛星同時抵達預定軌道。",
+        "en": "Three satellites reached their planned orbits on a single Long March 2C launch.",
+        "ja": "一度の打ち上げで、3機の衛星が所定の軌道に届きました。",
+        "ko": "한 번의 발사로 위성 3기가 계획된 궤도에 올랐습니다."
+      }
+    },
+    {
+      "id": "1vot7lu",
+      "role": "dispatch",
+      "url": "https://sorae.info/biz/20261224-mitsubishi-electric-starlab.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-24T02:59:45.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "三菱電機出資商業太空站開發商 Starlab Space",
+        "en": "Mitsubishi Electric Invests in Starlab Space, Developer of a Commercial Space Station",
+        "ja": "三菱電機、商業宇宙ステーション開発のStarlab Spaceに出資",
+        "ko": "미쓰비시전기, 상업 우주정거장 개발사 Starlab Space에 출자"
+      },
+      "summary": {
+        "zh": "三菱電機宣布出資美國合資企業 Starlab Space，該公司目標開發與營運商業太空站「Starlab」。這項布局瞄準國際太空站（ISS）之後的時代，提供物資補給與軌道上服務。出資金額尚未公開。",
+        "en": "Mitsubishi Electric has announced an investment in Starlab Space, a US joint venture aiming to develop and operate Starlab, a commercial space station. The goal is to provide cargo resupply and on-orbit services in the period after the International Space Station (ISS). The investment amount has not been disclosed.",
+        "ja": "三菱電機は、商業宇宙ステーション「Starlab」の開発・運営を目指す米合弁会社Starlab Spaceへの出資を発表しました。ISS後の物資補給や軌道上サービスの提供を目指しています。出資額は公表されていません。",
+        "ko": "미쓰비시전기는 상업 우주정거장 'Starlab'의 개발과 운영을 추진하는 미국 합작회사 Starlab Space에 출자했다고 발표했습니다. ISS 이후의 화물 보급과 궤도 서비스를 목표로 하고 있습니다. 출자 금액은 공개되지 않았습니다."
+      },
+      "pull": {
+        "zh": "瞄準ISS之後的太空，商業太空站正成為新據點",
+        "en": "Mitsubishi Electric is backing a commercial station aimed at life after the ISS.",
+        "ja": "ISS後の宇宙を支える新たな商業宇宙ステーションへの一歩",
+        "ko": "ISS 이후의 우주를 떠받칠 상업 우주정거장을 향한 한 걸음"
+      }
+    },
+    {
+      "id": "wow10x",
+      "role": "dispatch",
+      "url": "https://www.space.com/stargazing/explore-the-christmas-night-sky-from-a-celestial-cross-to-a-heavenly-manger",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-25T15:56:46.000Z",
+      "topics": [
+        "skywatching"
+      ],
+      "title": {
+        "zh": "探索聖誕夜空：從天上十字到天堂馬槽",
+        "en": "Explore the Christmas night sky with festive stars",
+        "ja": "クリスマスの夜空を探検：天の十字架から天の飼い葉桶まで",
+        "ko": "크리스마스 밤하늘 탐험: 하늘의 십자가에서 천상의 구유까지"
+      },
+      "summary": {
+        "zh": "十二月的夜空充滿應景的天體寶藏，從獵戶座像是節慶禮包的星群，到被稱為「三博士」與「牧羊人之星」的天體。這些名字都與聖誕故事有關，讓冬夜觀星多了一層節日趣味。",
+        "en": "The December sky is full of seasonal celestial treasures, from Orion, which looks like a festive Christmas package, to the Three Kings and the Shepherd's Star. Their names are tied to the Christmas story, which adds a festive touch to winter stargazing.",
+        "ja": "12月の夜空には、季節ならではの天体の宝物が輝いています。オリオン座のお祝いの贈り物の包みのような姿から、「三賢者」や「羊飼いの星」まで、どれもクリスマスの物語にちなんだ名前で、冬の星空観察を祝祭気分で楽しめます。",
+        "ko": "12월 밤하늘에는 계절에 어울리는 천체 보물이 가득합니다. 축제 선물 꾸러미 같은 오리온자리부터 동방박사와 목자의 별까지, 이름들이 성탄 이야기와 이어져 있어 겨울 별 관측이 한층 즐겁습니다."
+      },
+      "pull": {
+        "zh": "十二月的星空，是送給抬頭仰望者的節日禮物。",
+        "en": "The winter sky is a seasonal gift for anyone willing to look up.",
+        "ja": "12月の星空は、見上げる人へ贈られる季節の宝物です。",
+        "ko": "12월의 별하늘은 올려다보는 이에게 주는 계절의 선물입니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 3,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 7,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "jaxa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}
