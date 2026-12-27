@@ -1,0 +1,414 @@
+{
+  "date": "2026-12-27",
+  "vol": 2026,
+  "no": 361,
+  "generatedAt": "2026-12-27T01:02:36.695Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 1.67,
+    "time": "2026-12-26T21:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "4ewzjv",
+      "role": "cover",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/ag-obj-52945-001-pub-large.jpg?w=1920&amp;h=1542&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-26T05:05:00.000Z",
+      "topics": [],
+      "title": {
+        "zh": "每日天文圖：尚-弗朗索瓦·米勒的《星夜》",
+        "en": "APOD Features Millet's Starry Night",
+        "ja": "今日の天文画像：ジャン＝フランソワ・ミレーの『星月夜』",
+        "ko": "오늘의 천문 사진: 장프랑수아 밀레의 〈Starry Night〉"
+      },
+      "summary": {
+        "zh": "NASA 每日天文圖（APOD）在 2026 年 12 月 26 日刊出一幅名為《星夜》的作品，作者是尚-弗朗索瓦·米勒。來源資料只有標題，沒有提供更多細節，因此這裡無法再多作介紹。",
+        "en": "NASA's Astronomy Picture of the Day for December 26, 2026 features a work titled Starry Night by Jean-François Millet. The source offers only this title, so no further details can be given.",
+        "ja": "NASAの「今日の天文写真」（APOD）は2026年12月26日、ジャン＝フランソワ・ミレーによる『Starry Night』を取り上げました。元の資料は見出しのみのため、作品の詳しい内容はお伝えできません。",
+        "ko": "NASA의 '오늘의 천문 사진'(APOD)은 2026년 12월 26일 장프랑수아 밀레의 〈Starry Night〉를 소개했습니다. 원문에는 제목만 있어 이 작품에 대해 더 자세히 전할 수는 없습니다."
+      },
+      "pull": {
+        "zh": "這一天的每日天文圖，是一幅名為《星夜》的作品。",
+        "en": "On December 26, the daily astronomy picture was a work titled Starry Night.",
+        "ja": "この日の天文画像は、一枚の『Starry Night』でした。",
+        "ko": "이날의 천문 사진은 한 폭의 'Starry Night'였습니다."
+      }
+    },
+    {
+      "id": "q4lgcv",
+      "role": "plate",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/26/nasa-go-for-us-spacewalk-103-to-replace-pump-module/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/10/preview-menon-kutryk-102926b-1.jpg?w=1100",
+        "credit": "NASA"
+      },
+      "published": "2026-12-26T23:25:01.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA 放行第二次美國太空漫步，更換國際太空站泵浦模組",
+        "en": "NASA Gives Go for Spacewalk to Replace ISS Pump Module",
+        "ja": "NASA、ISS冷却ループのポンプモジュール交換へ船外活動にゴー",
+        "ko": "NASA, ISS 펌프 모듈 교체 위한 미국 우주유영 승인"
+      },
+      "summary": {
+        "zh": "NASA任務主管與工程師已放行一系列美國太空漫步中的第二次，目的是修復國際太空站兩組外部冷卻迴路中的一組。該迴路於12月21日意外關閉。冷卻迴路有助於調節這座太空實驗室的溫度。",
+        "en": "NASA mission managers and engineers have given a 'Go' for the second in a series of U.S. spacewalks to restore one of the International Space Station's two external cooling loops. That loop shut down unexpectedly on Dec. 21. Cooling loops help regulate temperatures on the orbiting laboratory.",
+        "ja": "NASAのミッション管理者と技術者は、国際宇宙ステーションの外部冷却ループ2系統のうち1系統を回復させるための、米国による一連の船外活動の2回目について「ゴー」を出しました。このループは12月21日に予期せず停止していました。冷却ループは周回実験室の温度調節に役立っています。",
+        "ko": "NASA 임무 관리자와 엔지니어들은 국제우주정거장의 외부 냉각 루프 두 개 중 하나를 복구하기 위한 일련의 미국 우주유영 중 두 번째에 대해 'Go'를 승인했습니다. 이 루프는 12월 21일 예기치 않게 정지했습니다. 냉각 루프는 궤도 실험실의 온도를 조절하는 데 도움을 줍니다."
+      },
+      "pull": {
+        "zh": "太空站的溫度仰賴冷卻迴路調節，這次維修正是為此而來。",
+        "en": "Keeping the station at a workable temperature depends on its cooling loops, so this repair matters.",
+        "ja": "宇宙ステーションの温度は冷却ループが支えており、今回の修理はその要です。",
+        "ko": "우주정거장의 온도는 냉각 루프가 조절하며, 이번 수리가 그 핵심입니다."
+      }
+    },
+    {
+      "id": "17dz0kc",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/a-crucial-building-block-for-life-just-turned-up-in-titans-clouds",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-26T22:58:36.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "土衛六雲層中發現生命關鍵的建構分子",
+        "en": "A Crucial Building Block for Life Turns Up in Titan's Clouds",
+        "ja": "生命の重要な構成要素、タイタンの雲に出現",
+        "ko": "생명의 핵심 구성 요소, 타이탄의 구름에서 발견"
+      },
+      "summary": {
+        "zh": "由加州理工學院與美國太空總署戈達德太空飛行中心的亞歷山大·西倫（Alexander Thelen）領導的研究團隊，在《天體物理學期刊快報》發表論文，指出他們在土衛六的高層大氣中發現了甲亞胺（CH2NH）。甲亞胺是一種分子，也是天文生物學關注的化學物質。",
+        "en": "A research team led by Alexander Thelen of Caltech and NASA's Goddard Space Flight Center reported in The Astrophysical Journal Letters that they found methanimine (CH2NH), a molecule, high in Titan's atmosphere. Methanimine is a chemical of interest to astrobiology, the study of life's origins in the universe.",
+        "ja": "カリフォルニア工科大学とNASAゴダード宇宙飛行センターのアレクサンダー・セレン（Alexander Thelen）氏が率いる研究チームは、タイタンの高層大気でメタンイミン（CH2NH）を発見したと、『アストロフィジカル・ジャーナル・レターズ』誌に発表しました。メタンイミンは分子の一種で、天文生物学で注目される物質です。",
+        "ko": "캘리포니아공과대학(Caltech)과 NASA 고다드 우주비행센터의 알렉산더 텔렌(Alexander Thelen) 연구팀은 타이탄의 높은 대기층에서 메탄이민(CH2NH)을 발견했다고 『천체물리학 저널 레터스』에 발표했습니다. 메탄이민은 분자의 일종으로, 천문생물학 분야에서 주목받는 물질입니다."
+      },
+      "pull": {
+        "zh": "一種對生命很關鍵的建構分子，出現在土衛六的高層大氣中。",
+        "en": "A molecule that could help build life has turned up high in Titan's atmosphere.",
+        "ja": "生命の材料になりうる分子が、タイタンの高層大気で見つかりました。",
+        "ko": "생명을 이루는 핵심 재료가 될 수 있는 분자가 타이탄의 높은 대기층에서 발견됐습니다."
+      }
+    },
+    {
+      "id": "li6z3d",
+      "role": "dispatch",
+      "url": "https://www.space.com/stargazing/dont-miss-the-moon-jupiter-and-mars-complete-a-stunning-celestial-lineup-on-dec-26-27",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-26T11:00:00.000Z",
+      "topics": [
+        "solar-system",
+        "skywatching"
+      ],
+      "title": {
+        "zh": "木星與虧月夜空相會，美景不容錯過",
+        "en": "Jupiter and the Waning Moon Meet in a Gorgeous Overnight Rendezvous",
+        "ja": "木星と欠けていく月、年末の夜空で再会",
+        "ko": "목성과 이지러지는 달, 밤하늘에서 만난다"
+      },
+      "summary": {
+        "zh": "氣態巨行星木星與漸虧的月亮，將在12月26日至27日夜間相會，形成一場迷人的天空近距離同框。文章也介紹了觀賞的方法。",
+        "en": "The gas giant Jupiter and the waning moon will meet overnight on December 26 to 27, creating a gorgeous close pairing in the sky. The article also explains how to see it.",
+        "ja": "ガス惑星の木星と欠けていく月が、12月26日から27日にかけての夜に接近して並びます。見え方の方法も紹介されています。",
+        "ko": "기체 거대행성인 목성과 이지러지는 달이 12월 26일부터 27일까지 밤사이 가까이 만납니다. 관측 방법도 함께 소개됩니다."
+      },
+      "pull": {
+        "zh": "木星與虧月同框的夜晚，值得抬頭看一眼。",
+        "en": "When Jupiter and the waning moon share the sky, it is worth a look up.",
+        "ja": "木星と欠けゆく月が並ぶ夜、ぜひ空を見上げてみてください。",
+        "ko": "목성과 이지러지는 달이 나란히 뜨는 밤, 하늘을 올려다보세요."
+      }
+    },
+    {
+      "id": "d33io6",
+      "role": "dispatch",
+      "url": "https://www.space.com/stargazing/january-full-moon-2027-when-where-and-how-to-see-the-wolf-moon",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-26T16:00:00.000Z",
+      "topics": [
+        "skywatching"
+      ],
+      "title": {
+        "zh": "2027年1月狼月滿月：觀賞指南",
+        "en": "January 2027 Full Wolf Moon: Your Viewing Guide",
+        "ja": "2027年1月の狼月（ウルフムーン）：観測ガイド",
+        "ko": "2027년 1월 울프문 보름달: 관측 안내"
+      },
+      "summary": {
+        "zh": "2027年1月的滿月被稱為狼月。這份指南整理了它的最佳觀測時間與天象觀賞重點。",
+        "en": "January's full moon is known as the Wolf Moon, and this guide covers its peak viewing times and skywatching highlights.",
+        "ja": "2027年1月の満月は「ウルフムーン（狼月）」と呼ばれます。この記事では、見頃の時間帯と天体観測の見どころを紹介します。",
+        "ko": "2027년 1월의 보름달은 '울프문(늑대달)'으로 불립니다. 이 안내는 가장 잘 보이는 시간대와 천체 관측의 주요 볼거리를 정리합니다."
+      },
+      "pull": {
+        "zh": "一月的狼月值得抬頭一看，這份指南告訴你何時最好。",
+        "en": "January's Wolf Moon is worth looking up for, and this guide shows you when.",
+        "ja": "一月の狼月は見上げる価値があり、このガイドでいつ見るとよいかが分かります。",
+        "ko": "1월의 울프문은 올려다볼 가치가 있으며, 이 안내에서 언제 보면 좋은지 확인할 수 있습니다."
+      }
+    },
+    {
+      "id": "cut38t",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261226-macs-j0138.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-26T12:00:47.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "哈伯太空望遠鏡拍下銀河團「MACS J0138」與背後的銀河",
+        "en": "Hubble Captures Galaxy Cluster MACS J0138 and Background Galaxies",
+        "ja": "ハッブル宇宙望遠鏡が捉えた銀河団「MACS J0138」と背後の銀河",
+        "ko": "허블이 포착한 은하단 MACS J0138과 배경 은하들"
+      },
+      "summary": {
+        "zh": "哈伯太空望遠鏡觀測了位於鯨魚座方向、距離地球約40億光年的銀河團「MACS J0138.0-2155」。畫面中央是一個大型銀河，周圍還有許多淡金色發光的銀河。銀河團是由許多銀河聚集而成的大型集團，光年則是光在一年內走過的距離。",
+        "en": "The Hubble Space Telescope observed the galaxy cluster MACS J0138.0-2155, about 4 billion light-years away in the direction of Cetus. A large galaxy sits at the center, surrounded by many pale golden galaxies. A galaxy cluster is a large group of galaxies, and a light-year is the distance light travels in one year.",
+        "ja": "ハッブル宇宙望遠鏡が、くじら座の方向、地球から約40億光年先にある銀河団「MACS J0138.0-2155」を観測しました。画像中央には大きな銀河があり、そのまわりに淡い金色に輝く銀河が数多く写っています。銀河団とは多くの銀河が集まった大きな集団のことで、光年は光が1年間に進む距離を表す単位です。",
+        "ko": "허블 우주망원경이 고래자리 방향, 지구에서 약 40억 광년 떨어진 은하단 \"MACS J0138.0-2155\"를 관측했습니다. 화면 중앙에는 큰 은하가 있고, 그 주변으로 옅은 금색으로 빛나는 은하들이 많이 보입니다. 은하단은 많은 은하가 모인 거대한 집단이며, 광년은 빛이 1년 동안 나아가는 거리를 뜻하는 단위입니다."
+      },
+      "pull": {
+        "zh": "約40億光年外，一群銀河在哈伯的鏡頭下閃耀。",
+        "en": "Four billion light-years away, a cluster of galaxies glows in Hubble's view.",
+        "ja": "約40億光年先で、銀河の集まりがハッブルの目に映ります。",
+        "ko": "약 40억 광년 떨어진 은하들의 무리가 허블의 눈에 담겼습니다."
+      }
+    },
+    {
+      "id": "1ichzos",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261226-ngc-2623.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-26T02:01:56.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "合體中銀河的長尾與藍色星團：哈伯望遠鏡拍下 NGC 2623",
+        "en": "Long Tails and Blue Star Clusters Grace Merging Galaxy NGC 2623",
+        "ja": "合体していく銀河を飾る長い尾と青い星団、ハッブル宇宙望遠鏡が捉えた NGC 2623",
+        "ko": "합쳐지는 은하를 장식한 긴 꼬리와 푸른 성단, 허블 우주망원경의 NGC 2623"
+      },
+      "summary": {
+        "zh": "哈伯太空望遠鏡觀測到相互作用銀河 NGC 2623，它位於巨蟹座方向，距離地球約2億5000萬光年。相互作用銀河是指彼此的重力影響了對方形狀與結構的銀河，這個天體帶有長長的尾巴與藍色星團，正逐漸合併。",
+        "en": "The Hubble Space Telescope has imaged the interacting galaxy NGC 2623, about 250 million light-years away in the direction of Cancer. An interacting galaxy is one whose shape and structure are affected by each other's gravity. It shows long tails and blue star clusters as it merges.",
+        "ja": "ハッブル宇宙望遠鏡が観測した相互作用銀河「NGC 2623」は、かに座の方向、地球から約2億5000万光年先にあります。相互作用銀河とは、互いの重力によって形や構造に影響を及ぼし合っている銀河のことです。長い尾と青い星団をもち、合体していく様子が見られます。",
+        "ko": "허블 우주망원경이 관측한 상호작용 은하 NGC 2623은 게자리 방향, 지구에서 약 2억 5000만 광년 떨어져 있습니다. 상호작용 은하란 서로의 중력이 모양과 구조에 영향을 주고받는 은하를 말합니다. 긴 꼬리와 푸른 성단을 지니고 있으며 점차 합쳐지고 있습니다."
+      },
+      "pull": {
+        "zh": "銀河彼此拉扯，正逐漸合而為一。",
+        "en": "Galaxies tugging on each other with gravity are slowly becoming one.",
+        "ja": "重力で互いに影響し合う銀河が、いま一つに合体していきます。",
+        "ko": "서로의 중력에 이끌린 은하들이 천천히 하나로 합쳐지고 있습니다."
+      }
+    },
+    {
+      "id": "70wxhu",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-25-2026",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-25T16:02:17.000Z",
+      "topics": [
+        "missions",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "卡西尼號釋放惠更斯探測器飛向土衛六",
+        "en": "Cassini Releases Huygens Probe Toward Titan",
+        "ja": "カッシーニ、ホイヘンス探査機を投下しタイタンへ",
+        "ko": "카시니, 호이겐스 탐사선 투하해 타이탄으로"
+      },
+      "summary": {
+        "zh": "2004年12月25日，美國太空總署的卡西尼號太空船在土星附近釋放了名為惠更斯的著陸器，目標是土星最大的衛星土衛六。土衛六的規模很大，這次投放是探索土星系統的重要一步。",
+        "en": "On December 25, 2004, NASA's Cassini spacecraft dropped a lander called Huygens toward Titan, Saturn's largest moon. Titan's size makes this release a notable step in exploring the Saturn system.",
+        "ja": "2004年12月25日、NASAの土星探査機カッシーニが、着陸機ホイヘンスを土星最大の衛星タイタンに向けて投下しました。タイタンは土星最大の衛星であり、土星系の探査における大きな一歩でした。",
+        "ko": "2004년 12월 25일, NASA의 토성 탐사선 카시니가 착륙선 호이겐스를 토성에서 가장 큰 위성인 타이탄을 향해 떨어뜨렸습니다. 타이탄이 토성 최대의 위성이라는 점에서, 이번 투하는 토성계 탐사의 중요한 순간이었습니다."
+      },
+      "pull": {
+        "zh": "從土星的太空船上投下的著陸器，正飛向土星最大的衛星。",
+        "en": "A lander dropped from a spacecraft at Saturn was headed for its largest moon, Titan.",
+        "ja": "土星の探査機から投下された着陸機が、最大の衛星タイタンを目指しました。",
+        "ko": "토성의 탐사선이 떨어뜨린 착륙선이 가장 큰 위성 타이탄을 향해 나아갔습니다."
+      }
+    },
+    {
+      "id": "7hyjw1",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-26-2026",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-26T16:26:51.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "蘇聯於1974年12月26日發射禮炮4號太空站",
+        "en": "On this day: Soviet Union launches Salyut 4 space station",
+        "ja": "1974年12月26日、ソ連が宇宙ステーション「サリュート4号」を打ち上げ",
+        "ko": "1974년 12월 26일, 소련이 우주정거장 살류트 4호를 발사"
+      },
+      "summary": {
+        "zh": "1974年12月26日，蘇聯發射了太空站「禮炮4號」（Salyut 4），使它進入繞地球的軌道。太空站是一種設計為長時間停留在軌道上的大型太空飛行器。",
+        "en": "On December 26, 1974, the Soviet Union launched Salyut 4, a space station, into orbit around Earth. A space station is a large spacecraft built to stay in orbit for an extended period.",
+        "ja": "1974年12月26日、ソ連は宇宙ステーション「サリュート4号」を地球周回軌道に打ち上げました。宇宙ステーションとは、軌道上に長期間とどまることを目的とした大型の宇宙船のことです。",
+        "ko": "1974년 12월 26일, 소련은 우주정거장 살류트 4호를 지구 궤도에 쏘아 올렸습니다. 우주정거장은 궤도에 오래 머물도록 만들어진 대형 우주선입니다."
+      },
+      "pull": {
+        "zh": "這座太空站在1974年12月26日進入了繞地球的軌道。",
+        "en": "On this day in 1974, a space station reached orbit around Earth.",
+        "ja": "1974年のこの日、宇宙ステーションが地球の軌道へと送り出されました。",
+        "ko": "1974년 이날, 한 우주정거장이 지구 궤도에 올랐습니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 3,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 6,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "jaxa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}
