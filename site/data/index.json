@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-28",
+      "vol": 2026,
+      "no": 362,
+      "cover": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Geminids26_Luo_2880.jpg?w=2880&amp;h=3840&amp;fit=clip",
+      "title": {
+        "zh": "雙子座流星雨劃過 Mangyu Waterfall 上空",
+        "en": "Geminid Meteors over Mangyu Waterfall",
+        "ja": "ふたご座流星群、Mangyu Waterfallの上空に",
+        "ko": "쌍둥이자리 유성우, Mangyu Waterfall 위로"
+      }
+    },
+    {
       "date": "2026-12-27",
       "vol": 2026,
       "no": 361,

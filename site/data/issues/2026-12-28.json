@@ -1,0 +1,434 @@
+{
+  "date": "2026-12-28",
+  "vol": 2026,
+  "no": 362,
+  "generatedAt": "2026-12-28T01:44:16.990Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 1.67,
+    "time": "2026-12-27T21:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "1evj0pe",
+      "role": "cover",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-27-geminid-meteors-over-the-mangyu-waterfall/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Geminids26_Luo_2880.jpg?w=2880&amp;h=3840&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-27T05:05:00.000Z",
+      "topics": [
+        "skywatching"
+      ],
+      "title": {
+        "zh": "雙子座流星雨劃過 Mangyu Waterfall 上空",
+        "en": "Geminid Meteors over Mangyu Waterfall",
+        "ja": "ふたご座流星群、Mangyu Waterfallの上空に",
+        "ko": "쌍둥이자리 유성우, Mangyu Waterfall 위로"
+      },
+      "summary": {
+        "zh": "這張 APOD 影像拍下雙子座流星雨的流星劃過 Mangyu Waterfall 上方的夜空。雙子座流星雨是每年都會出現的流星雨，流星其實是太空塵粒進入地球大氣層時燃燒發光的痕跡。",
+        "en": "This APOD image shows Geminid meteors streaking across the sky above the Mangyu Waterfall. The Geminids are a yearly meteor shower, and each meteor is a speck of space dust burning up as it enters Earth's atmosphere.",
+        "ja": "このAPOD画像は、Mangyu Waterfallの上空を流れる、ふたご座流星群の流れ星を写したものです。ふたご座流星群は毎年見られる流星群で、流れ星の正体は地球の大気に飛び込んで燃える宇宙のちりです。",
+        "ko": "이 APOD 이미지는 Mangyu Waterfall 위 밤하늘을 가로지르는 쌍둥이자리 유성우의 유성들을 보여 줍니다. 쌍둥이자리 유성우는 매년 나타나는 유성우이며, 유성은 지구 대기에 들어와 타 버리는 우주 먼지 알갱이입니다."
+      },
+      "pull": {
+        "zh": "流星劃過瀑布上空，天空與大地在同一張照片裡相遇。",
+        "en": "Meteors streak over a waterfall, sky and land meeting in one frame.",
+        "ja": "流れ星が滝の上を横切り、夜空と大地が一枚の写真に収まりました。",
+        "ko": "유성이 폭포 위를 가로지르며, 하늘과 대지가 한 장면에 담겼습니다."
+      }
+    },
+    {
+      "id": "1p5xijo",
+      "role": "plate",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/27/spacewalkers-successfully-install-spare-pump-module/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [
+        {
+          "name": "NASA Science",
+          "lang": "en",
+          "url": "https://www.nasa.gov/blogs/spacestation/2026/12/27/astronauts-prep-for-spacewalk-to-continue-thermal-repairs/"
+        },
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today"
+        },
+        {
+          "name": "sorae",
+          "lang": "ja",
+          "url": "https://sorae.info/space/20261227-iss-spacewalk.html"
+        }
+      ],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-menon-useva-103-122726b.jpg?w=1200",
+        "credit": "NASA"
+      },
+      "published": "2026-12-27T18:56:46.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "太空人完成第二次太空漫步，為更換泵浦模組",
+        "en": "Astronauts Finish Second Spacewalk to Replace Pump Module",
+        "ja": "宇宙飛行士、ポンプモジュール交換のための2回目の宇宙遊泳を終了",
+        "ko": "우주비행사들, 펌프 모듈 교체를 위한 두 번째 우주유영 마쳐"
+      },
+      "summary": {
+        "zh": "美國太空總署太空人阿尼爾·梅農與加拿大太空總署太空人喬許亞·庫特里克，在國際太空站外完成了第二次太空漫步。這次出艙耗時6小時9分鐘，於美國東部時間下午1時23分結束。太空漫步是指太空人在太空船外進行的工作，而這次的目的是更換泵浦模組。",
+        "en": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk finished their second spacewalk outside the International Space Station. The outing lasted six hours and nine minutes and ended at 1:23 p.m. EST. A spacewalk is work done by astronauts outside their spacecraft, and this one was for replacing a pump module.",
+        "ja": "NASAの宇宙飛行士アニル・メノンとカナダ宇宙庁（CSA）の宇宙飛行士ジョシュア・クトリクは、国際宇宙ステーションの外での2回目の宇宙遊泳を終えました。作業は6時間9分におよび、東部標準時の午後1時23分に終了しました。宇宙遊泳とは宇宙船の外で行う作業のことで、今回の目的はポンプモジュールの交換です。",
+        "ko": "NASA 우주비행사 아닐 메논과 캐나다우주국(CSA) 우주비행사 조슈아 쿠트릭이 국제우주정거장 밖에서 두 번째 우주유영을 마쳤습니다. 유영은 6시간 9분 동안 이어져 동부표준시 오후 1시 23분에 끝났습니다. 우주유영은 우주선 밖에서 하는 작업을 말하며, 이번 유영은 펌프 모듈을 교체하기 위한 것이었습니다."
+      },
+      "pull": {
+        "zh": "第二次出艙，為的是更換泵浦模組。",
+        "en": "A second trip outside was made to replace a pump module.",
+        "ja": "2回目の宇宙遊泳は、ポンプモジュールを交換するためのものでした。",
+        "ko": "두 번째 우주유영은 펌프 모듈을 교체하기 위한 것이었습니다."
+      }
+    },
+    {
+      "id": "1ym5ry5",
+      "role": "plate",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/27/second-spacewalk-begins-to-replace-failed-pump-module/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-kutryk-useva-102-122726c.jpg?w=1200",
+        "credit": "NASA"
+      },
+      "published": "2026-12-27T12:21:42.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "第二次太空漫步展開更換故障泵浦模組",
+        "en": "Second Spacewalk Begins to Replace Failed Pump Module",
+        "ja": "2回目の船外活動、故障したポンプモジュールの交換を開始",
+        "ko": "두 번째 우주유영, 고장 난 펌프 모듈 교체 작업 시작"
+      },
+      "summary": {
+        "zh": "NASA太空人安尼爾·梅農與加拿大太空總署太空人約書亞·庫特里克，於美國東部時間上午7點14分開始在國際太空站外進行太空漫步。他們將繼續更換一個故障的泵浦模組，該模組支撐太空站外部的一條冷卻迴路（B迴路）。冷卻迴路是讓液體循環流動、帶走設備熱量的管路系統。",
+        "en": "NASA astronaut Anil Menon and Canadian Space Agency astronaut Joshua Kutryk began a spacewalk outside the International Space Station at 7:14 a.m. EST. Their task is to keep replacing a failed pump module that supports one of the station's external cooling loops, known as Loop B. A cooling loop is a circuit that circulates fluid to carry heat away from equipment.",
+        "ja": "NASA宇宙飛行士のアニル・メノンとカナダ宇宙庁の宇宙飛行士ジョシュア・クトリックが、米東部時間午前7時14分に国際宇宙ステーションの外で船外活動を開始しました。今回の作業は、ステーション外部の冷却ループ（ループB）を支える、故障したポンプモジュールの交換を続けることです。冷却ループとは、液体を循環させて機器の熱を逃がす配管の回路のことです。",
+        "ko": "NASA 우주비행사 아닐 메논과 캐나다우주국 우주비행사 조슈아 커트릭이 미 동부시간 오전 7시 14분에 국제우주정거장 밖에서 우주유영을 시작했습니다. 이번 작업은 정거장 외부 냉각 루프(루프 B)를 지지하는 고장 난 펌프 모듈을 계속 교체하는 것입니다. 냉각 루프는 액체를 순환시켜 장비의 열을 빼내는 배관 회로입니다."
+      },
+      "pull": {
+        "zh": "太空人正在太空中修復故障的冷卻泵浦。",
+        "en": "Two astronauts are fixing a failed pump, one spacewalk at a time.",
+        "ja": "宇宙飛行士たちが、宇宙で故障したポンプの交換を進めています。",
+        "ko": "우주비행사들이 우주에서 고장 난 펌프를 교체하고 있습니다."
+      }
+    },
+    {
+      "id": "49i25d",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/young-star-system-pds-70-mirrors-our-early-solar-system",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-27T22:49:33.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "年輕恆星系 PDS 70 映照太陽系早期面貌",
+        "en": "Young Star System PDS 70 Mirrors Our Early Solar System",
+        "ja": "若い星系PDS 70、初期の太陽系を映す",
+        "ko": "젊은 항성계 PDS 70, 초기 태양계를 비추다"
+      },
+      "summary": {
+        "zh": "我們的太陽系是近處有小型岩質行星、遠處有巨大氣體行星的分布。1995年發現的51 Pegasi b是第一顆確認繞行類太陽恆星的系外行星，它的體積與木星相當，卻危險地緊貼恆星運行，被稱為「熱木星」，與我們的太陽系截然不同。那麼，與我們太陽系相似的系統，能告訴我們太陽系如何形成與演化嗎？",
+        "en": "Our solar system has small rocky planets close to the Sun and large gas giants farther out. In 1995, astronomers found 51 Pegasi b, the first confirmed exoplanet around a Sun-like star; it is a Jupiter-sized \"hot Jupiter\" orbiting dangerously close to its star, which contradicts our own layout. Systems that mimic ours may help teach us how our solar system formed and evolved.",
+        "ja": "私たちの太陽系では、小さな岩石惑星が太陽の近くを、巨大なガス惑星がより遠くを回っています。1995年に発見された51 Pegasi bは、太陽のような恒星を回る初めて確認された系外惑星で、木星ほどの大きさでありながら恒星のすぐ近くを危険なほど近く回る「ホット・ジュピター」でした。私たちの太陽系に似た系は、太陽系の形成と進化について何を教えてくれるのでしょうか。",
+        "ko": "우리 태양계는 가까이에 작은 암석형 행성들이, 멀리에는 거대한 가스 행성들이 있는 구조입니다. 1995년 발견된 51 Pegasi b는 태양 같은 별을 도는 최초로 확인된 외계행성으로, 목성만 한 크기인데도 별에 위험할 정도로 가까이 도는 '뜨거운 목성'이었습니다. 우리 태양계와 닮은 계들은 태양계의 형성과 진화에 대해 무엇을 알려줄 수 있을까요?"
+      },
+      "pull": {
+        "zh": "打破既有模式的行星，或許能揭示太陽系如何形成。",
+        "en": "Planets that break our pattern may reveal how our own solar system came to be.",
+        "ja": "私たちの常識を崩す惑星が、太陽系の成り立ちを明かすかもしれません。",
+        "ko": "우리의 틀을 깨는 행성들이 태양계의 형성을 밝혀줄지도 모릅니다."
+      }
+    },
+    {
+      "id": "2y3lsh",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/nasa-just-funded-a-bold-plan-to-scoop-up-venuss-acid-clouds-and-bring-them-back-to-earth",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-27T13:11:16.000Z",
+      "topics": [
+        "solar-system",
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA 資助金星酸雲採樣返回的大膽構想",
+        "en": "NASA Funds Bold Plan to Bring Venus Cloud Samples Home",
+        "ja": "NASA、金星の酸の雲を持ち帰る大胆な構想に資金提供",
+        "ko": "NASA, 금성 구름 시료를 지구로 가져올 대담한 계획에 지원"
+      },
+      "summary": {
+        "zh": "NASA 已授予「創新先進概念」（NIAC）計畫的第二階段獎助，支持一項採集金星大氣與雲中粒子並帶回地球的構想。這項構想是數個金星採樣返回計畫的基礎之一，相關規劃已進行多年。獎助讓這個大膽的想法更接近實現，也讓金星酸雲的樣本有機會用於天體生物學研究。",
+        "en": "NASA has given a Phase II award from its NIAC program, which backs early-stage advanced ideas, to a concept for collecting Venus atmosphere and cloud particles and returning them to Earth. That concept underpins one of several efforts to plan a Venus sample return mission, a goal supporters have pursued for years. The award moves a bold idea closer to reality, and the samples are meant for astrobiology research.",
+        "ja": "NASAは、初期段階の先進的な構想を支援する「NIAC」プログラムの第2段階の助成を、金星の大気と雲の粒子を採取して地球に持ち帰る構想に与えました。この構想は、金星のサンプル回収計画を検討するいくつかの取り組みの土台となっており、支持者たちは長年その実現を目指してきました。大胆なアイデアが現実に一歩近づいたことに加え、サンプルは天体生物学の研究に使われることが想定されています。",
+        "ko": "NASA는 초기 단계의 진보적 아이디어를 지원하는 NIAC 프로그램의 2단계 지원금을, 금성의 대기와 구름 입자를 채취해 지구로 가져오는 구상에 주었습니다. 이 구상은 금성 시료 회수 임무를 계획하려는 여러 노력의 바탕이 되며, 지지자들은 오랜 기간 이를 추진해 왔습니다. 대담한 아이디어가 현실에 한 걸음 가까워졌으며, 시료는 천체생물학 연구에 활용될 예정입니다."
+      },
+      "pull": {
+        "zh": "把金星酸雲帶回地球的大膽構想，終於獲得 NASA 的支持。",
+        "en": "A bold idea to bring Venus's acid clouds home just got a NASA boost.",
+        "ja": "金星の酸の雲を地球へ持ち帰る大胆な構想に、NASAが後押しを得ました。",
+        "ko": "금성의 산성 구름을 지구로 가져온다는 대담한 구상에 NASA가 힘을 보탰습니다."
+      }
+    },
+    {
+      "id": "7z06a8",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-27-2026",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-27T16:30:24.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "1984年火星隕石艾倫山84001在南極被發現",
+        "en": "Mars Meteorite Allan Hills 84001 Found in Antarctica in 1984",
+        "ja": "1984年、南極で火星隕石アラン・ヒルズ84001が見つかる",
+        "ko": "1984년 남극에서 화성 운석 앨런 힐스 84001 발견"
+      },
+      "summary": {
+        "zh": "1984年12月27日，科學家在南極發現了最有名的火星隕石之一——艾倫山84001。隕石是從太空落到地球上的岩石。這塊隕石至今仍然重要，因此今天仍值得回顧這一天。",
+        "en": "On December 27, 1984, one of the most famous Mars meteorites, Allan Hills 84001, was found in Antarctica. A meteorite is a rock from space that lands on Earth. Its importance has lasted, which is why it is still worth remembering today.",
+        "ja": "1984年12月27日、南極で最も有名な火星隕石のひとつ、アラン・ヒルズ84001が発見されました。隕石とは、宇宙から地球に落下してきた岩石のことです。今日でも重要な意味を持つため、この発見は今も振り返る価値があります。",
+        "ko": "1984년 12월 27일, 남극에서 가장 유명한 화성 운석 중 하나인 앨런 힐스 84001이 발견되었습니다. 운석은 우주에서 떨어져 지구에 도달한 암석을 말합니다. 이 발견은 지금도 중요하기 때문에 오늘 다시 돌아볼 가치가 있습니다."
+      },
+      "pull": {
+        "zh": "一塊在南極發現的火星隕石，至今仍然很重要。",
+        "en": "One Mars rock found in Antarctica still matters today.",
+        "ja": "南極で見つかった一つの火星隕石は、今日でも大切な意味を持っています。",
+        "ko": "남극에서 발견된 이 화성 운석은 지금도 여전히 중요한 의미를 지닙니다."
+      }
+    },
+    {
+      "id": "17bbz5j",
+      "role": "dispatch",
+      "url": "https://sorae.info/ssn/20261228-the-fast-and-the-curious.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-27T16:00:45.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "Rocket Lab 電子號火箭第105次發射成功 2026年26次發射全數成功作收",
+        "en": "Rocket Lab's Electron Flies 105th Mission, Ends 2026 With 26 Successes",
+        "ja": "エレクトロン通算105回目の打ち上げに成功、2026年は全26回成功で締めくくり",
+        "ko": "일렉트론 105번째 발사 성공, 2026년 26회 발사 전부 성공으로 마무리"
+      },
+      "summary": {
+        "zh": "Rocket Lab 於日本時間2026年12月27日，從紐西蘭第一發射場發射 Electron 火箭，成功將所搭載的一顆地球觀測衛星送入預定軌道。這是 Electron 的第105次發射，也讓 2026 年的 26 次發射全部成功。",
+        "en": "Rocket Lab launched an Electron rocket from New Zealand's first launch site on December 27, 2026 (Japan time), placing one Earth observation satellite into its planned orbit. It was Electron's 105th launch overall, and all 26 of its 2026 launches succeeded.",
+        "ja": "Rocket Labは日本時間2026年12月27日、ニュージーランドの第1発射施設からElectronロケットを打ち上げ、搭載していた地球観測衛星1機を所定の軌道に投入しました。Electronの通算105回目の打ち上げで、2026年の26回の打ち上げはすべて成功しました。",
+        "ko": "Rocket Lab은 일본 시간 2026년 12월 27일 뉴질랜드 제1발사시설에서 일렉트론 로켓을 발사해, 탑재된 지구관측위성 1기를 목표 궤도에 올렸습니다. 일렉트론의 통산 105번째 발사이며, 2026년의 26회 발사는 모두 성공했습니다。"
+      },
+      "pull": {
+        "zh": "一年26次發射，次次成功，為2026年畫下完美句點。",
+        "en": "Twenty-six launches in 2026, and every one of them succeeded.",
+        "ja": "2026年の26回の打ち上げは、すべて成功で締めくくられました。",
+        "ko": "2026년 26번의 발사, 모두 성공으로 한 해를 마무리했습니다."
+      }
+    },
+    {
+      "id": "1qffl3x",
+      "role": "dispatch",
+      "url": "https://sorae.info/ssn/20261227-starlink-g15-21.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-27T07:24:58.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "SpaceX 以獵鷹9號發射27顆星鏈衛星",
+        "en": "SpaceX Launches 27 Starlink Satellites on Falcon 9",
+        "ja": "スペースX、ファルコン9でスターリンク衛星27機を打ち上げ",
+        "ko": "스페이스X, 팰컨 9로 스타링크 위성 27기 발사"
+      },
+      "summary": {
+        "zh": "SpaceX於日本時間2026年12月27日，從美國范登堡太空軍基地發射獵鷹9號火箭，將27顆星鏈衛星送入預定軌道。獵鷹9號此次發射是約兩個月來的首次。軌道是衛星繞行地球的既定路徑。",
+        "en": "On December 27, 2026 (Japan time), SpaceX launched a Falcon 9 rocket from Vandenberg Space Force Base in the United States and placed 27 Starlink satellites into their planned orbit. It was the first Falcon 9 launch in about two months. An orbit is the path a satellite follows as it circles Earth.",
+        "ja": "スペースXは日本時間2026年12月27日、アメリカのヴァンデンバーグ宇宙軍基地からファルコン9ロケットを打ち上げ、スターリンク衛星27機を所定の軌道に投入しました。ファルコン9の打ち上げは約2か月ぶりです。軌道とは、衛星が地球のまわりを回る決まった道筋のことです。",
+        "ko": "스페이스X는 일본 시간으로 2026년 12월 27일 미국 밴덴버그 우주군 기지에서 팰컨 9 로켓을 발사해 스타링크 위성 27기를 계획된 궤도에 올렸습니다. 팰컨 9의 발사는 약 두 달 만입니다. 궤도란 위성이 지구 주위를 도는 정해진 경로를 말합니다."
+      },
+      "pull": {
+        "zh": "獵鷹9號時隔約兩個月再度升空，把27顆星鏈衛星送入軌道。",
+        "en": "Falcon 9 is back after two months, carrying 27 Starlink satellites into orbit.",
+        "ja": "約2か月ぶりにファルコン9が飛び、スターリンク衛星27機を軌道へ届けました。",
+        "ko": "약 두 달 만에 팰컨 9이 다시 날아올라 스타링크 위성 27기를 궤도에 실어 보냈습니다."
+      }
+    },
+    {
+      "id": "nl9gqv",
+      "role": "dispatch",
+      "url": "https://sorae.info/ssn/20261227-soyuz-2-1b-kosmos.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-27T03:04:49.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "俄羅斯發射聯盟2.1b火箭 將國防部宇宙機送入軌道",
+        "en": "Russia Launches Soyuz 2.1b Carrying Defense Ministry Spacecraft",
+        "ja": "ロシア、ソユーズ2.1bを打ち上げ 国防省向け宇宙機を軌道へ",
+        "ko": "러시아, 소유즈 2.1b 발사…국방부 우주기기 궤도 진입"
+      },
+      "summary": {
+        "zh": "俄羅斯國防部於當地時間2026年12月26日宣布，已從北部阿爾漢格爾斯克州的普列謝茨克太空基地發射「聯盟2.1b」（Soyuz 2.1b）火箭。火箭搭載的國防部宇宙機已被送入軌道，也就是繞行地球的預定路徑。",
+        "en": "The Russian Ministry of Defence announced that on 26 December 2026 (local time) it had launched a Soyuz 2.1b rocket from the Plesetsk Cosmodrome in Arkhangelsk Oblast, northern Russia. The spacecraft it carried for the ministry was placed into orbit, meaning the path it follows around Earth.",
+        "ja": "ロシア国防省は現地時間2026年12月26日、ロシア北部アルハンゲリスク州のプレセツク宇宙基地から「ソユーズ2.1b」ロケットを打ち上げたと発表しました。搭載されていた国防省向けの宇宙機は、地球を回る軌道に投入されました。",
+        "ko": "러시아 국방부는 현지시간 2026년 12월 26일 러시아 북부 아르한겔스크주의 플레세츠크 우주기지에서 소유즈 2.1b 로켓을 발사했다고 발표했습니다. 로켓에 실린 국방부용 우주기기는 지구를 도는 궤도에 올랐습니다."
+      },
+      "pull": {
+        "zh": "一枚火箭，把國防部的宇宙機送上預定軌道。",
+        "en": "One rocket, one spacecraft, delivered to its planned orbit.",
+        "ja": "一機のロケットが、国防省の宇宙機を所定の軌道へ届けました。",
+        "ko": "로켓 한 대가 국방부 우주기기를 예정된 궤도에 올려 보냈습니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 3,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "jaxa",
+      "items": 2,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}
