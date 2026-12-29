@@ -1,0 +1,470 @@
+{
+  "date": "2026-12-29",
+  "vol": 2026,
+  "no": 363,
+  "generatedAt": "2026-12-29T04:01:56.760Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 2,
+    "time": "2026-12-29T00:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "92dllq",
+      "role": "cover",
+      "url": "https://www.nasa.gov/image-detail/webb-bringing-hidden-stars-to-light/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/55716231374-e720c2fe31-o.jpg",
+        "credit": "NASA"
+      },
+      "published": "2026-12-28T15:33:00.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "韋伯望遠鏡讓隱藏的恆星重見光明",
+        "en": "Webb Telescope Brings Hidden Stars to Light",
+        "ja": "ウェッブ望遠鏡が隠れた星々を明るみに",
+        "ko": "웹 망원경, 숨어 있던 별을 빛 속으로"
+      },
+      "summary": {
+        "zh": "詹姆斯·韋伯太空望遠鏡今年最後一張「每月一圖」，拍下一片發光的雲團，距離我們二十萬光年。光年是光在一年內走過的距離，用來衡量宇宙中的遙遠距離。",
+        "en": "This year's final Picture of the Month from the James Webb Space Telescope, a joint NASA, ESA and CSA mission, features a glowing cloudscape 200,000 light-years away. A light-year is the distance light travels in one year, which shows how far this cloud is from us.",
+        "ja": "今年最後の「今月の一枚」として、NASA・ESA・CSAによるジェームズ・ウェッブ宇宙望遠鏡が、20万光年離れた光り輝く雲のような天体を捉えました。光年とは、光が1年間に進む距離のことです。",
+        "ko": "올해 마지막 제임스 웹 우주망원경 '이달의 사진'은 NASA·ESA·CSA가 함께 운용하는 이 망원경이 20만 광년 떨어진 빛나는 구름 모양의 천체를 담았습니다. 광년은 빛이 1년 동안 나아가는 거리를 뜻합니다."
+      },
+      "pull": {
+        "zh": "韋伯望遠鏡捕捉到二十萬光年外發光的雲團。",
+        "en": "Webb's latest monthly picture reveals a glowing cloud 200,000 light-years away.",
+        "ja": "ウェッブ望遠鏡が捉えた、20万光年先の輝く雲。",
+        "ko": "웹 망원경이 포착한, 20만 광년 너머에서 빛나는 구름."
+      }
+    },
+    {
+      "id": "3mpe3w",
+      "role": "plate",
+      "url": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-arrives-at-pad-for-tanking-test/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026"
+        },
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live"
+        }
+      ],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/ksc-20261228-mh-jls01-artemis-iii-short-stack-rollout-vab-to-lc39b-won-m28755-00-01-10-12-still002-1.png?w=2048",
+        "credit": "NASA"
+      },
+      "published": "2026-12-28T22:54:45.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "Artemis III 火箭短堆疊抵達發射台 準備進行加注測試",
+        "en": "Artemis III Rocket Stack Reaches Launch Pad for Tanking Test",
+        "ja": "アルテミスIII　SLS短縮スタックが発射台に到着　推進剤充填試験へ",
+        "ko": "아르테미스 III 로켓 단축 스택, 추진제 주입 시험 앞두고 발사대 도착"
+      },
+      "summary": {
+        "zh": "美國太空總署的 Artemis III SLS 短堆疊火箭於週一（12 月 28 日）約下午 4 點（美東時間）抵達 39 號發射台。火箭從佛羅里達州甘迺迪太空中心的車輛組裝大樓出發，行程約 10 小時，由履帶式運輸車 2 號載著已整合的 SLS 核心級走完 4 英里路程。加注（把推進劑灌入火箭）測試即將在此進行。",
+        "en": "NASA's Artemis III SLS short stack rocket arrived at Launch Pad 39B around 4 p.m. EST on Monday, Dec. 28, after a 10-hour trip from the Vehicle Assembly Building at Kennedy Space Center in Florida. Crawler-transporter 2 carried the integrated core stage over a 4-mile route. The arrival sets the stage for a tanking test, which means loading the rocket with propellant.",
+        "ja": "NASAのアルテミスIII向けSLS短縮スタックが、12月28日（月）の東部標準時で午後4時ごろ、発射台39Bに到着しました。フロリダ州のケネディ宇宙センターにある車両組立棟から約10時間かけて運ばれました。クローラー・トランスポーター2号が、統合されたコアステージを載せて4マイルの道のりを進みました。今回の到着により、推進剤を機体に入れる「タンキング試験」の準備が整いました。",
+        "ko": "NASA의 아르테미스 III SLS 단축 스택 로켓이 12월 28일(월) 동부표준시 오후 4시경 발사대 39B에 도착했습니다. 플로리다주 케네디 우주센터의 차량조립건물에서 약 10시간 걸려 옮겨졌습니다. 크롤러 트랜스포터 2호가 통합된 코어 스테이지를 싣고 4마일 거리를 이동했습니다. 이번 도착으로 추진제를 채우는 '탱킹 시험'을 위한 준비가 갖춰졌습니다."
+      },
+      "pull": {
+        "zh": "火箭已抵達發射台，準備進行加注測試。",
+        "en": "A rocket has rolled onto its launch pad, ready for its fueling test.",
+        "ja": "ロケットが発射台に到着し、燃料を入れる試験に向けて準備が進みます。",
+        "ko": "로켓이 발사대에 도착해, 연료 주입 시험을 향한 준비가 시작되었습니다."
+      }
+    },
+    {
+      "id": "h4vos0",
+      "role": "plate",
+      "url": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/hua5pxixmaarj-g.jpg?w=2048",
+        "credit": "NASA"
+      },
+      "published": "2026-12-28T20:58:44.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "阿提蜜斯協議夥伴推動月球探索勢頭",
+        "en": "Artemis Accords Partners Build Momentum for Lunar Exploration",
+        "ja": "アルテミス合意の参加国、月探査の勢いを強める",
+        "ko": "아르테미스 협정 참여국, 달 탐사에 속도 붙여"
+      },
+      "summary": {
+        "zh": "NASA 即將進入 2027 年，全球 40% 的國家透過《阿提蜜斯協議》與該署合作，共同推動透明、和平、負責任且安全的太空探索。在 1967 年《外層空間條約》的締約國中，約三分之二也已簽署該協議，顯示國際支持持續擴大。",
+        "en": "NASA is heading into 2027 with 40% of the world's nations working with the agency through the Artemis Accords, which aim for transparent, peaceful, responsible and safe space exploration. About two-thirds of the countries that are parties to the 1967 Outer Space Treaty, the basic international agreement on activity in space, have also signed the accords. The growth shows wide international backing for lunar exploration.",
+        "ja": "NASAは2027年を迎えるにあたり、世界の国々の40%がアルテミス合意を通じて同機関と協力しています。合意は透明性、平和、責任、安全性を備えた宇宙探査を目指すものです。1967年の宇宙条約の締約国のうち、約3分の2もこの合意に署名しており、国際的な支持の広がりを示しています。",
+        "ko": "NASA는 2027년을 맞아 전 세계 국가의 40%가 아르테미스 협정을 통해 이 기관과 협력하고 있다고 밝혔습니다. 협정은 투명하고 평화적이며 책임 있고 안전한 우주 탐사를 목표로 합니다. 1967년 우주조약 당사국의 약 3분의 2도 이 협정에 서명해, 국제적 지지가 넓어지고 있음을 보여줍니다."
+      },
+      "pull": {
+        "zh": "全球四成國家正透過阿提蜜斯協議與 NASA 合作。",
+        "en": "Forty percent of the world's nations now work with NASA on the Artemis Accords.",
+        "ja": "世界の国々の40%が、アルテミス合意を通じてNASAと協力しています。",
+        "ko": "전 세계 국가의 40%가 아르테미스 협정으로 NASA와 함께하고 있습니다."
+      }
+    },
+    {
+      "id": "12sp5by",
+      "role": "dispatch",
+      "url": "https://sorae.info/ssn/20261229-vega-c-iride-nimbus-sar.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-29T03:49:32.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "Avio 以 Vega C 火箭發射義大利六顆雷達衛星",
+        "en": "Avio Launches Six Italian Radar Satellites on Vega C",
+        "ja": "Avio、Vega Cロケットでイタリアのレーダー衛星6機を打ち上げ",
+        "ko": "Avio, Vega C 로켓으로 이탈리아 레이더 위성 6기 발사"
+      },
+      "summary": {
+        "zh": "依日本時間2026年12月28日，義大利太空企業Avio從法屬圭亞那的圭亞那太空中心發射Vega C火箭，將義大利地球觀測計畫IRIDE的六顆雷達衛星送入太空。雷達衛星是利用無線電波探測地表的衛星。",
+        "en": "On December 28, 2026 (Japan time), Italian space company Avio launched a Vega C rocket from the Guiana Space Centre in French Guiana. The rocket carried six radar satellites for Italy's IRIDE Earth observation program. Radar satellites use radio waves to observe the ground.",
+        "ja": "イタリアの宇宙企業Avioは日本時間2026年12月28日、フランス領ギアナのギアナ宇宙センターからVega Cロケットを打ち上げ、イタリアの地球観測プログラム「IRIDE」のレーダー衛星6機を宇宙へ送り出しました。レーダー衛星は電波を使って地表を観測する衛星です。",
+        "ko": "이탈리아 우주기업 Avio는 2026년 12월 28일(일본 시간) 프랑스령 기아나의 기아나 우주센터에서 Vega C 로켓을 발사해, 이탈리아 지구관측 프로그램 IRIDE의 레이더 위성 6기를 우주로 보냈습니다. 레이더 위성은 전파를 이용해 지표를 관측하는 위성입니다."
+      },
+      "pull": {
+        "zh": "六顆雷達衛星升空，義大利的地球觀測計畫又向前一步。",
+        "en": "Six radar satellites are heading to orbit for Italy's Earth observation program.",
+        "ja": "レーダー衛星6機が宇宙へ、イタリアの地球観測がまた一歩前へ。",
+        "ko": "레이더 위성 6기가 우주로 올라가며 이탈리아의 지구 관측이 한 걸음 더 나아갔습니다."
+      }
+    },
+    {
+      "id": "43p3ey",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/20261229-iss-spacewalk.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today"
+        }
+      ],
+      "image": null,
+      "published": "2026-12-29T01:59:36.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "國際太空站船外活動更換冷卻泵浦，管線接續留待下次",
+        "en": "Astronauts Swap ISS Cooling Pump on Spacewalk; Pipe Hookup Deferred",
+        "ja": "ISS船外活動で冷却ポンプ交換、配管接続は次回へ",
+        "ko": "ISS 船외활동서 냉각 펌프 교체, 배관 연결은 다음 기회로"
+      },
+      "summary": {
+        "zh": "NASA於2026年12月27日宣布，國際太空站（ISS）進行了一次船外活動，NASA太空人Anil Menon與加拿大太空總署（CSA）太空人參與作業，更換了冷卻用泵浦。這是繼12月24日上一次船外活動之後的又一次作業。船外活動是指太空人離開太空站艙體，在外部進行工作；管線的接續則延至下一次進行。",
+        "en": "NASA announced on December 27, 2026 that a spacewalk was carried out at the International Space Station (ISS). Following a previous spacewalk on December 24, NASA astronaut Anil Menon and a Canadian Space Agency (CSA) astronaut replaced a cooling pump. A spacewalk means astronauts working outside the station; the pipe connection was postponed to a later spacewalk.",
+        "ja": "NASAは2026年12月27日付で、ISS（国際宇宙ステーション）で船外活動が実施されたと発表しました。同年12月24日の前回の船外活動に続くもので、NASAのAnil Menon宇宙飛行士とCSAの宇宙飛行士が冷却用ポンプを交換しました。船外活動とは、宇宙飛行士が宇宙ステーションの外で行う作業のことです。配管の接続は次回へ持ち越されました。",
+        "ko": "NASA는 2026년 12월 27일 국제우주정거장(ISS)에서 선외활동이 이뤄졌다고 발표했습니다. 同年 12월 24일의 이전 선외활동에 이어, NASA 우주비행사 Anil Menon과 CSA 우주비행사가 냉각 펌프를 교체했습니다. 선외활동은 우주비행사가 우주정거장 밖에서 하는 작업을 뜻합니다. 배관 연결은 다음 작업으로 미뤄졌습니다."
+      },
+      "pull": {
+        "zh": "太空站的維修，往往一次船外活動做一部分。",
+        "en": "On the ISS, repairs are often done one spacewalk at a time.",
+        "ja": "宇宙ステーションの修理は、船外活動ごとに少しずつ進みます。",
+        "ko": "우주정거장의 수리는 선외활동마다 조금씩 나아갑니다."
+      }
+    },
+    {
+      "id": "m7w96b",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/20261228-mmx-lidar.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-28T08:43:15.000Z",
+      "topics": [
+        "missions",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "火星衛星探測器MMX雷射高度計在太空中運作正常",
+        "en": "MMX's Laser Altimeter Works Normally in Space",
+        "ja": "火星衛星探査機「MMX」のレーザー高度計、宇宙で正常に動作",
+        "ko": "화성 위성 탐사선 MMX의 레이저 고도계, 우주에서 정상 작동"
+      },
+      "summary": {
+        "zh": "NEC於2026年12月25日宣布，搭載於JAXA火星衛星探測器MMX上的雷射高度計LIDAR，已於日本時間2026年12月21日在太空中完成功能檢查，運作正常。LIDAR的任務是測量火星衛星福波斯的地形。雷射高度計是靠測量雷射光打到地面再反射回來所需的時間，來算出高度的儀器。",
+        "en": "NEC announced on December 25, 2026 that LIDAR, a laser altimeter aboard JAXA's Mars moons probe MMX, passed a function check in space on December 21 Japan time and operated normally. LIDAR is designed to measure the terrain of Phobos, Mars's moon. A laser altimeter measures height by timing how long laser light takes to bounce back from the surface.",
+        "ja": "NECは2026年12月25日、JAXAの火星衛星探査機「MMX」に搭載されたレーザー高度計「LIDAR」が、日本時間2026年12月21日に宇宙空間で機能チェックを行い、正常に動作したと発表しました。LIDARはフォボスの地形を測るための装置です。レーザー高度計は、レーザー光が地表で反射して戻るまでの時間から高さを測る装置です。",
+        "ko": "NEC는 2026년 12월 25일, JAXA의 화성 위성 탐사선 MMX에 실린 레이저 고도계 LIDAR가 일본 시간 2026년 12월 21일 우주 공간에서 기능 점검을 거쳐 정상적으로 작동했다고 밝혔습니다. LIDAR는 화성의 위성 포보스의 지형을 측정하는 장치입니다. 레이저 고도계는 레이저 빛이 표면에 맞고 돌아오는 시간으로 높이를 재는 장치입니다."
+      },
+      "pull": {
+        "zh": "測繪福波斯地形之前，雷射高度計先在太空中通過了檢查。",
+        "en": "Before mapping Phobos, its laser altimeter passed its first check in space.",
+        "ja": "フォボスを測る前に、レーザー高度計は宇宙での最初の確認を通過しました。",
+        "ko": "포보스의 지형을 측정하기 전에, 레이저 고도계는 우주에서 첫 점검을 통과했습니다."
+      }
+    },
+    {
+      "id": "xoyy45",
+      "role": "dispatch",
+      "url": "http://www.hellodd.com/news/articleView.html?idxno=114376",
+      "source": {
+        "name": "대덕넷",
+        "lang": "ko",
+        "home": "https://www.hellodd.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-28T17:10:00.000Z",
+      "topics": [
+        "skywatching"
+      ],
+      "title": {
+        "zh": "2027年新年第一道曙光 先在獨島亮起",
+        "en": "The First Sunrise of 2027 Rises First Over Dokdo",
+        "ja": "2027年の初日の出は独島から",
+        "ko": "2027년 새해 첫 일출은 독도에서 가장 먼저"
+      },
+      "summary": {
+        "zh": "韓國天文研究院表示，2027年新年第一次日出在獨島最早可見，時間是上午7時26分，大田則是7時42分。1月4日有四分儀座流星雨，每小時最多可見80顆流星；1月22日則會出現2027年最大的滿月。2月有半影月食（月球穿過地球較淡的外圍影子），8月與12月還有英仙座和雙子座流星雨。",
+        "en": "The Korea Astronomy and Space Science Institute says the first sunrise of 2027 can be seen earliest from Dokdo, at 7:26 a.m., while Daejeon sees it at 7:42 a.m. On January 4 the Quadrantid meteor shower may bring up to 80 meteors per hour, and on January 22 the year's largest full moon appears. February brings a penumbral lunar eclipse, in which the Moon passes through Earth's faint outer shadow, and August and December bring the Perseid and Geminid meteor showers.",
+        "ja": "韓国天文研究院によると、2027年の初日の出は独島で午前7時26分に最も早く見られ、大田では午前7時42分です。1月4日には1時間に最大80個の流星が見られる四分儀座流星群、1月22日には2027年で最も大きい満月が出ます。2月の半影月食（月が地球のうすい外側の影を通る月食）や、8月と12月のペルセウス座・ふたご座流星群も見どころです。",
+        "ko": "한국천문연구원에 따르면 2027년 새해 첫 일출은 독도에서 오전 7시 26분에 가장 먼저 볼 수 있고, 대전은 오전 7시 42분입니다. 1월 4일에는 시간당 최대 80개의 유성이 나타나는 사분의자리 유성우가, 22일에는 2027년 가장 큰 보름달이 뜹니다. 2월의 반영월식(달이 지구의 옅은 바깥 그림자를 지나는 월식)과 8월·12월의 페르세우스자리·쌍둥이자리 유성우도 기대할 만합니다."
+      },
+      "pull": {
+        "zh": "新年的夜空，從第一道晨光到流星雨都有好戲。",
+        "en": "The new year's sky starts at dawn and keeps going.",
+        "ja": "新年の夜空は、初日の出から流星群まで見どころ満載です。",
+        "ko": "새해 밤하늘은 첫 일출부터 유성우까지 볼거리가 가득합니다."
+      }
+    },
+    {
+      "id": "1q8ya9c",
+      "role": "dispatch",
+      "url": "https://www.space.com/astronomy/james-webb-space-telescope/2026-the-year-of-the-james-webb-space-telescopes-little-red-dots",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-28T11:00:00.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "詹姆斯·韋伯太空望遠鏡「小紅點」熱潮不斷",
+        "en": "Webb's Little Red Dots Draw a Flood of Research and News",
+        "ja": "ウェッブ宇宙望遠鏡の「リトル・レッド・ドット」、研究と報道が急増",
+        "ko": "제임스 웹 우주망원경 '리틀 레드 닷', 연구와 뉴스가 쏟아지다"
+      },
+      "summary": {
+        "zh": "過去12個月來，關於詹姆斯·韋伯太空望遠鏡「小紅點」的研究與新聞接連湧現。這股密集的報導潮，顯示這個主題正快速受到關注。",
+        "en": "Research and news about the James Webb Space Telescope's Little Red Dots came in thick and fast over the past 12 months. The steady stream of findings shows how quickly this topic has been moving.",
+        "ja": "過去12か月、ジェームズ・ウェッブ宇宙望遠鏡の「リトル・レッド・ドット」に関する研究とニュースが次々と出てきました。短期間にこれだけ話題が集まったことは、このテーマの動きの速さを物語っています。",
+        "ko": "지난 12개월 동안 제임스 웹 우주망원경의 '리틀 레드 닷'과 관련된 연구와 뉴스가 빠르고 많이 쏟아졌습니다. 짧은 기간에 이처럼 관심이 몰린 것은 이 주제가 얼마나 빠르게 움직이고 있는지를 보여줍니다."
+      },
+      "pull": {
+        "zh": "小紅點一年間引來研究與新聞潮。",
+        "en": "Webb's Little Red Dots drew a flood of research in one year.",
+        "ja": "リトル・レッド・ドットは一年で研究と報道が急増しました。",
+        "ko": "리틀 레드 닷은 1년 만에 연구와 뉴스가 쏟아진 주제였습니다."
+      }
+    },
+    {
+      "id": "qahsy8",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/nasa-selects-the-hybrid-observatory-for-earthlike-exoplanets-for-phase-ii-development",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-28T23:28:33.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA 選定 HOEE 星影遮蔽器進入第二階段發展",
+        "en": "NASA Selects HOEE Starshade for Phase II Development",
+        "ja": "NASA、系外惑星観測用スターシェードを第2段階開発へ選定",
+        "ko": "NASA, 지구형 외계행성 탐사용 스타셰이드 HOEE 2단계 개발 선정"
+      },
+      "summary": {
+        "zh": "NASA 已選定「類地系外行星混合觀測站」（HOEE）進入 NIAC 2026 第二階段發展。HOEE 是一種星影遮蔽器（starshade），能遮擋恆星的光線，並與地面望遠鏡合作，尋找類似地球的系外行星。",
+        "en": "NASA has selected the Hybrid Observatory for Earthlike Exoplanets (HOEE) for NIAC 2026 Phase II development. HOEE is a starshade, a screen that blocks starlight, and it will work with ground-based telescopes to find Earth-like planets beyond our solar system.",
+        "ja": "NASAは、地球型系外惑星の観測を目指す「Hybrid Observatory for Earthlike Exoplanets（HOEE）」をNIAC 2026の第2段階開発に選定しました。HOEEはスターシェード（恒星の光を遮る遮光板）で、地上の望遠鏡と組み合わせて地球に似た惑星を探します。",
+        "ko": "NASA는 지구와 같은 외계행성을 찾기 위한 HOEE를 NIAC 2026 2단계 개발 대상으로 선정했습니다. HOEE는 별빛을 가리는 스타셰이드로, 지상 망원경과 함께 작동하며 지구형 외계행성을 찾는 역할을 합니다."
+      },
+      "pull": {
+        "zh": "星影遮蔽器搭配地面望遠鏡，或許能幫助找到類地行星。",
+        "en": "A starshade working with ground telescopes could help find Earth-like worlds.",
+        "ja": "地上の望遠鏡と組み合わせたスターシェードが、地球に似た惑星の発見に役立つかもしれません。",
+        "ko": "지상 망원경과 함께 쓰는 스타셰이드가 지구형 외계행성 탐사에 도움이 될 수 있습니다."
+      }
+    },
+    {
+      "id": "4ua3ad",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/exomoons-found-around-a-hot-jupiter-in-the-orion-nebula",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-29T01:59:00.000Z",
+      "topics": [
+        "deep-sky",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "獵戶座星雲發現至少三顆系外衛星",
+        "en": "Three Exomoons Spotted Around a Jupiter-Type Planet in Orion Nebula",
+        "ja": "少なくとも3つの系外衛星、オリオン星雲の木星型惑星で発見",
+        "ko": "오리온 성운서 목성형 행성 도는 외계 위성 최소 3개 발견"
+      },
+      "summary": {
+        "zh": "天文學家利用詹姆斯·韋伯太空望遠鏡，更深入觀測獵戶座星雲，這是一個鄰近的恆星誕生區。他們在星雲中一顆類木星行星的周圍，找到至少三顆系外衛星，也就是繞行太陽系以外行星的衛星。這項發現得益於韋伯望遠鏡紅外線感測器的高解析度。",
+        "en": "Astronomers used the James Webb Space Telescope to look deeper into the Orion Nebula, a nearby region where stars are born. They found at least three exomoons, moons orbiting planets outside our solar system, circling a Jupiter-type planet there. The find was possible thanks to the high resolution of JWST's infrared sensors.",
+        "ja": "天文学者はジェームズ・ウェッブ宇宙望遠鏡を使い、星が生まれる近くの領域であるオリオン星雲をさらに深く観測しました。その結果、星雲内の木星型惑星を回る系外衛星を少なくとも3つ見つけました。系外衛星とは太陽系の外の惑星を回る衛星のことです。この発見は、望遠鏡の赤外線センサーの高い解像度のおかげです。",
+        "ko": "천문학자들은 제임스 웹 우주망원경으로 별이 태어나는 가까운 영역인 오리온 성운을 더 깊이 들여다보았습니다. 그 결과 성운 안에서 목성형 행성을 도는 외계 위성을 최소 3개 발견했습니다. 외계 위성은 태양계 밖 행성을 도는 위성을 말합니다. 이 발견은 망원경 적외선 센서의 높은 해상도 덕분에 가능했습니다."
+      },
+      "pull": {
+        "zh": "韋伯望遠鏡的紅外線之眼，在獵戶座星雲找到環繞行星的衛星。",
+        "en": "Webb's infrared eyes have found moons orbiting a planet in the Orion Nebula.",
+        "ja": "ウェッブの赤外線の目が、オリオン星雲で惑星を回る衛星を捉えました。",
+        "ko": "웹 망원경의 적외선 눈이 오리온 성운에서 행성을 도는 위성을 포착했습니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 3,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 5,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "jaxa",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}

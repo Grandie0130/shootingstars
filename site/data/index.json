@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-29",
+      "vol": 2026,
+      "no": 363,
+      "cover": "https://www.nasa.gov/wp-content/uploads/2026/12/55716231374-e720c2fe31-o.jpg",
+      "title": {
+        "zh": "韋伯望遠鏡讓隱藏的恆星重見光明",
+        "en": "Webb Telescope Brings Hidden Stars to Light",
+        "ja": "ウェッブ望遠鏡が隠れた星々を明るみに",
+        "ko": "웹 망원경, 숨어 있던 별을 빛 속으로"
+      }
+    },
+    {
       "date": "2026-12-28",
       "vol": 2026,
       "no": 362,
