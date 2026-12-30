@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-30",
+      "vol": 2026,
+      "no": 364,
+      "cover": "https://www.nasa.gov/wp-content/uploads/2026/12/winter-oriona-copy.jpg",
+      "title": {
+        "zh": "獵戶座A中如冰柱般的彩色景象",
+        "en": "A Colorful Icicle-Like Scene in Orion A",
+        "ja": "オリオンAに広がる、つららのような色鮮やかな光景",
+        "ko": "오리온 A에 펼쳐진 고드름을 닮은 색채의 장면"
+      }
+    },
+    {
       "date": "2026-12-29",
       "vol": 2026,
       "no": 363,

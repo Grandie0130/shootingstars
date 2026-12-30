@@ -1,0 +1,462 @@
+{
+  "date": "2026-12-30",
+  "vol": 2026,
+  "no": 364,
+  "generatedAt": "2026-12-30T02:16:41.384Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 4,
+    "time": "2026-12-29T21:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "at546e",
+      "role": "cover",
+      "url": "https://www.nasa.gov/image-detail/chandra-orion-a/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/winter-oriona-copy.jpg",
+        "credit": "NASA"
+      },
+      "published": "2026-12-29T15:25:00.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "獵戶座A中如冰柱般的彩色景象",
+        "en": "A Colorful Icicle-Like Scene in Orion A",
+        "ja": "オリオンAに広がる、つららのような色鮮やかな光景",
+        "ko": "오리온 A에 펼쳐진 고드름을 닮은 색채의 장면"
+      },
+      "summary": {
+        "zh": "獵戶座A是一個恆星形成區，也就是新恆星誕生的地方。它的形狀很像冰柱，構成一幅戲劇性又色彩繽紛的景象。",
+        "en": "Orion A is a star-forming region, a place where new stars are born. Its shapes resemble icicles, making for a dramatic, colorful scene.",
+        "ja": "オリオンAは恒星形成領域、つまり新しい星が生まれる場所です。その姿はつららに似ており、劇的で色鮮やかな光景になっています。",
+        "ko": "오리온 A는 별이 형성되는 영역, 즉 새로운 별이 태어나는 곳입니다. 그 모양이 고드름을 닮아 극적이고 색이 화려한 장면을 만들어 냅니다."
+      },
+      "pull": {
+        "zh": "新恆星誕生的地方，竟長得像一根根冰柱。",
+        "en": "A place where new stars are born can look like icicles.",
+        "ja": "新しい星が生まれる場所が、つららのように見えるなんて。",
+        "ko": "새로운 별이 태어나는 곳이 고드름처럼 보이다니."
+      }
+    },
+    {
+      "id": "uaxzjd",
+      "role": "plate",
+      "url": "https://www.nasa.gov/blogs/scientific-balloons/2026/12/29/second-nasa-balloon-ready-for-antarctica-flight/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/pc012742.jpg?w=1211",
+        "credit": "NASA"
+      },
+      "published": "2026-12-29T21:17:46.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "第二顆NASA氣球準備前往南極飛行",
+        "en": "Second NASA Balloon Ready for Antarctica Flight",
+        "ja": "NASAの2つ目の気球、南極飛行へ準備完了",
+        "ko": "NASA의 두 번째 풍선, 남극 비행 준비 완료"
+      },
+      "summary": {
+        "zh": "NASA的ADAPT科學氣球載荷已通過準備度審查，預計將從南極點進行為期多日的飛行。此任務屬於該局2026至2027年長時間氣球任務計畫的一部分。ADAPT旨在測試新型探測器，用於研究高能宇宙，為未來的太空天文台做準備。",
+        "en": "NASA's ADAPT scientific balloon payload has passed its readiness review ahead of an expected multiday flight from the South Pole. The mission is part of the agency's 2026–2027 Long-Duration Balloon campaign. ADAPT is designed to test new detectors for studying the high-energy universe, tools meant for future space-based observatories.",
+        "ja": "NASAの科学気球ペイロードADAPTが、南極点からの数日間に及ぶ飛行に先立つ準備審査を通過しました。このミッションは、2026～2027年の長時間気球キャンペーンの一環です。ADAPTは、将来の宇宙観測装置で高エネルギー宇宙を研究するための新型検出器を試験することを目指しています。",
+        "ko": "NASA의 과학 기구 탑재체 ADAPT가 남극점에서 여러 날 동안 이어질 것으로 예상되는 비행에 앞서 준비 검토를 통과했습니다. 이 임무는 2026~2027년 장기 체류 풍선 캠페인의 일부입니다. ADAPT는 미래의 우주 관측소에서 고에너지 우주를 연구하는 데 쓰일 새로운 검출기를 시험하도록 설계되었습니다."
+      },
+      "pull": {
+        "zh": "在南極上空的氣球上，測試未來太空觀測的新探測器。",
+        "en": "Testing tomorrow's detectors on balloons over Antarctica.",
+        "ja": "南極上空の気球で、未来の宇宙観測に使う新型検出器を試す。",
+        "ko": "남극 상공의 풍선에서 미래 우주 관측에 쓸 새 검출기를 시험합니다."
+      }
+    },
+    {
+      "id": "14qxfrb",
+      "role": "plate",
+      "url": "https://www.nasa.gov/roverscape/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2021/05/acd20-0069-038.jpg?w=2048",
+        "credit": "NASA"
+      },
+      "published": "2026-12-29T22:35:31.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "Roverscape：足球場大的行星機器人試驗場",
+        "en": "Roverscape: A Football Field of Test Terrain for Planetary Robots",
+        "ja": "Roverscape：サッカー場ほどの惑星探査ロボット試験場",
+        "ko": "Roverscape: 축구장 크기의 행성 탐사 로봇 시험장"
+      },
+      "summary": {
+        "zh": "Roverscape 位於 NASA 艾姆斯研究中心，是一座約 100 公尺乘 80 公尺、大小如足球場的戶外研發設施。這裡有擬真地形、風化層模擬材料、巨石區、隕石坑與極端光照條件，可用來測試探測車的移動、自主導航與鑽探技術，支援月球與火星任務。",
+        "en": "Roverscape at NASA Ames Research Center is an outdoor facility about 100 by 80 meters, roughly the size of a football field. It offers realistic terrain, regolith simulants (loose soil that mimics planetary surfaces), boulder fields, craters, and extreme lighting, so engineers can test rover mobility, autonomous navigation, and drilling for Moon and Mars missions.",
+        "ja": "Roverscape はNASAエイムズ研究センターにある、約100m×80m（サッカー場ほど）の屋外研究開発施設です。現実的な地形、レゴリス模擬材料（月や火星の表土に似せた土）、巨石地帯、クレーター、極端な照明条件を備え、探査車の移動、自律航行、掘削などの技術を試せます。月や火星の探査ミッションを支えています。",
+        "ko": "NASA 에임스 연구센터의 Roverscape는 약 100m×80m(축구장 크기)의 야외 연구개발 시설입니다. 실제와 같은 지형, 레골리스 모사 재료(행성 표면과 닮은 부드러운 흙), 바위 지대, 크레이터, 극단적인 조명 조건을 갖추고 있어 탐사 로버의 이동, 자율 주행, 굴착 기술을 시험합니다. 달과 화성 임무를 지원합니다."
+      },
+      "pull": {
+        "zh": "一塊足球場大的粗糙地面，讓機器人先在此練習探索其他世界。",
+        "en": "A football field of rough ground where robots can practice roaming other worlds.",
+        "ja": "サッカー場ほどの地面で、ロボットは他の世界を走る練習をします。",
+        "ko": "축구장 크기의 거친 땅에서 로봇은 다른 세계를 달리는 법을 연습합니다."
+      }
+    },
+    {
+      "id": "16xggmb",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/jwst-spies-more-of-the-earliest-stars-in-the-universe",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-29T20:38:59.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "韋伯望遠鏡發現最早恆星的蹤跡",
+        "en": "Webb Spots Signs of the Earliest Stars in Galaxy Hebe",
+        "ja": "ウェッブ望遠鏡、最初期の星の痕跡をとらえる",
+        "ko": "웹 망원경, 가장 이른 시기 별의 흔적 포착"
+      },
+      "summary": {
+        "zh": "天文學家持續尋找宇宙中最早形成的恆星，詹姆斯·韋伯太空望遠鏡提供了新的資料。研究對象是名為赫柏（Hebe）的古老星系，我們看到的是宇宙只有4億4000萬年歷史時的樣貌。該星系似乎擁有大量恆星，外觀與模型預測的最早恆星十分相符。",
+        "en": "Astronomers searching for the first stars ever formed in the Universe have new clues from the James Webb Space Telescope. They studied an ancient galaxy called Hebe, seen as it looked when the Universe was only 440 million years old. Hebe appears to hold a huge number of stars that closely match what models predict the earliest stars should look like.",
+        "ja": "宇宙で最初に生まれた星を探す研究に、ジェームズ・ウェッブ宇宙望遠鏡の新たなデータが加わりました。研究対象は「ヘーベ」と呼ばれる古い銀河で、宇宙がわずか4億4000万年だったころの姿で見えています。ヘーベには非常に多くの星があり、その見た目はモデルが示す最初期の星の姿によく合致するようです。",
+        "ko": "우주에서 처음 생겨난 별을 찾는 연구에 제임스 웹 우주망원경의 새로운 자료가 더해졌습니다. 연구 대상은 헤베라는 오래된 은하로, 우주가 겨우 4억 4천만 년 되었을 때의 모습으로 보입니다. 헤베에는 매우 많은 별이 있으며, 그 모습은 가장 이른 별이 어떠해야 하는지에 대한 모델과 잘 맞는 것으로 보입니다."
+      },
+      "pull": {
+        "zh": "赫柏星系的恆星，外觀與模型預測的最早恆星相當吻合。",
+        "en": "Hebe's stars look much like models say the earliest stars should.",
+        "ja": "ヘーベの星は、モデルが予想する最初期の星の姿によく似ています。",
+        "ko": "헤베의 별들은 모델이 예측한 가장 이른 별의 모습과 잘 맞습니다."
+      }
+    },
+    {
+      "id": "xoyy5s",
+      "role": "dispatch",
+      "url": "http://www.hellodd.com/news/articleView.html?idxno=114393",
+      "source": {
+        "name": "대덕넷",
+        "lang": "ko",
+        "home": "https://www.hellodd.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-29T16:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "天里眼衛星互拍 捕捉10公里外的太空鄰居",
+        "en": "Cheollian Satellites Snap Each Other 10 km Away",
+        "ja": "地球を撮る天里眼衛星、10km先の宇宙の隣人を捉える",
+        "ko": "지구 찍던 천리안위성, 10km 밖 우주 이웃을 포착"
+      },
+      "summary": {
+        "zh": "負責觀測地球的天里眼衛星2A號與2B號，在太空中彼此拍到了對方。在一張4億8000萬像素的地球影像中，另一顆衛星只佔約1000多像素，研究團隊仍從中分析出衛星大小、太陽能板運作狀態與組成材質。韓國航空宇宙研究院表示，此成果驗證了非地球影像（NEI）技術，並取得太空領域感知（SDA）資訊，也就是掌握太空物體狀況的能力。",
+        "en": "Cheollian satellites 2A and 2B, which normally watch Earth, captured each other in orbit. In a 480-million-pixel Earth image, the other satellite filled just over 1,000 pixels, yet researchers worked out its size, solar panel status and materials from that tiny share. The Korea Aerospace Research Institute said the result demonstrates non-Earth imaging (NEI) and secures space domain awareness (SDA), the ability to track objects in space.",
+        "ja": "地球を観測していたチョンリヨン衛星2A号と2B号が、宇宙で互いの姿を捉えました。4億8000万画素の地球観測画像で相手衛星が占めたのは1000画素ほどでしたが、研究チームは大きさ、太陽電池パネルの作動状態、構成材質まで分析しました。韓国航空宇宙研究院は、この成果で非地球画像（NEI）技術を実証し、宇宙領域認識（SDA）情報を確保したと発表しました。",
+        "ko": "지구를 관측하던 천리안위성 2A호와 2B호가 우주에서 서로의 모습을 포착했습니다. 4억8000만 화소 지구관측 영상에서 상대 위성이 차지한 것은 1000여 화소에 불과했지만, 연구진은 크기, 태양전지판 작동 상태, 구성 재질까지 분석했습니다. 한국항공우주연구원은 이를 통해 비지구영상(NEI) 기술을 실증하고 우주영역인식(SDA) 정보를 확보했다고 밝혔습니다."
+      },
+      "pull": {
+        "zh": "原本看地球的衛星，也能看清太空中的鄰居。",
+        "en": "Two Earth-watching satellites photographed each other, proving spacecraft can keep tabs on their neighbors.",
+        "ja": "地球を見つめた衛星が、宇宙の隣人の姿をとらえました。",
+        "ko": "지구를 보던 위성이 서로를 알아보는 눈이 되었습니다."
+      }
+    },
+    {
+      "id": "bftwpc",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/20261230-artemis-iii-tanking-test.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026"
+        },
+        {
+          "name": "Space.com",
+          "lang": "en",
+          "url": "https://www.space.com/space-exploration/artemis/birds-of-a-different-feather-space-photo-of-the-day-for-dec-29-2026"
+        }
+      ],
+      "image": null,
+      "published": "2026-12-30T01:57:42.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA將阿提米絲III號用SLS火箭移至發射場 測試液氫漏洩對策",
+        "en": "NASA Moves Artemis III Rocket to Pad for Hydrogen Leak Tests",
+        "ja": "NASA、アルテミスIII用SLSを射点へ移動 液体水素漏洩対策の試験へ",
+        "ko": "NASA, 아르테미스 III용 SLS를 발사대로 이동 액체수소 누출 대책 시험 준비"
+      },
+      "summary": {
+        "zh": "NASA（美國航太總署）正將預定2027年執行的阿提米絲III號任務所用大型火箭SLS移至發射場。接著將進行測試，驗證液氫漏洩的對策。液氫是極低溫的燃料，因此防漏是火箭準備中的重要課題。",
+        "en": "NASA is moving the SLS heavy rocket to the launch pad for the Artemis III mission, planned for 2027. A test to verify measures against liquid hydrogen leaks is set to follow. Liquid hydrogen is a fuel chilled to extremely low temperatures, so keeping it contained is a key concern.",
+        "ja": "NASAは2027年に予定される「アルテミスIII」ミッション用の大型ロケット「SLS」を射点へ移動させています。あわせて、液体水素の漏洩対策を検証するテストが行われる予定です。液体水素は極低温に冷やされた燃料です。",
+        "ko": "NASA는 2027년 실시 예정인 아르테미스 III 임무에 쓰일 대형 로켓 SLS를 발사대로 옮기고 있습니다. 이어서 액체수소 누출 대책을 검증하는 시험도 진행될 예정입니다. 액체수소는 극저온으로 냉각된 연료입니다."
+      },
+      "pull": {
+        "zh": "阿提米絲III號升空前，NASA正在檢驗如何防止液氫漏洩。",
+        "en": "Before Artemis III flies, NASA is checking how to stop liquid hydrogen leaks.",
+        "ja": "アルテミスIIIの打ち上げ前に、NASAは液体水素の漏洩対策を確かめています。",
+        "ko": "아르테미스 III 발사 전, NASA는 액체수소 누출 대책을 점검하고 있습니다."
+      }
+    },
+    {
+      "id": "jjqgcm",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261228-hsc-vlass.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-28T12:20:15.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "初期宇宙發現352個放射無線電波的巨大黑洞候選",
+        "en": "352 Candidate Giant Black Holes Found in the Early Universe",
+        "ja": "初期宇宙で電波を放つ巨大ブラックホールの候補352個を発見",
+        "ko": "초기 우주에서 전파를 내는 거대 블랙홀 후보 352개 발견"
+      },
+      "summary": {
+        "zh": "東京大學孔攸文氏為首的研究團隊發表成果，在初期宇宙中找到352個候選天體，它們是會放出無線電波的超大質量黑洞。這項發現來自昴星望遠鏡（すばる望遠鏡）等的觀測。超大質量黑洞是指質量遠大於太陽的黑洞。",
+        "en": "A research team led by Kong Youwen of the University of Tokyo reports finding 352 candidates for supermassive black holes that emit radio waves in the early universe. The discovery came from observations including those made with the Subaru Telescope. Supermassive black holes are black holes far heavier than the Sun.",
+        "ja": "東京大学の孔攸文氏を筆頭とする研究チームが、初期宇宙で電波を放つ超大質量ブラックホールの候補352個を見つけたと発表しました。すばる望遠鏡などの観測によるものです。超大質量ブラックホールとは、太陽よりはるかに重いブラックホールのことです。",
+        "ko": "도쿄대학교의 쿵유원(孔攸文) 연구원을 필두로 한 연구팀은 초기 우주에서 전파를 방출하는 초대질량 블랙홀 후보 352개를 찾았다고 발표했습니다. 이는 스바루 망원경 등의 관측을 통해 이루어졌습니다. 초대질량 블랙홀은 태양보다 훨씬 무거운 블랙홀을 가리킵니다."
+      },
+      "pull": {
+        "zh": "宇宙還很年輕時，或許就已有會放出電波的巨大黑洞。",
+        "en": "Even in the young universe, giant black holes may already have been emitting radio waves.",
+        "ja": "宇宙がまだ若い頃から、電波を放つ巨大なブラックホールが存在していたのかもしれません。",
+        "ko": "우주가 아직 젊던 시절에도 전파를 내는 거대 블랙홀이 있었을지 모릅니다."
+      }
+    },
+    {
+      "id": "8x3f2m",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-29-2026",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-29T20:11:35.000Z",
+      "topics": [
+        "skywatching"
+      ],
+      "title": {
+        "zh": "庫克船長1777年見證天空「火環」",
+        "en": "Captain Cook Watches a Ring of Fire in 1777",
+        "ja": "1777年、ジェームズ・クックが金環日食を観測",
+        "ko": "1777년, 제임스 쿡이 금환일식을 관측"
+      },
+      "summary": {
+        "zh": "1777年12月29日，詹姆斯·庫克船長觀測到一次日環食，也就是天空中的「火環」。日環食時，月球無法完全遮住太陽，太陽邊緣會形成一圈明亮的光環。當時庫克正在尋找西北航道。",
+        "en": "On December 29, 1777, Captain James Cook observed an annular solar eclipse, also called a ring of fire in the sky. In an annular eclipse, the Moon is too small to cover the whole Sun, so a bright ring of sunlight remains visible around it. At the time, Cook was searching for the Northwest Passage.",
+        "ja": "1777年12月29日、ジェームズ・クックは金環日食を観測しました。金環日食とは、月が太陽を完全に覆いきれず、太陽の縁が光の輪として見える現象で、「空の火の輪」とも呼ばれます。当時クックは北西航路を探していました。",
+        "ko": "1777년 12월 29일, 제임스 쿡 선장은 금환일식을 관측했습니다. 금환일식은 달이 태양을 완전히 가리지 못해 태양 가장자리가 고리처럼 빛나는 현상으로, '하늘의 불의 고리'라고도 불립니다. 당시 쿡은 북서항로를 찾고 있었습니다."
+      },
+      "pull": {
+        "zh": "在尋找西北航道的途中，庫克望見了天空中的火環。",
+        "en": "A ring of fire in the sky, watched by an explorer on the hunt for the Northwest Passage.",
+        "ja": "空に輝く火の輪を、北西航路を探す探検家が見上げていました。",
+        "ko": "북서항로를 찾던 탐험가가 올려다본 하늘의 불의 고리."
+      }
+    },
+    {
+      "id": "5d1ii5",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/international-space-station/watch-live-as-2-astronauts-finish-coolant-pump-fix-on-iss-spacewalk-today",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-29T11:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "太空人第三次太空漫步 完成國際太空站冷卻系統修復",
+        "en": "Astronauts finish ISS cooling fix on third spacewalk",
+        "ja": "宇宙飛行士、3回目の宇宙遊泳でISSの冷却システム修理を完了",
+        "ko": "우주비행사들, 세 번째 우주유영으로 ISS 냉각 시스템 수리 완료"
+      },
+      "summary": {
+        "zh": "兩名太空人在2026年12月29日（週二）完成三次太空漫步系列中的第三次，並在國際太空站外部更換了故障的冷卻液幫浦模組。冷卻液幫浦模組是推動冷卻液流動的零件，屬於太空站的冷卻系統。",
+        "en": "Two astronauts completed the third of three spacewalks outside the International Space Station on Tuesday, December 29, 2026, and replaced a failed coolant pump module. The pump module is the part that moves coolant through the station's cooling system.",
+        "ja": "2人の宇宙飛行士が、3回にわたる宇宙遊泳の3回目として、2026年12月29日（火）に国際宇宙ステーションの外で故障した冷却ポンプモジュールを交換しました。冷却ポンプモジュールは、冷却液を循環させる装置の部品です。",
+        "ko": "두 명의 우주비행사가 세 차례 우주유영 중 세 번째 작업을 수행하며, 2026년 12월 29일 화요일 국제우주정거장 외부에서 고장 난 냉각수 펌프 모듈을 교체했습니다. 냉각수 펌프 모듈은 냉각액을 순환시키는 부품입니다."
+      },
+      "pull": {
+        "zh": "兩名太空人在太空站外更換故障零件，為三次太空漫步畫下句點。",
+        "en": "Two astronauts swapped out a failed cooling part outside the station, closing out a three-spacewalk series.",
+        "ja": "宇宙遊泳で故障部品を交換し、3回連続の作業を締めくくりました。",
+        "ko": "우주유영 중 고장 난 부품을 교체하며 세 차례 작업을 마무리했습니다."
+      }
+    },
+    {
+      "id": "5bas5y",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/astronomers-just-doubled-the-number-of-known-transiting-exocomet-systems",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-29T04:28:29.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "凌日系外彗星系統已知數量倍增",
+        "en": "Astronomers Double the Known Transiting Exocomet Systems",
+        "ja": "恒星の前を横切る系外彗星、既知の数が倍増",
+        "ko": "항성 앞을 지나는 외계 혜성 시스템, 알려진 수 두 배로"
+      },
+      "summary": {
+        "zh": "彗星在宇宙尺度上相當渺小，就連在我們自家後院都不容易偵測到，但有些情況下，我們已能在其他恆星周圍找到它們。約翰霍普金斯大學的艾絲琳·貝爾領導的新論文，利用系外行星凌日巡天衛星（TESS）觀測，將已知的凌日系外彗星系統數量增加了一倍，也讓個別凌日系外彗星的數量增加了一倍以上。",
+        "en": "Comets are tiny on cosmic scales, and even spotting them in our own backyard can be hard. A new paper led by Aislyn Bell of Johns Hopkins University, using the Transiting Exoplanet Survey Satellite (TESS), has doubled the number of known transiting exocomet systems, meaning comets seen passing in front of other stars. The team also more than doubled the count of individual transiting exocomets.",
+        "ja": "彗星は宇宙規模で見ればとても小さく、自分たちの裏庭でさえ見つけるのが難しいことがあります。それでも、ほかの恒星の周りで彗星が見つかった例があります。ジョンズ・ホプキンス大学のアイスリン・ベル氏を筆頭著者とする新しい論文は、系外惑星通過観測衛星（TESS）を使い、恒星の前を横切る（トランジット）系外彗星システムの既知数を倍増させ、個々の系外彗星の数も2倍以上に増やしました。",
+        "ko": "혜성은 우주적 규모에서 매우 작아서, 우리 집 뒷마당에서도 찾기 어려울 때가 많습니다. 그럼에도 다른 항성 주변에서 혜성이 발견된 사례가 있습니다. 존스홉킨스대학교의 에이슬린 벨이 주저자인 새 논문은 외계행성 통과 관측 위성(TESS)을 이용해 항성 앞을 지나며 빛을 가리는 외계 혜성 시스템의 알려진 수를 두 배로 늘렸고, 개별 통과 외계 혜성의 수도 두 배 넘게 늘렸습니다."
+      },
+      "pull": {
+        "zh": "連其他恆星旁的彗星，我們現在也找得到了。",
+        "en": "We can now spot comets around other stars, and far more of them than before.",
+        "ja": "他の恒星のまわりの彗星も、今では見つけられるようになりました。",
+        "ko": "이제 다른 별 주변의 혜성도 찾아낼 수 있게 되었습니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 3,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 4,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "jaxa",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}
