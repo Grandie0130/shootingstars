@@ -1,0 +1,486 @@
+{
+  "date": "2026-12-31",
+  "vol": 2026,
+  "no": 365,
+  "generatedAt": "2026-12-31T01:59:06.264Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 2.67,
+    "time": "2026-12-30T21:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "1ji0gam",
+      "role": "cover",
+      "url": "https://www.nasa.gov/image-detail/iss075e0327335/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/iss075e0327335orig.jpg",
+        "credit": "NASA"
+      },
+      "published": "2026-12-30T16:36:00.000Z",
+      "topics": [],
+      "title": {
+        "zh": "從太空俯瞰白雪覆蓋的芝加哥",
+        "en": "Snowy Chicago Seen from Orbit",
+        "ja": "宇宙から見た雪景色のシカゴ",
+        "ko": "우주에서 본 눈 덮인 시카고"
+      },
+      "summary": {
+        "zh": "這張從國際太空站拍攝的照片，呈現伊利諾州芝加哥周圍的冬季雪景，該城市位於密西根湖南岸。拍攝時太空站位於地球上方259英里的軌道上，讓我們能從高空看見這片白雪覆蓋的地景。",
+        "en": "This photograph shows a wintry landscape around Chicago, Illinois, on the southern shoreline of Lake Michigan. It was taken from the International Space Station while the station orbited 259 miles above Earth. The high vantage point gives beginners a clear view of how a city and its surroundings look from orbit.",
+        "ja": "イリノイ州シカゴの周辺は冬の雪景色に包まれており、ミシガン湖の南岸に広がっています。この写真は、国際宇宙ステーションが地球の上空259マイルを周回していたときに撮影されたものです。高い視点から、都市と周囲の地形がどのように見えるかがよく分かります。",
+        "ko": "이 사진은 일리노이주 시카고 주변의 겨울 설경을 보여 주며, 이 도시는 미시간호 남쪽 해안에 자리합니다. 국제우주정거장이 지구 상공 259마일을 도는 동안 촬영되었습니다. 높은 곳에서 내려다본 덕분에 도시와 주변 지형이 궤도에서 어떻게 보이는지 한눈에 알 수 있습니다."
+      },
+      "pull": {
+        "zh": "從太空望去，雪景讓芝加哥的湖岸化為一片寧靜的白色地景。",
+        "en": "Seen from orbit, a snowy winter turns Chicago's lakeshore into a quiet, white landscape.",
+        "ja": "宇宙から見ると、雪に覆われたシカゴの湖岸は静かな白い風景になります。",
+        "ko": "우주에서 내려다보면, 눈 덮인 시카고의 호숫가는 고요한 흰 풍경으로 변합니다."
+      }
+    },
+    {
+      "id": "19e2pve",
+      "role": "plate",
+      "url": "https://www.nasa.gov/ames/intelligent-systems/distributed-spacecraft-autonomy/lumen/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://images-assets.nasa.gov/image/art001e002164/art001e002164~large.jpg?w=1920&#038;h=1517&#038;fit=clip&#038;crop=faces%2Cfocalpoint",
+        "credit": "NASA"
+      },
+      "published": "2026-12-30T23:49:10.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "LUMEN 以 3D 技術繪製極暗地形",
+        "en": "LUMEN Maps 3D Terrain in Extreme Darkness",
+        "ja": "LUMEN、極限の暗がりを3Dで地図にする",
+        "ko": "LUMEN, 극한의 어둠 속 지형을 3D 지도로"
+      },
+      "summary": {
+        "zh": "LUMEN 全名為 Low-light Universal Mapping for Extreme eNvironments，是一項在極端低光環境中進行 3D 測繪的技術。傳統重建方法難以精確描繪這些陰暗地形，即使是 ShadowCam 等高靈敏度專用儀器，產出的地圖仍可能太粗略，無法支援作業規劃。",
+        "en": "LUMEN, short for Low-light Universal Mapping for Extreme eNvironments, is a technology for building 3D maps in extremely dark places. Traditional mapping methods struggle to capture the shape of these shadowy terrains, and even sensitive instruments such as ShadowCam can produce maps too coarse for operational planning.",
+        "ja": "LUMEN は Low-light Universal Mapping for Extreme eNvironments の略で、極端に暗い環境を3Dで地図化する技術です。従来の再構成手法では、こうした影の多い地形を正確に描き出すことが難しく、ShadowCam のような高感度の専用機器でも、作られる地図は運用計画に使うには粗すぎる場合があります。",
+        "ko": "LUMEN은 Low-light Universal Mapping for Extreme eNvironments의 약자로, 극도로 어두운 환경을 3D로 지도화하는 기술입니다. 기존 재구성 방식으로는 이런 그늘진 지형을 정확히 그리기 어렵고, ShadowCam 같은 민감도 높은 전용 장비로 만든 지도도 운영 계획에 쓰기에는 너무 거칠 수 있습니다."
+      },
+      "pull": {
+        "zh": "陰暗地形難以精準測繪，而 LUMEN 就是為這類極暗環境設計的技術。",
+        "en": "Shadowy terrain is hard to map, and LUMEN is built for exactly these dark places.",
+        "ja": "影の多い地形は測りにくく、LUMENはまさにそうした暗い環境のための技術です。",
+        "ko": "그늘진 지형은 정확히 그리기 어렵고, LUMEN은 바로 그런 극도로 어두운 환경을 위한 기술입니다."
+      }
+    },
+    {
+      "id": "151gqdd",
+      "role": "plate",
+      "url": "https://www.nasa.gov/ames/intelligent-systems/distributed-spacecraft-autonomy/cornn/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/03/112030main_image_feature_299_ys_full.jpg?w=1041",
+        "credit": "NASA"
+      },
+      "published": "2026-12-30T23:46:41.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "CORNN 以稀疏衛星影像近即時繪製3D地形",
+        "en": "CORNN Maps 3D Terrain From Sparse Satellite Images",
+        "ja": "CORNN、まばらな衛星画像から3D地形をほぼリアルタイムで",
+        "ko": "CORNN, 드문 위성 영상으로 3D 지형을 거의 실시간 제작"
+      },
+      "summary": {
+        "zh": "CORNN 是一種聯邦式學習技術，利用神經輻射場（NeRF，一種由影像重建三維場景的神經網路方法），從稀疏的衛星觀測資料近乎即時地建立精確的地形與植被模型。傳統三維測繪在不同視角的光照或季節差異很大，或地表有強烈陰影時，效果會變差。",
+        "en": "CORNN is a federated learning technology that uses Neural Radiance Fields (NeRFs), a neural network method for rebuilding 3D scenes from images, to create accurate terrain and vegetation models in near real time from sparse satellite acquisitions. Traditional 3D mapping degrades when lighting or season varies widely between views, or when the surface has harsh shadows.",
+        "ja": "CORNNは連合学習の技術で、ニューラルラディアンスフィールド（NeRF、画像から三次元の風景を再構成するニューラルネットワークの手法）を使い、まばらな衛星観測データから地形と植生の正確なモデルをほぼリアルタイムで作成します。従来の三次元マッピングは、視点ごとに光や季節が大きく異なる場合や、表面に強い影ができる場合に精度が落ちます。",
+        "ko": "CORNN은 연합 학습 기술로, 뉴럴 라디언스 필드(NeRF, 이미지로부터 3차원 장면을 재구성하는 신경망 기법)를 사용해 드문드문한 위성 관측 자료에서 정확한 지형과 식생 모델을 거의 실시간으로 만듭니다. 기존 3차원 지도 제작은 시점마다 조명이나 계절이 크게 다르거나 표면에 짙은 그림자가 질 때 성능이 떨어집니다."
+      },
+      "pull": {
+        "zh": "傳統測繪遇到強烈陰影就力有未逮，CORNN 仍能從稀疏衛星影像繪出地形。",
+        "en": "Where traditional mapping falters in harsh shadows, CORNN maps terrain from sparse satellite images.",
+        "ja": "従来の手法が強い影に弱いところを、CORNNはまばらな衛星画像から地形を描き出します。",
+        "ko": "기존 지도 제작이 강한 그림자 앞에서 흔들릴 때, CORNN은 드문 위성 영상으로 지형을 그립니다."
+      }
+    },
+    {
+      "id": "161ke6e",
+      "role": "plate",
+      "url": "https://www.nasa.gov/ames/intelligent-systems/distributed-spacecraft-autonomy/lunar-swarm/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/02/acd23-0077-003orig.jpg?w=2048",
+        "credit": "NASA"
+      },
+      "published": "2026-12-30T23:42:37.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "月球蜂群：多艘航天器協同運作",
+        "en": "Lunar Swarm: Many Spacecraft Working as One",
+        "ja": "月面スウォーム：複数の宇宙機が協調して動く",
+        "ko": "달 군집: 여러 우주선이 함께 움직인다"
+      },
+      "summary": {
+        "zh": "蜂群是由分布在多艘太空船上、彼此協調並能自主運作的系統。研究團隊正在調查現有蜂群的能力，評估它們能否長時間監視月球的太空環境與表面。研究成果將用於設計下一代的多智能體蜂群。",
+        "en": "A swarm is a coordinated, autonomous system spread across multiple spacecraft. The team is studying existing swarm capabilities to see whether they could monitor the Moon's space environment and surface over long periods. The goal is to help design a next-generation multi-agent swarm.",
+        "ja": "スウォームとは、複数の宇宙機に分散し、協調して自律的に動くシステムのことです。研究チームは既存のスウォームの能力を調べ、月の宇宙環境や表面を長期間監視できるかどうかを評価しています。その成果は、次世代のマルチエージェント・スウォームの設計に役立てられる予定です。",
+        "ko": "군집(스웜)은 여러 우주선에 나뉘어 있으면서 서로 협력하고 자율적으로 움직이는 시스템입니다. 연구팀은 기존 군집의 능력을 살펴보고, 이것이 달 주변 우주 환경과 표면을 장기간 감시하는 데 쓰일 수 있는지 평가하고 있습니다. 이 연구는 차세대 다중 에이전트 군집을 설계하는 데 참고가 될 예정입니다."
+      },
+      "pull": {
+        "zh": "一群航天器協同運作，就能長時間守望月球。",
+        "en": "Many spacecraft working together could keep watch over the Moon for a long time.",
+        "ja": "複数の宇宙機が協調すれば、月を長く見守ることができるかもしれません。",
+        "ko": "여러 우주선이 협력하면 달을 오래 지켜볼 수 있습니다."
+      }
+    },
+    {
+      "id": "goqcwp",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/hubble-manages-to-take-an-indirect-peek-inside-haumea",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-30T19:00:00.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "哈伯望遠鏡間接窺探矮行星妊神星內部",
+        "en": "Hubble Gets an Indirect Look Inside Haumea",
+        "ja": "ハッブル、矮小惑星ハウメアの内部を間接的にのぞく",
+        "ko": "허블, 간접적으로 하우메아 내부를 엿보다"
+      },
+      "summary": {
+        "zh": "位於太陽系外側的矮行星妊神星呈蛋形，自轉一圈不到四小時。某種力量塑造了它的奇特外形，它歷史上的某個事件又讓它以285.5年的軌道在太空中運行。天文學家無法直接觀察其內部，但已找到間接窺探的方法。",
+        "en": "Haumea, a dwarf planet in the outer solar system, is egg-shaped and spins on its axis in under four hours. Something sculpted that strange shape, and an event in its past sent it on a 285.5-year orbit. Astronomers cannot look inside it directly, but they have found an indirect way to peek in.",
+        "ja": "太陽系の外側にある矮小惑星ハウメアは卵のような形で、自転は4時間足らずです。何かがその奇妙な形を作り、過去のある出来事によって285.5年かかる軌道を描くことになりました。天文学者は内部を直接見ることはできませんが、間接的にのぞく方法を見つけました。",
+        "ko": "태양계 바깥쪽의 왜소행성 하우메아는 달걀 모양이며 4시간이 채 안 되어 자전합니다. 무언가가 그 독특한 모양을 빚어냈고, 과거의 한 사건으로 285.5년 주기의 궤도를 돌게 되었습니다. 천문학자들은 내부를 직접 들여다볼 수는 없지만, 간접적으로 엿볼 방법을 찾아냈습니다."
+      },
+      "pull": {
+        "zh": "妊神星無法直接剖開，天文學家卻找到了窺探內部的方法。",
+        "en": "Haumea cannot be opened up, but astronomers have found a way to peek inside.",
+        "ja": "ハウメアは直接のぞけなくても、天文学者は内部を探る方法を見つけた。",
+        "ko": "하우메아는 직접 들여다볼 수 없지만, 천문학자들은 내부를 엿볼 방법을 찾았다."
+      }
+    },
+    {
+      "id": "v7s2",
+      "role": "dispatch",
+      "url": "https://www.space.com/astronomy/from-hubble-to-roman-to-webb-2026-was-the-year-of-the-space-telescope",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-30T11:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "從哈伯到羅曼、韋伯：2026年是太空望遠鏡之年",
+        "en": "2026 Was the Year of the Space Telescope",
+        "ja": "ハッブルからローマン、ウェッブまで、2026年は宇宙望遠鏡の年",
+        "ko": "허블에서 로먼, 제임스 웹까지, 2026년은 우주망원경의 해"
+      },
+      "summary": {
+        "zh": "太空網站Space.com的年終回顧整理了望遠鏡的重點事件：斯威夫特衛星的軌道提升任務失敗、哈伯望遠鏡繞行地球達第20萬圈，以及羅曼望遠鏡傳回驚人的首批照片。「軌道提升」是指把太空船推回較高的軌道。這些事件勾勒出2026年太空望遠鏡忙碌而多變的一年。",
+        "en": "Space.com's year-end look at telescopes highlights a failed attempt to reboost the Swift spacecraft, Hubble's 200,000th orbit, and the spectacular first photos from the Roman telescope. A reboost is a maneuver that lifts a spacecraft back to a higher orbit. Together, these moments sketch a busy and eventful year for space telescopes.",
+        "ja": "Space.comの年末回顧では、2026年の望遠鏡の注目ニュースが紹介されています。スウィフト衛星の軌道再上昇ミッションの失敗、ハッブルが地球を20万周目に達したこと、そしてローマン望遠鏡の見事な初写真です。「軌道再上昇」とは、宇宙機をより高い軌道へ押し上げる作業のことです。",
+        "ko": "Space.com의 연말 회고는 2026년 망원경의 주요 소식을 정리했습니다. 스위프트 위성의 궤도 상승 임무 실패, 허블의 20만 번째 궤도 비행, 그리고 로먼 망원경이 공개한 인상적인 첫 사진이 그것입니다. '궤도 상승'은 우주선을 더 높은 궤도로 끌어올리는 작업을 뜻합니다."
+      },
+      "pull": {
+        "zh": "2026年，太空望遠鏡既帶來驚艷的照片，也有失敗的任務。",
+        "en": "2026 showed space telescopes at their most striking and their most fragile.",
+        "ja": "2026年は、宇宙望遠鏡の成功と挫折が同時に際立った一年でした。",
+        "ko": "2026년은 우주망원경의 성과와 좌절이 함께 주목받은 한 해였습니다."
+      }
+    },
+    {
+      "id": "jleunw",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/artemis/birds-of-a-different-feather-space-photo-of-the-day-for-dec-29-2026",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-29T14:47:07.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "鶚鳥在草地小憩，阿提米絲三號火箭緩緩推向發射台",
+        "en": "An osprey rests as NASA's Artemis III rocket rolls out",
+        "ja": "草地で休むミサゴ、発射台へ向かうアルテミス3号ロケット",
+        "ko": "풀밭에서 쉬는 물수리, 발사대로 이동하는 아르테미스 3호 로켓"
+      },
+      "summary": {
+        "zh": "一張照片捕捉到一隻鶚鳥停在草叢中休息，同時NASA的阿提米絲三號SLS（太空發射系統）「短堆疊」火箭，正在2026年12月28日於佛羅里達州被推往甘迺迪太空中心的39B號發射台。野生動物與即將升空的火箭同框，形成鮮明對比。",
+        "en": "A photo shows an osprey resting in the grass while NASA's Artemis III SLS (Space Launch System) \"short stack\" rocket rolls out to Launch Pad 39B at Kennedy Space Center in Florida on December 28, 2026. The image pairs a wild bird at rest with a rocket moving toward its launch pad, a striking contrast of nature and spaceflight.",
+        "ja": "写真には、草地で休むミサゴと、NASAのアルテミスIII号SLS（スペース・ローンチ・システム）「ショートスタック」ロケットが、2026年12月28日にフロリダ州のケネディ宇宙センター39B発射台へ移動する様子が写っています。休息する野生の鳥と発射台へ向かうロケットが並ぶ、自然と宇宙開発の対照的な一枚です。",
+        "ko": "사진에는 풀밭에서 쉬고 있는 물수리와, 2026년 12월 28일 플로리다주 케네디 우주센터의 39B 발사대로 옮겨지는 NASA 아르테미스 3호 SLS(우주발사체 시스템) \"쇼트 스택\" 로켓이 담겨 있습니다. 쉬고 있는 야생 조류와 발사대로 향하는 로켓이 한 장면에 담겨 자연과 우주 비행의 대조를 보여줍니다."
+      },
+      "pull": {
+        "zh": "一隻鳥安靜歇腳，一枚火箭緩緩前行，同框於佛羅里達。",
+        "en": "A bird at rest, a rocket on the move, side by side in Florida.",
+        "ja": "休む鳥と動くロケットが、フロリダで同じ一枚に収まりました。",
+        "ko": "쉬는 새와 움직이는 로켓, 플로리다에서 한 프레임에 담겼습니다."
+      }
+    },
+    {
+      "id": "1por95f",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/20261231-iss-spacewalk.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-31T01:20:26.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "太空人出艙 完成故障冷卻泵浦更換",
+        "en": "Astronauts Complete Spacewalk to Replace Failed ISS Cooling Pump",
+        "ja": "宇宙飛行士が船外活動 故障した冷却用ポンプを交換",
+        "ko": "우주비행사 우주유영으로 고장 난 냉각 펌프 교체 완료"
+      },
+      "summary": {
+        "zh": "NASA於2026年12月29日發布消息，指國際太空站（ISS）已進行船外活動，這是繼12月24日和27日之後的又一次。NASA太空人Anil Menon與加拿大太空署（CSA）的太空人在外完成了故障冷卻泵浦的更換作業。船外活動是指太空人離開太空站到外部工作。",
+        "en": "NASA announced on December 29, 2026 that a spacewalk was carried out at the International Space Station, following ones on December 24 and 27. NASA astronaut Anil Menon and a Canadian Space Agency (CSA) astronaut completed the replacement of a failed cooling pump. A spacewalk is work done by astronauts outside the station.",
+        "ja": "NASAは2026年12月29日付で、ISS（国際宇宙ステーション）で船外活動が実施されたと発表しました。12月24日と27日に続くもので、NASAのAnil Menon宇宙飛行士とCSA（カナダ宇宙庁）の宇宙飛行士が、故障した冷却用ポンプの交換作業を完了しました。船外活動とは、宇宙飛行士が宇宙ステーションの外に出て行う作業のことです。",
+        "ko": "NASA는 2026년 12월 29일 국제우주정거장(ISS)에서 우주유영(船外活動)이 실시되었다고 발표했습니다. 이는 12월 24일과 27일에 이은 것으로, NASA 우주비행사 Anil Menon과 캐나다우주국(CSA) 우주비행사가 고장 난 냉각 펌프 교체 작업을 마쳤습니다. 우주유영은 우주비행사가 우주정거장 밖으로 나가 하는 작업을 말합니다."
+      },
+      "pull": {
+        "zh": "太空人走出太空站，修好了失靈的冷卻泵浦。",
+        "en": "Outside the station, astronauts swapped out a failed cooling pump.",
+        "ja": "宇宙飛行士が宇宙ステーションの外で、故障したポンプを交換しました。",
+        "ko": "우주비행사들이 우주정거장 밖에서 고장 난 냉각 펌프를 교체했습니다."
+      }
+    },
+    {
+      "id": "1ui4gui",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/20261230-china-launch-record.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-30T08:19:32.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "中國2026年火箭發射創紀錄達99次 商業發射占三分之二",
+        "en": "China's 2026 rocket launches hit record 99, two-thirds commercial",
+        "ja": "中国の2026年ロケット打ち上げ、過去最多の99回 商業が3分の2",
+        "ko": "중국 2026년 로켓 발사 역대 최다 99회, 상업 발사가 3분의 2"
+      },
+      "summary": {
+        "zh": "中國國家航天局（CNSA）於2026年12月29日發表，中國2026年的宇宙發射次數達到99次，創下歷史新高。其中商業發射有66次，同樣是最多紀錄，占全部發射的三分之二。",
+        "en": "The China National Space Administration (CNSA) announced on December 29, 2026 that China carried out a record 99 space launches in 2026. Of these, 66 were commercial launches, also a record, making up two-thirds of the total.",
+        "ja": "中国国家航天局（CNSA）は2026年12月29日付で、中国の2026年の宇宙打ち上げが過去最多の99回に達したと発表しました。そのうち商業打ち上げは66回で、こちらも過去最多となり、全体の3分の2を占めました。",
+        "ko": "중국국가항천국(CNSA)은 2026년 12월 29일 중국의 2026년 우주 발사 횟수가 역대 최다인 99회에 달했다고 발표했습니다. 이 가운데 상업 발사는 66회로 역시 역대 최다를 기록했으며, 전체의 3분의 2를 차지했습니다."
+      },
+      "pull": {
+        "zh": "商業發射已占中國火箭發射的三分之二。",
+        "en": "Commercial launches now make up two-thirds of China's rocket flights.",
+        "ja": "商業打ち上げが、中国のロケット打ち上げの3分の2を占めました。",
+        "ko": "상업 발사가 중국 로켓 발사의 3분의 2를 차지했습니다."
+      }
+    },
+    {
+      "id": "ya5i6g",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261229-gum-56.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-29T12:22:26.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "蝦星雲一角：垂死恆星的碎片傳往下一代",
+        "en": "Prawn Nebula Corner: Dying Star's Fragments Pass On",
+        "ja": "寿命を終えた星の欠片は次の星へ、えび星雲の一角",
+        "ko": "수명을 다한 별의 파편은 다음 별로, 새우성운의 한 귀퉁이"
+      },
+      "summary": {
+        "zh": "這張影像來自ESO拉西亞天文台的MPG/ESO 2.2公尺望遠鏡，拍攝的是輝線星雲「蝦星雲」（Prawn Nebula）的一角。它位於天蠍座方向，距離地球約6000光年，畫面中可見紅色與紫色的色調。輝線星雲是會自行發光的氣體雲，讓我們得以看見星星走到生命盡頭後的景象。",
+        "en": "This image shows a corner of the Prawn Nebula, an emission nebula (a glowing cloud of gas), captured by the MPG/ESO 2.2-metre telescope at ESO's La Silla Observatory. The nebula lies in the direction of Scorpius, about 6,000 light-years from Earth, and shows red and purple hues. It offers a glimpse of the remains of stars at the end of their lives.",
+        "ja": "ESOのラ・シヤ天文台にあるMPG/ESO 2.2m望遠鏡が観測した、輝線星雲「えび星雲（Prawn Nebula）」の一角です。さそり座の方向、地球から約6000光年先にあり、赤や紫の色合いが見られます。輝線星雲はガスが光を放つ星雲で、寿命を終えた星の姿を伝えてくれます。",
+        "ko": "ESO의 라 실라 천문대에 있는 MPG/ESO 2.2m 망원경이 관측한 발광성운 '새우성운(Prawn Nebula)'의 한 귀퉁이입니다. 전갈자리 방향으로 지구에서 약 6000광년 떨어져 있으며, 붉은색과 보라색이 두드러집니다. 발광성운은 가스가 빛을 내며 빛나는 구름으로, 수명을 다한 별의 모습을 보여줍니다."
+      },
+      "pull": {
+        "zh": "垂死星星的碎片，傳往下一顆星",
+        "en": "A dying star's fragments pass on to the next star.",
+        "ja": "寿命を終えた星の欠片は、次の星へと受け継がれる。",
+        "ko": "수명을 다한 별의 파편은 다음 별에게 전해진다."
+      }
+    },
+    {
+      "id": "52dx65",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/20261229-nasa-moonfall.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-29T08:59:51.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA將製造月球無人探測機「ムーンフォール」 3機探查南極區的冰",
+        "en": "NASA to Build MoonFall Hopping Drones to Probe Lunar South Pole Ice",
+        "ja": "NASA、月の南極域の氷を探る無人機「ムーンフォール」を製造へ",
+        "ko": "NASA, 달 남극 얼음 탐사 드론 'MoonFall(문폴)' 제작에 나서"
+      },
+      "summary": {
+        "zh": "NASA於2026年12月23日公布無人月球探測任務「MoonFall（ムーンフォール）」的最新開發進度。任務將把3架小型探測器送往月球南極區，探查那裡的冰。這些探測器會在月面跳躍移動，設計已經完成。",
+        "en": "On December 23, 2026, NASA released the latest development status of MoonFall, an uncrewed lunar mission. The mission will send three small probes to the Moon's south polar region to explore its ice. The design of the probes, which move by hopping across the surface, has been completed.",
+        "ja": "NASA（アメリカ航空宇宙局）は2026年12月23日、月の南極域に3機の小型探査機を送り込む無人ミッション「MoonFall（ムーンフォール）」の最新の開発状況を発表しました。探査機は月面を跳躍して移動する仕組みで、その設計は完了しています。",
+        "ko": "NASA(미국 항공우주국)는 2026년 12월 23일 달 남극 지역에 소형 탐사기 3대를 보내는 무인 달 탐사 임무 'MoonFall(문폴)'의 최신 개발 현황을 발표했습니다. 이 임무는 달 남극 지역의 얼음을 조사하는 것이 목표입니다. 달 표면을 뛰어서 이동하는 탐사기의 설계는 이미 완료되었습니다."
+      },
+      "pull": {
+        "zh": "三架小型探測器跳躍前進，為尋找月球南極的冰而來。",
+        "en": "Three small probes will hop across the Moon to search its south pole for ice.",
+        "ja": "3機の小型探査機が月面を跳んで、南極域の氷を探します。",
+        "ko": "소형 탐사기 3대가 달 표면을 뛰어다니며 남극의 얼음을 찾습니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 3,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 6,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 1,
+      "error": null
+    },
+    {
+      "id": "jaxa",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}

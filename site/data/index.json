@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-12-31",
+      "vol": 2026,
+      "no": 365,
+      "cover": "https://www.nasa.gov/wp-content/uploads/2026/12/iss075e0327335orig.jpg",
+      "title": {
+        "zh": "從太空俯瞰白雪覆蓋的芝加哥",
+        "en": "Snowy Chicago Seen from Orbit",
+        "ja": "宇宙から見た雪景色のシカゴ",
+        "ko": "우주에서 본 눈 덮인 시카고"
+      }
+    },
+    {
       "date": "2026-12-30",
       "vol": 2026,
       "no": 364,
