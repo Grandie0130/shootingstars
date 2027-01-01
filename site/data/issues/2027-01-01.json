@@ -1,0 +1,435 @@
+{
+  "date": "2027-01-01",
+  "vol": 2027,
+  "no": 1,
+  "generatedAt": "2027-01-01T02:12:11.853Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 2.33,
+    "time": "2026-12-31T21:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "1f0aycf",
+      "role": "cover",
+      "url": "https://www.nasa.gov/image-detail/artemis-iii-space-launch-system-short-stack-rollout/",
+      "source": {
+        "name": "NASA Image of the Day",
+        "lang": "en",
+        "home": "https://www.nasa.gov/"
+      },
+      "also": [
+        {
+          "name": "NASA Science",
+          "lang": "en",
+          "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/"
+        }
+      ],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq20261228-admin-0011orig.jpg",
+        "credit": "NASA"
+      },
+      "published": "2026-12-31T15:38:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "阿提米絲三號 SLS 火箭緩緩推向發射台",
+        "en": "Artemis III Rocket Rolls Out Toward Launch Pad",
+        "ja": "アルテミス3号のSLSロケット、発射台へ移動",
+        "ko": "아르테미스 III SLS 로켓, 발사대로 이동"
+      },
+      "summary": {
+        "zh": "NASA 的阿提米絲三號 SLS（太空發射系統）火箭以短堆疊配置，於 2026 年 12 月 28 日星期一從垂直組裝大樓運往 39B 發射複合體。這次移動發生在佛羅里達州甘迺迪太空中心，是火箭邁向發射前的一步。",
+        "en": "NASA's Artemis III Space Launch System (SLS) rocket, in its short stack configuration, rolled out of the Vehicle Assembly Building to Launch Complex 39B on Monday, December 28, 2026, at Kennedy Space Center in Florida. The move is one step in getting the rocket ready for launch.",
+        "ja": "NASAのアルテミスIII計画のSLS（宇宙発射システム）ロケットが、短い積み上げ構成のまま、2026年12月28日（月）に垂直組立棟からフロリダ州ケネディ宇宙センターの発射複合施設39Bへ移動しました。発射に向けた準備の一段階です。",
+        "ko": "NASA의 아르테미스 III SLS(우주발사체시스템) 로켓이 짧은 적층 구성 상태로 2026년 12월 28일 월요일 차량조립건물에서 39B 발사복합시설로 옮겨졌습니다. 장소는 플로리다주 케네디 우주센터이며, 발사를 위한 준비 과정의 한 단계입니다."
+      },
+      "pull": {
+        "zh": "阿提米絲三號的火箭，已緩緩駛向發射台。",
+        "en": "Artemis III's rocket has started its move to the launch pad.",
+        "ja": "アルテミス3号のロケットが、発射台へ向けて動き出しました。",
+        "ko": "아르테미스 III 로켓이 발사대를 향해 움직이기 시작했습니다."
+      }
+    },
+    {
+      "id": "1vbhqa8",
+      "role": "plate",
+      "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [
+        {
+          "name": "Universe Today",
+          "lang": "en",
+          "url": "https://www.universetoday.com/articles/the-quadrantid-meteors-earth-at-perihelion-and-venus-at-dawn-kick-off-the-new-year"
+        }
+      ],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar-system/skywatching/2027/january/Quadrantid%20fireball_New%20Mexico_20200103_Mike%20Lewinski%20via%20Flickr_CC%20BY.jpg?w=2048&amp;h=2048&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-31T17:00:05.000Z",
+      "topics": [
+        "skywatching",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "1月夜空看點：金星、流星雨、超級月亮與彗星",
+        "en": "January 2027 Skywatching: Venus, Meteors, a Supermoon and a Comet",
+        "ja": "1月の夜空：金星、流星群、スーパームーン",
+        "ko": "2027년 1월 밤하늘: 금성, 유성우, 슈퍼문"
+      },
+      "summary": {
+        "zh": "NASA的1月天象指南提到，清晨時金星會在細月旁邊閃耀，新年第一批流星來自象限儀流星雨。指南也介紹今年最接近的滿月（超級月亮），可以觀察月面上的兩座環形山，另外還可以找找彗星恩克。",
+        "en": "NASA's January 2027 skywatching guide highlights Venus shining near the crescent Moon before dawn and the Quadrantid meteor shower, which brings the first meteors of the new year. It also points to the year's closest full Moon, a supermoon, where two craters can be explored, plus comet Encke.",
+        "ja": "NASAの「2027年1月の夜空ガイド」では、明け方に三日月の近くで輝く金星と、新年最初の流星が見られるしぶんぎ座流星群が紹介されています。今年もっとも近い満月（スーパームーン）では月面の二つのクレーターを観察でき、エンケ彗星も探してみましょう。",
+        "ko": "NASA의 2027년 1월 관측 안내는 새벽 초승달 곁에서 빛나는 금성과 새해 첫 유성을 보여 주는 사분의자리 유성우를 소개합니다. 올해 가장 가까운 보름달인 슈퍼문에서는 두 개의 크레이터를 살펴볼 수 있으며, 혜성 엔케도 찾아볼 수 있습니다."
+      },
+      "pull": {
+        "zh": "新年的夜空，有金星、流星、超級月亮與彗星可看。",
+        "en": "The year's first skies offer Venus, meteors, a supermoon and a comet to watch.",
+        "ja": "新年の夜空で、金星・流星群・スーパームーン・彗星を楽しめます。",
+        "ko": "새해 첫 밤하늘에서 금성, 유성우, 슈퍼문, 혜성을 만나 보세요."
+      }
+    },
+    {
+      "id": "15nlnrh",
+      "role": "plate",
+      "url": "https://www.nasa.gov/blogs/watch-the-skies/2026/12/31/most-notable-2027-astronomical-events-your-yearlong-guide-to-the-night-sky/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://www.nasa.gov/wp-content/uploads/2026/12/2027wts-header.png?w=1920",
+        "credit": "NASA"
+      },
+      "published": "2026-12-31T15:00:00.000Z",
+      "topics": [
+        "skywatching"
+      ],
+      "title": {
+        "zh": "2027年夜空全年指南",
+        "en": "A Yearlong Guide to the 2027 Night Sky",
+        "ja": "2027年の夜空を楽しむ一年間ガイド",
+        "ko": "2027년 밤하늘을 위한 1년 가이드"
+      },
+      "summary": {
+        "zh": "NASA 科學網刊出了一份涵蓋全年的 2027 年天文事件指南。今年有流星雨、行星相聚、日月食與超級月亮等看點。無論是資深的天文愛好者，還是剛入門的新手，只要願意花一點時間仰望星空，都能找到樂趣。",
+        "en": "NASA Science has published a yearlong guide to the notable astronomical events of 2027. The year brings meteor showers, planetary pairings, eclipses and supermoons. It offers something for both seasoned skywatchers and curious newcomers willing to spend a little time under the stars.",
+        "ja": "NASA Scienceは、2027年の注目すべき天文イベントを一年を通して紹介する案内記事を掲載しました。流星群、惑星の接近、日食や月食、スーパームーンなどが楽しめ、経験豊富な観察者にも初心者にも機会があります。少し時間をとって星空を眺めてみませんか。",
+        "ko": "NASA 사이언스는 2027년의 주목할 만한 천문 현상을 한 해 동안 안내하는 가이드를 소개했습니다. 유성우, 행성 근접, 일식과 월식, 슈퍼문 등이 이어지며, 숙련된 관측자와 초보자 모두에게 기회가 있습니다. 잠시 시간을 내어 밤하늘을 올려다보기를 권합니다."
+      },
+      "pull": {
+        "zh": "2027 年的夜空，只要願意抬頭，人人都有收穫。",
+        "en": "The 2027 sky has something for anyone willing to look up.",
+        "ja": "2027年の空は、見上げる人すべてに楽しみを用意しています。",
+        "ko": "2027년의 하늘은 고개를 드는 모든 이에게 볼거리를 줍니다."
+      }
+    },
+    {
+      "id": "1q2lovh",
+      "role": "plate",
+      "url": "https://science.nasa.gov/people/brent-w-barbee/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/planetary-defense/brent-barbee%20copy.jpg?w=400&amp;h=571&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2026-12-31T15:58:22.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "NASA 行星防禦官布倫特·W·巴比",
+        "en": "Meet NASA's Planetary Defense Officer",
+        "ja": "NASAの惑星防衛責任者、ブレント・W・バービー",
+        "ko": "NASA 행성 방어 책임자 브렌트 W. 바비"
+      },
+      "summary": {
+        "zh": "布倫特·W·巴比是 NASA 位於華盛頓總部的行星防禦官。他所屬的行星防禦協調辦公室於2016年成立，負責尋找、追蹤並研究可能對地球構成撞擊威脅的小行星與彗星。",
+        "en": "Brent W. Barbee is NASA's Planetary Defense Officer at NASA Headquarters in Washington. His office, the Planetary Defense Coordination Office, was established in 2016 to find, track, and understand asteroids and comets that could pose an impact hazard to Earth.",
+        "ja": "ブレント・W・バービーは、ワシントンのNASA本部に勤める惑星防衛責任者です。所属する惑星防衛調整室は2016年に設立され、地球に衝突のおそれがある小惑星や彗星を見つけ、追跡し、理解する活動を担っています。",
+        "ko": "브렌트 W. 바비는 워싱턴 NASA 본부에서 일하는 NASA의 행성 방어 책임자입니다. 그가 속한 행성방어조정실은 2016년에 설립되어, 지구에 충돌 위험을 줄 수 있는 소행성과 혜성을 찾고 추적하며 그 특성을 이해하는 일을 맡고 있습니다."
+      },
+      "pull": {
+        "zh": "NASA 設有專門機構，追蹤可能威脅地球的小行星與彗星。",
+        "en": "NASA has an office dedicated to finding asteroids and comets that could threaten Earth.",
+        "ja": "NASAには、地球を脅かすかもしれない小惑星や彗星を探す専門の部署があります。",
+        "ko": "NASA에는 지구를 위협할 수 있는 소행성과 혜성을 찾는 전담 부서가 있습니다."
+      }
+    },
+    {
+      "id": "15ye11b",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/curiosity-hits-5112-sols-breaks-mars-surface-record",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2027-01-01T00:14:58.000Z",
+      "topics": [
+        "solar-system",
+        "missions"
+      ],
+      "title": {
+        "zh": "好奇號火星車達5,112個火星日 刷新火星表面紀錄",
+        "en": "Curiosity Passes 5,112 Sols, Breaks Mars Surface Record",
+        "ja": "キュリオシティ、火星滞在5,112ソルで地表記録を更新",
+        "ko": "큐리오시티, 화성 5,112솔로 화성 표면 기록 경신"
+      },
+      "summary": {
+        "zh": "NASA的好奇號火星車於2012年8月抵達火星，已在蓋爾隕石坑探索超過14年，這是一個曾被撞擊形成、如今已乾涸的湖床。它發現古代河流曾注入數十億年前的湖泊，火星也經歷過多次濕潤與乾燥的循環，甚至找到有機分子，也就是生命的碳基基本組成。「sol」指火星上的一天。",
+        "en": "NASA's Curiosity rover arrived on Mars in August 2012 and has spent more than 14 years exploring Gale Crater, an impact basin and dry lakebed. It has found evidence that rivers once fed lakes billions of years ago, that Mars went through several wet-and-dry cycles, and even organic molecules, the carbon-based building blocks of life. A sol is one Martian day.",
+        "ja": "NASAのキュリオシティ探査車は2012年8月に火星に到着し、衝突でできた盆地であり干上がった湖底でもあるゲール・クレーターを14年以上探査しています。数十億年前に川が湖に水を注いでいた証拠、火星が湿った時期と乾いた時期を何度も繰り返した証拠、さらに生命の材料となる炭素系の有機分子も見つかっています。「ソル」は火星の一日を指す単位です。",
+        "ko": "NASA의 큐리오시티 탐사차는 2012년 8월 화성에 도착한 뒤 14년 넘게 충돌 분지이자 메마른 호수 바닥인 게일 크레이터를 탐사해 왔습니다. 그 결과 수십억 년 전 강물이 호수로 흘러들었다는 증거, 화성에 젖은 시기와 마른 시기가 여러 번 반복되었다는 증거, 그리고 생명의 탄소 기반 구성 요소인 유기 분자까지 발견했습니다. '솔'은 화성의 하루를 뜻합니다."
+      },
+      "pull": {
+        "zh": "火星的水之過往，好奇號仍在一步步探索",
+        "en": "Curiosity's long trek through Gale Crater keeps uncovering clues that Mars was once wet.",
+        "ja": "火星がかつて水に満ちていた手がかりを、キュリオシティは探し続けている",
+        "ko": "게일 크레이터의 긴 탐사는 화성이 한때 물이 넘쳤다는 단서를 계속 찾아내고 있습니다."
+      }
+    },
+    {
+      "id": "1k6zkip",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20261231-ds-tuc-a-b.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-31T11:12:55.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "哈伯望遠鏡觀測系外行星流出的大氣是否流向恒星",
+        "en": "Hubble Watches Escaping Air From a Distant Exoplanet",
+        "ja": "ハッブル宇宙望遠鏡、140光年先の系外惑星から流出する大気を観測",
+        "ko": "허블 망원경, 140광년 떨어진 외계행성에서 빠져나가는 대기 관측"
+      },
+      "summary": {
+        "zh": "STScI的Leonardo Dos Santos氏領導的研究團隊，利用哈伯太空望遠鏡觀測位於杜鵑座方向、約140光年外的系外行星「DS Tuc A b」。該行星有大氣從其身上流失，報導標題提出這些流出的大氣是否會流入恒星的疑問。系外行星是指太陽系以外繞行恒星運轉的行星。",
+        "en": "A team led by Leonardo Dos Santos of STScI used the Hubble Space Telescope to observe the exoplanet DS Tuc A b, about 140 light-years away in the direction of the constellation Tucana. The planet is losing atmosphere, and the report asks whether that escaping gas may be flowing into its host star. An exoplanet is a planet that orbits a star outside our Solar System.",
+        "ja": "STScIのLeonardo Dos Santos氏を筆頭とする研究チームは、ハッブル宇宙望遠鏡を使い、きょしちょう座の方向約140光年先にある太陽系外惑星「DS Tuc A b」を観測しました。この惑星から大気が流出しており、記事の見出しではその大気が恒星へ流れ込む可能性が問われています。太陽系外惑星とは、太陽以外の恒星を公転する惑星のことです。",
+        "ko": "STScI의 Leonardo Dos Santos 씨가 이끄는 연구팀은 허블 우주망원경으로 약 140광년 떨어진 외계행성 「DS Tuc A b」를 관측했습니다. 이 행성에서 대기가 빠져나가고 있으며, 기사 제목은 그 빠져나간 기체가 모항성으로 흘러들 수 있는지를 묻고 있습니다. 외계행성이란 태양계 밖에서 별을 도는 행성을 말합니다."
+      },
+      "pull": {
+        "zh": "一顆行星流失的大氣，或許正流向它的恒星。",
+        "en": "Gas escaping a distant planet may be flowing back toward its star.",
+        "ja": "惑星から流れ出た大気が、恒星へ流れ込むかもしれません。",
+        "ko": "행성에서 빠져나간 대기가 별로 흘러들 수도 있습니다."
+      }
+    },
+    {
+      "id": "85hlxh",
+      "role": "dispatch",
+      "url": "https://sorae.info/space/artemis-accords-2026-summary.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-31T08:17:14.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "阿特彌斯協議簽署國 2026年新增20國 累計達79國",
+        "en": "Artemis Accords Signatories Hit 79 After Record 20 New Joiners in 2026",
+        "ja": "アルテミス合意の署名国、2026年は過去最多の20か国が加わり計79か国に",
+        "ko": "아르테미스 합의 서명국 2026년 역대 최다 20개국 추가로 총 79개국"
+      },
+      "summary": {
+        "zh": "NASA主導的有人月球探測計畫「阿特彌斯」框架下，2026年有多國相繼簽署「阿特彌斯協議」（Artemis Accords）。當年新增20國，為歷年最多，截至2026年12月底簽署國總數達79國。",
+        "en": "Under NASA's crewed lunar exploration program Artemis, 2026 saw a string of new signings to the Artemis Accords. A record 20 countries joined that year, bringing the total to 79 by the end of December 2026.",
+        "ja": "NASAが主導する有人月探査計画「アルテミス」の枠組みのもと、2026年は「アルテミス合意」への新規署名が相次ぎました。2026年には過去最多となる20か国が加わり、12月末時点で計79か国になっています。",
+        "ko": "NASA가 주도하는 유인 달 탐사 계획 '아르테미스'의 틀 안에서 2026년에는 '아르테미스 합의'에 대한 신규 서명이 잇따랐습니다. 이 해에는 역대 최다인 20개국이 새로 참여했고, 2026년 12월 말 기준 총 79개국이 되었습니다."
+      },
+      "pull": {
+        "zh": "2026年，加入阿特彌斯協議的國家創下新高。",
+        "en": "In 2026, more countries than ever joined the Artemis Accords.",
+        "ja": "2026年、アルテミス合意の署名国は過去最多のペースで増えました。",
+        "ko": "2026년, 아르테미스 합의에 서명한 나라가 역대 최다로 늘었습니다."
+      }
+    },
+    {
+      "id": "19dkqfq",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/nasa-just-funded-a-self-refilling-balloon-that-could-float-in-venuss-skies-indefinitely",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-31T12:35:38.000Z",
+      "topics": [
+        "solar-system",
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA 資助可自我補充氣體的金星浮空器概念",
+        "en": "NASA Funds Self-Refilling Balloon Concept for Venus Skies",
+        "ja": "NASA、金星の空を漂う自己補給型気球の構想に資金提供",
+        "ko": "NASA, 스스로 기체를 채우는 금성 풍선 개념에 지원금"
+      },
+      "summary": {
+        "zh": "NASA 的創新先進概念（NIAC）計畫第二階段獎項，支持一項可能在金星大氣中長時間飄浮的氣球構想。金星表面極為惡劣，但其中層大氣的壓力與溫度，是太陽系中最接近地球的，只是充滿二氧化碳與硫酸雲。這項名為「以電解探索金星」（EVE）的構想，認為二氧化碳可能有助於維持氣球浮力，其中電解是以電流分解物質的方法。",
+        "en": "NASA has given a Phase II award from its Innovative Advanced Concepts program to a balloon concept that could stay aloft in Venus's atmosphere for a long time. Venus's surface is extremely hostile, but its middle atmosphere has the closest pressure and temperature to Earth's anywhere else in the Solar System, though it is full of carbon dioxide and sulfuric acid clouds. The concept, Exploring Venus with Electrolysis (EVE), suggests carbon dioxide could help keep the balloon afloat, with electrolysis meaning splitting a substance apart using electricity.",
+        "ja": "NASAの革新的先進概念（NIAC）プログラムの第2段階に、金星の大気中に長く浮かび続けられるかもしれない気球の構想が選ばれました。金星の表面は極めて過酷ですが、中層大気は圧力と温度が太陽系で地球に最も近く、二酸化炭素と硫酸の雲に満ちています。「電気分解による金星探査（EVE）」と名付けられたこの構想では、電気で物質を分解する電気分解により、二酸化炭素が気球を浮かせ続けるのに役立つかもしれないとされています。",
+        "ko": "NASA의 혁신 첨단 개념(NIAC) 프로그램 2단계 지원금이 금성 대기에서 오래 떠 있을 수 있는 풍선 개념에 주어졌습니다. 금성 표면은 매우 가혹하지만, 중층 대기는 압력과 온도가 태양계에서 지구와 가장 비슷하며 다만 이산화탄소와 황산 구름으로 가득합니다. '전기분해를 이용한 금성 탐사(EVE)'라는 이 개념은 이산화탄소가 풍선을 띄우는 데 도움이 될 수 있다고 보며, 전기분해는 전기로 물질을 분해하는 방법을 뜻합니다."
+      },
+      "pull": {
+        "zh": "金星的二氧化碳，或許能幫氣球保持浮空。",
+        "en": "Venus's carbon dioxide-rich air might someday help keep a balloon afloat.",
+        "ja": "金星の二酸化炭素が、気球を浮かせ続ける助けになるかもしれません。",
+        "ko": "금성의 이산화탄소가 풍선을 띄우는 데 도움이 될지도 모릅니다."
+      }
+    },
+    {
+      "id": "lnn0n5",
+      "role": "dispatch",
+      "url": "https://sorae.info/report/20261230-satoshi-furukawa-interview.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-30T08:52:35.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "古川聡談「宇宙×不動產」與宇宙住所",
+        "en": "Former Astronaut Furukawa on Real Estate and Living in Space",
+        "ja": "「宇宙×不動産」と宇宙という住まい 古川聡氏に聞く",
+        "ko": "'우주×부동산'과 우주라는 주거 공간 — 전 JAXA 우주비행사 후루카와 사토시 인터뷰"
+      },
+      "summary": {
+        "zh": "古川聡是前JAXA太空人，曾兩度長期停留國際太空站（ISS），累計太空滯留時間為366天8小時34分，是日本太空人歷代第二長。他在2026年3月底退出JAXA後，接受訪談，談「宇宙×不動產」可能開創的未來，以及宇宙作為「住所」的真實樣貌。",
+        "en": "Satoshi Furukawa, a former JAXA astronaut, spent two long stays on the International Space Station (ISS) and holds the second-longest cumulative time in space by a Japanese astronaut, at 366 days 8 hours 34 minutes. After leaving JAXA at the end of March 2026, he discussed in an interview what a future of \"space and real estate\" could look like, and what living in space is really like.",
+        "ja": "ISS（国際宇宙ステーション）で2度の長期滞在を経験し、日本人歴代2位となる通算366日8時間34分の宇宙滞在記録を持つ元JAXA宇宙飛行士の古川聡氏。2026年3月末にJAXAを退職した後、「宇宙×不動産」が拓く未来と、宇宙という住まいのリアルについて語りました。",
+        "ko": "국제우주정거장(ISS)에서 두 차례 장기 체류를 경험했고, 일본인 역대 2위인 통산 366일 8시간 34분의 우주 체류 기록을 가진 전 JAXA 우주비행사 후루카와 사토시. 2026년 3월 말 JAXA를 떠난 뒤, '우주×부동산'이 여는 미래와 우주라는 주거 공간의 현실에 대해 인터뷰에서 이야기했습니다."
+      },
+      "pull": {
+        "zh": "宇宙作為「住所」，正從想像走向更具體的討論。",
+        "en": "Living in space is moving from imagination toward real discussion.",
+        "ja": "宇宙という「住まい」が、想像から現実の議論へと近づいています。",
+        "ko": "우주라는 '주거 공간'은 상상에서 현실적인 논의로 옮겨가고 있습니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "This operation was aborted"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 4,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 5,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "jaxa",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}

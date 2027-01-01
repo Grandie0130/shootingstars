@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2027-01-01",
+      "vol": 2027,
+      "no": 1,
+      "cover": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq20261228-admin-0011orig.jpg",
+      "title": {
+        "zh": "阿提米絲三號 SLS 火箭緩緩推向發射台",
+        "en": "Artemis III Rocket Rolls Out Toward Launch Pad",
+        "ja": "アルテミス3号のSLSロケット、発射台へ移動",
+        "ko": "아르테미스 III SLS 로켓, 발사대로 이동"
+      }
+    },
+    {
       "date": "2026-12-31",
       "vol": 2026,
       "no": 365,
