@@ -17,11 +17,24 @@ function compile(src, whole) {
   return cache.get(k);
 }
 const MAX_TEXT = 5000; // long article bodies are cut so a rule can never scan megabytes
+// Persian is often typed with Arabic ي and ك; the word lists use ی and ک.
+const norm = s => String(s ?? '').replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+
+/** Compiles every rule once so a broken pattern in the config is reported at start, not mid-run. */
+export function checkRules(cfg) {
+  const errors = [];
+  const tryIt = (what, src, whole) => { try { compile(src, whole); } catch (e) { errors.push(`${what}: ${e.message}`); } };
+  for (const [lang, v] of Object.entries(cfg.politicsWords ?? {})) tryIt(`politicsWords.${lang}`, v, lang !== 'th');
+  for (const [lang, v] of Object.entries(cfg.adWords ?? {})) tryIt(`adWords.${lang}`, v, false);
+  tryIt('adPhrases', cfg.adPhrases, false);
+  for (const s of [...(cfg.text ?? []), ...(cfg.sky ?? [])]) for (const k of ['includeCategories', 'excludeCategories', 'excludeWords']) tryIt(`${s.id}.${k}`, s[k], false);
+  return errors;
+}
 
 export function dropReason(src, item, cfg) {
-  const cats = (item.categories ?? []).map(c => String(c).slice(0, 200));
-  const title = String(item.title ?? '').slice(0, 500);
-  const body = String(item.text ?? item.summary ?? '').slice(0, MAX_TEXT);
+  const cats = (item.categories ?? []).map(c => norm(c).slice(0, 200));
+  const title = norm(item.title).slice(0, 500);
+  const body = norm(item.text ?? item.summary).slice(0, MAX_TEXT);
   const all = `${title} ${body} ${cats.join(' ')}`;
   const exc = compile(src.excludeCategories, false), inc = compile(src.includeCategories, false);
   if (exc && cats.some(c => exc.test(c))) return 'excluded category';

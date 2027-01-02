@@ -3,12 +3,14 @@
 // Usage: node pipeline/check-sources.mjs [--museum-sample N]   (writes data/source-check.json; exit 1 if any source fails)
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { parseFeed } from './lib/feeds.mjs';
-import { dropReason } from './lib/rules.mjs';
+import { dropReason, checkRules } from './lib/rules.mjs';
 
 const cfg = JSON.parse(readFileSync(new URL('../config/feed-sources.json', import.meta.url), 'utf8'));
 const ai = process.argv.indexOf('--museum-sample');
 const N = ai > 0 ? Number(process.argv[ai + 1]) : 30;
 if (!Number.isInteger(N) || N < 1 || N > 60) { console.error('--museum-sample must be a whole number from 1 to 60'); process.exit(2); }
+const ruleErrors = checkRules(cfg);
+if (ruleErrors.length) { for (const e of ruleErrors) console.error(`bad rule: ${e}`); process.exit(2); }
 const UA = { 'User-Agent': 'SiderealFeed/1.0 (+https://grandie0130.github.io/shootingstars/)' };
 const MAX_BYTES = 10 * 1024 * 1024;
 const STALE_DAYS = 45;
@@ -38,7 +40,8 @@ async function checkFeed(s) {
       try {
         const d = await get(`${s.url}?api_key=DEMO_KEY`, 'json');
         const ok = typeof d?.date === 'string' && (d.media_type === 'video' || /^https:\/\//.test(d?.url ?? ''));
-        return { id: s.id, ok, items: ok ? 1 : 0, newest: d?.date ?? null, via: 'api' };
+        const fresh = Date.now() - Date.parse(`${d?.date}T12:00:00Z`) < 3 * 864e5;
+        return { id: s.id, ok: ok && fresh, items: ok ? 1 : 0, newest: clean(d?.date), via: 'api' };
       } catch {
         const h = await get('https://apod.nasa.gov/apod/astropix.html');
         const m = h.match(/(\d{4}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})/);
@@ -59,7 +62,7 @@ async function checkFeed(s) {
     }
     const x = await get(s.url);
     const items = (x.match(/<item[\s>]|<entry[\s>]/g) ?? []).length;
-    const dates = [...x.matchAll(/<(?:pubDate|updated|published|dc:date)>([^<]+)</g)].map(m => Date.parse(m[1])).filter(Number.isFinite);
+    const dates = [...x.matchAll(/<(?:pubDate|updated|published|dc:date)>([^<]+)</g)].map(m => Date.parse(m[1])).filter(t => Number.isFinite(t) && t <= Date.now() + 864e5); // future dates ignored
     const newestMs = dates.length ? Math.max(...dates) : NaN;
     const stale = !(Date.now() - newestMs < STALE_DAYS * 864e5);
     // Apply the same rules and the same age window the daily gatherer uses.
@@ -120,12 +123,13 @@ for (const m of cfg.museums) {
   save();
 }
 
-for (const r of out.text) console.log(r.ok ? 'ok  ' : 'FAIL', r.id, r.error ? clean(r.error) + (r.items ? ` (${r.items} items, newest ${r.newest})` : '') : `${r.items} items, newest ${r.newest}${r.kp != null ? `, Kp ${r.kp}` : ''}${r.inWindow !== undefined ? `; last ${r.window} days ${r.inWindow}, kept ${r.keptAfterRules}${Object.keys(r.dropped).length ? ` (dropped: ${Object.entries(r.dropped).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}` : ''}`);
+for (const r of out.text) console.log(r.ok ? 'ok  ' : 'FAIL', r.id, r.error ? clean(r.error) + (r.items ? ` (${r.items} items, newest ${r.newest})` : '') : `${r.items} items, newest ${clean(r.newest)}${r.kp != null ? `, Kp ${r.kp}` : ''}${r.inWindow !== undefined ? `; last ${r.window} days ${r.inWindow}, kept ${r.keptAfterRules}${Object.keys(r.dropped).length ? ` (dropped: ${Object.entries(r.dropped).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}` : ''}`);
 for (const r of out.candidates) console.log(r.ok ? 'cand-ok  ' : 'cand-FAIL', r.id, r.error ?? `${r.items} items, newest ${r.newest}`);
 for (const r of out.museums) console.log(r.ok ? 'ok  ' : 'FAIL', r.id, r.error ?? `looked at ${r.looked}; ${r.kept} kept with image; ${r.publicDomain}/${r.sampled} public domain by their own record${r.errors ? `; ${r.errors} request errors` : ''}`);
 if (process.argv.includes('--details')) for (const r of out.text) if (r.topCategories) {
   console.log(`-- ${r.id} categories: ${r.topCategories.map(([c, n]) => `${clean(c)} ${n}`).join(' / ')}`);
   for (const k of r.kept.slice(0, 8)) console.log(`   kept: ${k.title} [${(k.categories ?? []).slice(0, 3).map(clean).join(', ')}]`);
 }
+for (const r of out.text) if (r.ok && r.keptAfterRules === 0 && r.inWindow > 0) console.log(`note: ${r.id} had ${r.inWindow} recent items but the rules dropped all of them`);
 const failed = [...out.text, ...out.museums].filter(r => !r.ok);
 if (failed.length) { console.log(`${failed.length} source(s) failed: ${failed.map(r => r.id).join(', ')}`); process.exitCode = 1; }

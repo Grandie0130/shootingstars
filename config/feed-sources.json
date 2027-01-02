@@ -104,15 +104,10 @@
       "home": "https://www.baanlaesuan.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "exclude": {
-        "categories": [
-          "advertorial"
-        ]
-      },
       "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2026-12-31T01:00:00.000Z; last 7 days 3, kept 3)",
       "excludeCategories": "advertorial|News Update|โฆษณา|Promotion",
       "maxAgeDays": 7,
-      "excludeWords": "TOA|SCG|ตราเพชร|SPC|สีแห่งปี|Color of the Year|ฤกษ์|ดูดวง|โชคลาภ|เสริมดวง"
+      "excludeWords": "\\bTOA\\b|\\bSCG\\b|ตราเพชร|\\bSPC\\b|สีแห่งปี|Color of the Year|ฤกษ์|ดูดวง|โชคลาภ|เสริมดวง"
     },
     {
       "id": "readthecloud",
@@ -132,7 +127,7 @@
       "licence": "copyright; summary and link",
       "filter": "keep only items with a design, art, architecture or interior category (includeCategories); drop lottery, horoscope, football, travel and business",
       "tested": "2027-01-02 GitHub runner run 53243970265: ok (100 items, newest 2026-12-31T07:13:41.000Z; last 7 days 95, kept 3 (dropped: excluded category 77, politics or war words 1, not in wanted categories 14))",
-      "includeCategories": "ศิลป|ออกแบบ|สถาปัตย|ตกแต่ง|บ้านโบราณ|บ้านตากอากาศ|นักออกแบบ|จักสาน|Design|Architecture|Interior|Art\\b",
+      "includeCategories": "ศิลป|ออกแบบ|สถาปัตย|ตกแต่ง|บ้านโบราณ|บ้านตากอากาศ|นักออกแบบ|จักสาน|Design|Architecture|Interior|\\bArt\\b",
       "excludeCategories": "หวย|เลขเด็ด|ดูดวง|การเป็นผู้นำ|Lottery|Horoscope|ฟุตบอล|FC\\b|ท่องเที่ยว|Travel|ธุรกิจ|Business|ข่าวมาแรง|Trending",
       "maxAgeDays": 7
     },
@@ -525,13 +520,13 @@
   "politicsWords": {
     "fa": "جنگ|جنگ‌های|حمله|حملات|اعدام|زندان|زندانی|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|معترضان|اعتراض|اعتراض‌ها|مجلس|رهبر جمهوری اسلامی|رهبری|رهبر طالبان|خامنه‌ای|ترامپ|پوتین|زلنسکی|کاخ سفید|پارلمان|رئیس‌جمهور|رئیس جمهور|هسته‌ای|نیروهای نظامی|حمله نظامی|عملیات نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|ممنوعه|بهائیان|بهاییان|جامعه بهائی|سیاسی|دولت|وزیر|حکومت|پناهجو|پناهجویان|تهاجم",
     "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|ประธานาธิบดี|พรรคการเมือง|สงคราม|ทหาร|รัฐประหาร|เผด็จการ|นักโทษการเมือง|โจมตี|ขีปนาวุธ|ประท้วง|ศาล(?!า|เจ้า)|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน",
-    "en": "wars?|warfare|missiles?|airstrikes?|elections?|protests?|protesters?|sanctions?|military|junta|dictatorship|political prisoners?|political|politics|invasion|invaded|Trump|Putin|Zelensky|president|parliament|White House|Gaza|Ukraine|Israel|genocide|regime",
+    "en": "(?<!post-|pre-|inter-)wars?|warfare|missiles?|airstrikes?|elections?|protests?|protesters?|sanctions?|military (?:strikes?|operations?|junta|regime|forces|coup)|junta|dictatorship|political prisoners?|political|politics|invasion|invaded|Trump|Putin|Zelensky|president|parliament|White House|Gaza|Ukraine|Israel|genocide|regime",
     "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権|大統領|侵攻",
     "zh": "戰爭|战争|飛彈|選舉|抗議|制裁|軍事|總統|政黨"
   },
   "adWords": {
     "en": "Dezeen Showroom|\\bsponsored\\b|\\bpromotions?\\b|Dezeen Jobs|from Dezeen!|Dezeen Awards \\d{4} (?:set to )?open",
-    "ja": "\\[PR\\]|【PR】|\\bPR\\b|提供：|タイアップ|Sponsored",
+    "ja": "\\[PR\\]|【PR】|\\bPR\\b|(?<!画像|写真|図版|資料)提供：|タイアップ|Sponsored",
     "th": "advertorial|PR News|ประชาสัมพันธ์|โปรโมชั่น|เปิดตัวผลิตภัณฑ์|สินค้าใหม่|ลดราคา|ส่วนลด",
     "fa": "آگهی|تبلیغ|رپرتاژ",
     "zh": "業配|廣告|Promo|贊助"

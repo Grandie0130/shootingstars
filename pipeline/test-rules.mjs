@@ -1,7 +1,7 @@
 // Examples that reviewers found: each must be kept or dropped as listed.
 // Usage: node pipeline/test-rules.mjs   (exit 1 on any mismatch)
 import { readFileSync } from 'node:fs';
-import { dropReason } from './lib/rules.mjs';
+import { dropReason, checkRules } from './lib/rules.mjs';
 const cfg = JSON.parse(readFileSync(new URL('../config/feed-sources.json', import.meta.url), 'utf8'));
 const src = id => [...cfg.text, ...cfg.sky].find(s => s.id === id);
 const KEEP = null;
@@ -27,10 +27,21 @@ const cases = [
   ['dezeen', 'Marantz on listening', 'advertising', '', ['Design', 'Promotions']],
   ['dezeen', 'A new lamp', 'advertising', 'This lamp was made in partnership with Foo.'],
   ['dezeen', 'Architects respond to the Russian invasion', 'politics'],
+  ['dezeen', 'A post-war apartment in Milan gets a new kitchen', KEEP],
+  ['dezeen', 'Former military barracks become housing', KEEP],
+  ['dezeen', 'Drones and modern warfare exhibition', 'politics'],
+  ['farda-culture', 'باغ دولت‌آباد یزد', KEEP],
+  ['farda-culture', 'جنگ در اوكراين', 'politics'],
+  ['casabrutus', '新しい美術館の展示（画像提供：美術館）', KEEP],
+  ['casabrutus', '新作バッグ 提供：ブランド', 'advertising'],
+  ['baanlaesuan', 'Toast bar ในบ้านไม้', KEEP],
+  ['baanlaesuan', 'TOA เปิดตัวสีใหม่', 'advertising'],
   ['pansci', '咖啡的化學', 'not in wanted', '', ['生活']],
   ['pansci', '黑洞合併的新觀測', KEEP, '', ['天文']],
 ];
 let bad = 0;
+const ruleErrors = checkRules(cfg);
+for (const e of ruleErrors) { bad++; console.log(`BAD RULE ${e}`); }
 for (const [id, title, want, text = '', categories] of cases) {
   const s = src(id);
   const cats = categories ?? (s.includeCategories ? [s.includeCategories.split('|')[0]] : []);

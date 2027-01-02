@@ -4,13 +4,19 @@ import { XMLParser } from 'fast-xml-parser';
 const UA = 'SiderealFeed/1.0 (+https://grandie0130.github.io/shootingstars/)';
 const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@', textNodeName: '#text', cdataPropName: false, processEntities: true, htmlEntities: true });
 
+const MAX_BYTES = 10 * 1024 * 1024;
+
 export async function get(url, { timeout = 25000, as = 'text' } = {}) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeout);
   try {
     const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: '*/*' }, signal: ctrl.signal, redirect: 'follow' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return as === 'json' ? await res.json() : await res.text();
+    if (Number(res.headers.get('content-length')) > MAX_BYTES) throw new Error('response too large');
+    const reader = res.body.getReader(); const chunks = []; let size = 0;
+    for (;;) { const { done, value } = await reader.read(); if (done) break; size += value.length; if (size > MAX_BYTES) { await reader.cancel(); throw new Error('response too large'); } chunks.push(value); }
+    const body = Buffer.concat(chunks).toString('utf8');
+    return as === 'json' ? JSON.parse(body) : body;
   } finally {
     clearTimeout(timer);
   }
@@ -24,7 +30,7 @@ const text = (x) => {
   return text(x['#text'] ?? '');
 };
 export function stripHtml(html) {
-  return String(html || '')
+  return String(html || '').slice(0, 100000)
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
@@ -69,6 +75,7 @@ export function parseFeed(xml) {
       text: stripHtml(text(it.description)),
       published: text(it['dc:date']),
       image: pickImage(it),
+      categories: arr(it['dc:subject']).map((c) => text(c).trim()).filter(Boolean),
     }));
   }
   if (doc.feed) {
