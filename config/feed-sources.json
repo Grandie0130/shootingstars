@@ -180,6 +180,55 @@
       "maxAgeDays": 7,
       "filter": "culture channel feed; politicsWords.fa",
       "tested": "2027-01-02 GitHub runner run 53245375769: ok (50 items, newest 2027-01-01T12:24:34.000Z; last 7 days 25, kept 22 (dropped: politics or war words 3))"
+    },
+    {
+      "id": "axis",
+      "name": "AXIS Web",
+      "lang": "ja",
+      "topics": [
+        "graphic",
+        "interior",
+        "architecture"
+      ],
+      "region": "japan",
+      "type": "rss",
+      "url": "https://www.axismag.jp/posts/feed",
+      "home": "https://www.axismag.jp/",
+      "images": "none",
+      "licence": "copyright; summary and link",
+      "tested": "2027-01-02 GitHub runner run 53280577625: ok (20 items, newest 2026-12-31, 5 in the last week, full text in feed)"
+    },
+    {
+      "id": "jdn",
+      "name": "JDN",
+      "lang": "ja",
+      "topics": [
+        "graphic",
+        "architecture"
+      ],
+      "region": "japan",
+      "type": "rss",
+      "url": "https://www.japandesign.ne.jp/feed/",
+      "home": "https://www.japandesign.ne.jp/",
+      "images": "none",
+      "licence": "copyright; summary and link",
+      "tested": "2027-01-02 GitHub runner run 53280577625: ok (15 items, newest 2026-12-31, 2 in the last week)"
+    },
+    {
+      "id": "imaonline",
+      "name": "IMA ONLINE",
+      "lang": "ja",
+      "topics": [
+        "photo"
+      ],
+      "region": "japan",
+      "type": "rss",
+      "url": "https://imaonline.jp/feed/",
+      "home": "https://imaonline.jp/",
+      "images": "none",
+      "licence": "copyright; summary and link",
+      "tested": "2027-01-02 GitHub runner run 53280577625: ok (47 items, newest 2027-01-01, 5 in the last week; no summary in the feed, the writer reads the page)",
+      "filter": "adWords.ja drops 運勢 posts"
     }
   ],
   "museums": [

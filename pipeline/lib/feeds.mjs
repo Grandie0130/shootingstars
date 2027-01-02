@@ -1,7 +1,8 @@
 // Fetches and normalises items from RSS 2.0, RSS 1.0 (RDF), Atom, NASA APOD and NOAA Kp.
 import { XMLParser } from 'fast-xml-parser';
 
-const UA = 'SiderealFeed/1.0 (+https://grandie0130.github.io/shootingstars/)';
+// Standard crawler form ("Mozilla/5.0 (compatible; name; +url)"): some sites (sorae) refuse agents without it.
+const UA = 'Mozilla/5.0 (compatible; SiderealFeed/1.0; +https://grandie0130.github.io/shootingstars/)';
 const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@', textNodeName: '#text', cdataPropName: false, processEntities: { enabled: true, maxTotalExpansions: 20000 }, htmlEntities: true });
 
 const MAX_BYTES = 10 * 1024 * 1024;
