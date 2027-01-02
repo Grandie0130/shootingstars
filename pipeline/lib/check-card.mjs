@@ -28,6 +28,11 @@ export function checkCard(card, source, w) {
     if (!norm(text).includes(norm(p.text))) out.push(`phrase "${p.text}" is not in the text`);
     if (!p.example || norm(p.example) === norm(text) || norm(text).includes(norm(p.example))) out.push(`phrase "${p.text}" needs its own example sentence`);
     if (!p.note) out.push(`phrase "${p.text}" has no note`);
+    // The example is in the card's language (not Chinese), and the phrase is short enough to reuse.
+    if (lang === 'en' && (/[\u3040-\u30ff\u4e00-\u9fff]/.test(p.example ?? '') || !/[a-z]{3}/i.test(p.example ?? ''))) out.push(`phrase "${p.text}": example must be in English`);
+    if (lang === 'ja' && !/[\u3040-\u30ff]/.test(p.example ?? '')) out.push(`phrase "${p.text}": example must be in Japanese (with kana)`);
+    const size = lang === 'en' ? words(p.text) : chars(p.text), maxSize = lang === 'en' ? 5 : 12;
+    if (size > maxSize) out.push(`phrase "${p.text}" is too long to reuse (${size} ${lang === 'en' ? 'words' : 'characters'}, at most ${maxSize})`);
   }
   for (const b of w.bannedSentences) if (norm(text).includes(norm(b))) out.push(`filler "${b}"`);
   if (/[!！]/.test(text)) out.push('exclamation mark');

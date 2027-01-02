@@ -3,7 +3,7 @@ name: write-test
 on:
   push:
     branches: [claude/plan-feed-redesign]
-    paths: [pipeline/write-cards.mjs, pipeline/lib/write.mjs, pipeline/lib/check-card.mjs, config/writing.json, pipeline/validate-feed.mjs, .github/workflows/write-test.yml]
+    paths: [pipeline/write-cards.mjs, config/filter-rules.json, pipeline/lib/write.mjs, pipeline/lib/check-card.mjs, config/writing.json, pipeline/validate-feed.mjs, .github/workflows/write-test.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,12 +20,14 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Format check still passes
         run: node pipeline/validate-feed.mjs data/examples/feed.sample.json --selftest
+      - name: Gather fresh, content-checked items (no earlier 'seen' list, so recent articles come back)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node pipeline/gather.mjs --out fresh
       - name: Write 10 English and 10 Japanese cards
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          latest=$(ls feed-data/raw/*.json | sort | tail -2)
-          node pipeline/write-cards.mjs --out out/cards.json --per-lang 10 $latest
+        run: node pipeline/write-cards.mjs --out out/cards.json --per-lang 10 fresh/raw/*.json $(ls feed-data/raw/*.json | sort | tail -3)
       - name: Cards pass the format check
         run: node pipeline/validate-feed.mjs out/cards.feed.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

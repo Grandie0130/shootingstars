@@ -18,7 +18,7 @@ if (!process.env.ANTHROPIC_API_KEY) { console.log('::error::no ANTHROPIC_API_KEY
 async function articleText(url) {
   try {
     const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; sidereal-feed/1.0)' }, signal: AbortSignal.timeout(20_000), redirect: 'follow' });
-    if (!r.ok) return '';
+    if (!r.ok) { console.log(`  page ${safe(url).slice(0, 80)}: HTTP ${r.status}`); return ''; }
     const raw = (await r.text()).slice(0, 1_500_000);
     const clean = t => t.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#8217;|&rsquo;/g, '’').replace(/&#8220;|&#8221;|&[lr]dquo;|&quot;/g, '"').replace(/&#\d+;|&\w+;/g, ' ').replace(/\s+/g, ' ').trim();
     // 1. The article body that many sites put in JSON-LD.
@@ -30,7 +30,7 @@ async function articleText(url) {
     const junk = /newsletter|subscribe|sign up|sign-up|cookie|advertis|privacy|terms of|all rights reserved|©|follow us|share this|related:|read more|get the|in your inbox|log ?in|メルマガ|会員登録|広告|สมัครสมาชิก|คุกกี้/i;
     const paras = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map(m => clean(m[1])).filter(p => p.length > 40 && !junk.test(p));
     return paras.join('\n').slice(0, 5000);
-  } catch { return ''; }
+  } catch (e) { console.log(`  page ${safe(url).slice(0, 80)}: ${safe(e.message)}`); return ''; }
 }
 
 const pool = [];
