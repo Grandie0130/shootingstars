@@ -2,6 +2,7 @@
 // Usage: node pipeline/test-schedule.mjs <raw day file> [more day files...]
 import { readFileSync } from 'node:fs';
 import { nextRound, normRegion } from './lib/schedule.mjs';
+import { museumTopic } from './lib/museum-topic.mjs';
 const settings = JSON.parse(readFileSync(new URL('../config/schedule.json', import.meta.url), 'utf8'));
 const files = process.argv.slice(2);
 if (!files.length) { console.error('give one or more raw day files'); process.exit(2); }
@@ -10,7 +11,7 @@ const pool = [];
 for (const f of files) {
   const d = JSON.parse(readFileSync(f, 'utf8'));
   for (const it of d.items ?? []) pool.push({ id: it.id, lang: it.lang, topic: it.topic ?? it.topics?.[0] ?? 'art', region: it.region ?? 'unknown', obituary: !!it.obituary, title: it.title });
-  for (const m of d.museums ?? []) pool.push({ id: m.id, lang: m.lang, topic: MUSEUM_TOPIC[m.query] ?? 'art', region: m.region ?? 'unknown', title: m.title });
+  for (const m of d.museums ?? []) pool.push({ id: m.id, lang: m.lang, topic: m.topic ?? museumTopic(m.title, m.query), region: m.region ?? 'unknown', title: m.title });
 }
 const ids = new Set(); const uniq = pool.filter(c => !ids.has(c.id) && ids.add(c.id));
 const count = (a, k) => a.reduce((m, c) => (m[c[k]] = (m[c[k]] ?? 0) + 1, m), {});

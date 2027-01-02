@@ -4,7 +4,7 @@ name: gather-test
 on:
   push:
     branches: [claude/plan-feed-redesign]
-    paths: [pipeline/gather.mjs, pipeline/sample-kept.mjs, pipeline/lib/**, config/feed-sources.json, config/filter-rules.json, .github/workflows/gather-test.yml]
+    paths: [pipeline/gather.mjs, pipeline/sample-kept.mjs, pipeline/test-schedule.mjs, config/schedule.json, pipeline/lib/**, config/feed-sources.json, config/filter-rules.json, .github/workflows/gather-test.yml]
 permissions:
   contents: read
 jobs:
@@ -30,6 +30,8 @@ jobs:
         run: node pipeline/gather.mjs --out out
       - name: Third run (next day; must not repeat anything)
         run: node pipeline/gather.mjs --out out --date "$(TZ=Asia/Taipei date -d tomorrow +%F)"
+      - name: Diversity schedule, 30 rounds (step 5)
+        run: node pipeline/test-schedule.mjs out/raw/*.json
       - name: Duplicate check across runs
         run: node -e "const fs=require('fs');const fsd=fs.readdirSync('out/raw');const seen=new Map();let dup=0;for(const f of fsd){const j=JSON.parse(fs.readFileSync('out/raw/'+f));for(const it of [...j.items,...j.museums]){const u=it.url&&!it.museum?it.url:it.source;if(seen.has(u)&&seen.get(u)!==f){dup++;console.log('DUP',u)}seen.set(u,f)}}console.log('files',fsd.join(','),'duplicates across days:',dup);process.exitCode=dup?1:0"
       - if: always()

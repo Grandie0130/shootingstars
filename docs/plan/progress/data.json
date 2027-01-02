@@ -139,7 +139,7 @@
    "estTok": 300,
    "estRej": 1,
    "rej": 0,
-   "user": true,
+   "user": false,
    "note": "使用者 2027-01-02 要求刪除（不做小樣本試看）。"
   },
   {

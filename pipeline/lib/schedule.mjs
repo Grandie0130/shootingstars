@@ -36,7 +36,7 @@ export function langQuota(settings, available) {
   return q;
 }
 
-export function nextRound(pool, settings, history = { rounds: [] }, taste = {}, seed = 1) {
+function buildRound(pool, settings, history, taste, seed) {
   const rand = rng(seed);
   // How many rounds ago each card was shown (Infinity = never). Cards shown in the last
   // avoidRepeatRounds rounds come back only when their language has run out of fresh cards,
@@ -80,5 +80,37 @@ export function nextRound(pool, settings, history = { rounds: [] }, taste = {}, 
     quota[pick.lang] = (quota[pick.lang] ?? 0) - 1;
     if (pick.obituary) obits++;
   }
-  return round;
+  return { round, cap, all };
+}
+
+// Rule breaks in a round (0 = all rules met). Used to choose the best of several tries.
+export function roundProblems(round, settings, cap) {
+  let p = 0;
+  const n = round.length, count = {};
+  for (const c of round) count[c.topic] = (count[c.topic] ?? 0) + 1;
+  if (n < settings.roundSize) p += 10 * (settings.roundSize - n);
+  if (Object.keys(count).length < settings.minTopics) p += 5;
+  for (const k of Object.values(count)) if (k > cap) p += 3 * (k - cap);
+  for (let i = settings.maxRun; i < n; i++) if (round.slice(i - settings.maxRun, i + 1).every(c => c.topic === round[i].topic)) p += 5;
+  const total = Object.values(settings.langRatio).reduce((a, b) => a + b, 0) || 1;
+  for (const [l, r] of Object.entries(settings.langRatio)) {
+    const off = Math.abs(round.filter(c => c.lang === l).length / Math.max(n, 1) - r / total);
+    if (off > 0.1 + 1e-9) p += 6 * Math.ceil((off - 0.1) * n);
+  }
+  if (round.filter(c => c.obituary).length > settings.obituaryMax) p += 5;
+  return p;
+}
+
+// The owner's language ratio weighs more than the topic cap: it is their own setting (autonomy).
+// Greedy picking can paint itself into a corner (for example when one language only has art left),
+// so each round is built several times with different random choices and the one with fewest rule breaks is kept.
+export function nextRound(pool, settings, history = { rounds: [] }, taste = {}, seed = 1, tries = 30) {
+  let best = null;
+  for (let t = 0; t < tries; t++) {
+    const { round, cap } = buildRound(pool, settings, history, taste, seed * 7919 + t);
+    const p = roundProblems(round, settings, cap);
+    if (!best || p < best.p) best = { round, p };
+    if (p === 0) break;
+  }
+  return best.round;
 }

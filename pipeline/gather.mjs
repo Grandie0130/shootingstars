@@ -9,6 +9,7 @@ import { get, parseFeed, fetchKp } from './lib/feeds.mjs';
 import { dropReason, checkRules, FLAG_REASONS } from './lib/rules.mjs';
 import { decide } from './lib/decide.mjs';
 import { classify } from './lib/classify.mjs';
+import { museumTopic } from './lib/museum-topic.mjs';
 import { loadConfig } from './lib/config.mjs';
 
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : dflt; };
@@ -102,7 +103,7 @@ async function museumObjects(m, lang, q, n) {
     const iiif = s.config?.iiif_url || 'https://www.artic.edu/iiif/2';
     for (const o of pick(s.data ?? [], n, date)) if (o.is_public_domain === true && o.image_id) out.push({ title: o.title, author: o.artist_display || 'Unknown', era: o.date_display, region: o.place_of_origin, url: `${iiif}/${o.image_id}/full/843,/0/default.jpg`, source: `https://www.artic.edu/artworks/${o.id}`, license: 'cc0' });
   }
-  return out.map(x => ({ ...x, museum: m.id, lang, query: q, id: `${m.id}:${key(x.source)}` }));
+  return out.map(x => ({ ...x, museum: m.id, lang, query: q, topic: museumTopic(x.title, q), id: `${m.id}:${key(x.source)}` }));
 }
 
 const started = Date.now();
