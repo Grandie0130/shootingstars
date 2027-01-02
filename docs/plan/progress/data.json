@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-02T03:24:51Z",
+ "updated": "2027-01-02T03:26:53Z",
  "state": "working",
  "stateText": "進行中",
- "doing": "第 1 步第 2 輪（部分重審）：兩位審核員正在重看上一輪退件的地方和這次改到的地方。",
+ "doing": "第 1 步第 2 輪兩位都退件（多是小問題），已經改好。第 3 輪部分重審中。",
  "scale": "中型（約 35 步）",
  "cost": {
   "usd": null,
@@ -63,8 +63,8 @@
    "estMin": 60,
    "estTok": 300,
    "estRej": 1,
-   "rej": 1,
-   "note": "第 1 輪兩位都退件（有效，故意放的錯都抓到）。已全部改好，準備第 2 輪部分重審。"
+   "rej": 2,
+   "note": "第 2 輪兩位都退件（有效）。已改好，第 3 輪部分重審中。"
   },
   {
    "n": 2,
@@ -409,6 +409,42 @@
    "role": "故意放的錯",
    "result": "note",
    "text": "這一輪故意放的錯：送審副本裡把泰語起點卡 กล่อง 的中文改成「石頭」（正式檔案是「盒子」）。兩位審核員都抓到了，所以這一輪有效。",
+   "quote": "",
+   "images": []
+  },
+  {
+   "step": 1,
+   "round": 2,
+   "kind": "部分重審",
+   "role": "目標使用者",
+   "result": "reject",
+   "rule": "格式 1、角色 3",
+   "text": "上一輪 7 個問題改好 6 個；泰語消息摘要的寬度中文寫錯；卡片最後連續 3 張都是 art；兩張起點卡的地區標成泰國，但圖是伊朗和中國的作品；泰語消息摘要有述語，應標 sentence。",
+   "quote": "## 結論：退件（第 2 輪）\n\n上一輪的 7 個問題改好 6 個。剩下那個改出新的嚴重錯誤：盒子屋寬度泰文寫 4.5 公尺，中文寫 **5.4 公尺**。另外卡片結尾連續 3 張都是 art。\n\n## 操作紀錄\n目錄是 `/tmp/claude-0/s/058661240677/scratchpad/review/step1-r2/`，弄壞的副本放在 `/tmp/claude-0/s/058661240677/scratchpad/review/step1-r2-mine/`。\n\n| 指令／動作 | 預期 | 實際 |\n|---|---|---|\n|`node validate-feed.mjs feed.sample.json --selftest`|OK，全抓到|`OK (4 news, 16 cards, 18 words)`、`41/41 broken copies caught`，exit 0|\n|拿掉 `c-th-start-baan` 的圖（新檢查）|報錯|`word (starter) cards need an open-licence image`，exit 1|\n|消息前兩則對調（新檢查）|報錯|`news must be sorted newest first`，exit 1|\n|泰文加空格（新檢查）|報錯|`Thai text does not put spaces between words`，exit 1|\n|盒子屋摘要中文改成 7.7 公尺|想知道抓不抓得到|`OK`，**抓不到**|\n|`c-th-start-glawng` 中文改成「飛機」|同上|`OK`，**抓不到**|\n|開原文和博物館 API|日期、授權相符|Radio Farda、บ้านและสวน、Met 447294、Cleveland 2011.34 和 1921.318 都回 200。日期相符，3 張新圖是 CC0／公有領域|\n\n沒核對到的：圖片主機上一輪就被網路設定擋住，**我沒看到任何圖**。Dezeen 上一輪回 403，這次沒再試。NOAA 的 Kp 值沒查。Casa 日期沒改，沿用上一輪的核對。\n\n## 上一輪 7 個問題\n\n| # | 現在的證據 | 結果 |\n|---|---|---|\n|1|`c-th-start-glawng` 中文是「盒子」|改好了|\n|2|`n-baanlaesuan-3houses` 日期 2026-12-22T03:00Z，和原文一樣|改好了|\n|3|換成 `n-farda-eastwood`，2026-12-23T06:02:40Z，和原文一樣|改好了|\n|4|`n-baanlaesuan-3houses` 摘要：`บ้านกล่องกว้าง 4.5 เมตร` 對「盒子屋寬 5.4 公尺」。`about` 和原文都是 4.5|**沒改好**|\n|5|`n-farda-eastwood` 標題、摘要中外文一一對應，背景移到 `about`|改好了|\n|6|`c-th-start-baan`、`c-th-start-glawng`、`c-fa-start-pol` 都有 `image`|改好了（但地區標錯，見下）|\n|7|news 日期是 1/2、12/31、12/23、12/22|改好了|\n\n## 改動內容的閱讀結果\n- **消息：** Casa、Dezeen 兩則中外文一致。Eastwood 那則的年齡、年資、兩部得獎片都和原文相符。4 則正文沒有政治、謾罵。\n- **卡片：** `c-en-read-baku`、`c-ja-read-body`、`c-sky-tonight`、`c-th-art-head`、`c-fa-art-star-tile`、`c-th-phrase-song` 我看得懂，中外文一致。look 題的題目和三個選項清楚。\n- **新生字：** 6 個都有 rom、tts、三語解釋，沒看出錯。`en-linger` 有 IPA。\n\n## 逐條\n\n| 條件 | 證據 | 判斷 |\n|---|---|---|\n|格式 1|程式通過。但寬度翻錯、兩張起點卡地區標錯、一則消息程度標錯|**退件**|\n|格式 2|16 卡都有 lang、level、topic、source.url，有圖的都有 license|通過：欄位齊全|\n|格式 3|18 個生字都有 rom、tts、三語解釋|通過：上一輪的 IPA 缺漏已補|\n|格式 4|`n-farda-eastwood` 和所有 fa 卡都有 `dir:\"rtl\"`|通過：齊全|\n|格式 5|檔案裡沒看到 password、secret、token 欄位|通過：沒有金鑰|\n|共 1～3|沒有畫面|不適用|\n|共 4|新的 3 張圖四項齊，官方 API 是 CC0／公有領域|通過（資料面）|\n|共 5|4 消息＋16 卡的文字|通過：沒有政治謾罵|\n|角色 1|沒有催促文字|通過|\n|角色 2|3 張 quiz 都是三選一|通過：不用打字|\n|角色 3|`c-quiz-pick-kashi` → `c-fa-art-star-tile` → `c-quiz-look-star-tile` 連續 3 張 `art`|**退件**|\n|角色 4|同共 5|通過|\n|角色 5|停點|不適用|\n|角色 6|沒有限時、扣分欄位|通過：沒有懲罰|\n|角色 7|泰、波起點卡都看得懂|通過：看不懂 0 張|\n|角色 8、9|速度、畫面|不適用|\n|角色 10|4 種題材、4 種語言、3 張遊戲卡|通過：超過最低要求|\n|角色 11|沒看到推銷字句|通過：沒有業配|\n|角色 12|停點|不適用|\n|角色 13|預設分頁是畫面|不適用|\n|角色 14|news 沒有遊戲卡，日期和原文相符（Dezeen 除外）|通過：時間看得出來|\n\n角色 3 上一輪我判「不適用」，因為當時沒有定義卡片順序。現在 `format.md` 的順序規則照 `cards` 順序檢查（遊戲卡只能考出現過的字），我當它就是播放順序。如果另有排程會重排，這條要改判不適用。\n\n## 退件問題清單\n\n| 違反 | 位置（`feed.sample.json`） | 問題 | 輕重 |\n|---|---|---|---|\n|格式 1（`zh` 要翻譯外語那一段）|`n-baanlaesuan-3houses` `summary.zh`|4.5 公尺寫成 5.4 公尺。和同一則的 `about` 也打架|嚴重|\n|角色 3|`cards` 最後 3 張|art 連續 3 張，而且同一塊星形磁磚的圖連看兩次|重要|\n|格式 1（`region`＝作品或報導的地區）|`c-th-start-baan`、`c-th-start-glawng`|標 `thailand`，但房屋模型是伊朗的，圓盒是中國的。口味地圖會記錯|輕微|\n|格式 1（`phrase` 沒有述語）|`n-baanlaesuan-3houses` `level`|摘要 `บ้านกล่องกว้าง 4.5 เมตร` 的 กว้าง 是述語，照定義應是 `sentence`|輕微|\n\n## 建議（不算退件）\n1. 檢查程式可以加一項：比對外語和中文裡的數字。這次的 5.4 就抓得到。\n2. Eastwood 原文有一段他的政治傾向和川普的反應。摘要沒寫，主體是影人訃聞，我可以接受，但點原文會看到。\n3. `c-quiz-listen-glawng`、`c-quiz-pick-kashi` 標 `start`，卻有 3 個生字，聽力題也沒圖。建議在 `format.md` 寫明 quiz 不受 `start` 規則限制。\n4. 16 張卡裡有 5 張圍著兩塊磁磚（3 張用星形那塊、2 張用方形那塊），我會膩。\n5. 泰語起點卡用伊朗房屋模型和中國漆盒，學「บ้าน」時會有點出戲。有泰國的開放授權圖就換。\n",
+   "images": [],
+   "fix": "泰語消息改標 sentence；起點卡地區改成作品本身的地區（伊朗、中國）；盒子的年代照館方寫「南宋晚期至元初」；美感題英文改成 painted finish；文末三張 art 重新排序；遊戲卡不受程度字數規則限制寫進格式說明；今晚星空中文改「不太可能看到」；日文卡改成「標題裡的詞」；波斯語消息加人名拼音。檢查程式新增「中外文數字要一致」「同一題材不連續超過 2 張」（43/43 抓到）。",
+   "fixed": true
+  },
+  {
+   "step": 1,
+   "round": 2,
+   "kind": "部分重審",
+   "role": "語言教學專家",
+   "result": "reject",
+   "rule": "格式 1.1、語言 4、11",
+   "text": "上一輪 14 個問題都改了；泰語消息中文數字寫錯（嚴重）；泰語消息程度標錯；遊戲卡標 start 與定義不符；兩張起點卡地區標錯；盒子年代寫法自相矛盾；美感題英文措辭不道地。",
+   "quote": "# 第 1 步第 2 輪結論：退件\n\n上一輪的 14 個問題，原問題都改了。但改寫時新增一個嚴重錯誤：泰語消息的中文寫「寬 5.4 公尺」，泰文和背景說明都是 4.5。另有 5 個輕微問題。\n\n材料目錄：`/tmp/claude-0/s/058661240677/scratchpad/review/step1-r2/`。條件檔和角色檔與上一輪相同。我沒有改材料，也沒有讀檢查程式的程式碼。\n\n## 操作紀錄\n\n1. `node validate-feed.mjs feed.sample.json --selftest`\n   - 預期：OK，弄壞的副本全部抓到。\n   - 實際：`OK (4 news, 16 cards, 18 words)`、`selftest: 41/41 broken copies caught`，exit 0。\n2. 手動弄壞副本：刪掉起點卡 `c-fa-start-kashi` 的 `image`。\n   - 預期：報錯。\n   - 實際：exit 1，`cards[1] c-fa-start-kashi: word (starter) cards need an open-licence image`。\n3. 其他副本測試\n   - 都抓到（exit 1）：消息倒序、一張兩個新字、泰文加空格、`en-linger` 刪 IPA、start 卡塞 3 個字、遊戲卡考沒出現過的字。\n   - 沒抓到（exit 0）：把泰語消息的 `summary.zh` 改成「飛機」。中文誤譯仍要靠人工。\n4. `grep` 密碼字樣：只命中 `format.md` 第 65 行（說明文字），資料無命中。\n5. 原文：\n   - 本輪讀了新的 Radio Farda 文章、Met 447294 API、Cleveland 2011.34 和 1921.318 API；บ้านและสวน 和 Casa 用上一輪下載的頁面。\n   - **三張新圖沒有親眼看**：兩個圖片網域被這個 session 的網路設定擋下。圖的內容只依館方標題判斷。\n   - Dezeen 沿用上一輪的結果（403，只有搜尋摘要）。\n\n## 上一輪 14 個問題\n\n| # | 現在看到的證據 | 結果 |\n|---|---|---|\n| 1 | `c-th-start-glawng` 的 zh 是「盒子」 | 改好了 |\n| 2 | `c-th-start-baan`、`c-th-start-glawng`、`c-fa-start-pol` 都有 CC0 圖 | 改好了 |\n| 3 | `c-th-sentence-3` 已移除。依卡片順序逐張數過，每張最多 1 個新字 | 改好了 |\n| 4 | 同上，假的 sentence 卡不在了 | 改好了 |\n| 5 | `n-baanlaesuan-3houses` 標題改成 บ้านกล่องสามหลัง | 原問題改好，但同一則又有程度問題（新 B） |\n| 6 | 消息順序 01-02、12-31、12-23、12-22 | 改好了 |\n| 7 | `published` 是 2026-12-22T03:00:00Z，與原文相同 | 改好了 |\n| 8 | 換成 `n-farda-eastwood`，2026-12-23T06:02:40Z 與原文相同 | 改好了 |\n| 9 | `c-ja-read-body` 已刪「注目されている」和「詰め込む」，補上表演空間 | 改好了 |\n| 10 | `c-en-read-baku` 已刪「兩旁」和 lined with | 改好了 |\n| 11 | `c-fa-art-star-tile` 是 کاشی ستاره‌ای（有半空格 U+200C），`bodyRom` 是 kāshi-ye setāre-i | 改好了 |\n| 12 | 舊消息已換掉。新標題 کلینت ایستوود درگذشت 與「克林．伊斯威特過世了」一致 | 改好了 |\n| 13 | fa、th 摘要改成真正的片語或句子，多出的說明移到 `about` | 改好了，但泰語中文數字寫錯（新 A） |\n| 14 | `en-linger` 有 /ˈlɪŋɡər/ | 改好了 |\n\n## 逐條檢查\n\n| 條件 | 證據 | 判斷 |\n|---|---|---|\n| 1.1 格式與範例全部符合 | 檢查程式 OK，但對照 `format.md` 仍有 B、C、D | **退件** |\n| 1.2 五欄缺了要報錯 | selftest 41/41；`image`、`text` 等檢查仍在 | 通過：缺欄會報錯 |\n| 1.3 生字六項 | 18 個 words 都有 `rom`，三語解釋齊全 | 通過：六項齊全 |\n| 1.4 波斯語 `dir` | 所有 fa 項目都有，其他沒有 | 通過：標示正確 |\n| 1.5 無密碼金鑰 | 操作 4 | 通過：資料無命中 |\n| 共1～3 | 沒有畫面 | 不適用 |\n| 共4 開放授權圖 | 新圖經 API 確認：447294 公有領域，2011.34、1921.318 為 CC0。四項資訊齊全 | 通過：授權屬實 |\n| 共5 無政治戰爭謾罵 | 看完 20 則資料文字 | 通過：未見違規 |\n| 角色 1 新字 | 按順序逐張數過 | 通過：每張最多一個 |\n| 角色 2 解釋合原句 | 新字 ทรง、กว้าง、เมตร、درگذشت、بازیگر、کارگردان 的解釋與句中意思一致 | 通過：語意相符 |\n| 角色 3 選項 | kashi／pol／setare 都是名詞；Luster／兩種 inglaze 都是彩繪法 | 通過：干擾項合理 |\n| 角色 4 道地 | `c-quiz-look-star-tile` 題目 which painting on this tile | **退件** |\n| 角色 5 拼寫拼音 | song、gwâang、méet、dargozasht、bāzigar、kārgardān、kāshi-ye ābi 正確，泰文無空格 | 通過：未見錯誤 |\n| 角色 6 拼音一致 | `bodyRom` 與單字 `rom` 一致 | 通過：寫法一致 |\n| 角色 7 一週三張 | 只有一天資料 | 不適用 |\n| 角色 8 原文連結 | 所有 th／fa 項目都有 | 通過：連結齊全 |\n| 角色 9 發音按鈕 | 沒有畫面，`tts` 代碼正確 | 不適用 |\n| 角色 10 催促責備 | 全部文字 | 通過：未見 |\n| 角色 11 事實相符 | 見 A、E | **退件** |\n| 角色 12 起點卡 | 5 張 word 卡都有圖、`tts`、英文解釋 | 通過：三項齊全 |\n\n**其他改動的事實核對，均相符**\n- `n-farda-eastwood`：96 歲、加州、七十多年、兩部片拿最佳導演和最佳影片；《殺無赦》《登峰造擊》譯名正確。\n- `n-casabrutus-body`：與原文相符。\n- `บ้านทรงกล่อง`：原文出現過 ทรงกล่อง。\n- `c-th-art-head`、`c-fa-art-star-tile` 的 `about`：與館方資料一致。\n\n## 退件問題清單（`feed.sample.json`）\n\n| 代號 | 違反 | 位置 | 問題 | 輕重 |\n|---|---|---|---|---|\n| A | 角色 11；中外文一致 | `n-baanlaesuan-3houses` 的 `summary.zh` | 「寬 5.4 公尺」要改成 **4.5**。泰文、`about`、原文都是 4.5 | 嚴重 |\n| B | 1.1（level 定義） | 同一則的 `level` | 標 `phrase`，但摘要 บ้านกล่องกว้าง 4.5 เมตร 有述語 กว้าง，是句子；`words` 有 6 個，超過上限 4。改 `sentence` 即可 | 輕微 |\n| C | 1.1（level 定義） | `c-quiz-listen-glawng`、`c-quiz-pick-kashi` | 標 `start`（剛好 1 字且一定有圖），但兩張都有 3 個字，聽力題沒圖。若遊戲卡本來就例外，請寫進 `format.md` | 輕微 |\n| D | 1.1（`region`＝作品地區） | `c-th-start-baan`、`c-th-start-glawng` | 兩張寫 `thailand`，但圖和來源分別是伊朗、中國的作品。`c-fa-start-pol` 已改成 `japan`，做法不一致 | 輕微 |\n| E | 角色 11 | `c-th-start-glawng` 的 `image.author` | \"late Southern Song, c. 1300\" 自相矛盾（南宋 1279 年亡）。館方寫的是南宋晚期至元初 | 輕微 |\n| F | 角色 4 | `c-quiz-look-star-tile` 的 `prompt.en` | \"which painting on this tile\" 會讀成「哪一幅畫」。建議改 \"which painted finish makes parts of this tile shimmer?\" | 輕微 |\n\n## 建議（不算退件）\n\n- **`c-sky-tonight`**：英文 \"unlikely\" 是「不太可能」，中文「還是看不到」說得更肯定。建議中文改「不太可能看到極光」。\n- **`c-ja-read-body`**：「Casa BRUTUS が掲げたキーワード」是從標題推出來的，原文沒有「キーワード」一詞。改成「見出しは『余白のある』」較穩。「〜としても使える」對 C1 太淺，可換 回遊できる。\n- **`c-en-read-baku`**：\"unusually wide\" 的 unusually 是評價。我沒讀到 Dezeen 原文，無法確認。\n- **`کلینت ایستوود`**：人名不在 `words`，初學者沒有拼音（Klint Istvud）可參考。建議加 `bodyRom`。\n- **Radio Farda 新文章**：資料文字沒問題，但原文後段提到美國政黨政治，同頁還列出其他新聞（軍事、攻擊類）。長期可考慮以藝文來源為主。\n- **`c-fa-start-setare`**：ستاره 的圖是星形磁磚，學習者可能以為這個字是「磁磚」。建議換成畫面以星星為主的圖。\n- **檢查程式**：可加「中外文數字要一致」的比對，就能抓到 A 這類錯誤。\n\n來源：\n- [Radio Farda：Eastwood](https://www.radiofarda.com/a/33926247.html)\n- [Met 447294](https://www.metmuseum.org/art/collection/search/447294)\n- [Cleveland 2011.34](https://clevelandart.org/art/2011.34)\n- [Cleveland 1921.318](https://clevelandart.org/art/1921.318)\n- [บ้านและสวน](https://www.baanlaesuan.com/379734/houses/3houses-in-boxshape/)\n- [Casa BRUTUS](https://casabrutus.com/categories/design/497413)",
+   "images": [],
+   "fix": "泰語消息改標 sentence；起點卡地區改成作品本身的地區（伊朗、中國）；盒子的年代照館方寫「南宋晚期至元初」；美感題英文改成 painted finish；文末三張 art 重新排序；遊戲卡不受程度字數規則限制寫進格式說明；今晚星空中文改「不太可能看到」；日文卡改成「標題裡的詞」；波斯語消息加人名拼音。檢查程式新增「中外文數字要一致」「同一題材不連續超過 2 張」（43/43 抓到）。",
+   "fixed": true
+  },
+  {
+   "step": 1,
+   "round": 2,
+   "kind": "說明",
+   "role": "故意放的錯",
+   "result": "note",
+   "text": "這一輪故意放的錯：送審副本裡把泰語消息摘要的中文改成「寬 5.4 公尺」（正式檔案是 4.5）。兩位都抓到，這一輪有效。",
    "quote": "",
    "images": []
   }

@@ -328,13 +328,15 @@
       },
       "text": {
         "kind": "summary-link"
-      }
+      },
+      "titleRom": "Klint Istvud dargozasht",
+      "summaryRom": "bāzigar va kārgardān-e sinamā"
     },
     {
       "id": "n-baanlaesuan-3houses",
       "type": "news",
       "lang": "th",
-      "level": "phrase",
+      "level": "sentence",
       "topic": "interior",
       "region": "thailand",
       "published": "2026-12-22T03:00:00Z",
@@ -374,7 +376,7 @@
       "lang": "th",
       "level": "start",
       "topic": "interior",
-      "region": "thailand",
+      "region": "iran",
       "body": {
         "th": "บ้าน",
         "zh": "房子"
@@ -464,7 +466,7 @@
       "lang": "th",
       "level": "start",
       "topic": "interior",
-      "region": "thailand",
+      "region": "china",
       "body": {
         "th": "กล่อง",
         "zh": "盒子"
@@ -483,7 +485,7 @@
       "image": {
         "url": "https://openaccess-cdn.clevelandart.org/2011.34/2011.34_web.jpg",
         "title": "Round Box with Bird and Peonies Design",
-        "author": "Unknown (China, late Southern Song, c. 1300)",
+        "author": "Unknown (China, late Southern Song to early Yuan dynasty)",
         "source": "https://clevelandart.org/art/2011.34",
         "license": "cc0"
       }
@@ -527,8 +529,8 @@
       "topic": "interior",
       "region": "japan",
       "body": {
-        "ja": "杉並・方南町にオープンしたフラワーショップ〈body〉。Casa BRUTUS が掲げたキーワードは「余白」。余白の多い店内は、パフォーマンス・スペースとしても使えるという。",
-        "zh": "在杉並方南町開幕的花店〈body〉。Casa BRUTUS 下的關鍵字是「留白」：店內留白很多，據說也可以當表演空間使用。"
+        "ja": "杉並・方南町にオープンしたフラワーショップ〈body〉。紹介記事の見出しにある言葉は「余白」。余白の多い店内は、パフォーマンス・スペースとしても使えるという。",
+        "zh": "在杉並方南町開幕的花店〈body〉。介紹文章標題裡的詞是「留白」：店內留白很多，據說也可以當表演空間使用。"
       },
       "words": [
         "ja-yohaku"
@@ -607,7 +609,7 @@
       "region": "taiwan",
       "body": {
         "en": "Geomagnetic activity tonight is unsettled (Kp 3.3), but an aurora is unlikely at Taiwan's latitude.",
-        "zh": "今晚地磁略有擾動（Kp 3.3），但在台灣的緯度還是看不到極光。"
+        "zh": "今晚地磁略有擾動（Kp 3.3），但在台灣的緯度不太可能看到極光。"
       },
       "sky": {
         "kp": 3.33,
@@ -723,6 +725,43 @@
       }
     },
     {
+      "id": "c-fa-art-star-tile",
+      "type": "art",
+      "lang": "fa",
+      "dir": "rtl",
+      "level": "phrase",
+      "topic": "art",
+      "region": "iran",
+      "era": "13th-14th century",
+      "body": {
+        "fa": "کاشی ستاره‌ای",
+        "zh": "星形磁磚"
+      },
+      "words": [
+        "fa-kashi",
+        "fa-setare"
+      ],
+      "image": {
+        "url": "https://images.metmuseum.org/CRDImages/is/web-large/wb-41.165.20.JPG",
+        "title": "Star-Shaped Tile",
+        "author": "Unknown (Iran, 13th–14th century)",
+        "source": "https://www.metmuseum.org/art/collection/search/450436",
+        "license": "cc0"
+      },
+      "source": {
+        "name": "The Met",
+        "url": "https://www.metmuseum.org/art/collection/search/450436",
+        "home": "https://www.metmuseum.org/"
+      },
+      "text": {
+        "kind": "original"
+      },
+      "bodyRom": "kāshi-ye setāre-i",
+      "about": {
+        "zh": "13～14 世紀的伊朗磁磚，白色不透明釉上用藍色、青綠色和金屬光澤彩繪。"
+      }
+    },
+    {
       "id": "c-th-phrase-song",
       "type": "read",
       "lang": "th",
@@ -791,43 +830,6 @@
       }
     },
     {
-      "id": "c-fa-art-star-tile",
-      "type": "art",
-      "lang": "fa",
-      "dir": "rtl",
-      "level": "phrase",
-      "topic": "art",
-      "region": "iran",
-      "era": "13th-14th century",
-      "body": {
-        "fa": "کاشی ستاره‌ای",
-        "zh": "星形磁磚"
-      },
-      "words": [
-        "fa-kashi",
-        "fa-setare"
-      ],
-      "image": {
-        "url": "https://images.metmuseum.org/CRDImages/is/web-large/wb-41.165.20.JPG",
-        "title": "Star-Shaped Tile",
-        "author": "Unknown (Iran, 13th–14th century)",
-        "source": "https://www.metmuseum.org/art/collection/search/450436",
-        "license": "cc0"
-      },
-      "source": {
-        "name": "The Met",
-        "url": "https://www.metmuseum.org/art/collection/search/450436",
-        "home": "https://www.metmuseum.org/"
-      },
-      "text": {
-        "kind": "original"
-      },
-      "bodyRom": "kāshi-ye setāre-i",
-      "about": {
-        "zh": "13～14 世紀的伊朗磁磚，白色不透明釉上用藍色、青綠色和金屬光澤彩繪。"
-      }
-    },
-    {
       "id": "c-quiz-look-star-tile",
       "type": "quiz",
       "lang": "en",
@@ -837,8 +839,8 @@
       "quiz": {
         "kind": "look",
         "prompt": {
-          "en": "Look closely: which painting on this tile makes parts of it shimmer?",
-          "zh": "仔細看：這塊磁磚上哪一種彩繪讓部分地方閃閃發亮？"
+          "en": "Look closely: which painted finish makes parts of this tile shimmer?",
+          "zh": "仔細看：哪一種彩繪讓這塊磁磚的部分地方閃閃發亮？"
         },
         "options": [
           "Luster",

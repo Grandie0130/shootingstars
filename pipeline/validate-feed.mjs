@@ -72,7 +72,14 @@ export function validate(feed) {
       if (!IMAGE_LICENSES.includes(im?.license)) bad(at, `image.license must be one of ${IMAGE_LICENSES}; other images are never shown`);
     }
     if (c.about !== undefined && !str(c.about?.zh)) bad(at, 'about needs zh');
-    if (c.bodyRom !== undefined && !str(c.bodyRom)) bad(at, 'bodyRom must be text');
+    for (const k of ['bodyRom', 'titleRom', 'summaryRom']) if (c[k] !== undefined && !str(c[k])) bad(at, `${k} must be text`);
+    // Numbers in the foreign text must appear in the Chinese translation too.
+    for (const k of ['body', 'title', 'summary']) {
+      const fx = c[k]?.[c.lang], zh = c[k]?.zh;
+      if (!str(fx) || !str(zh)) continue;
+      const nums = t => (t.match(/\d+(?:\.\d+)?/g) ?? []);
+      for (const n of nums(fx)) if (!nums(zh).includes(n)) bad(at, `${k}: number ${n} is in the ${c.lang} text but not in the Chinese`);
+    }
     if (['th', 'fa'].includes(c.lang) && Array.isArray(c.words) && c.type !== 'quiz') {
       const n = c.words.length, L = c.level;
       if (L === 'start' && n !== 1) bad(at, `start level has exactly 1 word (has ${n})`);
@@ -98,6 +105,10 @@ export function validate(feed) {
     }
   });
 
+  for (let i = 2; i < feed.cards.length; i++) {
+    const t = feed.cards[i].topic;
+    if (t && t === feed.cards[i - 1].topic && t === feed.cards[i - 2].topic) bad(`cards[${i}] ${feed.cards[i].id}`, `three ${t} cards in a row`);
+  }
   const seen = new Set();
   feed.cards.forEach((c, i) => {
     const at = `cards[${i}] ${c.id ?? ''}`;
@@ -155,6 +166,8 @@ function selftest(feed) {
     ['start level with 2 words', f => { const c = f.cards.find(c => c.type === 'word' && c.lang === 'fa'); c.words.push('fa-abi'); }],
     ['quiz option not shown yet', f => { const q = f.cards.find(c => c.quiz?.kind === 'listen'); f.cards.splice(f.cards.indexOf(q), 1); f.cards.unshift(q); }],
     ['spaces in Thai text', f => { f.cards.find(c => c.id === 'c-th-phrase-baanglawng').body.th = 'บ้าน กล่อง'; }],
+    ['number changed in Chinese', f => { f.news.find(n => /\d/.test(n.summary[n.lang])).summary.zh = '盒子屋寬 5.4 公尺'; }],
+    ['three cards of one topic in a row', f => { f.cards[0].topic = f.cards[1].topic = f.cards[2].topic = 'art'; }],
     ['English word without IPA', f => { delete f.words.find(w => w.lang === 'en').rom; }],
   ];
   for (const [name, mut] of extra) { const f = structuredClone(feed); mut(f); runs++; if (!validate(f).length) { fails++; console.log(`SELFTEST FAIL: ${name} was not caught`); } }
