@@ -1,0 +1,14 @@
+name: no-api-guard
+# Every push: only the daily publish on main may use the API key. Any other workflow that mentions it fails this check.
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          bad=$(grep -ln "ANTHROPIC_API_KEY\|secrets\.ANTHROPIC" .github/workflows/*.yml | grep -v -e '/daily.yml$' -e '/no-api-guard.yml$' || true)
+          if [ -n "$bad" ]; then echo "::error::API key used outside the daily publish: $bad"; exit 1; fi
+          if grep -n "ANTHROPIC_API_KEY" .github/workflows/daily.yml | grep -v "github.ref == 'refs/heads/main'" | grep -q .; then echo "::error::daily.yml must give the key only on main"; exit 1; fi
+          echo "ok: no workflow but the daily publish on main can use the API key"

@@ -2,6 +2,7 @@
 // says keep or drop, with a reason. Policy and limits come from config/filter-rules.json.
 // Without ANTHROPIC_API_KEY, or past the daily cap, items are returned as "unchecked".
 import Anthropic from '@anthropic-ai/sdk';
+import { handwrittenClient, handwrittenDir } from './handwritten.mjs';
 import { z } from 'zod';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 
@@ -41,9 +42,10 @@ function describe(v, filter) {
 export async function classify(items, filter, { apiKey = process.env.ANTHROPIC_API_KEY } = {}) {
   const lim = filter.limits;
   const out = new Map();
-  if (!apiKey) { for (const it of items) out.set(it.id, { keep: true, reason: 'unchecked', note: 'no API key' }); return { verdicts: out, calls: 0 }; }
+  const hand = handwrittenDir();
+  if (!apiKey && !hand) { for (const it of items) out.set(it.id, { keep: true, reason: 'unchecked', note: 'no API key' }); return { verdicts: out, calls: 0 }; }
   // Two minutes per call and no hidden SDK retries: the only retry is the counted one below.
-  const client = new Anthropic({ apiKey, timeout: 120_000, maxRetries: 0 });
+  const client = hand ? handwrittenClient() : new Anthropic({ apiKey, timeout: 120_000, maxRetries: 0 });
   const todo = items.slice(0, lim.maxItemsPerDay);
   for (const it of items.slice(lim.maxItemsPerDay)) out.set(it.id, { keep: true, reason: 'unchecked', note: 'daily cap reached' });
   let calls = 0;

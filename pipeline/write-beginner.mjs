@@ -19,7 +19,7 @@ const files = args;
 const B = JSON.parse(readFileSync('config/beginner.json', 'utf8'));
 const cfg = loadConfig();
 const safe = s => String(s).replace(/[\r\n]+/g, ' ').replace(/::/g, ': :');
-if (!process.env.ANTHROPIC_API_KEY) { console.log('::error::no ANTHROPIC_API_KEY, cannot write cards'); process.exit(1); }
+if (!process.env.ANTHROPIC_API_KEY && !process.env.MODEL_ANSWERS) { console.log('::error::no ANTHROPIC_API_KEY, cannot write cards'); process.exit(1); }
 
 const POS = ['noun', 'verb', 'adjective', 'adverb', 'number', 'classifier', 'particle', 'pronoun', 'determiner', 'preposition', 'conjunction'];
 const Lesson = z.object({

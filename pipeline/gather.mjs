@@ -213,7 +213,7 @@ const unchecked = items.filter(it => it.check === 'word list only').length;
 console.log(`gathered ${items.length} articles and ${museums.length} museum objects in ${((Date.now() - started) / 1000).toFixed(0)}s; filtered out ${filtered.length}; model calls ${modelCalls}; kept on the word lists alone (no model verdict): ${unchecked}`);
 for (const f of filtered) console.log(`  filtered [layer ${f.layer}] ${f.sourceId}: ${safe(f.reason)} | ${safe(f.title).slice(0, 90)}`);
 const heldCount = filtered.filter(f => String(f.reason).startsWith('held:')).length;
-if (!process.env.ANTHROPIC_API_KEY) console.log('::warning::no ANTHROPIC_API_KEY: content was checked by the word lists only');
+if (!process.env.ANTHROPIC_API_KEY && !process.env.MODEL_ANSWERS) console.log('::warning::no ANTHROPIC_API_KEY: content was checked by the word lists only');
 else if (unchecked || heldCount || filtered.some(f => /model check not available/.test(f.reason)))
   console.log(`::warning::model check missing for some items (kept on word lists ${unchecked}, held ${heldCount}); check the API key and the log`);
 for (const l of ['en', 'ja', 'th', 'fa']) console.log(`  ${l}: ${count[l] ?? 0} articles, ${mcount[l] ?? 0} museum objects`);

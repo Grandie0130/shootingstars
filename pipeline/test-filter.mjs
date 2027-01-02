@@ -17,7 +17,7 @@ for (const it of items) {
   const detail = {};
   it.sourceId = it.source; it.layer1 = dropReason(s, it, cfg, detail); it.match = detail.match;
 }
-const noModel = process.argv.includes('--no-model') || !process.env.ANTHROPIC_API_KEY;
+const noModel = process.argv.includes('--no-model') || !(process.env.ANTHROPIC_API_KEY || process.env.MODEL_ANSWERS);
 let verdicts = new Map(), calls = 0;
 if (!noModel) ({ verdicts, calls } = await classify(items.filter(it => !it.layer1 || FLAG_REASONS.has(it.layer1)), cfg.filter));
 let dropOk = 0, keepOk = 0;

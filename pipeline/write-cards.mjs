@@ -17,7 +17,7 @@ const out = opt('--out', 'out/cards.json'), perLang = Number(opt('--per-lang', 1
 const files = args;
 const w = JSON.parse(readFileSync('config/writing.json', 'utf8'));
 const safe = s => String(s).replace(/[\r\n]+/g, ' ').replace(/::/g, ': :');
-if (!process.env.ANTHROPIC_API_KEY) { console.log('::error::no ANTHROPIC_API_KEY, cannot write cards'); process.exit(1); }
+if (!process.env.ANTHROPIC_API_KEY && !process.env.MODEL_ANSWERS) { console.log('::error::no ANTHROPIC_API_KEY, cannot write cards'); process.exit(1); }
 
 const pool = [];
 for (const f of files) {

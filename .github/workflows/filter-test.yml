@@ -1,5 +1,5 @@
 # Step 4 QA: run the 40-item filter test set through both layers (word rules and the model check).
-# Planning branch only; read-only; uses the repository's ANTHROPIC_API_KEY secret (the 36 items sent go in 2 calls of up to 25, at most 4 with retries).
+# Planning branch only; read-only; never gets an API key: the model's part is answered from data/model-answers (written by hand).
 name: filter-test
 on:
   workflow_dispatch:
@@ -26,5 +26,5 @@ jobs:
           grep -q 'drop items dropped: 20/20' nomodel.txt
       - name: Both layers
         env:
-          ANTHROPIC_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.ANTHROPIC_API_KEY || '' }}   # the model (and its cost) only on a manual run
+          MODEL_ANSWERS: data/model-answers   # answers written by hand; tests never get an API key
         run: node pipeline/test-filter.mjs
