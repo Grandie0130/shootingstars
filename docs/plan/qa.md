@@ -67,7 +67,33 @@
 5. 生字清單可以匯出，之後的間隔重複（第 19 步）直接用。
 
 ## 9　輕鬆卡：簡單英日卡、每日限時（2027-01-02 使用者要求，取代已刪除的小樣本）
-合格條件待查專家意見後補上（泛讀 extensive reading 的難度、已知字比例、每日時間），並在動手前寫進這裡。
+專家依據見 `docs/plan/research-easy.md`（只列真的打開看過的來源；期刊全文網站擋自動下載，沒讀到的另外註明）。
+
+1. **夠簡單：**
+   - 英文卡的字至少 98% 在 NGSL（New General Service List，約 2,800 個最常用字族，CC BY-SA）裡，人名、地名、作品名不算。
+   - 日文卡的漢字只用小學教育漢字（1,026 字），人名、地名除外；一句平均不超過 35 字。
+   - 用程式逐張算，寫進報告。
+   - 依據：Coady & Nation 主張 98% 的字要認得，閱讀才愉快（經 Wikipedia「Extensive reading」轉述，原文沒讀到）。Day & Bamford 的原則是教材要「well within the reader's grammatical and vocabulary competence」（同頁轉述）。日文的字表標準是沒有找到專家依據，改用教育漢字。
+2. **短、讀得快：**
+   - 英文 40～80 字，日文 80～150 字。
+   - 用程式檢查字數，並算「以每分鐘 150 英文字、300 日文字估算，一張 30 秒內讀完」。
+   - 依據：Taguchi、Takayasu-Maass、Gorsuch（2004，Reading in a Foreign Language 16(1) 摘要）指出泛讀能提高默讀速度。
+3. **沒有測驗、沒有作業：**
+   - 輕鬆卡上沒有題目、分數或「答對才能下一張」。最多一個可以不按的「這個詞是什麼意思」。
+   - 驗證：實際操作 30 張，數畫面上的必答元素，應為 0。
+   - 依據：Day & Bamford「reading is its own reward with few or no follow-up exercises」（Wikipedia 轉述）；NPO 多言語多読「辞書を使わずに…本を楽しみます」（tadoku.org/japanese，親自讀過）。
+4. **題材多樣：**
+   - 輕鬆卡也走第 5 步的排程，每 15 張至少 3 種題材，同題材不連續超過 2 張。
+   - 用 test-schedule 驗。
+   - 依據：Day & Bamford「varied in subject matter」（Wikipedia 轉述）。
+5. **每日限時：**
+   - 預設每天 10 分鐘，可調 0～60 分鐘；0 表示不出輕鬆卡。
+   - 只算畫面在前景、正在看輕鬆卡的時間（切到別的 app 就停）。
+   - 時間到了顯示一行「今天的輕鬆卡看完了」，接著出一般卡，不鎖畫面。
+   - 隔天（台灣時間 0 點）重算。
+   - 驗證：用假的時鐘跑自動測試（9 分 59 秒、10 分、切背景、跨日）。
+   - 依據：使用者的要求（「每日限時」）。每天時間長短沒有找到專家依據，採使用者說的限時做法，預設 10 分鐘是 Claude 的決定（見決定紀錄）。
+6. **內容和原文一致：**跟第 6 步一樣，不捏造人名、年份、作品名，附原文連結，沒有每天重複的句子。抽 20 張和原文對照。
 
 ## 10　web app 骨架、加到主畫面
 1. 在 Android 的 Chrome 可以「加到主畫面」，從主畫面打開時沒有網址列；manifest 有 name、192 和 512 px 圖示、start_url、display 為 standalone。[WD-install]
