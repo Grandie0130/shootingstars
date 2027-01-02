@@ -55,7 +55,7 @@
     "fa": "توهین|فحاشی|ناسزا"
   },
   "adWords": {
-    "en": "Dezeen Showroom|\\bsponsored\\b|\\bpromotions?\\b|Dezeen Jobs|from Dezeen!|Dezeen Awards \\d{4} (?:set to )?open|(?:daily|weekly|monthly|your) horoscopes?|horoscopes? for (?:20\\d\\d|the week|today)|zodiac forecast",
+    "en": "Dezeen Showroom|\\bsponsored\\b|\\bpromotions?\\b|Dezeen Jobs|from Dezeen!|Dezeen Awards \\d{4} (?:set to )?open|(?:daily|weekly|monthly|your) horoscopes?|horoscopes? for (?:20\\d\\d|the week|today|every sign|each sign)|20\\d\\d horoscopes? for|zodiac forecast",
     "ja": "\\[PR\\]|【PR】|\\bPR\\b|(?<!画像|写真|図版|資料)提供：|タイアップ|Sponsored|運勢|星占い|星座占い",
     "th": "advertorial|PR News|ประชาสัมพันธ์|โปรโมชั่น|เปิดตัวผลิตภัณฑ์|สินค้าใหม่|ลดราคา|ส่วนลด|ดูดวง",
     "fa": "آگهی|تبلیغ|رپرتاژ|طالع‌بینی|طالع بینی",

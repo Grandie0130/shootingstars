@@ -43,6 +43,7 @@ const cases = [
   ['dezeen', 'How ancient astronomers drew horoscopes', KEEP],
   ['dezeen', 'The 1610 horoscopes Galileo cast', KEEP],
   ['dezeen', 'Your weekly horoscope', 'advertising'],
+  ['dezeen', '2027 horoscope for every sign', 'advertising'],
   ['farda-culture', 'شب یلدا و فال حافظ در خانه‌های تبریز', KEEP],
   ['casabrutus', '新作バッグ 提供：ブランド', 'advertising'],
   ['baanlaesuan', 'Toast bar ในบ้านไม้', KEEP],
