@@ -223,6 +223,20 @@ try {
     await ctx.close();
   }
 
+  // 4b. The old journal too: text ≥ 14 px, links ≥ 44 px, no sideways scrolling (step 10 review, round 1).
+  for (const h of ['#/', '#/issue/2027-01-01', '#/topics', '#/archive', '#/sky']) {
+    const [ctx, p] = await page();
+    await p.goto(BASE + 'journal/' + h); await p.waitForTimeout(1500);
+    const r = await p.evaluate(() => {
+      const small = [...document.querySelectorAll('a, button')].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.height && !e.classList.contains('skip') && (b.height < 44 || b.width < 44); }).map(e => e.textContent.trim().slice(0, 20));
+      const tiny = new Set(); const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) { const el = w.currentNode.parentElement; if (w.currentNode.textContent.trim() && el.getBoundingClientRect().width && parseFloat(getComputedStyle(el).fontSize) < 14) tiny.add(el.textContent.trim().slice(0, 15)); }
+      return { small, tiny: [...tiny], wide: document.documentElement.scrollWidth > innerWidth };
+    });
+    ok(!r.small.length && !r.tiny.length && !r.wide, `journal ${h}: text ≥ 14 px, links ≥ 44 px, no sideways scrolling${r.small.length || r.tiny.length ? ' ' + JSON.stringify(r) : ''}`);
+    await ctx.close();
+  }
+
   // 5. Old journal links still open.
   for (const old of ['#/issue/2027-01-02', '#/archive', '#/sky', '#/topics']) {
     const [ctx, p] = await page();
