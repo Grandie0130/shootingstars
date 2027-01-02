@@ -78,10 +78,10 @@ for (const lang of ['en', 'ja']) {
   }
 }
 const rep = repeatedSentences(cards);
+mkdirSync(dirname(out), { recursive: true });
 // Same cards in the daily feed format, so validate-feed.mjs can check them.
 const feed = { version: 1, date: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' }), generatedAt: new Date().toISOString(), words, news: [], cards: cards.map(({ _source, ...c }) => c) };
 writeFileSync(out.replace(/\.json$/, '') + '.feed.json', JSON.stringify(feed, null, 1));
-mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify({ cards, words, skipped, failed, repeated: rep, calls }, null, 1));
 console.log(`wrote ${cards.length} cards (${cards.filter(c => c.lang === 'en').length} en, ${cards.filter(c => c.lang === 'ja').length} ja), ${words.length} phrases; skipped ${skipped.length}; failed checks ${failed.length}; model calls ${calls}; repeated sentences ${rep.length}`);
 for (const s of skipped) console.log(`  skipped ${safe(s.title).slice(0, 80)}: ${safe(s.why)}`);
