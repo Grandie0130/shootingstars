@@ -2,7 +2,7 @@
   "_note": "Every content-filter rule is here (step 4). Layer 1: word lists and per-source section rules, matched by pipeline/lib/rules.mjs. Layer 2: a model reads each item and judges its main subject using 'policy' (pipeline/lib/classify.mjs builds the prompt only from this file). Items caught by politicsWords or abuseWords go to layer 2 too, which may keep them (for example a memorial garden).",
   "policy": {
     "block": [
-      "war, armed conflict, military action",
+      "war, armed conflict, military action, nuclear weapons and weapon tests (even when the story is about a photo of them)",
       "elections, parties, governments, politicians, protests, sanctions, courts and prisoners; the state of an industry or of artists under censorship, sanctions or economic crisis when that is the main subject",
       "abuse, insults, harassment, hate",
       "advertising: posts marked as sponsored, paid, advertorial or promotion, giveaways, discount offers, and shopping guides whose main subject is what to buy and where",
@@ -42,10 +42,10 @@
     "describe": "For every item also give: topic, the one topic from the list that fits best; region, the country or area the work or story is about, as a short lowercase English name such as iran, afghanistan, thailand, japan, france, usa, or 'space' for astronomy and 'unknown' if not clear; obituary, true if the item is mainly a death notice or obituary."
   },
   "politicsWords": {
-    "fa": "جنگ|جنگ‌های|حمله|حملات|اعدام|زندان|زندانی|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|معترضان|اعتراض|اعتراض‌ها|مجلس|رهبر جمهوری اسلامی|رهبری|رهبر طالبان|خامنه‌ای|ترامپ|پوتین|زلنسکی|کاخ سفید|پارلمان|رئیس‌جمهور|رئیس جمهور|هسته‌ای|نیروهای نظامی|حمله نظامی|عملیات نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|ممنوعه|بهائیان|بهاییان|جامعه بهائی|سیاسی|دولت(?! ?\\u200c?آباد)|حکومت|پناهجو|پناهجویان|تهاجم|اوکراین|کی‌یف|وزیر امور خارجه|وزیر کشور|وزیر دفاع|وزیران|وزرای|نخست‌وزیر|وزارت خارجه|وزارت کشور|وزارت دفاع|حمله روسیه|روسیه و اوکراین|سیاستمدار|دولتمردان|جنگ‌زده|بازداشتی|حوثی|پناهنده|پناهندگان|وزیر فرهنگ و ارشاد|وزارت ارشاد|لغو مجوز|مجوز .{0,20}لغو|ضدجنگ|جنگ‌طلب\\S*|بازداشت‌شد\\S*|آتش‌بس|درگیری",
-    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|ประธานาธิบดี|พรรคการเมือง|(?<!สมุทร)สงคราม|ทหาร|รัฐประหาร|เผด็จการ|นักโทษการเมือง|โจมตี|ขีปนาวุธ|ประท้วง|ศาลฎีกา|ศาลอาญา|ศาลแพ่ง|ศาลปกครอง|ศาลรัฐธรรมนูญ|ศาลทหาร|คำสั่งศาล|คำพิพากษา|ขึ้นศาล|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน|ศาลสั่ง|ศาลตัดสิน|จำคุก|รัฐสภา|(?<!ไม้)ม็อบ(?!ถู)|ชุมนุม|กองทัพ|ส\\.ส\\.|อภิปรายไม่ไว้วางใจ|นายกรัฐมนตรี",
-    "en": "(?<!post-|pre-|inter-|Star )wars?|warfare|missiles?|airstrikes?|elections?|protests?|protesters?|sanctions?|military (?:strikes?|operations?|junta|regime|forces|coup)|junta|dictatorship|political prisoners?|political|politics|invasion|invaded|Trump|Putin|Zelensky|US president|presidential|President (?:Trump|Putin|Biden|Zelensky|Macron|Xi)|Russian (?:invasion|attacks?|army|forces|strikes?|troops|missiles?)|Russia's war|Kyiv|parliamentary elections?|parliament (?:votes?|passed|approved|dissolved)|White House (?:said|says|officials?|press|spokes\\w+)|Gaza|Ukraine|Ukrainian|Israel|genocide|regime|ceasefire|prime minister|cabinet (?:minister|resign\\w*|reshuffle)|tariffs?",
-    "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権|大統領|侵攻|内戦|内戰|反戦|首相|国会(?!議事堂|図書館)|参院選|衆院選|停戦|内閣|関税",
+    "fa": "جنگ|جنگ‌های|حمله|حملات|اعدام|زندان|زندانی|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|معترضان|اعتراض|اعتراض‌ها|مجلس|رهبر جمهوری اسلامی|رهبری|رهبر طالبان|خامنه‌ای|ترامپ|پوتین|زلنسکی|کاخ سفید|پارلمان|رئیس‌جمهور|رئیس جمهور|هسته‌ای|نیروهای نظامی|حمله نظامی|عملیات نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|ممنوعه|بهائیان|بهاییان|جامعه بهائی|سیاسی|دولت(?! ?\\u200c?آباد)|حکومت|پناهجو|پناهجویان|تهاجم|اوکراین|کی‌یف|وزیر امور خارجه|وزیر کشور|وزیر دفاع|وزیران|وزرای|نخست‌وزیر|وزارت خارجه|وزارت کشور|وزارت دفاع|حمله روسیه|روسیه و اوکراین|سیاستمدار|دولتمردان|جنگ‌زده|بازداشتی|حوثی|پناهنده|پناهندگان|وزیر فرهنگ و ارشاد|وزارت ارشاد|لغو مجوز|مجوز .{0,20}لغو|ضدجنگ|جنگ‌طلب\\S*|بازداشت‌شد\\S*|آتش‌بس|درگیری|آزمایش هسته‌ای|سلاح هسته‌ای",
+    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|ประธานาธิบดี|พรรคการเมือง|(?<!สมุทร)สงคราม|ทหาร|รัฐประหาร|เผด็จการ|นักโทษการเมือง|โจมตี|ขีปนาวุธ|ประท้วง|ศาลฎีกา|ศาลอาญา|ศาลแพ่ง|ศาลปกครอง|ศาลรัฐธรรมนูญ|ศาลทหาร|คำสั่งศาล|คำพิพากษา|ขึ้นศาล|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน|ศาลสั่ง|ศาลตัดสิน|จำคุก|รัฐสภา|(?<!ไม้)ม็อบ(?!ถู)|ชุมนุม|กองทัพ|ส\\.ส\\.|อภิปรายไม่ไว้วางใจ|นายกรัฐมนตรี|ทดลองนิวเคลียร์|อาวุธนิวเคลียร์",
+    "en": "(?<!post-|pre-|inter-|Star )wars?|warfare|missiles?|airstrikes?|elections?|protests?|protesters?|sanctions?|military (?:strikes?|operations?|junta|regime|forces|coup)|junta|dictatorship|political prisoners?|political|politics|invasion|invaded|Trump|Putin|Zelensky|US president|presidential|President (?:Trump|Putin|Biden|Zelensky|Macron|Xi)|Russian (?:invasion|attacks?|army|forces|strikes?|troops|missiles?)|Russia's war|Kyiv|parliamentary elections?|parliament (?:votes?|passed|approved|dissolved)|White House (?:said|says|officials?|press|spokes\\w+)|Gaza|Ukraine|Ukrainian|Israel|genocide|regime|ceasefire|prime minister|cabinet (?:minister|resign\\w*|reshuffle)|tariffs?|nuclear tests?",
+    "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権|大統領|侵攻|内戦|内戰|反戦|首相|国会(?!議事堂|図書館)|参院選|衆院選|停戦|内閣|関税|核実験|核兵器",
     "zh": "戰爭|战争|飛彈|選舉|抗議|制裁|軍事|總統|政黨|战争|导弹|选举|军事|总统"
   },
   "abuseWords": {
@@ -55,10 +55,10 @@
     "fa": "توهین|فحاشی|ناسزا"
   },
   "adWords": {
-    "en": "Dezeen Showroom|\\bsponsored\\b|\\bpromotions?\\b|Dezeen Jobs|from Dezeen!|Dezeen Awards \\d{4} (?:set to )?open",
-    "ja": "\\[PR\\]|【PR】|\\bPR\\b|(?<!画像|写真|図版|資料)提供：|タイアップ|Sponsored",
-    "th": "advertorial|PR News|ประชาสัมพันธ์|โปรโมชั่น|เปิดตัวผลิตภัณฑ์|สินค้าใหม่|ลดราคา|ส่วนลด",
-    "fa": "آگهی|تبلیغ|رپرتاژ",
+    "en": "Dezeen Showroom|\\bsponsored\\b|\\bpromotions?\\b|Dezeen Jobs|from Dezeen!|Dezeen Awards \\d{4} (?:set to )?open|horoscopes?|zodiac forecast",
+    "ja": "\\[PR\\]|【PR】|\\bPR\\b|(?<!画像|写真|図版|資料)提供：|タイアップ|Sponsored|運勢|星占い|占星術|星座占い",
+    "th": "advertorial|PR News|ประชาสัมพันธ์|โปรโมชั่น|เปิดตัวผลิตภัณฑ์|สินค้าใหม่|ลดราคา|ส่วนลด|ดูดวง|ดวงชะตา",
+    "fa": "آگهی|تبلیغ|رپرتاژ|فال حافظ|طالع‌بینی|طالع بینی",
     "zh": "業配|廣告|Promo|贊助"
   },
   "adPhrases": "in partnership with|sponsored by|paid partnership|This article was written by .* as part of a partnership",

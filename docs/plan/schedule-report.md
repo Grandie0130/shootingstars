@@ -20,33 +20,47 @@
 
 | 條 | 結果 | 證據 |
 |---|---|---|
-| 1. 每輪題材至少 3 種、同題材不連續超過 2 張（30 輪） | 30 輪全部符合 | GitHub 53269848898，`ok: 30 rounds checked, 0 problem(s)` |
+| 1. 每輪題材至少 3 種、同題材不連續超過 2 張（30 輪） | 30 輪全部符合 | GitHub 53270856181，`ok: 30 rounds checked, 0 problem(s)` |
 | 2. 語言比例照設定，誤差 ±10% | 30 輪全部符合 | 同上 |
 | 3. 每 5 輪至少 3 個伊朗、泰國、日本以外的地區 | 26 個連續 5 輪的區間全部符合 | 同上 |
-| 4. 按讚的題材最多多占 20% | 每個題材各按讚一次比較：最多多 5 個百分點（美術 26%→31%）；單一輪最多 33%（平均占比 14%＋20＝34%） | 同上的 `like` 各行 |
-| 5. 可以調語言比例，下一輪生效 | 第 10 輪後把比例改成英 10、日 10、泰 40、波斯 40：第 11 輪是泰 6、波斯 6、英 2、日 1，都在 ±10% 內。設定畫面在 app 做好後（第 10、25 步）補驗 | 同上的 `after` 行 |
+| 4. 按讚的題材最多多占 20% | 每個題材各按讚一次比較：最多多 5 個百分點（美術 24%→29%）；單一輪最多 33%（平均占比 14%＋20＝34%） | 同上的 `like` 各行 |
+| 5. 可以調語言比例，下一輪生效 | 第 10 輪後把比例改成英 10、日 10、泰 40、波斯 40：第 11 輪是泰 6、波斯 6、英 2、日 1（第 10 輪是英 5、日 4、泰 3、波斯 3），都在 ±10% 內。設定畫面在 app 做好後（第 10、25 步）補驗 | 同上的 `after` 行 |
 
 ## 限制
-- 目前只有兩天的資料，共 191 張卡。30 輪要 450 張，所以有 314 張是重用的。實際一天約 2～4 輪、每天約 100 張新卡，重用會少很多。
+- 這次 GitHub 執行的卡池 159 張。30 輪要 450 張，所以有 291 張是重用的；但池裡每一張都至少出過一次（檢查程式會擋「有新卡沒出、卻重用舊卡」）。實際一天約 2～4 輪、每天約 100 張新卡，重用會少很多。
 - 波斯文的文章大多在談音樂、影劇，只能歸到「美術」，所以波斯文卡片的題材比較集中。之後若加題材（例如音樂），要先改 `docs/format.md` 的題材清單。
 
-- 博物館用「Persian」「Thai」等字搜尋，會找到像《The Persian Sibyl》這種義大利畫作，被排進波斯文卡片。第 7 步寫卡片時要判斷它和該語言、地區的關係，無關的不做成卡。
 
-## 第一輪的樣子（GitHub 53269848898）
+## 第 1 輪審查後的修改
+- **輪與輪之間也不連續 3 張同題材**：排下一輪時，把上一輪最後 2 張算進去；檢查程式也檢查 30 個交界。
+- **「少看這類」**：口味設定可以是負的（-1 到 1）。負的題材排到後面，上限也降低（-1 時一輪最多 1 張）。檢查程式逐一測每個題材：少看後占比都下降（例如天空 24%→7%）。真正的按鈕在第 25 步。
+- **博物館藏品**：
+  - 先限定地區：波斯文只收伊朗、阿富汗、中亞等地的藏品，泰文只收泰國，日文只收日本，英文不限。例如《The Persian Sibyl》（義大利）、中國的盤子、英國的畫都不會進來。
+  - 再和文章一樣經過內容檢查（文字清單＋模型）。模型不能用時，藏品先扣住，下次再判斷。
+  - 每輪最多 4 件藏品。
+- **新卡優先**：沒出過的卡一定排在看過的卡前面；檢查程式會擋「還有新卡沒出，卻重用舊卡」。
+- **同名的卡**（例如兩件都叫「Kesa」）不放在同一輪，也不放在相鄰兩輪。
+- **英日輪流拿進位的那一張**（30% × 15 = 4.5 張），不再每次都給英文。
+- **地區名**：「western iran」「central thailand」等算成伊朗、泰國，不再當成外地。
+- **卡池只收有經過內容檢查的文章**（有 `check` 欄位）。過濾上線前蒐集的舊文章不會排進卡片。
+- 這次樣本裡出現了星座運勢（日文）和「阿波羅 8 號拍到中國核試驗」兩則。已把運勢、占卜（四種語言）加進廣告類字詞，核試驗、核武加進戰爭類字詞，並在模型規則寫明核武和武器試驗算戰爭。下面的樣本是修改前的執行結果，這兩則之後不會再進來。
+- 另外修了一個問題：模型一次判斷 25 則時，回答太長被截斷（泰文標題很長）。已把回答長度上限調高，這次執行沒有再截斷。
+
+## 第一輪的樣子（GitHub 53270856181）
 ```
-  fa art          italy        The Persian Sibyl
-  fa graphic      mughal india Persian calligraphy framed by an ornamental border of flower
-  th interior     cambodia     Jar in the Shape of a Fruit
-  fa architecture india        Tile with Impressed Figures of Emaciated Ascetics and Couple
-  ja sky          usa          NASAが無人月探査「ムーンフォール」ミッションのドローンを製造へ 3機で南極域の氷を探査
-  ja photo        france       最古の「月の写真」は火災で失われた？ 撮影の始まりと、現存する最古の一枚
-  en art          venice       Interior of St. Mark's, Venice
-  th interior     china        Dish with floral pattern
+  en art          usa          The Letter
   en graphic      belgium      Poster for the Lembrée Gallery
-  th film         thailand     ออกแบบ ชุติมณฑน์ ผลงาน รางวัล Emmy และซีรีส์ไต้หวันเรื่องใหม
+  fa film         france       خاطره‌های ماندگار؛ آشنایی با فرانسوی‌هایی که فیلم‌های خانگی 
+  th interior     cambodia     Jar in the Shape of a Fruit
+  th architecture india        เที่ยวมุมไบ 1 วัน เดินเมืองเก่า ไปไหนบ้าง ค่าเข้า วีซ่าคนไทย
   en photo        europe       New Year's fireworks from space | Space photo of the day for
-  en art          netherlands  Interior of a Church
-  en sky          space        Why E.T. Might Use Galactic Stellar Beacons To Attract Atten
-  ja interior     japan        Kesa
-  ja sky          usa          NASAが「アルテミスIII」用のSLSを射点に移動 液体水素漏洩対策を検証するテストを実施へ
+  ja sky          china        アポロ8号の乗組員が中国の核実験を偶然撮影していた？ 宇宙から撮影された核実験の写真の世界初の発見
+  en art          italy        Interior of St. Mark's, Venice
+  th architecture thailand     พิพิธภัณฑ์อุดรธานี อาคารเรียนสตรีเก่าที่กลายเป็นแหล่งเรียนรู
+  fa film         iran         احمد طالبی‌نژاد به یورونیوز: بیضایی شکسپیر ایران است
+  fa art          sweden       حمایت اتحادیه اروپا از اسب‌های چوبی سوئد؛ حفاظت از هنری چندص
+  en sky          space        Astronauts successfully finish cooling system fix on 3rd of 
+  ja interior     japan        【蟹座｜2027年上半期の運勢】全体/仕事/恋愛/対人/お金/健康に、開運アドバイス！
+  ja photo        france       最古の「月の写真」は火災で失われた？ 撮影の始まりと、現存する最古の一枚
+  ja sky          space        NASAが無人月探査「ムーンフォール」ミッションのドローンを製造へ 3機で南極域の氷を探査
 ```
