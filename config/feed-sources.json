@@ -518,10 +518,10 @@
     "tests": "node pipeline/test-rules.mjs (examples reviewers found, kept and dropped)"
   },
   "politicsWords": {
-    "fa": "جنگ|جنگ‌های|حمله|حملات|اعدام|زندان|زندانی|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|معترضان|اعتراض|اعتراض‌ها|مجلس|رهبر جمهوری اسلامی|رهبری|رهبر طالبان|خامنه‌ای|ترامپ|پوتین|زلنسکی|کاخ سفید|پارلمان|رئیس‌جمهور|رئیس جمهور|هسته‌ای|نیروهای نظامی|حمله نظامی|عملیات نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|ممنوعه|بهائیان|بهاییان|جامعه بهائی|سیاسی|دولت|وزیر|حکومت|پناهجو|پناهجویان|تهاجم|اوکراین|روسیه|وزارت|کی‌یف",
-    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|ประธานาธิบดี|พรรคการเมือง|สงคราม|ทหาร|รัฐประหาร|เผด็จการ|นักโทษการเมือง|โจมตี|ขีปนาวุธ|ประท้วง|ศาล(?!า|เจ้า|พระภูมิ|หลักเมือง)|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน",
-    "en": "(?<!post-|pre-|inter-)wars?|warfare|missiles?|airstrikes?|elections?|protests?|protesters?|sanctions?|military (?:strikes?|operations?|junta|regime|forces|coup)|junta|dictatorship|political prisoners?|political|politics|invasion|invaded|Trump|Putin|Zelensky|US president|presidential|President (?:Trump|Putin|Biden|Zelensky|Macron|Xi)|Russia|Russian|Kyiv|parliament|White House|Gaza|Ukraine|Ukrainian|Israel|genocide|regime",
-    "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権|大統領|侵攻|総選挙|ウクライナ侵攻|軍事利用",
+    "fa": "جنگ|جنگ‌های|حمله|حملات|اعدام|زندان|زندانی|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|معترضان|اعتراض|اعتراض‌ها|مجلس|رهبر جمهوری اسلامی|رهبری|رهبر طالبان|خامنه‌ای|ترامپ|پوتین|زلنسکی|کاخ سفید|پارلمان|رئیس‌جمهور|رئیس جمهور|هسته‌ای|نیروهای نظامی|حمله نظامی|عملیات نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|ممنوعه|بهائیان|بهاییان|جامعه بهائی|سیاسی|دولت|حکومت|پناهجو|پناهجویان|تهاجم|اوکراین|کی‌یف|وزیر امور خارجه|وزیر کشور|وزیر دفاع|وزیران|وزرای|نخست‌وزیر|وزارت خارجه|وزارت کشور|وزارت دفاع|حمله روسیه|روسیه و اوکراین|سیاستمدار|دولتمردان|جنگ‌زده|بازداشتی|حوثی|پناهنده",
+    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|ประธานาธิบดี|พรรคการเมือง|สงคราม|ทหาร|รัฐประหาร|เผด็จการ|นักโทษการเมือง|โจมตี|ขีปนาวุธ|ประท้วง|ศาลฎีกา|ศาลอาญา|ศาลแพ่ง|ศาลปกครอง|ศาลรัฐธรรมนูญ|ศาลทหาร|คำสั่งศาล|คำพิพากษา|ขึ้นศาล|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน",
+    "en": "(?<!post-|pre-|inter-)wars?|warfare|missiles?|airstrikes?|elections?|protests?|protesters?|sanctions?|military (?:strikes?|operations?|junta|regime|forces|coup)|junta|dictatorship|political prisoners?|political|politics|invasion|invaded|Trump|Putin|Zelensky|US president|presidential|President (?:Trump|Putin|Biden|Zelensky|Macron|Xi)|Russian (?:invasion|attacks?|army|forces|strikes?|troops|missiles?)|Russia's war|Kyiv|parliament|White House|Gaza|Ukraine|Ukrainian|Israel|genocide|regime",
+    "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権|大統領|侵攻",
     "zh": "戰爭|战争|飛彈|選舉|抗議|制裁|軍事|總統|政黨|战争|导弹|选举|军事|总统"
   },
   "adWords": {
