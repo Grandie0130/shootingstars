@@ -61,7 +61,7 @@ try {
     await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8 });
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     const t0 = Date.now();
-    await p.goto(BASE + hash);
+    await p.goto(BASE + hash, { waitUntil: 'commit' });   // time to the first card on screen, not until every picture has finished
     await p.locator(sel).first().waitFor({ state: 'visible', timeout: 10000 });
     const ms = Date.now() - t0;
     ok(ms < 3000, `${label} visible after ${ms} ms on slow 4G with 4x slower CPU (limit 3000)`);
