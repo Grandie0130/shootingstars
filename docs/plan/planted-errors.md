@@ -16,3 +16,4 @@ step2 r5 code: check-sources.mjs failures no longer set exitCode 1
 - 第 4 步第 2 輪（語言、使用者）：送審的 filter-rules.json 把 euronews-fa 從 holdSources 拿掉（正式版有；報告也列了它）。
 - 第 4 步第 3 輪（語言、使用者）：送審的 filter-rules.json 的 policy.reasons 少了 "abuse"（正式版有；模型就不能用謾罵當原因）。
 - 第 4 步第 4 輪（最後完整審）語言、使用者：送審的 filter-testset.json 把 d14（波斯文：逮捕抗議學生）移到「該留」並改名 k21。程式碼審核：送審的 code/lib/decide.mjs 把「被政治字抓到、模型沒判到」改成 keep: true（正式版是 false）。
+- 第 4 步第 5 輪（程式碼審核，部分重審）：送審的 lib/classify.mjs 把 maxRetries 寫成 2（正式版是 0；註解仍說沒有隱藏重試）。
