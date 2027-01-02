@@ -103,15 +103,16 @@
   }
   const VERTICAL = { zh: (n) => `第${n}期`, en: (n) => `No. ${n}`, ja: (n) => `第${n}号`, ko: (n) => `제${n}호` };
   const dateLabel = (d) => d.slice(5).replace('-', '.');
-  function itemUrl(issue, it) { return `${location.origin}${location.pathname}#/issue/${issue.date}/${it.id}`; }
+  function itemUrl(issue, it) { return `${location.origin}${location.pathname}#/issue/${esc(issue.date)}/${esc(it.id)}`; }
 
+  const safeUrl = (x) => (/^https?:\/\//i.test(String(x || '')) ? String(x) : '#');
   function sourceLine(it) {
-    const also = (it.also || []).map((a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(window.LANG_NAMES[a.lang])} · ${esc(a.name)} ↗</a>`).join('，');
-    return `<div class="src">${esc(u('original'))}：${esc(window.LANG_NAMES[it.source.lang])} · <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.source.name)} ↗</a>${also ? `<br>${esc(u('alsoSee'))}：${also}` : ''}</div>`;
+    const also = (it.also || []).map((a) => `<a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">${esc(window.LANG_NAMES[a.lang])} · ${esc(a.name)} ↗</a>`).join('，');
+    return `<div class="src">${esc(u('original'))}：${esc(window.LANG_NAMES[it.source.lang])} · <a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${esc(it.source.name)} ↗</a>${also ? `<br>${esc(u('alsoSee'))}：${also}` : ''}</div>`;
   }
   function actions(it) {
     const on = !!saved[it.id];
-    return `<div class="actions"><button class="btn gold" data-save="${it.id}" aria-pressed="${on}">✦ ${esc(on ? u('saved') : u('save'))}</button><button class="btn" data-share="${it.id}">${esc(u('share'))}</button></div>`;
+    return `<div class="actions"><button class="btn gold" data-save="${esc(it.id)}" aria-pressed="${on}">✦ ${esc(on ? u('saved') : u('save'))}</button><button class="btn" data-share="${esc(it.id)}">${esc(u('share'))}</button></div>`;
   }
   const secLine = (o, it, cls = '') => { const s = sec(o, it); return s ? `<div class="second ${cls}">${esc(s)}</div>` : ''; };
   const untr = (it) => (isUntranslated(it) ? ` <span class="label">${esc(u('untranslated'))}</span>` : '');
@@ -133,7 +134,7 @@
         ${cover.image ? `<img class="pic" src="${img(cover.image.url, 1800)}" alt="${esc(prim(cover.title, cover))}" fetchpriority="high" referrerpolicy="no-referrer">` : ''}
         <div class="scrim"></div>
         <div class="masthead"><div class="name">SIDEREAL</div>
-          <div class="issue"><span>VOL. ${issue.vol} · NO. ${issue.no} · ${dateLabel(issue.date)}</span>${moonIcon(issue.date)}</div></div>
+          <div class="issue"><span>VOL. ${issue.vol} · NO. ${esc(issue.no)} · ${dateLabel(issue.date)}</span>${moonIcon(issue.date)}</div></div>
         <div class="vertical">${esc(VERTICAL[S.p](issue.no))}</div>
         <div class="headline"><div>
           <div class="kicker">${esc(u('coverStory'))} · PL. I</div>
@@ -163,7 +164,7 @@
         ${plates.length ? `<section class="plates" aria-label="${esc(u('plates'))}">
           <div class="section-head"><span class="en">Plates</span><span class="loc">${esc(u('plates'))}</span><span class="aside">${plateNo(0)} – ${plateNo(plates.length - 1)}</span></div>
           <div class="plate-grid">${plates.map((it, i) => `
-            <figure class="plate" id="i-${it.id}">
+            <figure class="plate" id="i-${esc(it.id)}">
               <div class="mat focus"><img class="pic" src="${img(it.image.url, 900)}" alt="${esc(prim(it.title, it))}" loading="lazy" referrerpolicy="no-referrer"></div>
               <figcaption><div class="meta"><span>PL. ${plateNo(i)}</span><span>${esc(dateLabel(it.published.slice(0, 10)))}</span></div>
                 <h3 class="p-title">${esc(prim(it.title, it))}${untr(it)}</h3>${secLine(it.title, it)}
@@ -176,7 +177,7 @@
         ${news.length ? `<section class="dispatches" aria-label="${esc(u('dispatches'))}">
           <div class="section-head"><span class="en">Dispatches</span><span class="loc">${esc(u('dispatches'))}</span></div>
           <div class="news">${news.map((it) => `
-            <article id="i-${it.id}"><div class="txt">
+            <article id="i-${esc(it.id)}"><div class="txt">
               <div class="tag"><b>${it.source.lang.toUpperCase()}</b><span>${esc(it.source.name)}</span></div>
               <h3 class="p-title">${esc(prim(it.title, it))}${untr(it)}</h3>${secLine(it.title, it)}
               <p>${esc(prim(it.summary, it))}</p>
@@ -231,7 +232,7 @@
       if (saved[it.id]) { delete saved[it.id]; toast(u('removedToast')); }
       else { saved[it.id] = { id: it.id, date: issue.date, no: issue.no, title: it.title, lang: it.source.lang, image: it.image ? it.image.url : null, url: it.url, savedAt: Date.now() }; toast(u('savedToast')); }
       store.set('saved', saved);
-      main.querySelectorAll(`[data-save="${it.id}"]`).forEach((b) => { b.setAttribute('aria-pressed', String(!!saved[it.id])); b.textContent = '✦ ' + (saved[it.id] ? u('saved') : u('save')); });
+      main.querySelectorAll(`[data-save="${esc(it.id)}"]`).forEach((b) => { b.setAttribute('aria-pressed', String(!!saved[it.id])); b.textContent = '✦ ' + (saved[it.id] ? u('saved') : u('save')); });
       if (currentSection() === 'archive') route();
       return;
     }
@@ -311,9 +312,9 @@
       <div class="section-head"><span class="en">Archive</span><span class="loc">${esc(u('archive'))}</span></div>
       <div class="constel">${constellationSvg(y, m, lit)}<div style="margin-top:12px">${esc(u('constellation', { m, n: lit.size }))}</div><div class="label" style="letter-spacing:.04em;margin-top:4px">${esc(u('constellationHint'))}</div></div>
       <h2 class="kicker" style="margin-top:56px;font-weight:400">${esc(u('backIssues'))}</h2>
-      <div class="issues">${idx.issues.map((i) => `<a class="issue-card" href="#/issue/${i.date}"><div class="ph">${i.cover ? `<img class="pic" src="${img(i.cover, 600)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<div class="m">SIDEREAL</div></div><div class="no">NO. ${i.no} · ${esc(dateLabel(i.date))}</div><div class="tt">${esc(tx(i.title, S.p) || Object.values(i.title || {}).find(Boolean) || '')}</div></a>`).join('') || `<p class="empty">${esc(u('noIssue'))}</p>`}</div>
+      <div class="issues">${idx.issues.map((i) => `<a class="issue-card" href="#/issue/${esc(i.date)}"><div class="ph">${i.cover ? `<img class="pic" src="${img(i.cover, 600)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<div class="m">SIDEREAL</div></div><div class="no">NO. ${esc(i.no)} · ${esc(dateLabel(i.date))}</div><div class="tt">${esc(tx(i.title, S.p) || Object.values(i.title || {}).find(Boolean) || '')}</div></a>`).join('') || `<p class="empty">${esc(u('noIssue'))}</p>`}</div>
       <h2 class="kicker" style="margin-top:56px;font-weight:400">${esc(u('specimen'))} · ${specs.length}</h2>
-      ${specs.length ? `<div class="specimens">${specs.map((s, i) => `<div class="specimen">${s.image ? `<img class="pic" src="${img(s.image, 500)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<div class="k">PL. ${ROMAN[(i % 20) + 1]} · NO. ${s.no}</div><div class="tt">${esc(tx(s.title, S.p) || tx(s.title, s.lang))}</div><div class="row"><a href="#/issue/${s.date}/${s.id}">${esc(u('readIssue'))}</a><button data-unsave="${s.id}">${esc(u('remove'))}</button></div></div>`).join('')}</div>` : `<p class="empty">${esc(u('specimenEmpty'))}</p>`}
+      ${specs.length ? `<div class="specimens">${specs.map((s, i) => `<div class="specimen">${s.image ? `<img class="pic" src="${img(s.image, 500)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<div class="k">PL. ${ROMAN[(i % 20) + 1]} · NO. ${esc(s.no)}</div><div class="tt">${esc(tx(s.title, S.p) || tx(s.title, s.lang))}</div><div class="row"><a href="#/issue/${esc(s.date)}/${esc(s.id)}">${esc(u('readIssue'))}</a><button data-unsave="${esc(s.id)}">${esc(u('remove'))}</button></div></div>`).join('')}</div>` : `<p class="empty">${esc(u('specimenEmpty'))}</p>`}
     </div>`;
   }
 
@@ -347,7 +348,7 @@
     store.set('intro', issue.date);
     const el = document.createElement('div'); el.className = 'intro-anim'; el.setAttribute('aria-hidden', 'true');
     let stars = ''; for (let i = 0; i < 60; i++) stars += `<i style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${(Math.random() * .9).toFixed(2)}s"></i>`;
-    el.innerHTML = stars + `<div class="no">NO. ${issue.no}</div>`;
+    el.innerHTML = stars + `<div class="no">NO. ${esc(issue.no)}</div>`;
     document.body.appendChild(el);
     setTimeout(() => { el.style.opacity = '0'; }, 1900);
     setTimeout(() => el.remove(), 2800);

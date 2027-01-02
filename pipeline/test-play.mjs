@@ -51,7 +51,7 @@ try {
     await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await p.waitForTimeout(300);
     const foot = p.locator('.foot a');
-    ok(await foot.isVisible() && await foot.evaluate(a => { const r = a.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === a; }), 'footer link is on screen and tappable after the stop card');
+    ok(await foot.isVisible() && await foot.evaluate(a => { const r = a.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && a.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }), 'footer link is on screen and tappable after the stop card');
     if (shots) await p.screenshot({ path: `${shots}/stop.png` });
     // 再來一輪 adds one more round.
     await p.click('#again');

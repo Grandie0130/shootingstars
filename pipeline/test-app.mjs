@@ -19,9 +19,17 @@ const launch = process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PR
 const browser = await chromium.launch(launch);
 
 async function page(opts = {}) {
-  const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 1, ...opts });
+  const { palette, ...ctxOpts } = opts;
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 1, ...ctxOpts });
   await ctx.route('**/data/feed/latest.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: sample }));
-  await ctx.route(u => !u.hostname.includes('localhost'), r => r.abort());   // pictures are not needed for these checks
+  // Museum pictures: the real ones when REAL_IMAGES=1 (CI), otherwise a stand-in of the same shape; fonts and everything else outside are cut.
+  const stand = [readFileSync('pipeline/fixtures/tall.jpg'), readFileSync('pipeline/fixtures/wide.jpg')];
+  await ctx.route(u => !u.hostname.includes('localhost'), (r, req) => {
+    if (process.env.REAL_IMAGES && req.resourceType() !== 'fetch') return r.continue();
+    if (req.resourceType() === 'image') return r.fulfill({ status: 200, contentType: 'image/jpeg', body: stand[req.url().length % 2] });
+    return r.abort();
+  });
+  if (opts.palette) await ctx.addInitScript(p => localStorage.setItem('sidereal.palette', p), opts.palette);
   return [ctx, await ctx.newPage()];
 }
 
@@ -46,7 +54,7 @@ try {
   }
 
   // 2. First screen on slow 4G (Lighthouse mobile: 150 ms round trip, 1.6 Mbps down), cold cache.
-  for (const [hash, sel, label] of [['#/', '.news li', 'first news item'], ['#/play', '.card', 'first card']]) {
+  for (const [hash, sel, label] of [['#/', '.news li', 'first news item'], ['#/play', '.plate', 'first card']]) {
     const [ctx, p] = await page();
     const cdp = await ctx.newCDPSession(p);
     await cdp.send('Network.enable');
@@ -61,11 +69,15 @@ try {
   }
 
   // 3. Contrast and size of every visible text, light and dark; no sideways scrolling at 360 px.
-  for (const scheme of ['light', 'dark']) {
-    for (const hash of ['#/', '#/play']) {
-      const [ctx, p] = await page({ colorScheme: scheme });
-      await p.goto(BASE + hash);
-      await p.waitForSelector(hash === '#/' ? '.news li' : '.card');
+  const PALETTES = Object.keys(JSON.parse(readFileSync('site/app/palettes.json', 'utf8')));
+  ok(PALETTES.length === 5, `5 palettes to choose from (${PALETTES.join(', ')})`);
+  for (const palette of PALETTES) for (const scheme of ['light', 'dark']) {
+    for (const hash of ['#/', '#/play', '#/palette']) {
+      const [ctx, p] = await page({ colorScheme: scheme, palette });
+      await p.goto(BASE + (hash === '#/palette' ? '#/' : hash));
+      await p.waitForSelector(hash === '#/play' ? '.plate' : '.news li');
+      if (hash === '#/palette') { await p.click('#pal-btn'); await p.waitForSelector('.pal-opt'); }
+      ok(await p.evaluate(() => document.documentElement.dataset.palette) === palette, `${palette} ${scheme}: palette applied`);
       const res = await p.evaluate(() => {
         const rgb = s => (s.match(/[\d.]+/g) || []).map(Number);
         const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
@@ -78,7 +90,7 @@ try {
           if (!walker.currentNode.textContent.trim() || seen.has(el)) continue;
           seen.add(el);
           const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-          if (!r.width || !r.height || cs.visibility === 'hidden' || el.closest('[hidden]') || r.left < -100) continue;
+          if (!r.width || !r.height || cs.visibility === 'hidden' || el.closest('[hidden]') || r.left < -100 || el.closest('.sw')) continue;
           const a = lum(rgb(cs.color)), b = lum(bgOf(el)), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
           const px = parseFloat(cs.fontSize), large = px >= 24 || (px >= 18.66 && Number(cs.fontWeight) >= 700);
           out.push({ text: el.textContent.trim().slice(0, 30), ratio: Math.round(ratio * 100) / 100, px, need: large ? 3 : 4.5, body: el.matches('p, li > p, .text') && !el.closest('.credit, .meta') })   // credit lines and dates are secondary text (14 px);
@@ -86,12 +98,13 @@ try {
         return { out, wide: document.documentElement.scrollWidth > window.innerWidth };
       });
       const low = res.out.filter(x => x.ratio < x.need), small = res.out.filter(x => x.px < 14 || (x.body && x.px < 16));
-      ok(!low.length, `${scheme} ${hash}: all ${res.out.length} texts reach their contrast (lowest ${Math.min(...res.out.map(x => x.ratio))})${low.length ? ' ' + JSON.stringify(low.slice(0, 3)) : ''}`);
-      ok(!small.length, `${scheme} ${hash}: body text ≥ 16 px, other text ≥ 14 px${small.length ? ' ' + JSON.stringify(small.slice(0, 3)) : ''}`);
-      ok(!res.wide, `${scheme} ${hash}: no sideways scrolling at 360 px`);
-      const tapSmall = await p.evaluate(() => [...document.querySelectorAll('a, button')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && !e.closest('.news, .card, .meta') && !e.classList.contains('skip') && (r.height < 44 || r.width < 44); }).map(e => e.textContent.trim()));
-      ok(!tapSmall.length, `${scheme} ${hash}: tabs and buttons at least 44 px${tapSmall.length ? ' ' + JSON.stringify(tapSmall) : ''}`);
-      if (shots) await p.screenshot({ path: `${shots}/${scheme}-${hash === '#/' ? 'news' : 'play'}.png`, fullPage: false });
+      const tag = `${palette} ${scheme} ${hash}`;
+      ok(!low.length, `${tag}: all ${res.out.length} texts reach their contrast (lowest ${Math.min(...res.out.map(x => x.ratio))})${low.length ? ' ' + JSON.stringify(low.slice(0, 3)) : ''}`);
+      ok(!small.length, `${tag}: body text ≥ 16 px, other text ≥ 14 px${small.length ? ' ' + JSON.stringify(small.slice(0, 3)) : ''}`);
+      ok(!res.wide, `${tag}: no sideways scrolling at 360 px`);
+      const tapSmall = await p.evaluate(() => [...document.querySelectorAll('a, button')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && !e.classList.contains('skip') && (r.height < 44 || r.width < 44); }).map(e => e.textContent.trim()));
+      ok(!tapSmall.length, `${tag}: tabs and buttons at least 44 px${tapSmall.length ? ' ' + JSON.stringify(tapSmall) : ''}`);
+      if (shots) await p.screenshot({ path: `${shots}/${palette}-${scheme}-${hash.slice(2) || 'news'}.png`, fullPage: false });
       await ctx.close();
     }
   }
@@ -100,10 +113,10 @@ try {
   for (const hash of ['#/', '#/play']) {
     const [ctx, p] = await page();
     await p.goto(BASE + hash);
-    await p.waitForSelector(hash === '#/' ? '.news li' : '.card');
-    const before = await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.meta')).fontSize));
+    await p.waitForSelector(hash === '#/' ? '.news li' : '.plate');
+    const before = await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.tag, .meta')).fontSize));
     await p.addStyleTag({ content: 'html { font-size: 125% !important; }' });
-    const r = await p.evaluate(() => ({ wide: document.documentElement.scrollWidth > window.innerWidth, px: parseFloat(getComputedStyle(document.querySelector('.meta')).fontSize) }));
+    const r = await p.evaluate(() => ({ wide: document.documentElement.scrollWidth > window.innerWidth, px: parseFloat(getComputedStyle(document.querySelector('.tag, .meta')).fontSize) }));
     ok(!r.wide && r.px >= before * 1.2, `${hash}: text at 125 % (${before} → ${r.px} px) without sideways scrolling`);
     if (shots) await p.screenshot({ path: `${shots}/zoom125-${hash === '#/' ? 'news' : 'play'}.png` });
     await ctx.close();
@@ -139,13 +152,30 @@ try {
     await ctx.close();
   }
 
+  // 3e. Text from the feed is shown as text, never run as HTML; one broken entry does not blank the tab.
+  {
+    const evil = '<img src=x onerror="window.__pwned=1">';
+    const f = JSON.parse(sample);
+    f.news[0].title.zh = evil; f.news[0].source.name = evil; f.news[1].summary.zh = evil; f.news.push(null);
+    f.cards[0].body[f.cards[0].lang] = evil; f.cards[0].source.name = evil; if (f.cards[0].image) { f.cards[0].image.title = evil; f.cards[0].image.author = evil; }
+    f.cards[1].source.url = 'javascript:alert(1)';
+    const [ctx, p] = await page();
+    await ctx.route('**/data/feed/latest.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(f) }));
+    for (const hash of ['#/', '#/play']) {
+      await p.goto(BASE + hash); await p.waitForSelector(hash === '#/' ? '.news li' : '.plate'); await p.waitForTimeout(300);
+      const r = await p.evaluate(() => ({ pwned: !!window.__pwned, onerror: document.querySelectorAll('[onerror]').length, js: document.querySelectorAll('a[href^="javascript"]').length, shown: document.body.innerText.includes('<img src=x'), items: document.querySelectorAll('.news li, .cover, .plate').length }));
+      ok(!r.pwned && !r.onerror && !r.js && r.shown && r.items > 1, `${hash}: feed text containing HTML is shown as text (${JSON.stringify(r)})`);
+    }
+    await ctx.close();
+  }
+
   // 4. Tabs: logged-out visitors land on 最新消息; the tab switch works.
   {
     const [ctx, p] = await page();
     await p.goto(BASE);
     ok(await p.getAttribute('#tab-news', 'aria-selected') === 'true' && await p.isVisible('#panel-news') && !(await p.isVisible('#panel-play')), 'opening the site shows 最新消息');
     await p.click('#tab-play');
-    await p.waitForSelector('.card');
+    await p.waitForSelector('.plate');
     ok(p.url().endsWith('#/play') && await p.getAttribute('#tab-play', 'aria-selected') === 'true', 'tapping 遊戲 switches tab');
     await ctx.close();
   }

@@ -1,845 +1,866 @@
 {
- "version": 1,
- "date": "2027-01-02",
- "generatedAt": "2027-01-02T03:20:00Z",
- "words": [
-  {
-   "id": "th-baan",
-   "lang": "th",
-   "text": "บ้าน",
-   "rom": "bâan",
-   "pos": "noun",
-   "tts": "th-TH",
-   "gloss": {
-    "en": "house, home",
-    "ja": "家"
-   }
-  },
-  {
-   "id": "th-glawng",
-   "lang": "th",
-   "text": "กล่อง",
-   "rom": "glàwng",
-   "pos": "noun",
-   "tts": "th-TH",
-   "gloss": {
-    "en": "box",
-    "ja": "箱"
-   }
-  },
-  {
-   "id": "th-saam",
-   "lang": "th",
-   "text": "สาม",
-   "rom": "sǎam",
-   "pos": "number",
-   "tts": "th-TH",
-   "gloss": {
-    "en": "three",
-    "ja": "三"
-   }
-  },
-  {
-   "id": "th-lang",
-   "lang": "th",
-   "text": "หลัง",
-   "rom": "lǎng",
-   "pos": "classifier",
-   "tts": "th-TH",
-   "gloss": {
-    "en": "classifier for houses",
-    "ja": "家を数える語"
-   }
-  },
-  {
-   "id": "th-hin",
-   "lang": "th",
-   "text": "หิน",
-   "rom": "hǐn",
-   "pos": "noun",
-   "tts": "th-TH",
-   "gloss": {
-    "en": "stone",
-    "ja": "石"
-   }
-  },
-  {
-   "id": "fa-kashi",
-   "lang": "fa",
-   "text": "کاشی",
-   "rom": "kāshi",
-   "pos": "noun",
-   "tts": "fa-IR",
-   "gloss": {
-    "en": "tile",
-    "ja": "タイル"
-   }
-  },
-  {
-   "id": "fa-setare",
-   "lang": "fa",
-   "text": "ستاره",
-   "rom": "setāre",
-   "pos": "noun",
-   "tts": "fa-IR",
-   "gloss": {
-    "en": "star",
-    "ja": "星"
-   }
-  },
-  {
-   "id": "fa-abi",
-   "lang": "fa",
-   "text": "آبی",
-   "rom": "ābi",
-   "pos": "adjective",
-   "tts": "fa-IR",
-   "gloss": {
-    "en": "blue",
-    "ja": "青い"
-   }
-  },
-  {
-   "id": "fa-sinama",
-   "lang": "fa",
-   "text": "سینما",
-   "rom": "sinamā",
-   "pos": "noun",
-   "tts": "fa-IR",
-   "gloss": {
-    "en": "cinema",
-    "ja": "映画館、映画"
-   }
-  },
-  {
-   "id": "fa-pol",
-   "lang": "fa",
-   "text": "پل",
-   "rom": "pol",
-   "pos": "noun",
-   "tts": "fa-IR",
-   "gloss": {
-    "en": "bridge",
-    "ja": "橋"
-   }
-  },
-  {
-   "id": "en-linger",
-   "lang": "en",
-   "text": "linger",
-   "pos": "verb",
-   "tts": "en-US",
-   "gloss": {
-    "ja": "（楽しくて）なかなか立ち去らずにとどまる"
-   },
-   "rom": "/ˈlɪŋɡər/"
-  },
-  {
-   "id": "ja-yohaku",
-   "lang": "ja",
-   "text": "余白",
-   "rom": "yohaku",
-   "pos": "noun",
-   "tts": "ja-JP",
-   "gloss": {
-    "en": "blank space left on purpose in a picture, page or room"
-   }
-  },
-  {
-   "id": "th-song",
-   "lang": "th",
-   "text": "ทรง",
-   "rom": "song",
-   "pos": "noun",
-   "tts": "th-TH",
-   "gloss": {
-    "en": "shape, form",
-    "ja": "形"
-   }
-  },
-  {
-   "id": "th-gwaang",
-   "lang": "th",
-   "text": "กว้าง",
-   "rom": "gwâang",
-   "pos": "adjective",
-   "tts": "th-TH",
-   "gloss": {
-    "en": "wide",
-    "ja": "幅が広い"
-   }
-  },
-  {
-   "id": "th-met",
-   "lang": "th",
-   "text": "เมตร",
-   "rom": "méet",
-   "pos": "noun",
-   "tts": "th-TH",
-   "gloss": {
-    "en": "metre",
-    "ja": "メートル"
-   }
-  },
-  {
-   "id": "fa-dargozasht",
-   "lang": "fa",
-   "text": "درگذشت",
-   "rom": "dargozasht",
-   "pos": "verb",
-   "tts": "fa-IR",
-   "gloss": {
-    "en": "passed away",
-    "ja": "亡くなった"
-   }
-  },
-  {
-   "id": "fa-bazigar",
-   "lang": "fa",
-   "text": "بازیگر",
-   "rom": "bāzigar",
-   "pos": "noun",
-   "tts": "fa-IR",
-   "gloss": {
-    "en": "actor",
-    "ja": "俳優"
-   }
-  },
-  {
-   "id": "fa-kargardan",
-   "lang": "fa",
-   "text": "کارگردان",
-   "rom": "kārgardān",
-   "pos": "noun",
-   "tts": "fa-IR",
-   "gloss": {
-    "en": "film director",
-    "ja": "映画監督"
-   }
-  }
- ],
- "news": [
-  {
-   "id": "n-casabrutus-body",
-   "type": "news",
-   "lang": "ja",
-   "level": "c1",
-   "topic": "interior",
-   "region": "japan",
-   "published": "2027-01-02T02:25:29Z",
-   "title": {
-    "ja": "余白のある花屋〈body〉、方南町にオープン",
-    "zh": "有留白的花店〈body〉在方南町開幕"
-   },
-   "summary": {
-    "ja": "東京・杉並区の方南町に、フラワーショップ〈body〉がオープンした。余白の多い店内は、パフォーマンス・スペースとしても使える。",
-    "zh": "東京杉並區方南町開了一間花店〈body〉。店內留白很多，也可以當表演空間使用。"
-   },
-   "words": [
-    "ja-yohaku"
-   ],
-   "source": {
-    "name": "Casa BRUTUS",
-    "url": "https://casabrutus.com/categories/design/497413",
-    "home": "https://casabrutus.com/"
-   },
-   "text": {
-    "kind": "summary-link"
-   }
-  },
-  {
-   "id": "n-dezeen-baku-bridge",
-   "type": "news",
-   "lang": "en",
-   "level": "c1",
-   "topic": "architecture",
-   "region": "azerbaijan",
-   "published": "2026-12-31T11:00:00Z",
-   "title": {
-    "en": "A pedestrian bridge in Baku built for lingering",
-    "zh": "巴庫一座讓人想停下來的行人橋"
-   },
-   "summary": {
-    "en": "Dutch studio UNS has completed the Baku White City Pedestrian Bridge in Azerbaijan. Its wide deck has seating, inviting passersby to linger rather than just cross.",
-    "zh": "荷蘭的 UNS 事務所完成亞塞拜然巴庫的白城行人橋。橋面很寬、設有座位，讓路人不只是走過，也會停留。"
-   },
-   "words": [
-    "en-linger"
-   ],
-   "source": {
-    "name": "Dezeen",
-    "url": "https://www.dezeen.com/2026/12/31/uns-baku-white-city-bridge/",
-    "home": "https://www.dezeen.com/"
-   },
-   "text": {
-    "kind": "summary-link"
-   }
-  },
-  {
-   "id": "n-farda-eastwood",
-   "type": "news",
-   "lang": "fa",
-   "dir": "rtl",
-   "level": "sentence",
-   "topic": "film",
-   "region": "usa",
-   "published": "2026-12-23T06:02:40Z",
-   "title": {
-    "fa": "کلینت ایستوود درگذشت",
-    "zh": "克林．伊斯威特過世了"
-   },
-   "summary": {
-    "fa": "بازیگر و کارگردان سینما",
-    "zh": "電影演員和導演"
-   },
-   "about": {
-    "zh": "美國演員、導演克林．伊斯威特在加州過世，享年 96 歲，從影超過七十年。他以《殺無赦》和《登峰造擊》拿下奧斯卡最佳導演和最佳影片。"
-   },
-   "words": [
-    "fa-dargozasht",
-    "fa-bazigar",
-    "fa-kargardan",
-    "fa-sinama"
-   ],
-   "source": {
-    "name": "Radio Farda",
-    "url": "https://www.radiofarda.com/a/33926247.html",
-    "home": "https://www.radiofarda.com/"
-   },
-   "text": {
-    "kind": "summary-link"
-   },
-   "titleRom": "Klint Istvud dargozasht",
-   "summaryRom": "bāzigar va kārgardān-e sinamā"
-  },
-  {
-   "id": "n-baanlaesuan-3houses",
-   "type": "news",
-   "lang": "th",
-   "level": "sentence",
-   "topic": "interior",
-   "region": "thailand",
-   "published": "2026-12-22T03:00:00Z",
-   "title": {
-    "th": "บ้านกล่องสามหลัง",
-    "zh": "三棟盒子屋"
-   },
-   "summary": {
-    "th": "บ้านกล่องกว้าง 4.5 เมตร",
-    "zh": "盒子屋寬 4.5 公尺"
-   },
-   "about": {
-    "zh": "三棟盒子形的房子分開擺放，每棟寬 4.5 公尺，功能各自獨立，但彼此連得通。"
-   },
-   "words": [
-    "th-baan",
-    "th-glawng",
-    "th-saam",
-    "th-lang",
-    "th-gwaang",
-    "th-met"
-   ],
-   "source": {
-    "name": "บ้านและสวน",
-    "url": "https://www.baanlaesuan.com/379734/houses/3houses-in-boxshape/",
-    "home": "https://www.baanlaesuan.com/"
-   },
-   "text": {
-    "kind": "summary-link"
-   }
-  }
- ],
- "cards": [
-  {
-   "id": "c-th-start-baan",
-   "type": "word",
-   "lang": "th",
-   "level": "start",
-   "topic": "interior",
-   "region": "iran",
-   "body": {
-    "th": "บ้าน"
-   },
-   "words": [
-    "th-baan"
-   ],
-   "source": {
-    "name": "The Met",
-    "url": "https://www.metmuseum.org/art/collection/search/447294",
-    "home": "https://www.metmuseum.org/"
-   },
-   "text": {
-    "kind": "original"
-   },
-   "image": {
-    "url": "https://images.metmuseum.org/CRDImages/is/web-large/DP368503.jpg",
-    "title": "Model of a House",
-    "author": "Unknown (Iran, 12th–13th century)",
-    "source": "https://www.metmuseum.org/art/collection/search/447294",
-    "license": "cc0"
-   }
-  },
-  {
-   "id": "c-fa-start-kashi",
-   "type": "word",
-   "lang": "fa",
-   "dir": "rtl",
-   "level": "start",
-   "topic": "art",
-   "region": "iran",
-   "body": {
-    "fa": "کاشی"
-   },
-   "words": [
-    "fa-kashi"
-   ],
-   "image": {
-    "url": "https://images.metmuseum.org/CRDImages/is/web-large/DP149557.jpg",
-    "title": "Tile",
-    "author": "Unknown (Iran, second half 17th century)",
-    "source": "https://www.metmuseum.org/art/collection/search/447244",
-    "license": "cc0"
-   },
-   "source": {
-    "name": "The Met",
-    "url": "https://www.metmuseum.org/art/collection/search/447244",
-    "home": "https://www.metmuseum.org/"
-   },
-   "text": {
-    "kind": "original"
-   }
-  },
-  {
-   "id": "c-en-read-baku",
-   "type": "read",
-   "lang": "en",
-   "level": "c1",
-   "topic": "architecture",
-   "region": "azerbaijan",
-   "body": {
-    "en": "Most bridges are built to be crossed. UNS designed the Baku White City Pedestrian Bridge to be lingered on: the deck is unusually wide and has seating, so passersby can stop and sit instead of just hurrying across."
-   },
-   "words": [
-    "en-linger"
-   ],
-   "phrases": [
+  "version": 1,
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T03:20:00Z",
+  "words": [
     {
-     "text": "to be lingered on",
-     "note": "linger on の受け身。通り過ぎるだけでなく「とどまってもらう」ための設計だと言っている。",
-     "example": "The gallery was designed to be lingered in, with benches facing every window."
-    }
-   ],
-   "source": {
-    "name": "Dezeen",
-    "url": "https://www.dezeen.com/2026/12/31/uns-baku-white-city-bridge/",
-    "home": "https://www.dezeen.com/"
-   },
-   "text": {
-    "kind": "summary-link"
-   }
-  },
-  {
-   "id": "c-th-start-glawng",
-   "type": "word",
-   "lang": "th",
-   "level": "start",
-   "topic": "interior",
-   "region": "china",
-   "body": {
-    "th": "กล่อง"
-   },
-   "words": [
-    "th-glawng"
-   ],
-   "source": {
-    "name": "Cleveland Museum of Art",
-    "url": "https://clevelandart.org/art/2011.34",
-    "home": "https://clevelandart.org/"
-   },
-   "text": {
-    "kind": "original"
-   },
-   "image": {
-    "url": "https://openaccess-cdn.clevelandart.org/2011.34/2011.34_web.jpg",
-    "title": "Round Box with Bird and Peonies Design",
-    "author": "Unknown (China, late Southern Song to early Yuan dynasty)",
-    "source": "https://clevelandart.org/art/2011.34",
-    "license": "cc0"
-   }
-  },
-  {
-   "id": "c-fa-start-setare",
-   "type": "word",
-   "lang": "fa",
-   "dir": "rtl",
-   "level": "start",
-   "topic": "art",
-   "region": "iran",
-   "body": {
-    "fa": "ستاره"
-   },
-   "words": [
-    "fa-setare"
-   ],
-   "image": {
-    "url": "https://images.metmuseum.org/CRDImages/is/web-large/wb-41.165.20.JPG",
-    "title": "Star-Shaped Tile",
-    "author": "Unknown (Iran, 13th–14th century)",
-    "source": "https://www.metmuseum.org/art/collection/search/450436",
-    "license": "cc0"
-   },
-   "source": {
-    "name": "The Met",
-    "url": "https://www.metmuseum.org/art/collection/search/450436",
-    "home": "https://www.metmuseum.org/"
-   },
-   "text": {
-    "kind": "original"
-   }
-  },
-  {
-   "id": "c-ja-read-body",
-   "type": "read",
-   "lang": "ja",
-   "level": "c1",
-   "topic": "interior",
-   "region": "japan",
-   "body": {
-    "ja": "杉並・方南町にオープンしたフラワーショップ〈body〉。紹介記事の見出しは「余白のあるフラワーショップ」。余白の多い店内は、パフォーマンス・スペースとしても使えるという。"
-   },
-   "words": [
-    "ja-yohaku"
-   ],
-   "phrases": [
+      "id": "th-baan",
+      "lang": "th",
+      "text": "บ้าน",
+      "rom": "bâan",
+      "pos": "noun",
+      "tts": "th-TH",
+      "gloss": {
+        "en": "house, home",
+        "ja": "家"
+      }
+    },
     {
-     "text": "〜としても使える",
-     "note": "Means it also works for another use besides its main one; the particle 'mo' adds that extra use.",
-     "example": "このテーブルは、来客の多い日には作業台としても使える。"
+      "id": "th-glawng",
+      "lang": "th",
+      "text": "กล่อง",
+      "rom": "glàwng",
+      "pos": "noun",
+      "tts": "th-TH",
+      "gloss": {
+        "en": "box",
+        "ja": "箱"
+      }
+    },
+    {
+      "id": "th-saam",
+      "lang": "th",
+      "text": "สาม",
+      "rom": "sǎam",
+      "pos": "number",
+      "tts": "th-TH",
+      "gloss": {
+        "en": "three",
+        "ja": "三"
+      }
+    },
+    {
+      "id": "th-lang",
+      "lang": "th",
+      "text": "หลัง",
+      "rom": "lǎng",
+      "pos": "classifier",
+      "tts": "th-TH",
+      "gloss": {
+        "en": "classifier for houses",
+        "ja": "家を数える語"
+      }
+    },
+    {
+      "id": "th-hin",
+      "lang": "th",
+      "text": "หิน",
+      "rom": "hǐn",
+      "pos": "noun",
+      "tts": "th-TH",
+      "gloss": {
+        "en": "stone",
+        "ja": "石"
+      }
+    },
+    {
+      "id": "fa-kashi",
+      "lang": "fa",
+      "text": "کاشی",
+      "rom": "kāshi",
+      "pos": "noun",
+      "tts": "fa-IR",
+      "gloss": {
+        "en": "tile",
+        "ja": "タイル"
+      }
+    },
+    {
+      "id": "fa-setare",
+      "lang": "fa",
+      "text": "ستاره",
+      "rom": "setāre",
+      "pos": "noun",
+      "tts": "fa-IR",
+      "gloss": {
+        "en": "star",
+        "ja": "星"
+      }
+    },
+    {
+      "id": "fa-abi",
+      "lang": "fa",
+      "text": "آبی",
+      "rom": "ābi",
+      "pos": "adjective",
+      "tts": "fa-IR",
+      "gloss": {
+        "en": "blue",
+        "ja": "青い"
+      }
+    },
+    {
+      "id": "fa-sinama",
+      "lang": "fa",
+      "text": "سینما",
+      "rom": "sinamā",
+      "pos": "noun",
+      "tts": "fa-IR",
+      "gloss": {
+        "en": "cinema",
+        "ja": "映画館、映画"
+      }
+    },
+    {
+      "id": "fa-pol",
+      "lang": "fa",
+      "text": "پل",
+      "rom": "pol",
+      "pos": "noun",
+      "tts": "fa-IR",
+      "gloss": {
+        "en": "bridge",
+        "ja": "橋"
+      }
+    },
+    {
+      "id": "en-linger",
+      "lang": "en",
+      "text": "linger",
+      "pos": "verb",
+      "tts": "en-US",
+      "gloss": {
+        "ja": "（楽しくて）なかなか立ち去らずにとどまる"
+      },
+      "rom": "/ˈlɪŋɡər/"
+    },
+    {
+      "id": "ja-yohaku",
+      "lang": "ja",
+      "text": "余白",
+      "rom": "yohaku",
+      "pos": "noun",
+      "tts": "ja-JP",
+      "gloss": {
+        "en": "blank space left on purpose in a picture, page or room"
+      }
+    },
+    {
+      "id": "th-song",
+      "lang": "th",
+      "text": "ทรง",
+      "rom": "song",
+      "pos": "noun",
+      "tts": "th-TH",
+      "gloss": {
+        "en": "shape, form",
+        "ja": "形"
+      }
+    },
+    {
+      "id": "th-gwaang",
+      "lang": "th",
+      "text": "กว้าง",
+      "rom": "gwâang",
+      "pos": "adjective",
+      "tts": "th-TH",
+      "gloss": {
+        "en": "wide",
+        "ja": "幅が広い"
+      }
+    },
+    {
+      "id": "th-met",
+      "lang": "th",
+      "text": "เมตร",
+      "rom": "méet",
+      "pos": "noun",
+      "tts": "th-TH",
+      "gloss": {
+        "en": "metre",
+        "ja": "メートル"
+      }
+    },
+    {
+      "id": "fa-dargozasht",
+      "lang": "fa",
+      "text": "درگذشت",
+      "rom": "dargozasht",
+      "pos": "verb",
+      "tts": "fa-IR",
+      "gloss": {
+        "en": "passed away",
+        "ja": "亡くなった"
+      }
+    },
+    {
+      "id": "fa-bazigar",
+      "lang": "fa",
+      "text": "بازیگر",
+      "rom": "bāzigar",
+      "pos": "noun",
+      "tts": "fa-IR",
+      "gloss": {
+        "en": "actor",
+        "ja": "俳優"
+      }
+    },
+    {
+      "id": "fa-kargardan",
+      "lang": "fa",
+      "text": "کارگردان",
+      "rom": "kārgardān",
+      "pos": "noun",
+      "tts": "fa-IR",
+      "gloss": {
+        "en": "film director",
+        "ja": "映画監督"
+      }
     }
-   ],
-   "source": {
-    "name": "Casa BRUTUS",
-    "url": "https://casabrutus.com/categories/design/497413",
-    "home": "https://casabrutus.com/"
-   },
-   "text": {
-    "kind": "summary-link"
-   }
-  },
-  {
-   "id": "c-th-phrase-baanglawng",
-   "type": "read",
-   "lang": "th",
-   "level": "phrase",
-   "topic": "interior",
-   "region": "thailand",
-   "body": {
-    "th": "บ้านกล่อง"
-   },
-   "words": [
-    "th-baan",
-    "th-glawng"
-   ],
-   "source": {
-    "name": "บ้านและสวน",
-    "url": "https://www.baanlaesuan.com/379734/houses/3houses-in-boxshape/",
-    "home": "https://www.baanlaesuan.com/"
-   },
-   "text": {
-    "kind": "original"
-   }
-  },
-  {
-   "id": "c-fa-phrase-kashi-abi",
-   "type": "read",
-   "lang": "fa",
-   "dir": "rtl",
-   "level": "phrase",
-   "topic": "art",
-   "region": "iran",
-   "body": {
-    "fa": "کاشی آبی"
-   },
-   "words": [
-    "fa-kashi",
-    "fa-abi"
-   ],
-   "source": {
-    "name": "The Met",
-    "url": "https://www.metmuseum.org/art/collection/search/450436",
-    "home": "https://www.metmuseum.org/"
-   },
-   "text": {
-    "kind": "original"
-   },
-   "bodyRom": "kāshi-ye ābi"
-  },
-  {
-   "id": "c-sky-tonight",
-   "type": "sky",
-   "lang": "en",
-   "level": "c1",
-   "topic": "sky",
-   "region": "taiwan",
-   "body": {
-    "en": "Geomagnetic activity tonight is unsettled (Kp 3.3), but an aurora is unlikely at Taiwan's latitude."
-   },
-   "sky": {
-    "kp": 3.33,
-    "kpSource": "https://www.swpc.noaa.gov/"
-   },
-   "words": [],
-   "source": {
-    "name": "NOAA SWPC",
-    "url": "https://www.swpc.noaa.gov/",
-    "home": "https://www.swpc.noaa.gov/"
-   },
-   "text": {
-    "kind": "original"
-   }
-  },
-  {
-   "id": "c-th-art-head",
-   "type": "art",
-   "lang": "th",
-   "level": "start",
-   "topic": "art",
-   "region": "thailand",
-   "era": "600-650",
-   "body": {
-    "th": "หิน"
-   },
-   "words": [
-    "th-hin"
-   ],
-   "image": {
-    "url": "https://openaccess-cdn.clevelandart.org/1970.11/1970.11_web.jpg",
-    "title": "Head of Male Deity, possibly Aiyanar",
-    "author": "Unknown (Central Thailand, Phetchabun province)",
-    "source": "https://clevelandart.org/art/1970.11",
-    "license": "cc0"
-   },
-   "source": {
-    "name": "Cleveland Museum of Art",
-    "url": "https://clevelandart.org/art/1970.11",
-    "home": "https://clevelandart.org/"
-   },
-   "text": {
-    "kind": "original"
-   },
-   "about": {
-    "en": "A sandstone head from about 600–650, from Phetchabun in central Thailand; the museum suggests it may be the deity Aiyanar.",
-    "ja": "600～650年ごろの砂岩の頭部像。タイ中部ペッチャブーン県出土で、館は神アイヤナールの可能性を示している。"
-   }
-  },
-  {
-   "id": "c-fa-start-pol",
-   "type": "word",
-   "lang": "fa",
-   "dir": "rtl",
-   "level": "start",
-   "topic": "architecture",
-   "region": "japan",
-   "body": {
-    "fa": "پل"
-   },
-   "words": [
-    "fa-pol"
-   ],
-   "source": {
-    "name": "Cleveland Museum of Art",
-    "url": "https://clevelandart.org/art/1921.318",
-    "home": "https://clevelandart.org/"
-   },
-   "text": {
-    "kind": "original"
-   },
-   "image": {
-    "url": "https://openaccess-cdn.clevelandart.org/1921.318/1921.318_web.jpg",
-    "title": "Sudden Shower over Shin-Ōhashi Bridge and Atake, from One Hundred Famous Views of Edo",
-    "author": "Utagawa Hiroshige",
-    "source": "https://clevelandart.org/art/1921.318",
-    "license": "cc0"
-   }
-  },
-  {
-   "id": "c-quiz-listen-glawng",
-   "type": "quiz",
-   "lang": "th",
-   "level": "start",
-   "topic": "interior",
-   "region": "thailand",
-   "quiz": {
-    "kind": "listen",
-    "prompt": {
-     "en": "Listen. Which word did you hear?",
-     "ja": "聞いてみよう。どの単語が聞こえた？"
+  ],
+  "news": [
+    {
+      "id": "n-casabrutus-body",
+      "type": "news",
+      "lang": "ja",
+      "level": "c1",
+      "topic": "interior",
+      "region": "japan",
+      "published": "2027-01-02T02:25:29Z",
+      "title": {
+        "ja": "余白のある花屋〈body〉、方南町にオープン",
+        "zh": "有留白的花店〈body〉在方南町開幕"
+      },
+      "summary": {
+        "ja": "東京・杉並区の方南町に、フラワーショップ〈body〉がオープンした。余白の多い店内は、パフォーマンス・スペースとしても使える。",
+        "zh": "東京杉並區方南町開了一間花店〈body〉。店內留白很多，也可以當表演空間使用。"
+      },
+      "words": [
+        "ja-yohaku"
+      ],
+      "source": {
+        "name": "Casa BRUTUS",
+        "url": "https://casabrutus.com/categories/design/497413",
+        "home": "https://casabrutus.com/"
+      },
+      "text": {
+        "kind": "summary-link"
+      },
+      "image": {
+        "url": "https://images.metmuseum.org/CRDImages/is/web-large/DP368503.jpg",
+        "title": "Model of a House",
+        "author": "Unknown (Iran, 12th–13th century)",
+        "source": "https://www.metmuseum.org/art/collection/search/447294",
+        "license": "cc0"
+      }
     },
-    "options": [
-     "th-baan",
-     "th-glawng",
-     "th-hin"
-    ],
-    "answer": 1
-   },
-   "words": [
-    "th-baan",
-    "th-glawng",
-    "th-hin"
-   ],
-   "source": {
-    "name": "บ้านและสวน",
-    "url": "https://www.baanlaesuan.com/379734/houses/3houses-in-boxshape/",
-    "home": "https://www.baanlaesuan.com/"
-   },
-   "text": {
-    "kind": "original"
-   }
-  },
-  {
-   "id": "c-fa-art-star-tile",
-   "type": "art",
-   "lang": "fa",
-   "dir": "rtl",
-   "level": "phrase",
-   "topic": "art",
-   "region": "iran",
-   "era": "13th-14th century",
-   "body": {
-    "fa": "کاشی ستاره‌ای"
-   },
-   "words": [
-    "fa-kashi",
-    "fa-setare"
-   ],
-   "image": {
-    "url": "https://images.metmuseum.org/CRDImages/is/web-large/wb-41.165.20.JPG",
-    "title": "Star-Shaped Tile",
-    "author": "Unknown (Iran, 13th–14th century)",
-    "source": "https://www.metmuseum.org/art/collection/search/450436",
-    "license": "cc0"
-   },
-   "source": {
-    "name": "The Met",
-    "url": "https://www.metmuseum.org/art/collection/search/450436",
-    "home": "https://www.metmuseum.org/"
-   },
-   "text": {
-    "kind": "original"
-   },
-   "bodyRom": "kāshi-ye setāre-i",
-   "about": {
-    "en": "An Iranian tile from the 13th–14th century, painted in blue, turquoise and luster over an opaque white glaze.",
-    "ja": "13～14世紀のイランのタイル。不透明な白釉の上に、青、ターコイズ、ラスター彩で描かれている。"
-   }
-  },
-  {
-   "id": "c-th-phrase-song",
-   "type": "read",
-   "lang": "th",
-   "level": "phrase",
-   "topic": "interior",
-   "region": "thailand",
-   "body": {
-    "th": "บ้านทรงกล่อง"
-   },
-   "words": [
-    "th-baan",
-    "th-song",
-    "th-glawng"
-   ],
-   "source": {
-    "name": "บ้านและสวน",
-    "url": "https://www.baanlaesuan.com/379734/houses/3houses-in-boxshape/",
-    "home": "https://www.baanlaesuan.com/"
-   },
-   "text": {
-    "kind": "original"
-   },
-   "bodyRom": "bâan song glàwng"
-  },
-  {
-   "id": "c-quiz-pick-kashi",
-   "type": "quiz",
-   "lang": "fa",
-   "dir": "rtl",
-   "level": "start",
-   "topic": "art",
-   "region": "iran",
-   "quiz": {
-    "kind": "pick-image",
-    "prompt": {
-     "en": "Which word matches the picture?",
-     "ja": "絵に合う単語はどれ？"
+    {
+      "id": "n-dezeen-baku-bridge",
+      "type": "news",
+      "lang": "en",
+      "level": "c1",
+      "topic": "architecture",
+      "region": "azerbaijan",
+      "published": "2026-12-31T11:00:00Z",
+      "title": {
+        "en": "A pedestrian bridge in Baku built for lingering",
+        "zh": "巴庫一座讓人想停下來的行人橋"
+      },
+      "summary": {
+        "en": "Dutch studio UNS has completed the Baku White City Pedestrian Bridge in Azerbaijan. Its wide deck has seating, inviting passersby to linger rather than just cross.",
+        "zh": "荷蘭的 UNS 事務所完成亞塞拜然巴庫的白城行人橋。橋面很寬、設有座位，讓路人不只是走過，也會停留。"
+      },
+      "words": [
+        "en-linger"
+      ],
+      "source": {
+        "name": "Dezeen",
+        "url": "https://www.dezeen.com/2026/12/31/uns-baku-white-city-bridge/",
+        "home": "https://www.dezeen.com/"
+      },
+      "text": {
+        "kind": "summary-link"
+      },
+      "image": {
+        "url": "https://images.metmuseum.org/CRDImages/is/web-large/DP149557.jpg",
+        "title": "Tile",
+        "author": "Unknown (Iran, second half 17th century)",
+        "source": "https://www.metmuseum.org/art/collection/search/447244",
+        "license": "cc0"
+      }
     },
-    "options": [
-     "fa-kashi",
-     "fa-pol",
-     "fa-setare"
-    ],
-    "answer": 0
-   },
-   "words": [
-    "fa-kashi",
-    "fa-pol",
-    "fa-setare"
-   ],
-   "image": {
-    "url": "https://images.metmuseum.org/CRDImages/is/web-large/DP149557.jpg",
-    "title": "Tile",
-    "author": "Unknown (Iran, second half 17th century)",
-    "source": "https://www.metmuseum.org/art/collection/search/447244",
-    "license": "cc0"
-   },
-   "source": {
-    "name": "The Met",
-    "url": "https://www.metmuseum.org/art/collection/search/447244",
-    "home": "https://www.metmuseum.org/"
-   },
-   "text": {
-    "kind": "original"
-   }
-  },
-  {
-   "id": "c-quiz-look-star-tile",
-   "type": "quiz",
-   "lang": "en",
-   "level": "c1",
-   "topic": "art",
-   "region": "iran",
-   "quiz": {
-    "kind": "look",
-    "prompt": {
-     "en": "Look closely: which painted finish makes parts of this tile shimmer?",
-     "ja": "よく見てみよう。このタイルの一部をきらめかせている彩色はどれ？"
+    {
+      "id": "n-farda-eastwood",
+      "type": "news",
+      "lang": "fa",
+      "dir": "rtl",
+      "level": "sentence",
+      "topic": "film",
+      "region": "usa",
+      "published": "2026-12-23T06:02:40Z",
+      "title": {
+        "fa": "کلینت ایستوود درگذشت",
+        "zh": "克林．伊斯威特過世了"
+      },
+      "summary": {
+        "fa": "بازیگر و کارگردان سینما",
+        "zh": "電影演員和導演"
+      },
+      "about": {
+        "zh": "美國演員、導演克林．伊斯威特在加州過世，享年 96 歲，從影超過七十年。他以《殺無赦》和《登峰造擊》拿下奧斯卡最佳導演和最佳影片。"
+      },
+      "words": [
+        "fa-dargozasht",
+        "fa-bazigar",
+        "fa-kargardan",
+        "fa-sinama"
+      ],
+      "source": {
+        "name": "Radio Farda",
+        "url": "https://www.radiofarda.com/a/33926247.html",
+        "home": "https://www.radiofarda.com/"
+      },
+      "text": {
+        "kind": "summary-link"
+      },
+      "titleRom": "Klint Istvud dargozasht",
+      "summaryRom": "bāzigar va kārgardān-e sinamā",
+      "image": {
+        "url": "https://openaccess-cdn.clevelandart.org/2011.34/2011.34_web.jpg",
+        "title": "Round Box with Bird and Peonies Design",
+        "author": "Unknown (China, late Southern Song to early Yuan dynasty)",
+        "source": "https://clevelandart.org/art/2011.34",
+        "license": "cc0"
+      }
     },
-    "options": [
-     "Luster",
-     "Cobalt-blue inglaze",
-     "Turquoise inglaze"
-    ],
-    "answer": 0,
-    "after": {
-     "en": "Luster painting leaves a thin metallic film that catches the light.",
-     "ja": "ラスター彩は薄い金属の膜を残し、それが光を反射する。"
+    {
+      "id": "n-baanlaesuan-3houses",
+      "type": "news",
+      "lang": "th",
+      "level": "sentence",
+      "topic": "interior",
+      "region": "thailand",
+      "published": "2026-12-22T03:00:00Z",
+      "title": {
+        "th": "บ้านกล่องสามหลัง",
+        "zh": "三棟盒子屋"
+      },
+      "summary": {
+        "th": "บ้านกล่องกว้าง 4.5 เมตร",
+        "zh": "盒子屋寬 4.5 公尺"
+      },
+      "about": {
+        "zh": "三棟盒子形的房子分開擺放，每棟寬 4.5 公尺，功能各自獨立，但彼此連得通。"
+      },
+      "words": [
+        "th-baan",
+        "th-glawng",
+        "th-saam",
+        "th-lang",
+        "th-gwaang",
+        "th-met"
+      ],
+      "source": {
+        "name": "บ้านและสวน",
+        "url": "https://www.baanlaesuan.com/379734/houses/3houses-in-boxshape/",
+        "home": "https://www.baanlaesuan.com/"
+      },
+      "text": {
+        "kind": "summary-link"
+      }
     }
-   },
-   "words": [],
-   "image": {
-    "url": "https://images.metmuseum.org/CRDImages/is/web-large/wb-41.165.20.JPG",
-    "title": "Star-Shaped Tile",
-    "author": "Unknown (Iran)",
-    "source": "https://www.metmuseum.org/art/collection/search/450436",
-    "license": "cc0"
-   },
-   "source": {
-    "name": "The Met",
-    "url": "https://www.metmuseum.org/art/collection/search/450436",
-    "home": "https://www.metmuseum.org/"
-   },
-   "text": {
-    "kind": "original"
-   }
-  }
- ]
+  ],
+  "cards": [
+    {
+      "id": "c-th-start-baan",
+      "type": "word",
+      "lang": "th",
+      "level": "start",
+      "topic": "interior",
+      "region": "iran",
+      "body": {
+        "th": "บ้าน"
+      },
+      "words": [
+        "th-baan"
+      ],
+      "source": {
+        "name": "The Met",
+        "url": "https://www.metmuseum.org/art/collection/search/447294",
+        "home": "https://www.metmuseum.org/"
+      },
+      "text": {
+        "kind": "original"
+      },
+      "image": {
+        "url": "https://images.metmuseum.org/CRDImages/is/web-large/DP368503.jpg",
+        "title": "Model of a House",
+        "author": "Unknown (Iran, 12th–13th century)",
+        "source": "https://www.metmuseum.org/art/collection/search/447294",
+        "license": "cc0"
+      }
+    },
+    {
+      "id": "c-fa-start-kashi",
+      "type": "word",
+      "lang": "fa",
+      "dir": "rtl",
+      "level": "start",
+      "topic": "art",
+      "region": "iran",
+      "body": {
+        "fa": "کاشی"
+      },
+      "words": [
+        "fa-kashi"
+      ],
+      "image": {
+        "url": "https://images.metmuseum.org/CRDImages/is/web-large/DP149557.jpg",
+        "title": "Tile",
+        "author": "Unknown (Iran, second half 17th century)",
+        "source": "https://www.metmuseum.org/art/collection/search/447244",
+        "license": "cc0"
+      },
+      "source": {
+        "name": "The Met",
+        "url": "https://www.metmuseum.org/art/collection/search/447244",
+        "home": "https://www.metmuseum.org/"
+      },
+      "text": {
+        "kind": "original"
+      }
+    },
+    {
+      "id": "c-en-read-baku",
+      "type": "read",
+      "lang": "en",
+      "level": "c1",
+      "topic": "architecture",
+      "region": "azerbaijan",
+      "body": {
+        "en": "Most bridges are built to be crossed. UNS designed the Baku White City Pedestrian Bridge to be lingered on: the deck is unusually wide and has seating, so passersby can stop and sit instead of just hurrying across."
+      },
+      "words": [
+        "en-linger"
+      ],
+      "phrases": [
+        {
+          "text": "to be lingered on",
+          "note": "linger on の受け身。通り過ぎるだけでなく「とどまってもらう」ための設計だと言っている。",
+          "example": "The gallery was designed to be lingered in, with benches facing every window."
+        }
+      ],
+      "source": {
+        "name": "Dezeen",
+        "url": "https://www.dezeen.com/2026/12/31/uns-baku-white-city-bridge/",
+        "home": "https://www.dezeen.com/"
+      },
+      "text": {
+        "kind": "summary-link"
+      }
+    },
+    {
+      "id": "c-th-start-glawng",
+      "type": "word",
+      "lang": "th",
+      "level": "start",
+      "topic": "interior",
+      "region": "china",
+      "body": {
+        "th": "กล่อง"
+      },
+      "words": [
+        "th-glawng"
+      ],
+      "source": {
+        "name": "Cleveland Museum of Art",
+        "url": "https://clevelandart.org/art/2011.34",
+        "home": "https://clevelandart.org/"
+      },
+      "text": {
+        "kind": "original"
+      },
+      "image": {
+        "url": "https://openaccess-cdn.clevelandart.org/2011.34/2011.34_web.jpg",
+        "title": "Round Box with Bird and Peonies Design",
+        "author": "Unknown (China, late Southern Song to early Yuan dynasty)",
+        "source": "https://clevelandart.org/art/2011.34",
+        "license": "cc0"
+      }
+    },
+    {
+      "id": "c-fa-start-setare",
+      "type": "word",
+      "lang": "fa",
+      "dir": "rtl",
+      "level": "start",
+      "topic": "art",
+      "region": "iran",
+      "body": {
+        "fa": "ستاره"
+      },
+      "words": [
+        "fa-setare"
+      ],
+      "image": {
+        "url": "https://images.metmuseum.org/CRDImages/is/web-large/wb-41.165.20.JPG",
+        "title": "Star-Shaped Tile",
+        "author": "Unknown (Iran, 13th–14th century)",
+        "source": "https://www.metmuseum.org/art/collection/search/450436",
+        "license": "cc0"
+      },
+      "source": {
+        "name": "The Met",
+        "url": "https://www.metmuseum.org/art/collection/search/450436",
+        "home": "https://www.metmuseum.org/"
+      },
+      "text": {
+        "kind": "original"
+      }
+    },
+    {
+      "id": "c-ja-read-body",
+      "type": "read",
+      "lang": "ja",
+      "level": "c1",
+      "topic": "interior",
+      "region": "japan",
+      "body": {
+        "ja": "杉並・方南町にオープンしたフラワーショップ〈body〉。紹介記事の見出しは「余白のあるフラワーショップ」。余白の多い店内は、パフォーマンス・スペースとしても使えるという。"
+      },
+      "words": [
+        "ja-yohaku"
+      ],
+      "phrases": [
+        {
+          "text": "〜としても使える",
+          "note": "Means it also works for another use besides its main one; the particle 'mo' adds that extra use.",
+          "example": "このテーブルは、来客の多い日には作業台としても使える。"
+        }
+      ],
+      "source": {
+        "name": "Casa BRUTUS",
+        "url": "https://casabrutus.com/categories/design/497413",
+        "home": "https://casabrutus.com/"
+      },
+      "text": {
+        "kind": "summary-link"
+      }
+    },
+    {
+      "id": "c-th-phrase-baanglawng",
+      "type": "read",
+      "lang": "th",
+      "level": "phrase",
+      "topic": "interior",
+      "region": "thailand",
+      "body": {
+        "th": "บ้านกล่อง"
+      },
+      "words": [
+        "th-baan",
+        "th-glawng"
+      ],
+      "source": {
+        "name": "บ้านและสวน",
+        "url": "https://www.baanlaesuan.com/379734/houses/3houses-in-boxshape/",
+        "home": "https://www.baanlaesuan.com/"
+      },
+      "text": {
+        "kind": "original"
+      }
+    },
+    {
+      "id": "c-fa-phrase-kashi-abi",
+      "type": "read",
+      "lang": "fa",
+      "dir": "rtl",
+      "level": "phrase",
+      "topic": "art",
+      "region": "iran",
+      "body": {
+        "fa": "کاشی آبی"
+      },
+      "words": [
+        "fa-kashi",
+        "fa-abi"
+      ],
+      "source": {
+        "name": "The Met",
+        "url": "https://www.metmuseum.org/art/collection/search/450436",
+        "home": "https://www.metmuseum.org/"
+      },
+      "text": {
+        "kind": "original"
+      },
+      "bodyRom": "kāshi-ye ābi"
+    },
+    {
+      "id": "c-sky-tonight",
+      "type": "sky",
+      "lang": "en",
+      "level": "c1",
+      "topic": "sky",
+      "region": "taiwan",
+      "body": {
+        "en": "Geomagnetic activity tonight is unsettled (Kp 3.3), but an aurora is unlikely at Taiwan's latitude."
+      },
+      "sky": {
+        "kp": 3.33,
+        "kpSource": "https://www.swpc.noaa.gov/"
+      },
+      "words": [],
+      "source": {
+        "name": "NOAA SWPC",
+        "url": "https://www.swpc.noaa.gov/",
+        "home": "https://www.swpc.noaa.gov/"
+      },
+      "text": {
+        "kind": "original"
+      }
+    },
+    {
+      "id": "c-th-art-head",
+      "type": "art",
+      "lang": "th",
+      "level": "start",
+      "topic": "art",
+      "region": "thailand",
+      "era": "600-650",
+      "body": {
+        "th": "หิน"
+      },
+      "words": [
+        "th-hin"
+      ],
+      "image": {
+        "url": "https://openaccess-cdn.clevelandart.org/1970.11/1970.11_web.jpg",
+        "title": "Head of Male Deity, possibly Aiyanar",
+        "author": "Unknown (Central Thailand, Phetchabun province)",
+        "source": "https://clevelandart.org/art/1970.11",
+        "license": "cc0"
+      },
+      "source": {
+        "name": "Cleveland Museum of Art",
+        "url": "https://clevelandart.org/art/1970.11",
+        "home": "https://clevelandart.org/"
+      },
+      "text": {
+        "kind": "original"
+      },
+      "about": {
+        "en": "A sandstone head from about 600–650, from Phetchabun in central Thailand; the museum suggests it may be the deity Aiyanar.",
+        "ja": "600～650年ごろの砂岩の頭部像。タイ中部ペッチャブーン県出土で、館は神アイヤナールの可能性を示している。"
+      }
+    },
+    {
+      "id": "c-fa-start-pol",
+      "type": "word",
+      "lang": "fa",
+      "dir": "rtl",
+      "level": "start",
+      "topic": "architecture",
+      "region": "japan",
+      "body": {
+        "fa": "پل"
+      },
+      "words": [
+        "fa-pol"
+      ],
+      "source": {
+        "name": "Cleveland Museum of Art",
+        "url": "https://clevelandart.org/art/1921.318",
+        "home": "https://clevelandart.org/"
+      },
+      "text": {
+        "kind": "original"
+      },
+      "image": {
+        "url": "https://openaccess-cdn.clevelandart.org/1921.318/1921.318_web.jpg",
+        "title": "Sudden Shower over Shin-Ōhashi Bridge and Atake, from One Hundred Famous Views of Edo",
+        "author": "Utagawa Hiroshige",
+        "source": "https://clevelandart.org/art/1921.318",
+        "license": "cc0"
+      }
+    },
+    {
+      "id": "c-quiz-listen-glawng",
+      "type": "quiz",
+      "lang": "th",
+      "level": "start",
+      "topic": "interior",
+      "region": "thailand",
+      "quiz": {
+        "kind": "listen",
+        "prompt": {
+          "en": "Listen. Which word did you hear?",
+          "ja": "聞いてみよう。どの単語が聞こえた？"
+        },
+        "options": [
+          "th-baan",
+          "th-glawng",
+          "th-hin"
+        ],
+        "answer": 1
+      },
+      "words": [
+        "th-baan",
+        "th-glawng",
+        "th-hin"
+      ],
+      "source": {
+        "name": "บ้านและสวน",
+        "url": "https://www.baanlaesuan.com/379734/houses/3houses-in-boxshape/",
+        "home": "https://www.baanlaesuan.com/"
+      },
+      "text": {
+        "kind": "original"
+      }
+    },
+    {
+      "id": "c-fa-art-star-tile",
+      "type": "art",
+      "lang": "fa",
+      "dir": "rtl",
+      "level": "phrase",
+      "topic": "art",
+      "region": "iran",
+      "era": "13th-14th century",
+      "body": {
+        "fa": "کاشی ستاره‌ای"
+      },
+      "words": [
+        "fa-kashi",
+        "fa-setare"
+      ],
+      "image": {
+        "url": "https://images.metmuseum.org/CRDImages/is/web-large/wb-41.165.20.JPG",
+        "title": "Star-Shaped Tile",
+        "author": "Unknown (Iran, 13th–14th century)",
+        "source": "https://www.metmuseum.org/art/collection/search/450436",
+        "license": "cc0"
+      },
+      "source": {
+        "name": "The Met",
+        "url": "https://www.metmuseum.org/art/collection/search/450436",
+        "home": "https://www.metmuseum.org/"
+      },
+      "text": {
+        "kind": "original"
+      },
+      "bodyRom": "kāshi-ye setāre-i",
+      "about": {
+        "en": "An Iranian tile from the 13th–14th century, painted in blue, turquoise and luster over an opaque white glaze.",
+        "ja": "13～14世紀のイランのタイル。不透明な白釉の上に、青、ターコイズ、ラスター彩で描かれている。"
+      }
+    },
+    {
+      "id": "c-th-phrase-song",
+      "type": "read",
+      "lang": "th",
+      "level": "phrase",
+      "topic": "interior",
+      "region": "thailand",
+      "body": {
+        "th": "บ้านทรงกล่อง"
+      },
+      "words": [
+        "th-baan",
+        "th-song",
+        "th-glawng"
+      ],
+      "source": {
+        "name": "บ้านและสวน",
+        "url": "https://www.baanlaesuan.com/379734/houses/3houses-in-boxshape/",
+        "home": "https://www.baanlaesuan.com/"
+      },
+      "text": {
+        "kind": "original"
+      },
+      "bodyRom": "bâan song glàwng"
+    },
+    {
+      "id": "c-quiz-pick-kashi",
+      "type": "quiz",
+      "lang": "fa",
+      "dir": "rtl",
+      "level": "start",
+      "topic": "art",
+      "region": "iran",
+      "quiz": {
+        "kind": "pick-image",
+        "prompt": {
+          "en": "Which word matches the picture?",
+          "ja": "絵に合う単語はどれ？"
+        },
+        "options": [
+          "fa-kashi",
+          "fa-pol",
+          "fa-setare"
+        ],
+        "answer": 0
+      },
+      "words": [
+        "fa-kashi",
+        "fa-pol",
+        "fa-setare"
+      ],
+      "image": {
+        "url": "https://images.metmuseum.org/CRDImages/is/web-large/DP149557.jpg",
+        "title": "Tile",
+        "author": "Unknown (Iran, second half 17th century)",
+        "source": "https://www.metmuseum.org/art/collection/search/447244",
+        "license": "cc0"
+      },
+      "source": {
+        "name": "The Met",
+        "url": "https://www.metmuseum.org/art/collection/search/447244",
+        "home": "https://www.metmuseum.org/"
+      },
+      "text": {
+        "kind": "original"
+      }
+    },
+    {
+      "id": "c-quiz-look-star-tile",
+      "type": "quiz",
+      "lang": "en",
+      "level": "c1",
+      "topic": "art",
+      "region": "iran",
+      "quiz": {
+        "kind": "look",
+        "prompt": {
+          "en": "Look closely: which painted finish makes parts of this tile shimmer?",
+          "ja": "よく見てみよう。このタイルの一部をきらめかせている彩色はどれ？"
+        },
+        "options": [
+          "Luster",
+          "Cobalt-blue inglaze",
+          "Turquoise inglaze"
+        ],
+        "answer": 0,
+        "after": {
+          "en": "Luster painting leaves a thin metallic film that catches the light.",
+          "ja": "ラスター彩は薄い金属の膜を残し、それが光を反射する。"
+        }
+      },
+      "words": [],
+      "image": {
+        "url": "https://images.metmuseum.org/CRDImages/is/web-large/wb-41.165.20.JPG",
+        "title": "Star-Shaped Tile",
+        "author": "Unknown (Iran)",
+        "source": "https://www.metmuseum.org/art/collection/search/450436",
+        "license": "cc0"
+      },
+      "source": {
+        "name": "The Met",
+        "url": "https://www.metmuseum.org/art/collection/search/450436",
+        "home": "https://www.metmuseum.org/"
+      },
+      "text": {
+        "kind": "original"
+      }
+    }
+  ]
 }

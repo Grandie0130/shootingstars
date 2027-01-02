@@ -7,6 +7,8 @@ const safeUrl = u => (/^https:\/\//.test(String(u ?? '')) ? String(u) : '');
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const LANG_NAME = { en: 'English', ja: '日本語', th: 'ไทย', fa: 'فارسی' };
 
+// One broken entry must not blank the whole tab: render each on its own.
+const each = (list, fn) => (Array.isArray(list) ? list : []).map(x => { try { return x && typeof x === 'object' ? fn(x) : ''; } catch { return ''; } }).join('');
 const LICENCE = { cc0: 'CC0', 'public-domain': '公有領域', 'cc-by': 'CC BY', 'cc-by-sa': 'CC BY-SA' };
 
 let feed = null;
@@ -23,26 +25,42 @@ function timeLabel(iso) {
   return d.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
 }
 
+const link = (url, text, attrs = '') => (safeUrl(url) ? `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer"${attrs}><span>${text}</span></a>` : '');
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
+const dayLabel = iso => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', month: 'long', day: 'numeric', weekday: 'short' }); };
+
+// ---- 最新消息: newest first; the newest story with a picture becomes the cover ----
 function renderNews() {
   const el = $('panel-news');
   if (!feed) return;
-  if (!feed.news?.length) { el.innerHTML = '<p class="state">目前沒有新消息，晚點再來看看。</p>'; return; }
-  el.innerHTML = `<ul class="news">${feed.news.map(n => `
-    <li>
-      <h2>${esc(n.title?.zh)}</h2>
-      <p>${esc(n.summary?.zh)}</p>
-      <div class="meta"><span>${esc(timeLabel(n.published))}</span><span>${esc(LANG_NAME[n.lang] ?? '')}</span>${safeUrl(n.source?.url) ? `<a href="${esc(safeUrl(n.source.url))}" target="_blank" rel="noopener noreferrer">原文：${esc(n.source.name)}</a>` : ''}</div>
-    </li>`).join('')}</ul>`;
+  const list = (Array.isArray(feed.news) ? feed.news : []).filter(n => n && typeof n === 'object').sort((a, b) => (Date.parse(b.published) || 0) - (Date.parse(a.published) || 0));
+  if (!list.length) { el.innerHTML = '<p class="state">目前沒有新消息，晚點再來看看。</p>'; return; }
+  const coverAt = list.findIndex(n => safeUrl(n.image?.url));
+  const cover = coverAt >= 0 ? list[coverAt] : null, rest = list.filter((_, i) => i !== coverAt);
+  const tag = n => `<div class="tag"><b>${esc(TOPIC_NAME[n.topic] ?? n.topic ?? '')}</b><span>${esc(timeLabel(n.published))}</span><bdi>${esc(LANG_NAME[n.lang] ?? '')}</bdi></div>`;
+  const src = n => `<div class="src">${link(n.source?.url, `原文：${esc(n.source?.name)}`)}</div>`;
+  const credit = im => `<p class="credit">圖：${esc(im.title)} · ${esc(im.author)} · ${link(im.source, `來源 ${esc(host(im.source))}`)} · ${esc(LICENCE[im.license] ?? im.license)}</p>`;
+  el.innerHTML = `
+    ${cover ? `<article class="cover"><img src="${esc(safeUrl(cover.image.url))}" alt="" decoding="async" referrerpolicy="no-referrer"><div class="scrim"></div>
+      <div class="txt">${tag(cover)}<h2>${esc(cover.title?.zh)}</h2><p>${esc(cover.summary?.zh)}</p>${src(cover)}${credit(cover.image)}</div></article>` : ''}
+    <div class="section-head"><span class="en">Dispatches</span><span class="date">${esc(dayLabel(feed.generatedAt ?? feed.date))}</span></div>
+    <ul class="news">${each(rest, n => `
+      <li><div class="txt">${tag(n)}<h2>${esc(n.title?.zh)}</h2><p>${esc(n.summary?.zh)}</p>${src(n)}</div>${safeUrl(n.image?.url) ? `<img class="thumb" src="${esc(safeUrl(n.image.url))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</li>`)}</ul>
+    <div class="end-news"><div class="en">Fin.</div><p>今天的消息看完了</p><a class="btn" href="#/play">去玩遊戲</a></div>`;
 }
 
-function cardHtml(c) {
+// ---- A card is a plate: the picture in a gold mat, or type on a coloured block when there is no picture ----
+function cardHtml(c, i = 0) {
   const text = c.body?.[c.lang] ?? '';
-  const img = c.image && safeUrl(c.image.url) ? `<img src="${esc(safeUrl(c.image.url))}" alt="${esc(c.image.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '';
-  return `<article class="card" lang="${esc(c.lang)}">${img}<div class="in">
-    <p class="text"${c.dir === 'rtl' ? ' dir="rtl"' : ''}>${esc(text)}</p>
-    ${img ? `<p class="credit">圖：<span lang="en">${esc(c.image.title)}</span> · <span lang="en">${esc(c.image.author)}</span> · ${safeUrl(c.image.source) ? `<a href="${esc(safeUrl(c.image.source))}" target="_blank" rel="noopener noreferrer">來源 ${esc(host(c.image.source))}</a> · ` : ''}${esc(LICENCE[c.image.license] ?? c.image.license)}</p>` : ''}
-    <div class="meta"><span>${esc(LANG_NAME[c.lang] ?? '')}</span>${safeUrl(c.source?.url) ? `<a href="${esc(safeUrl(c.source.url))}" target="_blank" rel="noopener noreferrer">${esc(c.source.name)}</a>` : ''}</div>
-  </div></article>`;
+  const rtl = c.dir === 'rtl' ? ' dir="rtl"' : '';
+  const im = c.image && safeUrl(c.image.url) ? c.image : null;
+  const head = `<div class="head"><span class="kicker">Pl. ${ROMAN[i % 20]} · ${esc(TOPIC_NAME[c.topic] ?? c.topic ?? '')}</span><span class="meta"><bdi>${esc(LANG_NAME[c.lang] ?? '')}</bdi></span></div>`;
+  const body = `<p class="text" lang="${esc(c.lang)}"${rtl}>${esc(text)}</p>`;
+  const src = `<div class="meta">${link(c.source?.url, `原文：${esc(c.source?.name)}`)}</div>`;
+  if (!im) return `<article class="plate type" data-id="${esc(c.id)}"><div class="mat"${rtl}><span class="mark" aria-hidden="true">“</span>${body}</div>${head}${src}</article>`;
+  return `<article class="plate" data-id="${esc(c.id)}"><div class="mat"><img src="${esc(safeUrl(im.url))}" alt="${esc(im.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+    ${head}${body}
+    <p class="credit">圖：<span lang="en">${esc(im.title)}</span> · <span lang="en">${esc(im.author)}</span> · ${link(im.source, `來源 ${esc(host(im.source))}`)} · ${esc(LICENCE[im.license] ?? im.license)}</p>${src}</article>`;
 }
 
 // ---- 遊戲 tab (step 11): rounds picked by the diversity schedule, a stop card after each round ----
@@ -63,8 +81,10 @@ async function loadSettings() {
 function daySeed(date, n) { let h = 2166136261; for (const ch of `${date}#${n}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; }
 
 function newRound() {
-  const pool = feed.cards.map(c => ({ id: c.id, lang: c.lang, topic: c.topic, region: c.region, obituary: !!c.obituary, museum: c.type === 'art', title: c.image?.title }));
+  const pool = [...byId.values()].map(c => ({ id: c.id, lang: c.lang, topic: c.topic, region: c.region, obituary: !!c.obituary, museum: c.type === 'art', title: c.image?.title }));
   const ids = nextRound(pool, settings, { rounds: play.rounds }, {}, daySeed(feed.date, play.rounds.length)).map(c => c.id);
+  const pic = ids.findIndex(id => safeUrl(byId.get(id)?.image?.url));   // a round opens with a picture
+  if (pic > 0) ids.unshift(...ids.splice(pic, 1));
   play.rounds.push(ids);
   play.rounds = play.rounds.slice(-12);   // enough history for "not again soon"; keeps storage small
   store.set(play);
@@ -74,23 +94,25 @@ function newRound() {
 function stopHtml(ids, last) {
   const cards = ids.map(id => byId.get(id)).filter(Boolean);
   const count = (key, names) => { const m = cards.reduce((m, c) => (m[c[key]] = (m[c[key]] ?? 0) + 1, m), {}); const order = Object.keys(names); return Object.entries(m).sort(([a, x], [b, y]) => y - x || order.indexOf(a) - order.indexOf(b)).map(([k, n]) => `<bdi>${esc(names[k] ?? k)}</bdi> ${n}`).join('、'); };   // bdi: Persian names keep their own direction
-  return `<section class="stop" aria-label="這一輪看完了">
+  return `<section class="fin stop" aria-label="這一輪看完了">
+    <div class="en">Fin.</div>
     <h2>這一輪看完了</h2>
     <p>${cards.length} 張卡。語言：${count('lang', LANG_NAME)}。題材：${count('topic', TOPIC_NAME)}。</p>
-    ${last ? '<div class="stop-actions"><button type="button" class="btn" id="again">再來一輪</button><a class="btn ghost" href="#/">看最新消息</a></div>' : ''}
+    ${last ? '<div class="stop-actions"><button type="button" class="btn gold" id="again">再來一輪</button><a class="btn" href="#/">看最新消息</a></div>' : ''}
   </section>`;
 }
 
 function roundHtml(ids, n, last) {
-  return `<div class="round" data-round="${n}">${ids.map(id => byId.get(id)).filter(Boolean).map(c => cardHtml(c).replace('<article ', `<article data-id="${esc(c.id)}" `)).join('')}${stopHtml(ids, last)}</div>`;
+  return `<div class="round" data-round="${n}"><div class="plates">${ids.map(id => byId.get(id)).filter(Boolean).map((c, i) => cardHtml(c, i)).join('')}</div>${stopHtml(ids, last)}</div>`;
 }
 
 function renderPlay() {
   const el = $('panel-play');
   if (!feed || !settings) return;
-  if (!feed.cards?.length) { el.innerHTML = '<p class="state">今天的卡片還在準備中。</p>'; return; }
+  if (!feed.cards?.some(c => c && c.type !== 'quiz')) { el.innerHTML = '<p class="state">今天的卡片還在準備中。</p>'; return; }
   if (rendered) return;   // keep the stream (and where you were) when switching tabs
-  byId = new Map(feed.cards.map(c => [c.id, c]));
+  const playable = feed.cards.filter(c => c && typeof c === 'object' && c.type !== 'quiz');   // game cards arrive with step 20
+  byId = new Map(playable.map(c => [c.id, c]));
   const saved = store.get();
   play = saved && saved.date === feed.date && Array.isArray(saved.rounds) ? saved : { date: feed.date, rounds: [], at: null };
   play.rounds = play.rounds.filter(r => Array.isArray(r) && r.some(id => byId.has(id)));
@@ -149,5 +171,41 @@ async function start() {
   route();
 }
 start();
+
+// ---- Palette picker: five palettes, each with a night and a day version that follows the phone's setting ----
+const PALETTES = [
+  { id: 'sidereal', name: '星夜金', note: '原本天文日誌的深藍和金' },
+  { id: 'olive', name: '橄欖與肉桂', note: '和田三造配色：深石橄欖、硫黃黃、肉桂' },
+  { id: 'indigo', name: '深靛與杏黃', note: '和田三造配色：里昂藍、肉桂淺黃' },
+  { id: 'verdigris', name: '銅綠與珊瑚', note: '和田三造配色：深石綠、拿坡里黃、石榴粉' },
+  { id: 'ink', name: '墨與朱', note: '和田三造配色：黑、象牙、英國紅' },
+];
+let swatches = {};
+fetch('app/palettes.json').then(r => (r.ok ? r.json() : {})).then(j => { swatches = j; }).catch(() => {});
+function currentPalette() { return document.documentElement.dataset.palette || 'sidereal'; }
+function renderPalettes() {
+  const cur = currentPalette();
+  $('pal-sheet').innerHTML = `<h2>Palette · 配色</h2><p>每組都有白天和夜間兩種，跟著手機的深淺色設定自動換。</p>${PALETTES.map(p => {
+    const s = swatches[p.id], sw = m => (s ? `<span style="background:${esc(s[m].bg)};color:${esc(s[m].fg)};border-color:${esc(s[m].gold)}">${m === 'night' ? '夜' : '日'}<b style="color:${esc(s[m].gold)}">✦</b></span>` : '');
+    return `<button type="button" class="pal-opt" data-pal="${p.id}" aria-pressed="${p.id === cur}"><span class="sw">${sw('night')}${sw('day')}</span><span>${esc(p.name)}<small>${esc(p.note)}</small></span><span class="tick"></span></button>`;
+  }).join('')}<button type="button" class="btn" id="pal-close" style="margin-top:14px;width:100%">關閉</button>`;
+}
+function togglePalettes(open) {
+  const sheet = $('pal-sheet');
+  sheet.hidden = !open; $('pal-btn').setAttribute('aria-expanded', String(open));
+  if (open) { renderPalettes(); sheet.querySelector('[aria-pressed="true"]')?.focus(); } else $('pal-btn').focus();
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#pal-btn')) return togglePalettes($('pal-sheet').hidden);
+  if (e.target.closest('#pal-close')) return togglePalettes(false);
+  const opt = e.target.closest('.pal-opt');
+  if (!opt) return;
+  document.documentElement.dataset.palette = opt.dataset.pal;   // changes at once; kept for next time
+  try { localStorage.setItem('sidereal.palette', opt.dataset.pal); } catch { /* private mode: kept for this visit only */ }
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', bg));
+  renderPalettes(); $('pal-sheet').querySelector(`[data-pal="${CSS.escape(opt.dataset.pal)}"]`)?.focus();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pal-sheet').hidden) togglePalettes(false); });
 
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

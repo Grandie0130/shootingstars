@@ -1,0 +1,92 @@
+{
+ "sidereal": {
+  "night": {
+   "bg": "#0B1026",
+   "card": "#141A33",
+   "fg": "#F2EDE4",
+   "muted": "#A4A9BB",
+   "gold": "#C9A96E",
+   "btnfg": "#0B1026"
+  },
+  "day": {
+   "bg": "#F4EFE6",
+   "card": "#EBE3D5",
+   "fg": "#1A1A1F",
+   "muted": "#5A554B",
+   "gold": "#7A5C25",
+   "btnfg": "#F4EFE6"
+  }
+ },
+ "olive": {
+  "night": {
+   "bg": "#1A2218",
+   "card": "#253122",
+   "fg": "#F5ECC2",
+   "muted": "#B9B596",
+   "gold": "#EEB480",
+   "btnfg": "#1A2218"
+  },
+  "day": {
+   "bg": "#F7F1DA",
+   "card": "#EDE4C2",
+   "fg": "#253122",
+   "muted": "#5B5A40",
+   "gold": "#575A1B",
+   "btnfg": "#F7F1DA"
+  }
+ },
+ "indigo": {
+  "night": {
+   "bg": "#081330",
+   "card": "#112049",
+   "fg": "#F3EBDD",
+   "muted": "#A9B2CC",
+   "gold": "#FDC57E",
+   "btnfg": "#081330"
+  },
+  "day": {
+   "bg": "#F5F0E6",
+   "card": "#E8E1D3",
+   "fg": "#0F1D44",
+   "muted": "#4E5670",
+   "gold": "#1C4286",
+   "btnfg": "#F5F0E6"
+  }
+ },
+ "verdigris": {
+  "night": {
+   "bg": "#0D2422",
+   "card": "#143330",
+   "fg": "#FBEFD2",
+   "muted": "#A9BFB9",
+   "gold": "#F48F76",
+   "btnfg": "#0D2422"
+  },
+  "day": {
+   "bg": "#F8F2E1",
+   "card": "#ECE4CD",
+   "fg": "#112F2C",
+   "muted": "#4C5E59",
+   "gold": "#1D5C55",
+   "btnfg": "#F8F2E1"
+  }
+ },
+ "ink": {
+  "night": {
+   "bg": "#121314",
+   "card": "#1D1E20",
+   "fg": "#EDE4D3",
+   "muted": "#ADA79C",
+   "gold": "#E3884F",
+   "btnfg": "#121314"
+  },
+  "day": {
+   "bg": "#F3ECDD",
+   "card": "#E8DFCB",
+   "fg": "#151516",
+   "muted": "#59534A",
+   "gold": "#A3461B",
+   "btnfg": "#F3ECDD"
+  }
+ }
+}

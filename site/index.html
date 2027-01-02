@@ -5,31 +5,38 @@
 <script>
   // Old links of the astronomy journal (#/issue/…, #/sky, #/topics, #/archive) now live in journal/.
   if (/^#\/(issue|sky|topics|archive)(\/|$)/.test(location.hash)) location.replace('journal/' + location.hash);
+  // The chosen palette is applied before the first paint, so the page never flashes another palette.
+  try { const p = localStorage.getItem('sidereal.palette'); if (/^[a-z]+$/.test(p ?? '')) document.documentElement.dataset.palette = p; } catch {}
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SIDEREAL · 星辰日誌</title>
 <meta name="description" content="美術、設計、建築、攝影和星空的每日卡片，順便學英、日、泰、波斯語。">
-<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1026" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=EB+Garamond:ital@0;1&display=swap">
 <link rel="stylesheet" href="app/app.css">
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
 <header class="top">
   <a class="logo" href="#/" aria-label="SIDEREAL 首頁">SIDEREAL</a>
-  <nav class="tabs" role="tablist" aria-label="分頁">
-    <a role="tab" id="tab-news" href="#/" aria-controls="panel-news">最新消息</a>
-    <a role="tab" id="tab-play" href="#/play" aria-controls="panel-play">遊戲</a>
-  </nav>
+  <button type="button" class="pal-btn" id="pal-btn" aria-expanded="false" aria-controls="pal-sheet" aria-label="換配色"><i></i></button>
 </header>
+<div class="pal-sheet" id="pal-sheet" role="dialog" aria-label="換配色" hidden></div>
 <main id="main" tabindex="-1">
-  <section id="panel-news" role="tabpanel" aria-labelledby="tab-news"></section>
+  <section id="panel-news" role="tabpanel" aria-labelledby="tab-news"><p class="state">載入中…</p></section>
   <section id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden></section>
 </main>
-<footer class="foot"><a href="journal/">舊版天文日誌</a></footer>
+<nav class="tabs" role="tablist" aria-label="分頁">
+    <a role="tab" id="tab-news" href="#/" aria-controls="panel-news"><span class="en">News</span>最新消息</a>
+    <a role="tab" id="tab-play" href="#/play" aria-controls="panel-play"><span class="en">Play</span>遊戲</a>
+</nav>
+<footer class="foot"><a href="journal/"><span>舊版天文日誌</span></a></footer>
 <script type="module" src="app/main.js"></script>
 </body>
 </html>
