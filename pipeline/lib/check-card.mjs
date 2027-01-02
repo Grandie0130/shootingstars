@@ -57,6 +57,8 @@ export function checkCard(card, source, w) {
     if (size > maxSize) out.push(`phrase "${p.text}" is too long to reuse (${size} ${lang === 'en' ? 'words' : 'characters'}, at most ${maxSize})`);
   }
   for (const b of w.bannedSentences) if (norm(text).includes(norm(b))) out.push(`filler "${b}"`);
+  // The licence and holding museum are shown under the picture; repeating them in the text is filler.
+  if (/\bCC0\b|public domain|パブリックドメイン|(?:museum|美術館|博物館)[^.。]{0,20}(?:holds|所蔵)/i.test(text)) out.push('licence or holding museum in the text (the credit is shown under the picture)');
   if (/[!！]/.test(text)) out.push('exclamation mark');
   // Facts: every number in the card must be in the source material (years, counts, sizes).
   const srcNums = new Set(nums(source));

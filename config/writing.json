@@ -36,7 +36,7 @@
     "For each phrase: note = a short explanation of meaning and nuance in the OTHER language (Japanese for English cards, English for Japanese cards; never Chinese); example = one new natural example sentence in the card's own language on a different subject; gloss = a short plain definition in the same language as the note; rom = IPA for English, Hepburn romaji for Japanese.",
     "Set skip to true (and say why in skipReason) if the source is not really about the work (a shopping list, an event schedule), is too thin to say anything true, or a museum record has no title or author."
   ],
-  "museum": "For a museum object you have its record and the museum's own description. Write about what to look at, using only those. Do not describe colours, figures or details that are not in them, and never write about what the record does not say (no 'the record only tells us'). Mention the museum and that the image is public domain or CC0.",
+  "museum": "For a museum object you have its record and the museum's own description. Write about what to look at, using only those. Do not describe colours, figures or details that are not in them, and never write about what the record does not say (no 'the record only tells us'). Do not mention the licence (public domain, CC0) or which museum holds it: the app shows the credit under the picture, and the same sentence on every card is filler.",
   "bannedSentences": [
     "let's learn",
     "let us learn",
