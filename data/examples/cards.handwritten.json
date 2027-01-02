@@ -1,45 +1,6 @@
 {
  "cards": [
   {
-   "id": "c-en-universetoday-bcdba5b9fe8b016cac7a",
-   "type": "read",
-   "lang": "en",
-   "level": "c1",
-   "topic": "sky",
-   "region": "space",
-   "body": {
-    "en": "Astronomers have caught a young, Neptune-sized planet losing its atmosphere in a way nobody had seen before. Radiation and stellar winds already strip away the air of planets that circle close to active young stars, but here the gas is also pulled off and funnelled towards the parent star. The researchers call it magnetic siphoning, a kind of magnetic star-planet interaction, and it is a first for exoplanet science. The image to keep in mind is not a planet slowly baking, but gas drawn off it and carried towards the star."
-   },
-   "words": [
-    "c-en-universetoday-bcdba5b9fe8b016cac7a-p1",
-    "c-en-universetoday-bcdba5b9fe8b016cac7a-p2"
-   ],
-   "phrases": [
-    {
-     "text": "strip away",
-     "note": "はがし取る、奪い去る。外側の層や保護を力ずくで取り除くニュアンス。",
-     "example": "Years of sanding would strip away the original varnish from the floorboards."
-    },
-    {
-     "text": "funnelled towards",
-     "note": "（流れを）一方向へ集めて導かれる。じょうごで注ぐように一点へ向かうイメージ。",
-     "example": "On opening night the crowd was funnelled towards a single narrow entrance."
-    }
-   ],
-   "source": {
-    "name": "Universe Today",
-    "url": "https://universetoday.com/articles/a-hot-active-star-is-sucking-the-gas-away-from-its-planet",
-    "home": "https://www.universetoday.com/"
-   },
-   "text": {
-    "kind": "summary-link"
-   },
-   "_source": {
-    "title": "A Hot Active Star is Sucking the Gas Away from its Planet",
-    "material": "A Hot Active Star is Sucking the Gas Away from its Planet\nLife can be tough for a newborn planet circling close to an active young star. Stellar winds can blow the planet's atmosphere into space, leaving behind a forlorn-looking surface. Radiation can bake the landscape, as well. Now, astronomers have spotted a young Neptune-sized planet that's having its atmosphere sucked away and funneled toward its parent star. That's in addition to radiation and stellar winds from the star. It's a first for exoplanet scientists: a never-before-seen example of magnetic siphoning, a type of phenomenon known as magnetic star-planet interaction."
-   }
-  },
-  {
    "id": "c-en-dezeen-03d49cd491b51c7a9569",
    "type": "read",
    "lang": "en",
@@ -76,45 +37,6 @@
    "_source": {
     "title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\"",
     "material": "UNS designs Baku pedestrian bridge to bolster city's \"social life\"\nDutch architecture studio UNS has completed the Baku White City Pedestrian Bridge in Azerbaijan, creating a wide deck with seating to encourage passersby to linger."
-   }
-  },
-  {
-   "id": "c-en-universetoday-c7b143351bd30aed24b0",
-   "type": "read",
-   "lang": "en",
-   "level": "c1",
-   "topic": "sky",
-   "region": "space",
-   "body": {
-    "en": "Haumea is one of the odd shapes at the edge of the solar system: a dwarf planet stretched into an egg that completes a turn in under four hours. Something gave it that shape, and some separate event in its history set it spinning on its 285.5-year orbit. Astronomers cannot look inside it, but Hubble has given them an indirect way in. The pleasure of the story is the contrast between a body we can only see from outside and the history its shape keeps hinting at."
-   },
-   "words": [
-    "c-en-universetoday-c7b143351bd30aed24b0-p1",
-    "c-en-universetoday-c7b143351bd30aed24b0-p2"
-   ],
-   "phrases": [
-    {
-     "text": "an indirect way in",
-     "note": "直接は見られない対象に迫るための間接的な手がかり・入り口。",
-     "example": "The architect's sketchbooks offer an indirect way in to buildings that were never finished."
-    },
-    {
-     "text": "keeps hinting at",
-     "note": "〜をずっとほのめかしている。はっきり言わずに何度も示唆する感じ。",
-     "example": "The half-open door in every frame keeps hinting at a room we never see."
-    }
-   ],
-   "source": {
-    "name": "Universe Today",
-    "url": "https://universetoday.com/articles/hubble-manages-to-take-an-indirect-peek-inside-haumea",
-    "home": "https://www.universetoday.com/"
-   },
-   "text": {
-    "kind": "summary-link"
-   },
-   "_source": {
-    "title": "Hubble Manages to take an Indirect Peek inside Haumea",
-    "material": "Hubble Manages to take an Indirect Peek inside Haumea\nThe dwarf planet population in our outer solar system contains some really oddball-looking worlds. Take Haumea, for instance. It's egg-shaped and rotates on its axis in less than four hours. Something sculpted it into that strange shape, and some event in its history sent it whirling through space on a 285.5-year-long orbit. Astronomers can't look inside it directly, but they have discovered a way to peek inside indirectly."
    }
   },
   {
@@ -157,6 +79,240 @@
    }
   },
   {
+   "id": "c-en-universetoday-bcdba5b9fe8b016cac7a",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "sky",
+   "region": "space",
+   "body": {
+    "en": "Astronomers have caught a young, Neptune-sized planet losing its atmosphere in a way nobody had seen before. Radiation and stellar winds already strip away the air of planets that circle close to active young stars, but here the gas is also pulled off and funnelled towards the parent star. The researchers call it magnetic siphoning, a kind of magnetic star-planet interaction, and it is a first for exoplanet science. The image to keep in mind is not a planet slowly baking, but gas drawn off it and carried towards the star."
+   },
+   "words": [
+    "c-en-universetoday-bcdba5b9fe8b016cac7a-p1",
+    "c-en-universetoday-bcdba5b9fe8b016cac7a-p2"
+   ],
+   "phrases": [
+    {
+     "text": "strip away",
+     "note": "はがし取る、奪い去る。外側の層や保護を力ずくで取り除くニュアンス。",
+     "example": "Years of sanding would strip away the original varnish from the floorboards."
+    },
+    {
+     "text": "funnelled towards",
+     "note": "（流れを）一方向へ集めて導かれる。じょうごで注ぐように一点へ向かうイメージ。",
+     "example": "On opening night the crowd was funnelled towards a single narrow entrance."
+    }
+   ],
+   "source": {
+    "name": "Universe Today",
+    "url": "https://universetoday.com/articles/a-hot-active-star-is-sucking-the-gas-away-from-its-planet",
+    "home": "https://www.universetoday.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   },
+   "_source": {
+    "title": "A Hot Active Star is Sucking the Gas Away from its Planet",
+    "material": "A Hot Active Star is Sucking the Gas Away from its Planet\nLife can be tough for a newborn planet circling close to an active young star. Stellar winds can blow the planet's atmosphere into space, leaving behind a forlorn-looking surface. Radiation can bake the landscape, as well. Now, astronomers have spotted a young Neptune-sized planet that's having its atmosphere sucked away and funneled toward its parent star. That's in addition to radiation and stellar winds from the star. It's a first for exoplanet scientists: a never-before-seen example of magnetic siphoning, a type of phenomenon known as magnetic star-planet interaction."
+   }
+  },
+  {
+   "id": "c-en-dezeen-107391850ff6a52aa059",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "architecture",
+   "region": "uk",
+   "body": {
+    "en": "London studio Will Gamble Architects has converted a former riverside pub on the Thames in Buckinghamshire into a family home, now called Fisherman's Lodge. The redbrick building dates from the late Georgian or early Victorian period; the studio reorganised the interiors and added a glass extension. Pairing old brick with glass is a familiar move, and it works because the two materials do opposite jobs: the brick keeps the building's weight and history, while the glass stays light and reads clearly as new."
+   },
+   "words": [
+    "c-en-dezeen-107391850ff6a52aa059-p1",
+    "c-en-dezeen-107391850ff6a52aa059-p2"
+   ],
+   "phrases": [
+    {
+     "text": "a familiar move",
+     "note": "よくある手法。建築やデザインで定番になっているやり方を指す言い方。",
+     "example": "Painting the ceiling darker than the walls is a familiar move in small bars."
+    },
+    {
+     "text": "do opposite jobs",
+     "note": "正反対の役割を担う。二つの要素が対照的な働きをして互いを引き立てること。",
+     "example": "In the poster, the heavy serif and the thin sans do opposite jobs."
+    }
+   ],
+   "source": {
+    "name": "Dezeen",
+    "url": "https://dezeen.com/2026/12/30/fishermans-lodge-will-gamble-pub-thames-refurbishment",
+    "home": "https://www.dezeen.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   },
+   "_source": {
+    "title": "Will Gamble Architects adds glass extension to former Thames-side pub",
+    "material": "Will Gamble Architects adds glass extension to former Thames-side pub\nLondon studio Will Gamble Architects has refurbished a former riverside pub on the banks of the River Thames in Buckinghamshire, adding a glass extension and reorganising its interiors to create a contemporary family home. The redbrick property, now known as Fisherman's Lodge, dates from the late Georgian or early Victorian period and was formerly a …"
+   }
+  },
+  {
+   "id": "c-en-dezeen-2b6f25e06c4df5bcaa75",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "architecture",
+   "region": "usa",
+   "body": {
+    "en": "US studio Baird Architects has designed a net-zero campus for the Ellis-Beauregard Foundation in Maine, a place where artists come to work. The buildings are planned to produce more energy than they use, and two features carry most of the design: green roofs and large skylights. On a campus built for making art, the skylights are as much a part of the brief as the energy target. The result is a campus where the environmental brief and the working conditions point the same way."
+   },
+   "words": [
+    "c-en-dezeen-2b6f25e06c4df5bcaa75-p1",
+    "c-en-dezeen-2b6f25e06c4df5bcaa75-p2"
+   ],
+   "phrases": [
+    {
+     "text": "carry the design",
+     "note": "デザインの中心を担う。いくつかの要素が全体の印象や機能を支えていること。",
+     "example": "Two oversized windows carry the design of the otherwise plain facade."
+    },
+    {
+     "text": "point the same way",
+     "note": "同じ方向を向いている。複数の目的や条件が矛盾せず一致していること。",
+     "example": "For once the budget and the client's taste point the same way."
+    }
+   ],
+   "source": {
+    "name": "Dezeen",
+    "url": "https://dezeen.com/2026/12/29/baird-architects-ellis-beauregard-foundation-maine",
+    "home": "https://www.dezeen.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   },
+   "_source": {
+    "title": "Baird Architects creates \"uplifting work spaces\" at artist campus in Maine",
+    "material": "Baird Architects creates \"uplifting work spaces\" at artist campus in Maine\nGreen roofs and large skylights are featured at the net-zero campus for the Ellis-Beauregard Foundation, which US studio Baird Architects designed to generate more energy than it needs."
+   }
+  },
+  {
+   "id": "c-en-universetoday-c7b143351bd30aed24b0",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "sky",
+   "region": "space",
+   "body": {
+    "en": "Haumea is one of the odd shapes at the edge of the solar system: a dwarf planet stretched into an egg that completes a turn in under four hours. Something gave it that shape, and some separate event in its history set it spinning on its 285.5-year orbit. Astronomers cannot look inside it, but Hubble has given them an indirect way in. The pleasure of the story is the contrast between a body we can only see from outside and the history its shape keeps hinting at."
+   },
+   "words": [
+    "c-en-universetoday-c7b143351bd30aed24b0-p1",
+    "c-en-universetoday-c7b143351bd30aed24b0-p2"
+   ],
+   "phrases": [
+    {
+     "text": "an indirect way in",
+     "note": "直接は見られない対象に迫るための間接的な手がかり・入り口。",
+     "example": "The architect's sketchbooks offer an indirect way in to buildings that were never finished."
+    },
+    {
+     "text": "keeps hinting at",
+     "note": "〜をずっとほのめかしている。はっきり言わずに何度も示唆する感じ。",
+     "example": "The half-open door in every frame keeps hinting at a room we never see."
+    }
+   ],
+   "source": {
+    "name": "Universe Today",
+    "url": "https://universetoday.com/articles/hubble-manages-to-take-an-indirect-peek-inside-haumea",
+    "home": "https://www.universetoday.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   },
+   "_source": {
+    "title": "Hubble Manages to take an Indirect Peek inside Haumea",
+    "material": "Hubble Manages to take an Indirect Peek inside Haumea\nThe dwarf planet population in our outer solar system contains some really oddball-looking worlds. Take Haumea, for instance. It's egg-shaped and rotates on its axis in less than four hours. Something sculpted it into that strange shape, and some event in its history sent it whirling through space on a 285.5-year-long orbit. Astronomers can't look inside it directly, but they have discovered a way to peek inside indirectly."
+   }
+  },
+  {
+   "id": "c-en-dezeen-b09277a9edcc8b40e150",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "interior",
+   "region": "france",
+   "body": {
+    "en": "Design studio Atelier HA has fitted out a barbecue restaurant in Paris by mixing two familiar dining rooms: the American diner and the Parisian brasserie. Motifs from the diner sit next to the classic features of the brasserie, so neither style takes over. Mixing references like this only works when both sides are recognisable at a glance, and that is the quiet skill here. The room reads as a conversation between two traditions of eating out rather than a theme park of either."
+   },
+   "words": [
+    "c-en-dezeen-b09277a9edcc8b40e150-p1",
+    "c-en-dezeen-b09277a9edcc8b40e150-p2"
+   ],
+   "phrases": [
+    {
+     "text": "fit out",
+     "note": "（店舗や部屋の）内装を仕上げる。設備・家具を整えて使える状態にすること。",
+     "example": "It took six weeks to fit out the new bookshop."
+    },
+    {
+     "text": "at a glance",
+     "note": "一目で。説明なしにすぐ分かることを強調する。",
+     "example": "A good map shows you at a glance where the exits are."
+    }
+   ],
+   "source": {
+    "name": "Dezeen",
+    "url": "https://dezeen.com/2027/01/02/melt-restaurant-atelier-ha-paris",
+    "home": "https://www.dezeen.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   },
+   "_source": {
+    "title": "Melt restaurant is a blend of American diner and Parisian brasserie",
+    "material": "Melt restaurant is a blend of American diner and Parisian brasserie\nDesign studio Atelier HA placed motifs from American diners alongside quintessential features of a Parisian brasserie to form the interior of this barbecue restaurant in the French capital."
+   }
+  },
+  {
+   "id": "c-en-dezeen-0ecf53e59e4494acb91a",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "architecture",
+   "region": "france",
+   "body": {
+    "en": "French studio Dusapin & Associés Architectes has turned a farmhouse south of Paris into a home by slotting an oak volume between its two buildings, which stand at right angles to each other. The farmhouse dates from 1930 and once housed farm animals. The move is simple and legible: old stone on two sides, new timber in the corner between them, each material left to read as itself. The oak piece works as a hinge, joining the two wings without disguising which parts are new."
+   },
+   "words": [
+    "c-en-dezeen-0ecf53e59e4494acb91a-p1",
+    "c-en-dezeen-0ecf53e59e4494acb91a-p2"
+   ],
+   "phrases": [
+    {
+     "text": "work as a hinge",
+     "note": "蝶番（ちょうつがい）の役目を果たす。二つの部分をつなぐ要となる要素を指す建築的な比喩。",
+     "example": "The glass corridor works as a hinge between the old wing and the new one."
+    },
+    {
+     "text": "read as itself",
+     "note": "それ自体として見える。素材や要素が他を装わず、本来の性質のまま見えること。",
+     "example": "The concrete is left unpainted so that it can read as itself."
+    }
+   ],
+   "source": {
+    "name": "Dezeen",
+    "url": "https://dezeen.com/2026/12/29/france-farmhouse-renovation-dusapin-associes-architectes",
+    "home": "https://www.dezeen.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   },
+   "_source": {
+    "title": "Dusapin & Associés Architectes unites stone farmhouse with oak extension in French countryside",
+    "material": "Dusapin & Associés Architectes unites stone farmhouse with oak extension in French countryside\nFrench studio Dusapin &#38; Associés Architectes has inserted an oak volume between two perpendicular farmhouse buildings to form this home in the countryside south of Paris. Originally built in 1930 to house farm animals, the farmhouse belongs to Line Sophie Dru, an architect at Dusapin &#38; Associés Architectes, who worked closely with studio founder Fabrice …"
+   }
+  },
+  {
    "id": "c-en-universetoday-e35829b98c043fc6c661",
    "type": "read",
    "lang": "en",
@@ -191,6 +347,28 @@
   }
  ],
  "words": [
+  {
+   "id": "c-en-dezeen-b09277a9edcc8b40e150-p1",
+   "lang": "en",
+   "text": "fit out",
+   "rom": "/fɪt aʊt/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "内装を整える"
+   }
+  },
+  {
+   "id": "c-en-dezeen-b09277a9edcc8b40e150-p2",
+   "lang": "en",
+   "text": "at a glance",
+   "rom": "/æt ə ɡlɑːns/",
+   "pos": "adverb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "一目で"
+   }
+  },
   {
    "id": "c-en-dezeen-03d49cd491b51c7a9569-p1",
    "lang": "en",
@@ -236,6 +414,50 @@
    }
   },
   {
+   "id": "c-en-dezeen-107391850ff6a52aa059-p1",
+   "lang": "en",
+   "text": "a familiar move",
+   "rom": "/ə fəˈmɪliə muːv/",
+   "pos": "noun",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "よくある手法"
+   }
+  },
+  {
+   "id": "c-en-dezeen-107391850ff6a52aa059-p2",
+   "lang": "en",
+   "text": "do opposite jobs",
+   "rom": "/duː ˈɒpəzɪt dʒɒbz/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "反対の役割を果たす"
+   }
+  },
+  {
+   "id": "c-en-dezeen-2b6f25e06c4df5bcaa75-p1",
+   "lang": "en",
+   "text": "carry the design",
+   "rom": "/ˈkæri ðə dɪˈzaɪn/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "デザインを支える"
+   }
+  },
+  {
+   "id": "c-en-dezeen-2b6f25e06c4df5bcaa75-p2",
+   "lang": "en",
+   "text": "point the same way",
+   "rom": "/pɔɪnt ðə seɪm weɪ/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "方向が一致する"
+   }
+  },
+  {
    "id": "c-en-universetoday-bcdba5b9fe8b016cac7a-p1",
    "lang": "en",
    "text": "strip away",
@@ -255,6 +477,28 @@
    "tts": "en-US",
    "gloss": {
     "ja": "〜へ集められて流れる"
+   }
+  },
+  {
+   "id": "c-en-dezeen-0ecf53e59e4494acb91a-p1",
+   "lang": "en",
+   "text": "work as a hinge",
+   "rom": "/wɜːk æz ə hɪndʒ/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "つなぎの役目を果たす"
+   }
+  },
+  {
+   "id": "c-en-dezeen-0ecf53e59e4494acb91a-p2",
+   "lang": "en",
+   "text": "read as itself",
+   "rom": "/riːd æz ɪtˈsɛlf/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "そのものとして見える"
    }
   },
   {
@@ -405,13 +649,6 @@
  ],
  "failed": [
   {
-   "id": "dezeen:b09277a9edcc8b40e150",
-   "title": "Melt restaurant is a blend of American diner and Parisian brasserie",
-   "problems": [
-    "model call failed: no hand-written answer yet (08e8ca5afd689267)"
-   ]
-  },
-  {
    "id": "space-com:75b87fd64af17dc85c7f",
    "title": "New Year's fireworks from space | Space photo of the day for Jan. 1, 2027",
    "problems": [
@@ -422,7 +659,7 @@
    "id": "dezeen:d656fbc5b526b1ce1d8b",
    "title": "Berlin design student reinvents wine glass to curb excessive drinking",
    "problems": [
-    "model call failed: no hand-written answer yet (1d7c379c0e4962c2)"
+    "model call failed: answer not usable (stop_reason end_turn, 0 output tokens, 1015 chars): [\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"art\",\n      \"interior\",\n      \"graphic\",\n      \"photo\",\n      "
    ]
   },
   {
@@ -482,20 +719,6 @@
    ]
   },
   {
-   "id": "dezeen:107391850ff6a52aa059",
-   "title": "Will Gamble Architects adds glass extension to former Thames-side pub",
-   "problems": [
-    "model call failed: no hand-written answer yet (f06e24d098e26be4)"
-   ]
-  },
-  {
-   "id": "space-com:4ba83ef66d8f63298649",
-   "title": "Birds of a different feather | Space photo of the day for Dec. 29, 2026",
-   "problems": [
-    "model call failed: no hand-written answer yet (b46bc4fbf5221da3)"
-   ]
-  },
-  {
    "id": "nasa-science:f1d7110e66003207d19c",
    "title": "Fornax Initiative at AAS 249, Jan 2027",
    "problems": [
@@ -503,17 +726,10 @@
    ]
   },
   {
-   "id": "dezeen:2b6f25e06c4df5bcaa75",
-   "title": "Baird Architects creates \"uplifting work spaces\" at artist campus in Maine",
+   "id": "space-com:4ba83ef66d8f63298649",
+   "title": "Birds of a different feather | Space photo of the day for Dec. 29, 2026",
    "problems": [
-    "model call failed: no hand-written answer yet (7f1f010449f5c475)"
-   ]
-  },
-  {
-   "id": "dezeen:0ecf53e59e4494acb91a",
-   "title": "Dusapin & Associés Architectes unites stone farmhouse with oak extension in French countryside",
-   "problems": [
-    "model call failed: no hand-written answer yet (9f986329a793112a)"
+    "model call failed: no hand-written answer yet (b46bc4fbf5221da3)"
    ]
   },
   {
@@ -552,17 +768,17 @@
    ]
   },
   {
-   "id": "universetoday:055b2661e40af34b0d4e",
-   "title": "NASA's MAGGIE Mission Enters Phase II Development",
-   "problems": [
-    "model call failed: no hand-written answer yet (0676080417293a65)"
-   ]
-  },
-  {
    "id": "universetoday:525472edc13dcaf9e7f2",
    "title": "Curiosity Hits 5,112 Sols, Breaks Mars Surface Record",
    "problems": [
     "model call failed: no hand-written answer yet (fc458d6c508b8b89)"
+   ]
+  },
+  {
+   "id": "universetoday:055b2661e40af34b0d4e",
+   "title": "NASA's MAGGIE Mission Enters Phase II Development",
+   "problems": [
+    "model call failed: no hand-written answer yet (0676080417293a65)"
    ]
   },
   {
@@ -671,20 +887,20 @@
    ]
   },
   {
-   "id": "space-com:1023a7898d3feadf3f8a",
-   "title": "Astronauts successfully finish cooling system fix on 3rd of 3 ISS spacewalks",
-   "problems": [
-    "model call failed: no hand-written answer yet (83f60667e0bad98e)"
-   ]
-  },
-  {
    "id": "universetoday:0b82f4e3268cf7ed262c",
    "title": "Why E.T. Might Use Galactic Stellar Beacons To Attract Attention",
    "problems": [
     "model call failed: no hand-written answer yet (eca6051ba9d97ec5)"
    ]
+  },
+  {
+   "id": "space-com:1023a7898d3feadf3f8a",
+   "title": "Astronauts successfully finish cooling system fix on 3rd of 3 ISS spacewalks",
+   "problems": [
+    "model call failed: no hand-written answer yet (83f60667e0bad98e)"
+   ]
   }
  ],
  "repeated": [],
- "calls": 50
+ "calls": 54
 }

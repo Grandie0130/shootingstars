@@ -94,14 +94,14 @@ function newRound() {
 }
 
 function stopHtml(ids, last, n) {
-  const seen = new Set(play.rounds.slice(0, n).flat()), again = n > 0 && ids.every(id => seen.has(id));   // the day's cards ran out, so this round repeats them
+  const seen = new Set(play.rounds.slice(0, n).flat()), again = n > 0 && ids.every(id => seen.has(id)), some = n > 0 && !again && ids.some(id => seen.has(id));   // the day's cards ran out, so this round repeats them
   const cards = ids.map(id => byId.get(id)).filter(Boolean);
   const count = (key, names) => { const m = cards.reduce((m, c) => (m[c[key]] = (m[c[key]] ?? 0) + 1, m), {}); const order = Object.keys(names); return Object.entries(m).sort(([a, x], [b, y]) => y - x || order.indexOf(a) - order.indexOf(b)).map(([k, n]) => `<bdi>${esc(names[k] ?? k)}</bdi> ${n}`).join('、'); };   // bdi: Persian names keep their own direction
   return `<section class="fin stop" aria-label="這一輪看完了">
     <div class="en">Fin.</div>
     <h2>這一輪看完了</h2>
     <p>${cards.length} 張卡。語言：${count('lang', LANG_NAME)}。題材：${count('topic', TOPIC_NAME)}。</p>
-    ${again ? '<p>這一輪的卡今天都看過了，新的卡明天會來。</p>' : ''}
+    ${again ? '<p>這一輪的卡今天都看過了，新的卡明天會來。</p>' : some ? '<p>這一輪有幾張今天看過了。</p>' : ''}
     ${last ? '<div class="stop-actions"><button type="button" class="btn gold" id="again">再來一輪</button><a class="btn" href="#/">看最新消息</a></div>' : ''}
   </section>`;
 }
@@ -126,7 +126,22 @@ function renderPlay() {
   rendered = true;
   watchPosition(); markLong(el);
   const at = play.at && (el.querySelector(`.round[data-round="${Number(play.atRound)}"] [data-id="${CSS.escape(play.at)}"]`) || el.querySelector(`[data-id="${CSS.escape(play.at)}"]`));
-  if (at) requestAnimationFrame(() => at.scrollIntoView({ block: 'start' }));
+  if (at) followTo(at);
+}
+
+// Pictures above the saved card load after the jump and push it down; keep it at the top until the
+// reader touches the page or 3 seconds pass. Each pull-back saves the card again, so a shift in between does not stick.
+let restoring = false;
+function followTo(at) {
+  restoring = true;
+  const id = at.dataset.id, round = Number(at.closest('.round')?.dataset.round);
+  const go = () => { if (restoring && at.isConnected && !$('panel-play').hidden) { play.at = id; play.atRound = round; store.set(play); at.scrollIntoView({ block: 'start' }); } };
+  const stop = () => { restoring = false; for (const t of ['touchstart', 'wheel', 'keydown', 'pointerdown']) removeEventListener(t, stop, true); };
+  for (const t of ['touchstart', 'wheel', 'keydown', 'pointerdown']) addEventListener(t, stop, { capture: true, passive: true });
+  requestAnimationFrame(go);
+  $('panel-play').querySelectorAll('img').forEach(im => { if (!im.complete && (im.compareDocumentPosition(at) & Node.DOCUMENT_POSITION_FOLLOWING)) im.addEventListener('load', go, { once: true }); });
+  document.fonts?.ready.then(go);
+  setTimeout(stop, 3000);
 }
 
 // Remember the card at the top of the screen, so coming back opens at the same card.

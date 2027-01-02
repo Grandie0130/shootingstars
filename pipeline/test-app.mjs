@@ -8,7 +8,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');   // the runn
 const args = process.argv.slice(2);
 const shots = args.includes('--shots') ? args[args.indexOf('--shots') + 1] : '';
 if (shots) mkdirSync(shots, { recursive: true });
-const PORT = 8123, BASE = `http://localhost:${PORT}/`;
+const PORT = 20000 + Math.floor(Math.random() * 20000), BASE = `http://localhost:${PORT}/`;
 const sample = readFileSync('data/examples/feed.sample.json', 'utf8');
 let bad = 0;
 const ok = (cond, what) => { if (!cond) bad++; console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); };
@@ -165,6 +165,18 @@ try {
     await p.reload(); await p.waitForSelector('.plate'); await p.waitForTimeout(600);
     const got = await p.evaluate(() => { const a = [...document.querySelectorAll('.plate')].find(x => { const r = x.getBoundingClientRect(); return r.bottom > 70; }); return [a.closest('.round').dataset.round, a.dataset.id]; });
     ok(got.join() === want.join(), `reopening 遊戲 after several rounds lands on the same round and card (${want} → ${got})`);
+    // The same when the pictures arrive late (a slow phone), at several depths: the card must not be pushed away.
+    const slow = readFileSync('pipeline/fixtures/wide.jpg');
+    await p.route(u => !u.hostname.includes('localhost'), async (r, req) => { if (req.resourceType() !== 'image') return r.abort(); await new Promise(z => setTimeout(z, 300 + (req.url().length % 7) * 100)); r.fulfill({ status: 200, contentType: 'image/jpeg', body: slow }); });
+    const topCard = () => p.evaluate(() => { const a = [...document.querySelectorAll(".plate")].find(x => x.getBoundingClientRect().bottom > 150);   /* the card the app saves: the one across the band under the header */ return a.closest('.round').dataset.round + ':' + a.dataset.id; });
+    const jumps = [];
+    for (const y of [9000, 7000, 12000, 3000]) {
+      await p.evaluate(y => scrollTo(0, y), y); await p.waitForTimeout(1200);
+      const w = await topCard(); await p.reload(); await p.waitForSelector('.plate'); await p.waitForTimeout(3200);
+      const g = await topCard(); if (g !== w) jumps.push(`${y}: ${w} → ${g}`);
+    }
+    ok(!jumps.length, `…and when the pictures load late, at 3000–12000 px (${jumps.join('; ') || 'all kept'})`);
+    await p.unroute(u => true).catch(() => {});
     ok(more && more.after > more.h * 1.5, `long text under a picture shows its first lines and 讀全文 opens the rest (${more ? more.h + ' → ' + more.after + ' px' : 'no long card'})`);
     // Every link is really tappable over 44 px: scan it with elementFromPoint, so a neighbour drawn on top counts against it.
     for (const tab of ['#/', '#/play']) {

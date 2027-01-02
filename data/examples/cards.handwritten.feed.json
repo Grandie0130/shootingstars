@@ -1,8 +1,30 @@
 {
  "version": 1,
  "date": "2027-01-02",
- "generatedAt": "2027-01-02T13:44:34.900Z",
+ "generatedAt": "2027-01-02T13:58:59.555Z",
  "words": [
+  {
+   "id": "c-en-dezeen-b09277a9edcc8b40e150-p1",
+   "lang": "en",
+   "text": "fit out",
+   "rom": "/fɪt aʊt/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "内装を整える"
+   }
+  },
+  {
+   "id": "c-en-dezeen-b09277a9edcc8b40e150-p2",
+   "lang": "en",
+   "text": "at a glance",
+   "rom": "/æt ə ɡlɑːns/",
+   "pos": "adverb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "一目で"
+   }
+  },
   {
    "id": "c-en-dezeen-03d49cd491b51c7a9569-p1",
    "lang": "en",
@@ -48,6 +70,50 @@
    }
   },
   {
+   "id": "c-en-dezeen-107391850ff6a52aa059-p1",
+   "lang": "en",
+   "text": "a familiar move",
+   "rom": "/ə fəˈmɪliə muːv/",
+   "pos": "noun",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "よくある手法"
+   }
+  },
+  {
+   "id": "c-en-dezeen-107391850ff6a52aa059-p2",
+   "lang": "en",
+   "text": "do opposite jobs",
+   "rom": "/duː ˈɒpəzɪt dʒɒbz/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "反対の役割を果たす"
+   }
+  },
+  {
+   "id": "c-en-dezeen-2b6f25e06c4df5bcaa75-p1",
+   "lang": "en",
+   "text": "carry the design",
+   "rom": "/ˈkæri ðə dɪˈzaɪn/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "デザインを支える"
+   }
+  },
+  {
+   "id": "c-en-dezeen-2b6f25e06c4df5bcaa75-p2",
+   "lang": "en",
+   "text": "point the same way",
+   "rom": "/pɔɪnt ðə seɪm weɪ/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "方向が一致する"
+   }
+  },
+  {
    "id": "c-en-universetoday-bcdba5b9fe8b016cac7a-p1",
    "lang": "en",
    "text": "strip away",
@@ -67,6 +133,28 @@
    "tts": "en-US",
    "gloss": {
     "ja": "〜へ集められて流れる"
+   }
+  },
+  {
+   "id": "c-en-dezeen-0ecf53e59e4494acb91a-p1",
+   "lang": "en",
+   "text": "work as a hinge",
+   "rom": "/wɜːk æz ə hɪndʒ/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "つなぎの役目を果たす"
+   }
+  },
+  {
+   "id": "c-en-dezeen-0ecf53e59e4494acb91a-p2",
+   "lang": "en",
+   "text": "read as itself",
+   "rom": "/riːd æz ɪtˈsɛlf/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "そのものとして見える"
    }
   },
   {
@@ -106,6 +194,76 @@
  "news": [],
  "cards": [
   {
+   "id": "c-en-dezeen-03d49cd491b51c7a9569",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "architecture",
+   "region": "azerbaijan",
+   "body": {
+    "en": "Dutch studio UNS has finished the Baku White City Pedestrian Bridge in Azerbaijan, and its main gesture is width. The deck is made broad enough to hold seating, so the bridge works as a place to stop as well as a way across; the studio says the aim is to support the city's \"social life\" by encouraging people to linger. It is a small shift in brief with a large effect on form: a crossing designed for lingering gets its character from its seating rather than its span."
+   },
+   "words": [
+    "c-en-dezeen-03d49cd491b51c7a9569-p1",
+    "c-en-dezeen-03d49cd491b51c7a9569-p2"
+   ],
+   "phrases": [
+    {
+     "text": "a place to stop",
+     "note": "立ち止まる場所。通過点ではなく滞在できる場所であることを強調する言い方。",
+     "example": "The widened pavement turned the corner into a place to stop rather than a place to hurry past."
+    },
+    {
+     "text": "shift in brief",
+     "note": "設計条件（ブリーフ）の変化。依頼内容の捉え方が変わること。",
+     "example": "A small shift in brief, from storage to display, changed the whole layout of the shop."
+    }
+   ],
+   "source": {
+    "name": "Dezeen",
+    "url": "https://dezeen.com/2026/12/31/uns-baku-white-city-bridge",
+    "home": "https://www.dezeen.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   }
+  },
+  {
+   "id": "c-en-dezeen-534633b65d8b0a39b736",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "architecture",
+   "region": "uk",
+   "body": {
+    "en": "Architecture studio Wadhal and interior designer Max Radford have reworked The Stepwell House in Stoke Newington, London, for an art collector. The two moves that define it are a sculptural staircase outside and a private gallery within, and a steel-mesh detail that returns through the house. A repeated material like this is what holds a renovation together: the mesh reads as a surprise the first time, then as the house's own vocabulary, so the stair and the gallery feel like parts of one idea rather than two additions."
+   },
+   "words": [
+    "c-en-dezeen-534633b65d8b0a39b736-p1",
+    "c-en-dezeen-534633b65d8b0a39b736-p2"
+   ],
+   "phrases": [
+    {
+     "text": "holds together",
+     "note": "（全体を）一つにまとめている、崩れずに成り立たせる。",
+     "example": "A single shade of terracotta holds together the kitchen and the terrace."
+    },
+    {
+     "text": "reads as",
+     "note": "（見る人に）〜として受け取られる、〜に見える。デザイン批評でよく使う。",
+     "example": "From the street, the new wing reads as a continuation of the old brick wall."
+    }
+   ],
+   "source": {
+    "name": "Dezeen",
+    "url": "https://dezeen.com/2026/12/30/wadhal-max-radford-stepwell-house",
+    "home": "https://www.dezeen.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   }
+  },
+  {
    "id": "c-en-universetoday-bcdba5b9fe8b016cac7a",
    "type": "read",
    "lang": "en",
@@ -141,34 +299,69 @@
    }
   },
   {
-   "id": "c-en-dezeen-03d49cd491b51c7a9569",
+   "id": "c-en-dezeen-107391850ff6a52aa059",
    "type": "read",
    "lang": "en",
    "level": "c1",
    "topic": "architecture",
-   "region": "azerbaijan",
+   "region": "uk",
    "body": {
-    "en": "Dutch studio UNS has finished the Baku White City Pedestrian Bridge in Azerbaijan, and its main gesture is width. The deck is made broad enough to hold seating, so the bridge works as a place to stop as well as a way across; the studio says the aim is to support the city's \"social life\" by encouraging people to linger. It is a small shift in brief with a large effect on form: a crossing designed for lingering gets its character from its seating rather than its span."
+    "en": "London studio Will Gamble Architects has converted a former riverside pub on the Thames in Buckinghamshire into a family home, now called Fisherman's Lodge. The redbrick building dates from the late Georgian or early Victorian period; the studio reorganised the interiors and added a glass extension. Pairing old brick with glass is a familiar move, and it works because the two materials do opposite jobs: the brick keeps the building's weight and history, while the glass stays light and reads clearly as new."
    },
    "words": [
-    "c-en-dezeen-03d49cd491b51c7a9569-p1",
-    "c-en-dezeen-03d49cd491b51c7a9569-p2"
+    "c-en-dezeen-107391850ff6a52aa059-p1",
+    "c-en-dezeen-107391850ff6a52aa059-p2"
    ],
    "phrases": [
     {
-     "text": "a place to stop",
-     "note": "立ち止まる場所。通過点ではなく滞在できる場所であることを強調する言い方。",
-     "example": "The widened pavement turned the corner into a place to stop rather than a place to hurry past."
+     "text": "a familiar move",
+     "note": "よくある手法。建築やデザインで定番になっているやり方を指す言い方。",
+     "example": "Painting the ceiling darker than the walls is a familiar move in small bars."
     },
     {
-     "text": "shift in brief",
-     "note": "設計条件（ブリーフ）の変化。依頼内容の捉え方が変わること。",
-     "example": "A small shift in brief, from storage to display, changed the whole layout of the shop."
+     "text": "do opposite jobs",
+     "note": "正反対の役割を担う。二つの要素が対照的な働きをして互いを引き立てること。",
+     "example": "In the poster, the heavy serif and the thin sans do opposite jobs."
     }
    ],
    "source": {
     "name": "Dezeen",
-    "url": "https://dezeen.com/2026/12/31/uns-baku-white-city-bridge",
+    "url": "https://dezeen.com/2026/12/30/fishermans-lodge-will-gamble-pub-thames-refurbishment",
+    "home": "https://www.dezeen.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   }
+  },
+  {
+   "id": "c-en-dezeen-2b6f25e06c4df5bcaa75",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "architecture",
+   "region": "usa",
+   "body": {
+    "en": "US studio Baird Architects has designed a net-zero campus for the Ellis-Beauregard Foundation in Maine, a place where artists come to work. The buildings are planned to produce more energy than they use, and two features carry most of the design: green roofs and large skylights. On a campus built for making art, the skylights are as much a part of the brief as the energy target. The result is a campus where the environmental brief and the working conditions point the same way."
+   },
+   "words": [
+    "c-en-dezeen-2b6f25e06c4df5bcaa75-p1",
+    "c-en-dezeen-2b6f25e06c4df5bcaa75-p2"
+   ],
+   "phrases": [
+    {
+     "text": "carry the design",
+     "note": "デザインの中心を担う。いくつかの要素が全体の印象や機能を支えていること。",
+     "example": "Two oversized windows carry the design of the otherwise plain facade."
+    },
+    {
+     "text": "point the same way",
+     "note": "同じ方向を向いている。複数の目的や条件が矛盾せず一致していること。",
+     "example": "For once the budget and the client's taste point the same way."
+    }
+   ],
+   "source": {
+    "name": "Dezeen",
+    "url": "https://dezeen.com/2026/12/29/baird-architects-ellis-beauregard-foundation-maine",
     "home": "https://www.dezeen.com/"
    },
    "text": {
@@ -211,34 +404,69 @@
    }
   },
   {
-   "id": "c-en-dezeen-534633b65d8b0a39b736",
+   "id": "c-en-dezeen-b09277a9edcc8b40e150",
    "type": "read",
    "lang": "en",
    "level": "c1",
-   "topic": "architecture",
-   "region": "uk",
+   "topic": "interior",
+   "region": "france",
    "body": {
-    "en": "Architecture studio Wadhal and interior designer Max Radford have reworked The Stepwell House in Stoke Newington, London, for an art collector. The two moves that define it are a sculptural staircase outside and a private gallery within, and a steel-mesh detail that returns through the house. A repeated material like this is what holds a renovation together: the mesh reads as a surprise the first time, then as the house's own vocabulary, so the stair and the gallery feel like parts of one idea rather than two additions."
+    "en": "Design studio Atelier HA has fitted out a barbecue restaurant in Paris by mixing two familiar dining rooms: the American diner and the Parisian brasserie. Motifs from the diner sit next to the classic features of the brasserie, so neither style takes over. Mixing references like this only works when both sides are recognisable at a glance, and that is the quiet skill here. The room reads as a conversation between two traditions of eating out rather than a theme park of either."
    },
    "words": [
-    "c-en-dezeen-534633b65d8b0a39b736-p1",
-    "c-en-dezeen-534633b65d8b0a39b736-p2"
+    "c-en-dezeen-b09277a9edcc8b40e150-p1",
+    "c-en-dezeen-b09277a9edcc8b40e150-p2"
    ],
    "phrases": [
     {
-     "text": "holds together",
-     "note": "（全体を）一つにまとめている、崩れずに成り立たせる。",
-     "example": "A single shade of terracotta holds together the kitchen and the terrace."
+     "text": "fit out",
+     "note": "（店舗や部屋の）内装を仕上げる。設備・家具を整えて使える状態にすること。",
+     "example": "It took six weeks to fit out the new bookshop."
     },
     {
-     "text": "reads as",
-     "note": "（見る人に）〜として受け取られる、〜に見える。デザイン批評でよく使う。",
-     "example": "From the street, the new wing reads as a continuation of the old brick wall."
+     "text": "at a glance",
+     "note": "一目で。説明なしにすぐ分かることを強調する。",
+     "example": "A good map shows you at a glance where the exits are."
     }
    ],
    "source": {
     "name": "Dezeen",
-    "url": "https://dezeen.com/2026/12/30/wadhal-max-radford-stepwell-house",
+    "url": "https://dezeen.com/2027/01/02/melt-restaurant-atelier-ha-paris",
+    "home": "https://www.dezeen.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   }
+  },
+  {
+   "id": "c-en-dezeen-0ecf53e59e4494acb91a",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "architecture",
+   "region": "france",
+   "body": {
+    "en": "French studio Dusapin & Associés Architectes has turned a farmhouse south of Paris into a home by slotting an oak volume between its two buildings, which stand at right angles to each other. The farmhouse dates from 1930 and once housed farm animals. The move is simple and legible: old stone on two sides, new timber in the corner between them, each material left to read as itself. The oak piece works as a hinge, joining the two wings without disguising which parts are new."
+   },
+   "words": [
+    "c-en-dezeen-0ecf53e59e4494acb91a-p1",
+    "c-en-dezeen-0ecf53e59e4494acb91a-p2"
+   ],
+   "phrases": [
+    {
+     "text": "work as a hinge",
+     "note": "蝶番（ちょうつがい）の役目を果たす。二つの部分をつなぐ要となる要素を指す建築的な比喩。",
+     "example": "The glass corridor works as a hinge between the old wing and the new one."
+    },
+    {
+     "text": "read as itself",
+     "note": "それ自体として見える。素材や要素が他を装わず、本来の性質のまま見えること。",
+     "example": "The concrete is left unpainted so that it can read as itself."
+    }
+   ],
+   "source": {
+    "name": "Dezeen",
+    "url": "https://dezeen.com/2026/12/29/france-farmhouse-renovation-dusapin-associes-architectes",
     "home": "https://www.dezeen.com/"
    },
    "text": {
