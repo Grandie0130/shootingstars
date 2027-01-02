@@ -8,7 +8,9 @@
   "usd": null,
   "note": "預估 US$ 252～394（35 步）。規劃階段的實際花費還沒計入。"
  },
- "pending": [],
+ "pending": [
+  "Anthropic API 額度用完：請到 console.anthropic.com → Plans & Billing 加值（舊網站每日更新和新版寫卡都要用）。"
+ ],
  "docs": [
   {
    "name": "調查報告",
@@ -1221,8 +1223,5 @@
    "quote": "",
    "images": []
   }
- ],
- "waiting": [
-  "Anthropic API 額度用完：請到 console.anthropic.com → Plans & Billing 加值（舊網站每日更新和新版寫卡都要用）。"
  ]
 }
