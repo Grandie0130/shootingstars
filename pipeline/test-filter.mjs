@@ -21,11 +21,14 @@ const noModel = process.argv.includes('--no-model') || !process.env.ANTHROPIC_AP
 let verdicts = new Map(), calls = 0;
 if (!noModel) ({ verdicts, calls } = await classify(items.filter(it => !it.layer1 || FLAG_REASONS.has(it.layer1)), cfg.filter));
 let dropOk = 0, keepOk = 0;
+const unchecked = noModel ? [] : [...verdicts.entries()].filter(([, v]) => v.reason === 'unchecked');
+for (const [id, v] of unchecked) console.log(`UNCHECKED ${id}: ${v.note}`);
 for (const it of items) {
   const d = decide(it, verdicts.get(it.id), cfg.filter);
   if (it.want === 'drop' && !d.keep) dropOk++;
   if (it.want === 'keep' && d.keep) keepOk++;
   console.log(`${(it.want === 'drop') === !d.keep ? 'ok  ' : 'MISS'} ${it.id} want ${it.want} → ${d.keep ? `kept (${d.check})` : `dropped [layer ${d.layer}] ${d.reason}`} | ${it.title}`);
 }
-console.log(`drop items dropped: ${dropOk}/20 (need 19); keep items kept: ${keepOk}/20 (need 18); model calls: ${calls}${noModel ? ' (model unavailable)' : ''}`);
-process.exitCode = dropOk >= 19 && keepOk >= 18 ? 0 : 1;
+console.log(`drop items dropped: ${dropOk}/20 (need 19); keep items kept: ${keepOk}/20 (need 18); model calls: ${calls}; items without a model verdict: ${unchecked.length}${noModel ? ' (model unavailable)' : ''}`);
+// With the model available, every item sent must get a real verdict; otherwise the pass would not be the model's.
+process.exitCode = dropOk >= 19 && keepOk >= 18 && unchecked.length === 0 ? 0 : 1;

@@ -159,7 +159,8 @@ write(`${OUT}/raw/${date}.json`, out);
 write(SEEN, seen);
 
 const failed = logs.filter(l => !l.ok);
-console.log(`gathered ${items.length} articles and ${museums.length} museum objects in ${((Date.now() - started) / 1000).toFixed(0)}s; filtered out ${filtered.length} (model calls: ${modelCalls})`);
+const unchecked = items.filter(it => it.check === 'word list only').length;
+console.log(`gathered ${items.length} articles and ${museums.length} museum objects in ${((Date.now() - started) / 1000).toFixed(0)}s; filtered out ${filtered.length}; model calls ${modelCalls}; kept on the word lists alone (no model verdict): ${unchecked}`);
 for (const f of filtered) console.log(`  filtered [layer ${f.layer}] ${f.sourceId}: ${f.reason} | ${f.title.slice(0, 90)}`);
 for (const l of ['en', 'ja', 'th', 'fa']) console.log(`  ${l}: ${count[l] ?? 0} articles, ${mcount[l] ?? 0} museum objects`);
 console.log(`Kp: ${kp ? kp.kp : 'unavailable'}`);

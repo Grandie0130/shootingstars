@@ -85,6 +85,12 @@ const cases = [
   ['euronews-fa', 'آتش‌بس شکست خورد؛ درگیری‌ها از سر گرفته شد', 'politics'],
   ['casabrutus', 'SNSで建築家への誹謗中傷が炎上', 'abuse'],
   ['dezeen', 'Critic slams architect in furious rant', 'abuse'],
+  ['readthecloud', 'เทศกาลผีตาโขนที่ด่านซ้าย', KEEP],
+  ['baanlaesuan', 'ไม้ด่างยอดนิยมปลูกในบ้าน', KEEP],
+  ['casabrutus', '首里城炎上から復元へ', KEEP],
+  ['dezeen', 'Thomas Dambo builds giant wooden trolls in a forest', KEEP],
+  ['casabrutus', '国会議事堂の建築を読む', KEEP],
+  ['baanlaesuan', 'ม็อบถูพื้นแบบไหนดี', KEEP],
   ['pansci', '咖啡的化學', 'not in wanted', '', ['生活']],
   ['pansci', '黑洞合併的新觀測', KEEP, '', ['天文']],
 ];

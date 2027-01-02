@@ -7,10 +7,10 @@ export function decide({ sourceId, layer1, match }, verdict, filter) {
   const word = match ? ` "${String(match).slice(0, 40)}"` : '';
   if (layer1 && !FLAG_REASONS.has(layer1)) return { keep: false, layer: 1, reason: `${layer1}${word}` };
   if (layer1) {
-    if (!checked) return { keep: false, layer: 1, reason: `${layer1}${word} (model check not available)` };
+    if (!checked) return { keep: false, layer: 1, reason: `${layer1}${word} (model check not available${verdict?.note ? `: ${verdict.note}` : ''})` };
     return verdict.keep ? { keep: true, check: `model kept it after the word list flagged${word}` } : { keep: false, layer: '1+2', reason: `${verdict.reason}: ${verdict.note}` };
   }
   if (checked) return verdict.keep ? { keep: true, check: 'model' } : { keep: false, layer: 2, reason: `${verdict.reason}: ${verdict.note}` };
-  if (hold) return { keep: false, held: true, layer: 2, reason: 'held: news-type source and model check not available (tried again next run)' };
+  if (hold) return { keep: false, held: true, layer: 2, reason: `held: news-type source and model check not available${verdict?.note ? ` (${verdict.note})` : ''}; tried again next run` };
   return { keep: true, check: 'word list only' };
 }

@@ -5,11 +5,12 @@ import Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 
-const Verdicts = z.object({
+// The allowed reasons come from config/filter-rules.json (policy.reasons) and are enforced by the output schema.
+const verdictSchema = reasons => z.object({
   verdicts: z.array(z.object({
     id: z.string(),
     keep: z.boolean(),
-    reason: z.string(),
+    reason: z.enum(reasons),
     note: z.string(),
   })),
 });
@@ -23,7 +24,7 @@ Keep items whose main subject is:
 ${policy.keep.map(k => `- ${k}`).join('\n')}
 ${policy.mentionsAreFine}
 ${policy.judging}
-Items may be in English, Japanese, Thai or Persian. Return one verdict per id, reason "ok" when kept, and a short English note.`;
+Items may be in English, Japanese, Thai or Persian. Return one verdict per id with keep true or false, a reason from: ${policy.reasons.map(r => `"${r}"`).join(', ')} ("ok" when kept), and a short English note.`;
 }
 
 export async function classify(items, filter, { apiKey = process.env.ANTHROPIC_API_KEY } = {}) {
@@ -42,14 +43,16 @@ export async function classify(items, filter, { apiKey = process.env.ANTHROPIC_A
       const resp = await client.messages.parse({
         model: lim.model,
         max_tokens: 4000,
-        output_config: { format: zodOutputFormat(Verdicts) },
+        output_config: { format: zodOutputFormat(verdictSchema(filter.policy.reasons)) },
         system: system(filter.policy),
         messages: [{ role: 'user', content: JSON.stringify(batch.map(it => ({ id: it.id, lang: it.lang, title: String(it.title).slice(0, 300), summary: String(it.summary ?? it.text ?? '').slice(0, 600), categories: (it.categories ?? []).slice(0, 6) }))) }],
       });
       const got = new Map((resp.parsed_output?.verdicts ?? []).map(v => [v.id, v]));
       for (const it of batch) {
         const v = got.get(it.id);
-        out.set(it.id, v && filter.policy.reasons.includes(v.reason) ? { keep: v.keep, reason: v.reason, note: String(v.note).slice(0, 200) } : { keep: true, reason: 'unchecked', note: 'no verdict returned' });
+        if (!v) out.set(it.id, { keep: true, reason: 'unchecked', note: 'no verdict returned for this id' });
+        else if (!filter.policy.reasons.includes(v.reason)) out.set(it.id, { keep: true, reason: 'unchecked', note: `unknown reason "${String(v.reason).slice(0, 40)}"` });
+        else out.set(it.id, { keep: v.keep, reason: v.reason, note: String(v.note).slice(0, 200) });
       }
     } catch (e) {
       for (const it of batch) out.set(it.id, { keep: true, reason: 'unchecked', note: `model call failed: ${String(e.message).slice(0, 120)}` });

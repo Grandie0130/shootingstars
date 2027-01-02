@@ -3,7 +3,7 @@
   "policy": {
     "block": [
       "war, armed conflict, military action",
-      "elections, parties, governments, politicians, protests, sanctions, courts and prisoners",
+      "elections, parties, governments, politicians, protests, sanctions, courts and prisoners; the state of an industry or of artists under censorship, sanctions or economic crisis when that is the main subject",
       "abuse, insults, harassment, hate",
       "advertising: posts marked as sponsored, paid, advertorial or promotion, giveaways, discount offers, shop or price lists",
       "off-topic for an aesthetics feed: lottery, horoscopes, sport results, business and finance news, celebrity gossip"
@@ -31,15 +31,15 @@
   },
   "politicsWords": {
     "fa": "جنگ|جنگ‌های|حمله|حملات|اعدام|زندان|زندانی|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|معترضان|اعتراض|اعتراض‌ها|مجلس|رهبر جمهوری اسلامی|رهبری|رهبر طالبان|خامنه‌ای|ترامپ|پوتین|زلنسکی|کاخ سفید|پارلمان|رئیس‌جمهور|رئیس جمهور|هسته‌ای|نیروهای نظامی|حمله نظامی|عملیات نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|ممنوعه|بهائیان|بهاییان|جامعه بهائی|سیاسی|دولت(?! ?\\u200c?آباد)|حکومت|پناهجو|پناهجویان|تهاجم|اوکراین|کی‌یف|وزیر امور خارجه|وزیر کشور|وزیر دفاع|وزیران|وزرای|نخست‌وزیر|وزارت خارجه|وزارت کشور|وزارت دفاع|حمله روسیه|روسیه و اوکراین|سیاستمدار|دولتمردان|جنگ‌زده|بازداشتی|حوثی|پناهنده|پناهندگان|وزیر فرهنگ و ارشاد|وزارت ارشاد|لغو مجوز|مجوز .{0,20}لغو|ضدجنگ|جنگ‌طلب\\S*|بازداشت‌شد\\S*|آتش‌بس|درگیری",
-    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|ประธานาธิบดี|พรรคการเมือง|(?<!สมุทร)สงคราม|ทหาร|รัฐประหาร|เผด็จการ|นักโทษการเมือง|โจมตี|ขีปนาวุธ|ประท้วง|ศาลฎีกา|ศาลอาญา|ศาลแพ่ง|ศาลปกครอง|ศาลรัฐธรรมนูญ|ศาลทหาร|คำสั่งศาล|คำพิพากษา|ขึ้นศาล|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน|ศาลสั่ง|ศาลตัดสิน|จำคุก|รัฐสภา|ม็อบ|ชุมนุม|กองทัพ|ส\\.ส\\.|อภิปรายไม่ไว้วางใจ|นายกรัฐมนตรี",
+    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|ประธานาธิบดี|พรรคการเมือง|(?<!สมุทร)สงคราม|ทหาร|รัฐประหาร|เผด็จการ|นักโทษการเมือง|โจมตี|ขีปนาวุธ|ประท้วง|ศาลฎีกา|ศาลอาญา|ศาลแพ่ง|ศาลปกครอง|ศาลรัฐธรรมนูญ|ศาลทหาร|คำสั่งศาล|คำพิพากษา|ขึ้นศาล|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน|ศาลสั่ง|ศาลตัดสิน|จำคุก|รัฐสภา|ม็อบ(?!ถู)|ชุมนุม|กองทัพ|ส\\.ส\\.|อภิปรายไม่ไว้วางใจ|นายกรัฐมนตรี",
     "en": "(?<!post-|pre-|inter-|Star )wars?|warfare|missiles?|airstrikes?|elections?|protests?|protesters?|sanctions?|military (?:strikes?|operations?|junta|regime|forces|coup)|junta|dictatorship|political prisoners?|political|politics|invasion|invaded|Trump|Putin|Zelensky|US president|presidential|President (?:Trump|Putin|Biden|Zelensky|Macron|Xi)|Russian (?:invasion|attacks?|army|forces|strikes?|troops|missiles?)|Russia's war|Kyiv|parliamentary elections?|parliament (?:votes?|passed|approved|dissolved)|White House (?:said|says|officials?|press|spokes\\w+)|Gaza|Ukraine|Ukrainian|Israel|genocide|regime|ceasefire|prime minister|cabinet (?:minister|resign\\w*|reshuffle)|tariffs?",
-    "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権|大統領|侵攻|内戦|内戰|反戦|首相|国会|参院選|衆院選|停戦|内閣|関税",
+    "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権|大統領|侵攻|内戦|内戰|反戦|首相|国会(?!議事堂|図書館)|参院選|衆院選|停戦|内閣|関税",
     "zh": "戰爭|战争|飛彈|選舉|抗議|制裁|軍事|總統|政黨|战争|导弹|选举|军事|总统"
   },
   "abuseWords": {
-    "en": "slams|rant|troll(?:s|ing)?|insults?|hate speech|slur",
-    "ja": "誹謗中傷|罵倒|暴言|炎上",
-    "th": "ด่า|หยาบคาย|ทัวร์ลง",
+    "en": "slams|rant|trolling|internet trolls|insults?|hate speech|slur",
+    "ja": "誹謗中傷|罵倒|暴言|ネット炎上|炎上騒動",
+    "th": "ด่า(?![งน])|หยาบคาย|ทัวร์ลง",
     "fa": "توهین|فحاشی|ناسزا"
   },
   "adWords": {
@@ -59,7 +59,6 @@
       "excludeWords": "\\bTOA\\b|\\bSCG\\b|ตราเพชร|\\bSPC\\b|สีแห่งปี|Color of the Year|(?<!พ|ดาว)ฤกษ์|ดูดวง|โชคลาภ|เสริมดวง"
     },
     "readthecloud": {
-      "includeCategories": "ศิลป|ออกแบบ|สถาปัตย|ตกแต่ง|บ้านโบราณ|บ้านตากอากาศ|นักออกแบบ|จักสาน|Design|Architecture|Interior|\\bArt\\b",
       "excludeCategories": "หวย|เลขเด็ด|ดูดวง|การเป็นผู้นำ|Lottery|Horoscope|ฟุตบอล|FC\\b|ข่าวมาแรง|Trending"
     },
     "farda-culture": {
@@ -91,6 +90,6 @@
     "maxItemsPerDay": 200,
     "itemsPerCall": 25,
     "maxCallsPerDay": 10,
-    "note": "per run; the daily workflow runs once a day. About 4-8 calls. Over the cap, items follow whenModelUnavailable."
+    "note": "per run. The daily gather (.github/workflows/gather-feed.yml on main, once a day at 06:23 Taiwan time) runs it once; the old daily.yml is unchanged and does not use it. About 4-8 calls. Over the cap, items follow whenModelUnavailable."
   }
 }

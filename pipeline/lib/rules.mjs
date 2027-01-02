@@ -1,4 +1,4 @@
-// Per-source keep/drop rules from config/feed-sources.json, shared by the daily
+// Per-source keep/drop rules from config/filter-rules.json (sourceRules and word lists), shared by the daily
 // gatherer and the source checker so the numbers in the report are the ones the site gets.
 // Returns null to keep an item, or the reason it is dropped.
 //
