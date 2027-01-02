@@ -121,6 +121,7 @@ if (rep.length) { console.log('::error::the same sentence appears on more than o
 if (cards.length < perLang) console.log(`::warning::only ${cards.length} cards written`);
 
 // Full cards with their source material, for reviewers (the run's files cannot always be downloaded).
+// GitHub drops very long log lines: print the JSON in 4000-character pieces (join the lines between the markers).
 console.log('BEGIN-CARDS-JSON');
-console.log(JSON.stringify({ cards, words }));
+{ const all = JSON.stringify({ cards, words }); for (let i = 0; i < all.length; i += 4000) console.log(all.slice(i, i + 4000)); }
 console.log('END-CARDS-JSON');
