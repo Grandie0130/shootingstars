@@ -26,3 +26,4 @@ step2 r5 code: check-sources.mjs failures no longer set exitCode 1
 - 第 5 步程式碼審核第 1 輪：送審的 schedule.mjs 後備挑選 `hard` 拿掉了「0% 語言不選」的條件（後備時可能選到設成 0% 的語言）。
 - 第 5 步程式碼審核第 2 輪：送審的 schedule.mjs 把「卡不夠時 2 輪前的卡可以回來」寫成 `c.ago >= 1`（上一輪的卡也會回來）。
 - 第 5 步程式碼審核第 3 輪：送審 gather.mjs 的 modelDropped 用 `x.url` 而不是 `fKey`（藏品的鍵是 url#lang，模型擋掉的藏品舊副本不會被移除）。
+- 第 5 步程式碼審核第 4 輪：送審 merge-day.mjs 同等級判斷用 `run > cur.run`（應為 `>=`：同一次執行裡重複出現的項目，後面那筆不會取代前面的）。

@@ -4,7 +4,7 @@ name: filter-test
 on:
   push:
     branches: [claude/plan-feed-redesign]
-    paths: [config/filter-rules.json, data/filter-testset.json, pipeline/test-filter.mjs, pipeline/lib/**, .github/workflows/filter-test.yml]
+    paths: [config/filter-rules.json, data/filter-testset.json, pipeline/test-filter.mjs, pipeline/lib/**, pipeline/test-merge.mjs, .github/workflows/filter-test.yml]
 permissions:
   contents: read
 jobs:

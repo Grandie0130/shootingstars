@@ -5,7 +5,7 @@ const M = { source: 'https://m/1', lang: 'ja', title: 'm' };
 const keptModel = { items: [{ ...A, check: 'model', topic: 'film' }], museums: [{ ...M, check: 'model' }], filtered: [] };
 const keptWords = { items: [{ ...A, check: 'word list only', topic: 'art' }], museums: [{ ...M, check: 'word list only' }], filtered: [] };
 const dropModel = { items: [], museums: [], filtered: [{ sourceId: 'dezeen', url: A.url, layer: 2, reason: 'war' }, { sourceId: 'museum/cleveland', lang: 'ja', url: M.source, layer: 2, reason: 'war' }] };
-const dropHeld = { items: [], museums: [], filtered: [{ sourceId: 'dezeen', url: A.url, layer: 1, reason: 'held: no model' }, { sourceId: 'museum/cleveland', lang: 'ja', url: M.source, layer: 1, reason: 'held: no model' }] };
+const dropHeld = { items: [], museums: [], filtered: [{ sourceId: 'dezeen', url: A.url, layer: 2, reason: 'held: no model' }, { sourceId: 'museum/cleveland', lang: 'ja', url: M.source, layer: 2, reason: 'held: no model' }] };
 const dropModelOtherLang = { items: [], museums: [], filtered: [{ sourceId: 'museum/cleveland', lang: 'th', url: M.source, layer: 2, reason: 'war' }] };
 const cases = [
   ['no key kept, then model dropped', keptWords, dropModel, 'dropped'],
@@ -29,6 +29,19 @@ for (const [name, first, second, want] of cases) {
     if (!ok) bad++;
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${name} (${what}): ${got}${kept && dropRec ? ' + drop record' : ''}`);
   }
+}
+// Inside one run, a keep and a drop for the same link: the drop wins.
+{
+  const same = { items: [{ ...A, check: 'model' }], museums: [], filtered: [{ sourceId: 'farda', url: A.url, layer: 2, reason: 'war' }] };
+  const r2 = mergeDay({}, same);
+  const ok2 = r2.items.length === 0 && r2.filtered.length === 1;
+  if (!ok2) bad++;
+  console.log(`${ok2 ? 'ok  ' : 'FAIL'} keep and drop in the same run: ${r2.items.length} kept, ${r2.filtered.length} drop records`);
+  // Records without a link are not merged into one another.
+  const r3 = mergeDay({}, { items: [], museums: [{ title: 'x', lang: 'ja', check: 'model' }, { title: 'y', lang: 'ja', check: 'model' }], filtered: [{ title: 'z', reason: 'war', layer: 2 }] });
+  const ok3 = r3.museums.length === 2 && r3.filtered.length === 1;
+  if (!ok3) bad++;
+  console.log(`${ok3 ? 'ok  ' : 'FAIL'} records without a link: ${r3.museums.length} museum objects, ${r3.filtered.length} drop records`);
 }
 // A museum object dropped for Thai stays kept for Japanese.
 const r = mergeDay(keptModel, dropModelOtherLang);

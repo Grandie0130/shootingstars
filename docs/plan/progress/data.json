@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-02T09:56:10Z",
+ "updated": "2027-01-02T09:57:49Z",
  "state": "working",
  "stateText": "進行中",
- "doing": "第 5 步：語言、使用者確認通過；程式碼審核第 4 輪。第 6 步：加日文來源後重跑寫卡中。",
+ "doing": "第 5 步完成（語言、使用者、程式碼審核都通過）。第 6 步：英日寫卡，加日文來源後重跑中。",
  "scale": "中型（約 35 步）",
  "cost": {
   "usd": null,
@@ -98,11 +98,12 @@
   {
    "n": 5,
    "name": "多樣性排程：題材和語言的比例",
-   "status": "doing",
+   "status": "done",
    "estMin": 60,
    "estTok": 350,
    "estRej": 1,
-   "rej": 0
+   "rej": 5,
+   "note": "語言、使用者 6 輪（完整審第 1、5 輪），程式碼審核 4 輪。退件 5 次：使用者第 1 輪、語言第 3 輪、程式碼第 1～3 輪。"
   },
   {
    "n": 6,
@@ -1197,6 +1198,26 @@
    "role": "公開",
    "result": "note",
    "text": "第 6 輪故意放的錯：送審報告寫 5000 張排一輪 450 毫秒（實際 45）。兩位都抓到。程式碼審核第 1～3 輪故意放的錯：拿掉後備的 0% 條件、ago>=1、藏品鍵用 url——都抓到。",
+   "quote": "",
+   "images": []
+  },
+  {
+   "step": 5,
+   "round": 9,
+   "kind": "程式碼審核第 4 輪（部分）",
+   "role": "程式碼審核員",
+   "result": "pass",
+   "text": "通過。抓到故意放的錯（merge-day `run >` 對 `>=`）。輕微項已改：同一次執行「擋掉勝過保留」加測試、沒有連結的紀錄不互相合併、held 測資改 layer 2、yml paths 加 test-merge。",
+   "quote": "第 5 步程式碼審核第 4 輪：通過\n\nB-1、B-2 都修好了。但**送審的 `merge-day.mjs:19` 和 repo 不一致**：送審版是 `run > cur.run`，repo（HEAD c0d0727）是 `run >= cur.run`。另外 4 個送審檔和 repo 完全相同。我評這個差異為輕微，請確認以哪一版為準，建議用 repo 版。\n\n## 實測\n我把送審版複製進 t9 後執行。\n- `test-merge.mjs`：全部通過，送審版和 repo 版都是。\n\n| t9 重現順序 | 結果 |\n|---|---|\n| 無金鑰保留 → 有金鑰擋掉 | 已移除，有擋掉紀錄 |\n| 有金鑰保留 → 有金鑰擋掉（含藏品，上一輪 B-1） | ja、en 藏品都移除 |\n| 有金鑰擋掉 → 無金鑰重跑（上一輪 B-2） | 文章沒有回來，紀錄保留 |\n| 有金鑰保留 → 無金鑰重跑 | 保留模型版本 |\n| 無金鑰 → 有金鑰保留 | 換成模型版本 |\n| 有金鑰擋掉 → 有金鑰保留 | 以較新的判定保留 |\n\n- 兩個 yml 都是 `contents: read`。\n- 送審檔案裡沒有搜到金鑰。\n\n## 新函式檢查\n- **排序：**模型 2、字詞表 1、held 0，跨次執行正確。held 不會蓋掉任何判定。\n- **順序：**`items`、`museums` 是本次在前。`filtered` 其實是舊的在前，和 27 行註解不符，不影響使用。\n- **空資料：**`{}` 沒問題。`prev` 不是物件時會丟例外，`gather.mjs` 接住後不覆寫原檔。\n\n## 問題清單（都是輕微）\n1. **`merge-day.mjs:19`，同一次執行裡的重複項。**\n   - 送審版同等級時「先放入者勝」。放入順序是 `items`、`museums`、`filtered`，所以保留蓋過擋掉，擋掉紀錄會消失。\n   - repo 版是擋掉勝，方向較安全。\n   - 實測兩種情況兩版結果不同：「字詞表保留 + 另一來源規則擋掉」、「模型保留 + 模型擋掉」，網址相同時送審版保留，repo 版移除。\n   - 實際很難發生：文章在分類前已按網址去重，同網址的兩組來源（Dezeen、Radio Farda）規則相同，目前真實資料 0 筆。\n   - `test-merge.mjs` 沒有測同一次執行的重複項，所以兩版都通過。建議加一例。\n2. **缺欄位（22–24、28 行）。**\n   - 沒有 `source` 的藏品會共用鍵 `undefined#ja`（空字串則是 `#ja`），兩件只剩一件。\n   - 沒有 `url` 的 `filtered` 紀錄會被丟掉。\n   - `gather.mjs` 的文章一定有 `url`；藏品 `source` 來自館方 API，空值少見。建議缺鍵時改用 `id`，或略過去重。\n3. **舊資料：**沒有 `lang` 的藏品擋掉紀錄對不到藏品，兩者會並存。feed-data 目前沒有這種資料。\n4. **`test-merge.mjs:42`：**held 測資用 `layer: 1`，實際 held 是 `layer: 2`。現在結果正確，但若有人把 `rankDropped` 的判斷順序改掉，測試抓不到。\n5. **兩個 yml 的 `paths`** 沒有列 `pipeline/test-merge.mjs`，只改測試檔時不會觸發。\n6. 前幾輪未改的兩項仍在：藏品沒有 `flagged` 豁免、held 藏品可能不再抓到。都不擋過關。\n\n相關路徑：\n- `/tmp/claude-0/s/058661240677/scratchpad/review/step5code4/merge-day.mjs`\n- `/home/user/shootingstars/pipeline/lib/merge-day.mjs`\n- 我的重複項與缺欄位測試：`/tmp/claude-0/s/058661240677/scratchpad/t9/d.mjs`\n\n審核中沒有修改送審檔案或 repo。",
+   "images": []
+  },
+  {
+   "step": 5,
+   "round": 9,
+   "kind": "故意放的錯",
+   "role": "公開",
+   "result": "note",
+   "text": "程式碼審核第 4 輪故意放的錯：merge-day.mjs 同等級用 `run > cur.run`（應為 >=）。有抓到。",
    "quote": "",
    "images": []
   }

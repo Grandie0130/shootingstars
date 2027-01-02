@@ -4,7 +4,7 @@ name: gather-test
 on:
   push:
     branches: [claude/plan-feed-redesign]
-    paths: [pipeline/gather.mjs, pipeline/sample-kept.mjs, pipeline/test-schedule.mjs, config/schedule.json, pipeline/lib/**, config/feed-sources.json, config/filter-rules.json, .github/workflows/gather-test.yml]
+    paths: [pipeline/gather.mjs, pipeline/sample-kept.mjs, pipeline/test-schedule.mjs, config/schedule.json, pipeline/lib/**, pipeline/test-merge.mjs, config/feed-sources.json, config/filter-rules.json, .github/workflows/gather-test.yml]
 permissions:
   contents: read
 jobs:
