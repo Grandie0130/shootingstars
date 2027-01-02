@@ -61,6 +61,7 @@ a{color:inherit}
 
   <h2>測試一：你的手機唸得出來嗎？</h2>
   <p class="lead">用你平常的 Android 手機打開這頁，逐一按「唸一次」，再勾結果。這決定發音要用手機內建的，還是另外付費的雲端語音。</p>
+  <div class="card" id="nospeech" hidden><h3>這個畫面沒有語音功能</h3><p class="ev">Claude app 裡的瀏覽器不支援網頁語音。請按下面的按鈕複製連結，貼到手機的 Chrome 打開（需要登入同一個 Claude 帳號），再測一次。正式的 web app 會在 Chrome 或主畫面打開，所以用 Chrome 測才準。</p><div class="say"><button type="button" id="copylink">複製這頁的連結</button><span class="voice" id="linkmsg"></span></div></div>
   <div id="tts"></div>
 
   <h2>測試二：卡片樣本讀得懂嗎？</h2>
@@ -154,6 +155,8 @@ const voices=()=>{try{return speechSynthesis.getVoices()}catch(e){return[]}};
 function showVoices(){TTS.forEach(([l])=>{const v=voices().filter(x=>x.lang.replace('_','-').toLowerCase().startsWith(l.slice(0,2)));$('v-'+l).textContent=v.length?`找到 ${v.length} 個聲音：${v.slice(0,2).map(x=>x.name).join('、')}`:'這支手機沒列出這個語言的聲音'})}
 try{speechSynthesis.onvoiceschanged=showVoices}catch(e){}
 setTimeout(showVoices,800);
+if(typeof speechSynthesis==='undefined'){$('nospeech').hidden=false}
+$('copylink').addEventListener('click',async()=>{const u='https://claude.ai/artifact/Bp4xXS7fDqfscVpx9GcqSL';try{await navigator.clipboard.writeText(u);$('linkmsg').textContent='已複製'}catch(e){$('linkmsg').textContent=u}});
 $('tts').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;const l=b.dataset.say,txt=TTS.find(t=>t[0]===l)[2];
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=l;const v=voices().find(x=>x.lang.replace('_','-').toLowerCase().startsWith(l.slice(0,2)));if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(err){$('v-'+l).textContent='這個畫面不能發音：'+err.message}});
 

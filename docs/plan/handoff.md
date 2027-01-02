@@ -14,3 +14,10 @@
 - 等使用者：artifact「SIDEREAL 功能勾選」（slug 578dc856-efca-48b1-a7b5-73495f504825），db_get path choices/owner。
 - 下一步：讀功能勾選 → 使用者決定 → 定案甘特圖 → 每一步查專家意見寫品質保證（至少 5 條，附來源）→ 審核員角色和退件條件 → 檢查計畫矛盾 → 請使用者確認 → 開工第 1 步。
 - 犯過的錯：見 mistakes.md（目前沒有）。
+
+
+## 2027-01-02 更新
+- 功能勾選完成：中型 29 步（decisions.md）。甘特圖在 progress/data.json。
+- 品質保證 qa.md、審核員 reviewers.md，等使用者確認。專家來源的原文快取在 scratchpad/exp（會消失，來源連結都在 qa.md）。
+- 發音測試要用 Chrome 重做（Claude app 內建瀏覽器沒有 speechSynthesis）。
+- 下一步：使用者確認 → 第 1 步資料格式。
