@@ -38,16 +38,14 @@ export function langQuota(settings, available) {
 
 function buildRound(pool, settings, history, taste, seed) {
   const rand = rng(seed);
-  // How many rounds ago each card was shown (Infinity = never). Cards shown in the last
-  // avoidRepeatRounds rounds come back only when their language has run out of fresh cards,
-  // oldest first: a repeat is a review, better than breaking the owner's language ratio.
+  // How many rounds ago each card was shown (Infinity = never). Cards from the last 2 rounds never come back;
+  // cards seen within avoidRepeatRounds may come back, oldest first, when fresh cards cannot keep the
+  // language ratio or the topic mix (a repeat is a review; the score below makes it a last resort).
   const ago = new Map();
   history.rounds.forEach((r, i) => r.forEach(id => ago.set(id, history.rounds.length - i)));
   const all = pool.map(c => ({ ...c, region: normRegion(c.region), ago: ago.get(c.id) ?? Infinity }));
-  const fresh = all.filter(c => c.ago > settings.avoidRepeatRounds);
   const quota = langQuota(settings, all);
-  const freshCount = l => fresh.filter(c => c.lang === l).length;
-  const available = all.filter(c => c.ago > settings.avoidRepeatRounds || freshCount(c.lang) < (quota[c.lang] ?? 0));
+  const available = all.filter(c => c.ago > 2);
   // Topic cap from every topic in the pool (not only the fresh ones), so it does not loosen as cards are used up.
   const topics = [...new Set(all.map(c => c.topic))];
   const cap = Math.max(1, Math.floor(settings.roundSize * (1 / Math.max(topics.length, 1) + settings.boostCapPoints)));
@@ -71,7 +69,7 @@ function buildRound(pool, settings, history, taste, seed) {
       s += 1.2 * Math.min(1, Math.max(0, taste[c.topic] ?? 0));   // liked topics come a little earlier
       if (!none.has(c.region) && !home.has(c.region) && !recentRegions.has(c.region) && !roundRegions.has(c.region)) s += 2;  // a region not seen lately
       else if (!none.has(c.region) && !roundRegions.has(c.region)) s += 0.5;
-      if (c.ago <= settings.avoidRepeatRounds) s -= 3 - Math.min(2, c.ago / settings.avoidRepeatRounds * 2);  // repeats last, oldest first
+      if (c.ago <= settings.avoidRepeatRounds) s -= 4 - 2 * (c.ago / settings.avoidRepeatRounds);  // repeats after fresh cards, oldest first
       return s + rand();
     };
     const pick = cands.reduce((a, b) => (score(b) > score(a) ? b : a));
@@ -90,7 +88,7 @@ export function roundProblems(round, settings, cap) {
   for (const c of round) count[c.topic] = (count[c.topic] ?? 0) + 1;
   if (n < settings.roundSize) p += 10 * (settings.roundSize - n);
   if (Object.keys(count).length < settings.minTopics) p += 5;
-  for (const k of Object.values(count)) if (k > cap) p += 3 * (k - cap);
+  for (const k of Object.values(count)) if (k > cap) p += 5 * (k - cap);
   for (let i = settings.maxRun; i < n; i++) if (round.slice(i - settings.maxRun, i + 1).every(c => c.topic === round[i].topic)) p += 5;
   const total = Object.values(settings.langRatio).reduce((a, b) => a + b, 0) || 1;
   for (const [l, r] of Object.entries(settings.langRatio)) {

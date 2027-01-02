@@ -6,12 +6,11 @@ import { museumTopic } from './lib/museum-topic.mjs';
 const settings = JSON.parse(readFileSync(new URL('../config/schedule.json', import.meta.url), 'utf8'));
 const files = process.argv.slice(2);
 if (!files.length) { console.error('give one or more raw day files'); process.exit(2); }
-const MUSEUM_TOPIC = { design: 'graphic', poster: 'graphic', interior: 'interior' };
 const pool = [];
 for (const f of files) {
   const d = JSON.parse(readFileSync(f, 'utf8'));
   for (const it of d.items ?? []) pool.push({ id: it.id, lang: it.lang, topic: it.topic ?? it.topics?.[0] ?? 'art', region: it.region ?? 'unknown', obituary: !!it.obituary, title: it.title });
-  for (const m of d.museums ?? []) pool.push({ id: m.id, lang: m.lang, topic: m.topic ?? museumTopic(m.title, m.query), region: m.region ?? 'unknown', title: m.title });
+  for (const m of d.museums ?? []) pool.push({ id: m.id, lang: m.lang, topic: museumTopic(m.title), region: m.region ?? 'unknown', title: m.title });
 }
 const ids = new Set(); const uniq = pool.filter(c => !ids.has(c.id) && ids.add(c.id));
 const count = (a, k) => a.reduce((m, c) => (m[c[k]] = (m[c[k]] ?? 0) + 1, m), {});
@@ -60,6 +59,8 @@ const after = run(12, settings, {}, { at: 10, settings: { langRatio: changed } }
 const l11 = count(after[10].r, 'lang');
 console.log(`after the owner changes the ratio to ${JSON.stringify(changed)}: round 10 ${JSON.stringify(count(after[9].r, 'lang'))}, round 11 ${JSON.stringify(l11)}`);
 for (const [l, want] of Object.entries(changed)) if (Math.abs((l11[l] ?? 0) / after[10].r.length - want) > 0.1 + 1e-9) fail(`round 11 after the change: ${l} not at ${want * 100}% ±10`);
+{ const seen = new Set(); let rep = 0; for (const { r } of rounds) { for (const c of r) { if (seen.has(c.id)) rep++; seen.add(c.id); } }
+  console.log(`repeats: ${rep} of ${rounds.length * settings.roundSize} cards over 30 rounds were shown before (pool ${uniq.length} cards)`); }
 console.log('sample round 1:'); for (const c of rounds[0].r) console.log(`  ${c.lang} ${c.topic.padEnd(12)} ${normRegion(c.region).padEnd(12)} ${String(c.title).slice(0, 60)}`);
 console.log(`${fails ? 'FAILED' : 'ok'}: 30 rounds checked, ${fails} problem(s)`);
 process.exitCode = fails ? 1 : 0;

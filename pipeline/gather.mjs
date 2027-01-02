@@ -103,7 +103,7 @@ async function museumObjects(m, lang, q, n) {
     const iiif = s.config?.iiif_url || 'https://www.artic.edu/iiif/2';
     for (const o of pick(s.data ?? [], n, date)) if (o.is_public_domain === true && o.image_id) out.push({ title: o.title, author: o.artist_display || 'Unknown', era: o.date_display, region: o.place_of_origin, url: `${iiif}/${o.image_id}/full/843,/0/default.jpg`, source: `https://www.artic.edu/artworks/${o.id}`, license: 'cc0' });
   }
-  return out.map(x => ({ ...x, museum: m.id, lang, query: q, topic: museumTopic(x.title, q), id: `${m.id}:${key(x.source)}` }));
+  return out.map(x => ({ ...x, museum: m.id, lang, query: q, topic: museumTopic(x.title), id: `${m.id}:${key(x.source)}` }));
 }
 
 const started = Date.now();
