@@ -7,11 +7,24 @@ const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@'
 
 const MAX_BYTES = 10 * 1024 * 1024;
 
-export async function get(url, { timeout = 25000, as = 'text' } = {}) {
+// Feeds are asked for as feeds (sorae answered the probe with this Accept and refused '*/*' some runs).
+const ACCEPT = 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, application/json;q=0.8, */*;q=0.5';
+
+export async function get(url, opts = {}) {
+  try { return await getOnce(url, opts); }
+  catch (e) {
+    // One more try after a pause for refusals that are often temporary (rate limits, busy servers).
+    if (!/HTTP (403|429|5\d\d)/.test(e.message)) throw e;
+    await new Promise(r => setTimeout(r, 5000));
+    return getOnce(url, opts);
+  }
+}
+
+async function getOnce(url, { timeout = 25000, as = 'text' } = {}) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeout);
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: '*/*' }, signal: ctrl.signal, redirect: 'follow' });
+    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: ACCEPT }, signal: ctrl.signal, redirect: 'follow' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     if (Number(res.headers.get('content-length')) > MAX_BYTES) throw new Error('response too large');
     const reader = res.body.getReader(); const chunks = []; let size = 0;
