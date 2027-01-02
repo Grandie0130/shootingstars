@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>發音測試</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#20252a);--ink:light-dark(#0b0c0d,#eef1f3);--mute:light-dark(#4a535b,#a9b2ba);--line:light-dark(#b9c1c8,#3a424a);--red:#e8251a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Noto Sans TC",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:28px;margin:8px 0}
+.card{background:var(--panel);border-radius:6px;padding:14px 16px;margin:12px 0}
+h2{font-size:18px;margin:0}
+.s{font-size:22px;margin:8px 0}
+.fa{direction:rtl;text-align:right}
+.v{font-size:14px;color:var(--mute)}
+button{min-height:48px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px system-ui,sans-serif}
+.main{background:var(--red);color:#fff;border:0;width:100%;margin-top:8px}
+label{display:flex;align-items:center;gap:10px;min-height:44px}
+input{width:22px;height:22px;accent-color:var(--red)}
+#warn{display:none;border:2px solid var(--red)}
+textarea{width:100%;min-height:140px;font:14px monospace;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>發音測試</h1>
+<p>每種語言按一次「唸一次」，再勾結果。全部勾完，按最下面的「複製結果」，貼回給 Claude。</p>
+<div class="card" id="warn"><h2>這個瀏覽器沒有語音功能</h2><p>請用手機的 Chrome 打開這個網址。</p></div>
+<div id="list"></div>
+<button class="main" id="copy" type="button">複製結果</button>
+<p class="v" id="msg"></p>
+<textarea id="box" readonly></textarea>
+</main>
+<script>
+const T=[['en-US','英文','Negative space gives the eye a place to rest.'],['ja-JP','日文','余白があると、視線が自然に休まります。'],['th-TH','泰語','บ้านหลังนี้เป็นทรงกล่อง'],['fa-IR','波斯語','این یک کاشی ایرانی است.']];
+const O=['很清楚','聽到了但不自然','沒有聲音'];
+const $=i=>document.getElementById(i);
+const has=typeof speechSynthesis!=='undefined';
+if(!has)$('warn').style.display='block';
+$('list').innerHTML=T.map(([l,n,s])=>`<div class="card"><h2>${n}</h2><p class="s ${l==='fa-IR'?'fa':''}" lang="${l}">${s}</p>
+<button type="button" data-l="${l}">唸一次</button> <span class="v" id="v-${l}">找聲音中…</span>
+${O.map(o=>`<label><input type="radio" name="r-${l}" value="${o}">${o}</label>`).join('')}</div>`).join('');
+const vs=()=>has?speechSynthesis.getVoices():[];
+const pick=l=>vs().filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(l.slice(0,2)));
+function show(){T.forEach(([l])=>{const v=pick(l);$('v-'+l).textContent=has?(v.length?`找到 ${v.length} 個聲音：${v.slice(0,2).map(x=>x.name).join('、')}`:'手機沒列出這個語言的聲音'):'沒有語音功能'})}
+if(has){speechSynthesis.onvoiceschanged=show}
+setTimeout(show,800);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b||!has)return;const l=b.dataset.l;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(T.find(t=>t[0]===l)[2]);u.lang=l;const v=pick(l)[0];if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)});
+$('copy').addEventListener('click',async()=>{
+  const r=T.map(([l,n])=>`${n}：${document.querySelector(`[name="r-${l}"]:checked`)?.value||'沒測'}（${$('v-'+l).textContent}）`).join('\n')+'\n'+navigator.userAgent;
+  try{await navigator.clipboard.writeText(r);$('msg').textContent='已複製，貼回給 Claude。'}catch(e){$('box').style.display='block';$('box').value=r;$('box').select();$('msg').textContent='請手動複製下面的文字。'}
+});
+</script>
+</body>
+</html>
