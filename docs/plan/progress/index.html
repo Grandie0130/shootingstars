@@ -1,157 +1,305 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SIDEREAL 改版進度</title>
-<meta name="claude:search" content="專案進度頁：顯示改版計畫的甘特圖、每一步的狀態、審核意見、花費和等待決定的事項。以手機直式閱讀為主，步驟可以點開看細節，資料每分鐘自動更新。類似專案管理的進度看板。">
+<meta name="claude:search" content="SIDEREAL 網站改版的進度頁：最上面是現在在做什麼、通過幾步和等你決定的事，決定可以直接選選項、寫回應，一鍵複製貼回給 Claude。下面是每一步的狀態和時間條，以及審核員的原話，可依步驟和結果篩選。夜空藍和金色，像一本星空雜誌的版面。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#20252a);--ink:light-dark(#0b0c0d,#eef1f3);--mute:light-dark(#4a535b,#a9b2ba);--line:light-dark(#b9c1c8,#343b42);--red:#e8251a;--ok:light-dark(#1d6b3a,#6fd39a);--warn:light-dark(#8a5a00,#f0b74a)}
+:root{color-scheme:light dark;
+--bg:light-dark(#F4EFE6,#0B1026);--card:light-dark(#EBE3D5,#141A33);--ink:light-dark(#1A1A1F,#F2EDE4);--muted:light-dark(#5A554B,#A4A9BB);
+--gold:light-dark(#7A5C25,#C9A96E);--line:light-dark(rgba(122,92,37,.35),rgba(201,169,110,.34));--bad:light-dark(#9B2C1E,#F29A8A);--good:light-dark(#2F5D3A,#9FD3A8);
+--night:#0B1026;--night-ink:#F2EDE4;--night-gold:#C9A96E;--night-muted:#A9AEC2}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Inter Tight","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
-h1{font-size:clamp(30px,7vw,46px)}h2{font-size:20px;margin:28px 0 10px}
-main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
-a{color:inherit}
-.top{background:var(--ink);color:var(--bg);padding:20px 16px 22px}
-.top>div{max-width:980px;margin:0 auto}
-.top p{margin:8px 0 0;font-size:16px}
-.when{font-size:14px;opacity:.85}
-.state{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:4px;font-weight:600;font-size:15px;background:var(--bg);color:var(--ink)}
-.state.stale{background:var(--red);color:#fff}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
-.kpi{background:var(--panel);padding:12px 14px;border-radius:6px}
-.kpi b{display:block;font:700 26px/1.1 "Inter Tight","Noto Sans TC",sans-serif}
-.kpi span{font-size:14px;color:var(--mute)}
-.card{background:var(--panel);border-radius:6px;padding:14px 16px}
-ol.pend{margin:0;padding-inline-start:22px}ol.pend li{margin:4px 0}
-.docs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.docs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-size:15px;background:var(--panel)}
-details.step{background:var(--panel);border-radius:6px;margin:8px 0;border-inline-start:6px solid var(--line)}
-details.step.doing{border-color:var(--red)}details.step.done{border-color:var(--ok)}details.step.user{border-style:dashed}
-summary{list-style:none;cursor:pointer;padding:12px 14px;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.sn{font-weight:600}
-.meta{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:2px}
-.tag{font-size:14px;font-weight:600;padding:1px 8px;border-radius:4px;border:1px solid currentColor}
-.tag.doing{color:var(--red)}.tag.done{color:var(--ok)}.tag.todo{color:var(--mute)}.tag.wait{color:var(--warn)}.tag.removed{color:var(--mute);text-decoration:line-through}
-.bar{height:8px;background:var(--bg);border-radius:4px;margin-top:8px;position:relative;overflow:hidden}
-.bar i{position:absolute;top:0;bottom:0;background:var(--mute);border-radius:4px}
-.step.doing .bar i{background:var(--red)}.step.done .bar i{background:var(--ok)}
-.body{padding:0 14px 14px;font-size:15px}
-.body dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0}
-.body dt{color:var(--mute)}
-.wide{overflow-x:auto;background:var(--panel);border-radius:6px;margin-top:8px}
-.wide table{border-collapse:collapse;min-width:760px;width:100%;font-size:14px}
-.wide td,.wide th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
-.wide .name{position:sticky;inset-inline-start:0;background:var(--panel);white-space:normal;width:190px;min-width:190px}
-.wide .cell{position:relative;min-width:520px}
-.wide .cell i{position:absolute;top:8px;bottom:8px;border-radius:3px;background:var(--mute)}
-.wide tr.doing .cell i{background:var(--red)}.wide tr.done .cell i{background:var(--ok)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-.filters button{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:15px}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.rev{background:var(--panel);border-radius:6px;padding:12px 14px;margin:8px 0}
-.rev q{display:block;quotes:none;white-space:pre-wrap;margin-top:6px}
-.rev img{max-width:100%;border-radius:4px;margin-top:8px;cursor:zoom-in}
-.empty{color:var(--mute)}
-#zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:12px;z-index:9}
-#zoom.on{display:flex}#zoom img{max-width:100%;max-height:100%}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Serif TC","Songti TC",serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+h1,h2{font-weight:700;line-height:1.15;margin:0}
+h2{font-size:clamp(24px,4.5vw,34px);margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+button,select,textarea,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 18px;border:1px solid var(--gold);background:transparent;border-radius:2px;cursor:pointer}
+button.main{background:var(--gold);color:var(--bg);font-weight:600}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* the cover: the night sky of the project itself */
+.cover{background:var(--night);color:var(--night-ink);position:relative;overflow:hidden}
+.cover svg.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cover .wrap{position:relative}
+.cover .kick{color:var(--night-gold);font-size:15px;margin:0 0 10px}
+.cover h1{font-size:clamp(32px,6vw,50px)}
+.big{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;margin:22px 0 14px}
+.big .n{font:700 clamp(56px,13vw,108px)/1 "Bodoni Moda",serif;color:var(--night-gold)}
+.big .n small{font-size:.38em;color:var(--night-ink)}
+.big p{margin:0;color:var(--night-muted);font-size:15px;max-width:28em}
+.meter{display:flex;gap:2px;margin:6px 0 18px}
+.meter i{flex:1;height:10px;background:rgba(242,237,228,.16)}
+.meter i.done{background:var(--night-gold)}.meter i.doing{background:repeating-linear-gradient(90deg,var(--night-gold) 0 3px,transparent 3px 6px)}
+.now{border-left:2px solid var(--night-gold);padding:2px 0 2px 14px;margin:0;font-size:17px}
+.stamp{color:var(--night-muted);font-size:15px;margin:14px 0 0}
+.stale{display:inline-block;margin-left:8px;color:#F29A8A}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 24px;margin-top:22px;color:var(--night-muted);font-size:15px}
+.facts a{text-decoration:none;min-height:44px}.facts b{display:block;color:var(--night-ink);font-size:18px}
+
+/* decisions: the working part of the page */
+.decide{background:var(--card)}
+.q{background:var(--bg);border:1px solid var(--line);padding:16px;margin:0 0 16px}
+.q h3{margin:0 0 6px;font-size:18px;line-height:1.4}
+.q .ctx{color:var(--muted);font-size:15px;margin:0 0 10px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.opt input{width:22px;height:22px;margin-top:3px;accent-color:var(--gold);flex:none}
+.opt small{display:block;color:var(--muted);font-size:15px}
+.rec{color:var(--gold);font-size:14px;margin-left:6px}
+textarea{width:100%;min-height:88px;padding:10px;border:1px solid var(--line);background:var(--bg);border-radius:2px;font-size:16px}
+label.t{display:block;font-size:15px;color:var(--muted);margin:10px 0 4px}
+.send{position:sticky;bottom:0;background:var(--card);padding:12px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line)}
+.send span{font-size:15px;color:var(--muted)}
+#out{display:none;margin-top:10px;min-height:140px}
+.none{margin:0 0 14px;color:var(--muted)}
+
+/* steps as a vertical timeline */
+.steps{list-style:none;margin:0;padding:0}
+.step{border-top:1px solid var(--line)}
+.step summary{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:12px 0;cursor:pointer;list-style:none}
+.step summary::-webkit-details-marker{display:none}
+.step .no{font:600 20px/1 "Bodoni Moda",serif;color:var(--gold)}
+.step .nm{font-weight:600}
+.st{font-size:14px;padding:2px 8px;border:1px solid currentColor;white-space:nowrap}
+.st.done{color:var(--good)}.st.doing{color:var(--gold)}.st.todo{color:var(--muted)}.st.hold{color:var(--bad)}
+.bar{grid-column:2/4;height:6px;background:var(--card);position:relative}
+.bar i{position:absolute;top:0;bottom:0;background:var(--gold);opacity:.35}
+.bar b{position:absolute;top:0;bottom:0;background:var(--gold)}
+.step .more{padding:0 0 16px 3.2em;font-size:15px;color:var(--muted)}
+.step .more p{margin:4px 0}
+.step.cur{background:linear-gradient(90deg,var(--card),transparent)}
+.showall{margin-top:12px}
+
+/* reviews */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters select{min-height:44px;padding:0 10px;border:1px solid var(--gold);background:var(--bg);border-radius:2px;font-size:16px}
+.chip{min-height:44px;padding:0 14px}
+.chip[aria-pressed=true]{background:var(--gold);color:var(--bg)}
+.rv{border-top:1px solid var(--line);padding:14px 0}
+.rv .top{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:15px;color:var(--muted)}
+.rv .res{font-weight:700;font-size:15px}
+.res.reject{color:var(--bad)}.res.pass{color:var(--good)}.res.note{color:var(--gold)}.res.void{color:var(--muted)}
+.rv .who{color:var(--ink);font-weight:600}
+.rv p{margin:6px 0}
+.rv details summary{cursor:pointer;color:var(--gold);min-height:44px;display:flex;align-items:center}
+.rv pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.7 inherit;background:var(--card);padding:12px;margin:6px 0 0;max-height:70vh;overflow:auto}
+.fix{font-size:15px;color:var(--muted)}
+.docs{display:flex;flex-wrap:wrap;gap:6px 18px}
+.docs a{min-height:44px;display:inline-flex;align-items:center}
+footer{color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header class="top"><div>
-  <h1>SIDEREAL 改版進度</h1>
-  <p class="when" id="when">讀取中…</p>
-  <span class="state" id="state">讀取中</span>
-  <p id="doing"></p>
-</div></header>
-<main>
-  <div class="kpis" id="kpis"></div>
-  <h2>等你決定的事</h2>
-  <div class="card"><ol class="pend" id="pend"></ol></div>
-  <div class="docs" id="docs"></div>
-  <h2>甘特圖</h2>
-  <div id="steps"></div>
-  <details class="step" id="widewrap"><summary><span class="sn">看整體時間軸（可以左右滑）</span></summary><div class="wide" id="wide"></div></details>
-  <h2>審核意見</h2>
-  <div class="filters" id="filters"></div>
-  <div id="revs"></div>
-</main>
-<div id="zoom" role="dialog" aria-label="放大的圖"><img alt=""></div>
+<header class="band cover">
+  <svg class="sky" aria-hidden="true" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice">
+    <defs><radialGradient id="glow" cx="82%" cy="18%" r="45%"><stop offset="0" stop-color="#2a3566"/><stop offset="1" stop-color="#0B1026"/></radialGradient></defs>
+    <rect width="1000" height="420" fill="url(#glow)"/>
+    <g fill="#F2EDE4" id="stars"></g>
+    <path d="M640 92 L735 60 L812 118 L900 96" fill="none" stroke="#C9A96E" stroke-width="1" opacity=".55"/>
+    <g fill="#C9A96E"><circle cx="640" cy="92" r="3"/><circle cx="735" cy="60" r="3.5"/><circle cx="812" cy="118" r="2.5"/><circle cx="900" cy="96" r="3"/></g>
+  </svg>
+  <div class="wrap">
+    <p class="kick">星辰日誌 · 改版工作記錄</p>
+    <h1>SIDEREAL 改版進度</h1>
+    <div class="big"><div class="n" id="passed">–</div><p id="bigtext">載入中…</p></div>
+    <div class="meter" id="meter" aria-hidden="true"></div>
+    <p class="now" id="doing"></p>
+    <p class="stamp" id="stamp"></p>
+    <div class="facts" id="facts"></div>
+  </div>
+</header>
+
+<section class="band decide" id="decide">
+  <div class="wrap">
+    <h2 id="dh">等你決定</h2>
+    <p class="sub">選好或寫好之後按「複製回覆」，貼到對話裡給 Claude。你寫的內容只存在這台裝置上，不會自己送出。</p>
+    <div id="qs"></div>
+    <label class="t" for="free">其他想告訴 Claude 的（可留空）</label>
+    <textarea id="free" placeholder="例如：第 10B 步的封面再大一點"></textarea>
+    <div class="send">
+      <button class="main" id="copy" type="button">複製回覆</button>
+      <button id="clear" type="button">清除我寫的</button>
+      <span id="msg" role="status"></span>
+    </div>
+    <textarea id="out" aria-label="要貼給 Claude 的文字" readonly></textarea>
+  </div>
+</section>
+
+<section class="band" id="steps-band">
+  <div class="wrap">
+    <h2>每一步</h2>
+    <p class="sub">點一步看細節。時間條：淡色是預計，深色是實際。</p>
+    <ol class="steps" id="steps"></ol>
+    <button class="showall" id="showall" type="button">顯示已通過的步驟</button>
+  </div>
+</section>
+
+<section class="band" id="reviews-band" style="background:var(--card)">
+  <div class="wrap">
+    <h2>審核員的原話</h2>
+    <p class="sub">還沒改好的退件排最前面。故意放的錯在每一輪審完才公開。</p>
+    <div class="filters">
+      <select id="fstep" aria-label="篩選步驟"><option value="">全部步驟</option></select>
+      <button class="chip" type="button" data-r="" aria-pressed="true">全部</button>
+      <button class="chip" type="button" data-r="reject" aria-pressed="false">退件</button>
+      <button class="chip" type="button" data-r="pass" aria-pressed="false">通過</button>
+      <button class="chip" type="button" data-r="note" aria-pressed="false">故意放的錯</button>
+    </div>
+    <div id="rvs"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="docs" id="docs"></div>
+    <p>每分鐘自動抓一次新資料，你展開的項目和寫到一半的回覆都會留著。</p>
+  </div>
+</footer>
+
 <script>
 {
-const $=i=>document.getElementById(i);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ST={todo:'還沒開始',doing:'進行中',done:'通過',wait:'等你',held:'暫時擱置',removed:'已刪除'};
-let data=null,filter='all',open=new Set();
-try{open=new Set(JSON.parse(localStorage.getItem('sid-open')||'[]'))}catch(e){}
-const saveOpen=()=>{try{localStorage.setItem('sid-open',JSON.stringify([...open]))}catch(e){}};
-const fmt=iso=>new Date(iso).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
-const mins=m=>m==null?'—':m>=60?`${Math.floor(m/60)} 小時${m%60?` ${m%60} 分`:''}`:`${m} 分`;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const STATUS = { done: '通過', doing: '進行中', todo: '未開始', hold: '暫時擱置', auto: '通過（滿 5 輪，改完後自動通過）', waiting: '等你' };
+const RESULT = { reject: '退件', pass: '通過', note: '公開說明', void: '作廢' };
+const KEY = 'sidereal.progress.reply';
+let data = null, showAll = false, fStep = '', fRes = '', qsSig = '', limit = 10;
+const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} } };
 
-function renderHead(){
-  const d=data,age=Math.floor((Date.now()-Date.parse(d.updated))/60000);
-  const stale=d.state==='working'&&age>5;
-  $('when').textContent=`最後更新：${fmt(d.updated)}（你的時間）`+(stale?`，已經 ${age} 分鐘沒更新`:'');
-  $('state').textContent=stale?`已經 ${age} 分鐘沒更新`:d.stateText;
-  $('state').className='state'+(stale?' stale':'');
+// stars in the cover, fixed positions so they do not jump on refresh
+{ let s = 7, g = ''; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 90; i++) g += `<circle cx="${(r() * 1000).toFixed(0)}" cy="${(r() * 420).toFixed(0)}" r="${(r() * 1.3 + .3).toFixed(1)}" opacity="${(r() * .6 + .2).toFixed(2)}"/>`;
+  $('stars').innerHTML = g; }
+
+const pending = () => (data.pending || []).map((p, i) => typeof p === 'string' ? { id: 'p' + i + '-' + p.length, q: p, options: [] } : { id: p.id || 'p' + i, ...p });
+const isDone = s => s.status === 'done' || s.status === 'auto';
+const mins = d => Math.round((Date.now() - new Date(d)) / 60000);
+const when = d => new Date(d).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+
+function cover() {
+  const steps = data.steps, done = steps.filter(isDone).length, cur = steps.filter(s => s.status === 'doing');
+  $('passed').innerHTML = `${done}<small> / ${steps.length} 步</small>`;
+  $('bigtext').textContent = `${data.stateText || ''}${cur.length ? `。同時在做：第 ${cur.map(s => s.n).join('、')} 步` : ''}`;
+  $('meter').innerHTML = steps.map(s => `<i class="${isDone(s) ? 'done' : s.status === 'doing' ? 'doing' : ''}" title="第 ${esc(s.n)} 步"></i>`).join('');
+  $('doing').textContent = data.doing || '';
+  const m = mins(data.updated), working = data.state === 'working';
+  $('stamp').innerHTML = `最後更新：${esc(when(data.updated))}（${m < 1 ? '剛剛' : m + ' 分鐘前'}）` + (working && m > 5 ? `<span class="stale">已經 ${m} 分鐘沒更新</span>` : '');
+  const rej = data.reviews.filter(r => r.result === 'reject' && !r.fixed).length;
+  $('facts').innerHTML = [
+    ['規模', data.scale], ['花費', data.cost?.usd != null ? `US$ ${data.cost.usd}` : (data.cost?.short || '還沒計算')],
+    ['等你決定', `${pending().length} 件`], ['還沒改好的退件', `${rej} 份`]
+  ].map(([k, v]) => k === '等你決定' ? `<a href="#decide">${esc(k)}<b>${esc(v)} →</b></a>` : `<div>${esc(k)}<b>${esc(v)}</b></div>`).join('');
 }
-function render(){
-  const d=data;renderHead();
-  $('doing').textContent=d.doing;
-  const work=d.steps.filter(s=>s.n>0&&s.status!=='removed'),done=work.filter(s=>s.status==='done').length;
-  const tok=d.steps.reduce((a,s)=>a+(s.estTok||0),0);
-  $('kpis').innerHTML=[
-    [`${done} / ${work.length}`,'通過的步驟'],
-    [d.cost.usd==null?'—':`US$ ${d.cost.usd.toFixed(2)}`,'已花費'],
-    [`${(tok/1000).toFixed(1)}M`,'預計 token（全部）'],
-    [esc(d.scale),'規模']
-  ].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('')+(d.cost.note?`<div class="kpi" style="grid-column:1/-1"><span>${esc(d.cost.note)}</span></div>`:'');
-  $('pend').innerHTML=d.pending.length?d.pending.map(p=>`<li>${esc(p)}</li>`).join(''):'<li class="empty">目前沒有</li>';
-  $('docs').innerHTML=d.docs.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join('');
-  const total=d.steps.reduce((a,s)=>a+s.estMin,0);let t=0;
-  const rows=d.steps.map(s=>{const r={s,l:t/total*100,w:s.estMin/total*100};t+=s.estMin;return r});
-  $('steps').innerHTML=rows.map(({s,l,w})=>{
-    const key='s'+s.n,isOpen=open.has(key)||(s.status==='doing'&&!open.has('x'+key));
-    const rc=d.reviews.filter(r=>r.step===s.n);
-    return `<details class="step ${s.status}${s.user?' user':''}" data-k="${key}"${isOpen?' open':''}>
-      <summary><div class="sn">${s.n?`${s.n}. `:''}${esc(s.name)}</div>
-      <div class="meta"><span class="tag ${s.status}">${ST[s.status]||esc(s.status)}</span>${s.user?'<span>要由你試用或決定</span>':''}<span>預計 ${mins(s.estMin)}</span><span>實際 ${mins(s.actMin)}</span></div>
-      <div class="bar" aria-hidden="true"><i style="left:${l}%;width:${Math.max(w,1.5)}%"></i></div></summary>
-      <div class="body"><dl>
-        <dt>預計 token</dt><dd>${s.estTok}k</dd><dt>實際 token</dt><dd>${s.actTok==null?'—':s.actTok+'k'}</dd>
-        <dt>預計退件</dt><dd>${s.estRej} 次</dd><dt>實際退件</dt><dd>${s.rej} 次</dd>
-        <dt>審核意見</dt><dd>${rc.length?rc.length+' 份（見下方）':'還沒有'}</dd>
-      </dl>${s.note?`<p>${esc(s.note)}</p>`:''}</div></details>`}).join('');
-  $('wide').innerHTML=`<table><thead><tr><th class="name">步驟</th><th>狀態</th><th class="cell">時間軸（依預計時間）</th></tr></thead><tbody>${rows.map(({s,l,w})=>`<tr class="${s.status}"><td class="name">${s.n?s.n+'. ':''}${esc(s.name)}</td><td>${ST[s.status]||''}</td><td class="cell"><i style="left:${l}%;width:${Math.max(w,1)}%"></i></td></tr>`).join('')}</tbody></table>`;
-  const F=[['all','全部'],['open','還沒改好的退件'],['pass','通過'],['reject','退件'],['void','作廢']];
-  $('filters').innerHTML=F.map(([k,n])=>`<button data-f="${k}" aria-pressed="${filter===k}">${n}</button>`).join('');
-  let rv=d.reviews.slice();
-  if(filter==='open')rv=rv.filter(r=>r.result==='reject'&&!r.fixed);else if(filter!=='all')rv=rv.filter(r=>r.result===filter);
-  rv.sort((a,b)=>((b.result==='reject'&&!b.fixed)-(a.result==='reject'&&!a.fixed))||(b.step-a.step)||(b.round-a.round));
-  const RN={pass:'通過',reject:'退件',void:'作廢'};
-  $('revs').innerHTML=rv.length?rv.map(r=>`<div class="rev"><div class="meta"><span class="tag ${r.result==='pass'?'done':r.result==='reject'?'doing':'todo'}">${RN[r.result]||esc(r.result)}</span><span>第 ${r.step} 步・第 ${r.round} 輪・${esc(r.kind)}</span><span>${esc(r.role)}</span></div>
-    ${r.rule?`<div>違反：${esc(r.rule)}</div>`:''}<details><summary>審核員原話</summary><q>${esc(r.quote)}</q></details>
-    ${(r.images||[]).map(u=>`<img src="${esc(u)}" alt="證據圖" loading="lazy">`).join('')}
-    ${r.fix?`<div>後來怎麼改：${esc(r.fix)}（${r.fixed?'已改好':'還沒改好'}）</div>`:''}</div>`).join(''):'<p class="empty">還沒有審核意見。開工後每收到一份就放上來。</p>';
+
+function decisions() {
+  const ps = pending(), sig = JSON.stringify(ps);
+  $('dh').textContent = ps.length ? `等你決定（${ps.length} 件）` : '等你決定';
+  if (sig === qsSig) return;   // the same questions: keep what is on screen
+  qsSig = sig;
+  const saved = store.get();
+  $('qs').innerHTML = ps.length ? ps.map((p, i) => `<div class="q" data-id="${esc(p.id)}">
+      <h3>${i + 1}. ${esc(p.q)}</h3>${p.context ? `<p class="ctx">${esc(p.context)}</p>` : ''}
+      ${(p.options || []).map((o, j) => `<label class="opt"><input type="radio" name="q-${esc(p.id)}" id="q-${esc(p.id)}-${j}" value="${esc(o.k || String.fromCharCode(65 + j))}">
+        <span>${esc(o.k || String.fromCharCode(65 + j))}　${esc(o.label)}${o.k === p.rec || (p.rec && o.label === p.rec) ? '<span class="rec">Claude 建議</span>' : ''}${o.desc ? `<small>${esc(o.desc)}</small>` : ''}</span></label>`).join('')}
+      <label class="t" for="n-${esc(p.id)}">${(p.options || []).length ? '補充說明（可留空）' : '你的回應'}</label>
+      <textarea id="n-${esc(p.id)}"></textarea></div>`).join('')
+    : '<p class="none">目前沒有要你決定的事。有話想說，寫在下面也可以複製給 Claude。</p>';
+  for (const p of ps) {
+    const v = saved[p.id] || {};
+    if (v.opt) { const r = document.querySelector(`input[name="q-${CSS.escape(p.id)}"][value="${CSS.escape(v.opt)}"]`); if (r) r.checked = true; }
+    if (v.note) $('n-' + p.id).value = v.note;
+  }
+  if (saved._free && !$('free').value) $('free').value = saved._free;
 }
-document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(!k)return;if(e.target.open){open.add(k);open.delete('x'+k)}else{open.delete(k);open.add('x'+k)}saveOpen()},true);
-$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;render()});
-$('revs').addEventListener('click',e=>{if(e.target.tagName==='IMG'){$('zoom').querySelector('img').src=e.target.src;$('zoom').classList.add('on')}});
-$('zoom').addEventListener('click',()=>$('zoom').classList.remove('on'));
-let last='';
-async function load(){
-  try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});const txt=await r.text();
-    if(txt!==last){last=txt;data=JSON.parse(txt);const y=scrollY;render();scrollTo(0,y)}else if(data)renderHead();
-  }catch(e){if(!data)$('when').textContent='資料讀不到，請重新整理。'}
+
+function save() {
+  const v = {};
+  for (const p of pending()) v[p.id] = { opt: document.querySelector(`input[name="q-${CSS.escape(p.id)}"]:checked`)?.value || '', note: $('n-' + p.id)?.value || '' };
+  v._free = $('free').value; store.set(v);
 }
-load();setInterval(load,60000);
+
+function reply() {
+  const ps = pending(), lines = [`【進度頁回覆】${new Date().toLocaleString('zh-TW', { hour12: false })}`];
+  ps.forEach((p, i) => {
+    const opt = document.querySelector(`input[name="q-${CSS.escape(p.id)}"]:checked`)?.value, o = (p.options || []).find((x, j) => (x.k || String.fromCharCode(65 + j)) === opt);
+    const note = $('n-' + p.id).value.trim();
+    lines.push(`${i + 1}. ${p.q}`, `   → ${opt ? `選 ${opt}：${o?.label ?? ''}` : '（沒有選）'}${note ? `\n   補充：${note}` : ''}`);
+  });
+  const free = $('free').value.trim(); if (free) lines.push(`其他：${free}`);
+  return lines.join('\n');
+}
+
+function steps() {
+  const open = new Set([...document.querySelectorAll('.step[open]')].map(d => d.dataset.n));
+  const maxMin = Math.max(...data.steps.map(s => Math.max(s.estMin || 0, s.actMin || 0)), 1);
+  const list = data.steps.filter(s => showAll || !isDone(s));
+  $('steps').innerHTML = list.map(s => {
+    const rv = data.reviews.filter(r => String(r.step) === String(s.n) && r.result !== 'note');
+    return `<li><details class="step${s.status === 'doing' ? ' cur' : ''}" data-n="${esc(s.n)}"${open.has(String(s.n)) ? ' open' : ''}>
+      <summary><span class="no">${esc(s.n)}</span><span class="nm">${esc(s.name)}</span><span class="st ${esc(s.status)}">${esc(STATUS[s.status] || s.status)}</span>
+        <span class="bar" aria-hidden="true"><i style="width:${(100 * (s.estMin || 0) / maxMin).toFixed(1)}%"></i>${s.actMin ? `<b style="width:${(100 * s.actMin / maxMin).toFixed(1)}%"></b>` : ''}</span></summary>
+      <div class="more">
+        <p>時間：預計 ${esc(s.estMin ?? '–')} 分${s.actMin ? `，實際 ${esc(s.actMin)} 分` : ''}　token：預計 ${esc(s.estTok ?? '–')} 千${s.actTok ? `，實際 ${esc(s.actTok)} 千` : ''}</p>
+        <p>退件：預計 ${esc(s.estRej ?? '–')} 次，實際 ${esc(s.rej ?? 0)} 次　審核意見 ${rv.length} 份${rv.length ? `（<a href="#reviews-band" data-go="${esc(s.n)}">看這一步的</a>）` : ''}</p>
+        ${s.note ? `<p>${esc(s.note)}</p>` : ''}
+      </div></details></li>`;
+  }).join('');
+  $('showall').textContent = showAll ? '只看還沒通過的步驟' : `顯示已通過的步驟（${data.steps.filter(isDone).length}）`;
+}
+
+function reviews() {
+  const sel = $('fstep'), have = [...new Set(data.reviews.map(r => String(r.step)))];
+  if (sel.options.length - 1 !== have.length) sel.innerHTML = '<option value="">全部步驟</option>' + have.map(n => `<option value="${esc(n)}">第 ${esc(n)} 步</option>`).join('');
+  sel.value = fStep;
+  const open = new Set([...document.querySelectorAll('.rv details[open]')].map(d => d.dataset.k));
+  const rank = r => r.result === 'reject' && !r.fixed ? 0 : 1;
+  const list = data.reviews.map((r, i) => ({ ...r, i })).filter(r => (!fStep || String(r.step) === fStep) && (!fRes || r.result === fRes))
+    .sort((a, b) => rank(a) - rank(b) || b.i - a.i);
+  const shown = list.slice(0, limit);
+  $('rvs').innerHTML = (list.length ? shown.map(r => `<article class="rv">
+      <div class="top"><span class="res ${esc(r.result)}">${esc(r.kind === '故意放的錯' ? '故意放的錯' : RESULT[r.result] || r.result)}</span><span class="who">${esc(r.role)}</span><span>第 ${esc(r.step)} 步 · 第 ${esc(r.round)} 輪 · ${esc(r.kind)}</span></div>
+      ${r.rule ? `<p class="fix">違反：${esc(r.rule)}</p>` : ''}
+      <p>${esc(r.text)}</p>
+      ${r.fix ? `<p class="fix">怎麼改：${esc(r.fix)}${r.fixed ? '（已改好）' : '（還沒改好）'}</p>` : ''}
+      ${r.quote ? `<details data-k="${r.i}"${open.has(String(r.i)) ? ' open' : ''}><summary>看審核員原話全文</summary><pre>${esc(r.quote)}</pre></details>` : ''}
+    </article>`).join('') : '<p class="none">沒有符合的審核意見。</p>') + (list.length > limit ? `<button class="showall" id="morerv" type="button">再顯示 ${Math.min(10, list.length - limit)} 份（還有 ${list.length - limit} 份）</button>` : '');
+}
+
+function render() { cover(); decisions(); steps(); reviews();
+  $('docs').innerHTML = (data.docs || []).map(d => `<a href="${esc(d.url)}">${esc(d.name)}</a>`).join(''); }
+
+async function load() {
+  try { const r = await fetch('data.json?' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const d = await r.json();
+    if (!data || d.updated !== data.updated || JSON.stringify(d).length !== JSON.stringify(data).length) { data = d; render(); } else cover(); }
+  catch { if (!data) $('bigtext').textContent = '資料暫時載不到，一分鐘後會再試。'; }
+}
+
+document.addEventListener('input', e => { if (e.target.closest('#decide')) save(); });
+document.addEventListener('change', e => { if (e.target.closest('#decide')) save(); });
+$('copy').addEventListener('click', async () => {
+  const text = reply(), out = $('out');
+  out.value = text; out.style.display = 'block';
+  try { await navigator.clipboard.writeText(text); $('msg').textContent = '已複製，貼到對話裡就可以。'; }
+  catch { out.focus(); out.select(); $('msg').textContent = '這裡不能自動複製：下面的文字已選取，請按複製。'; }
+});
+$('clear').addEventListener('click', () => { store.set({}); qsSig = ''; $('free').value = ''; $('out').style.display = 'none'; $('msg').textContent = '已清除。'; decisions(); });
+$('showall').addEventListener('click', () => { showAll = !showAll; steps(); });
+$('fstep').addEventListener('change', e => { fStep = e.target.value; limit = 10; reviews(); });
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { fRes = b.dataset.r; limit = 10; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); reviews(); }));
+document.addEventListener('click', e => { if (e.target.id === 'morerv') { limit += 10; reviews(); } });
+document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) { fStep = a.dataset.go; reviews(); } });
+
+load(); setInterval(load, 60000); setInterval(() => data && cover(), 30000);
 }
 </script>
 </body>
