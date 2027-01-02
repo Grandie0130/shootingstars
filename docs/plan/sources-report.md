@@ -1,20 +1,20 @@
 # 第 2 步：來源清單實測報告
 
 - 清單：`config/feed-sources.json`（新的每日內容用；舊網站上線前還讀 `config/sources.json`，不動它）。
-- 實測方式：`pipeline/check-sources.mjs` 在 GitHub 的主機上跑（`.github/workflows/source-check.yml`，推到規劃分支時觸發，不碰 main）。它用和網站一樣的篩選規則（`pipeline/lib/rules.mjs`）算出「最近 7 天留下幾則」。
-- 實測紀錄：2027-01-02 GitHub Actions 執行 53244642844（https://github.com/Grandie0130/shootingstars/actions/runs/53244642844，規則改成整個詞比對之後的最新一次）；前幾次是 53243970265、53244107305（多印分類和留下的標題）。
-- 規則測試：`node pipeline/test-rules.mjs`，審核員找到的 23 個例子（該留的、該擋的）全部符合，每次在 GitHub 上先跑。
+- 實測方式：`pipeline/check-sources.mjs` 在 GitHub 的主機上跑（`.github/workflows/source-check.yml`，推到規劃分支時觸發，不碰 main）。它用和網站一樣的篩選規則（`pipeline/lib/rules.mjs`）和一樣的抓取天數（預設 4 天，泰文和波斯文來源 7 天），算出篩選後留下幾則。
+- 實測紀錄：2027-01-02 GitHub Actions 執行 53245059613（https://github.com/Grandie0130/shootingstars/actions/runs/53245059613，最新一次，全部成功）；之前的 53243970265、53244107305、53244642844 是修改過程中的紀錄。每個來源的 `tested` 欄是最新一次的結果。
+- 規則測試：`node pipeline/test-rules.mjs`，審核員找到的 51 個例子（該留的、該擋的）全部符合，每次在 GitHub 上先跑。
 
 ## 篩選規則（程式會執行，不只是說明）
 
 | 規則 | 適用 | 內容 |
 |---|---|---|
-| 政治、戰爭字詞 `politicsWords` | 所有來源，比對來源本身的語言**和英文**（很多泰文、波斯文來源的分類是英文），看標題、摘要和分類 | 整個詞比對：波斯 جنگ 不會擋到 جنگل（森林）；「軍事」「領袖」「巴哈伊」改成詞組（نیروهای نظامی、رهبر جمهوری اسلامی、بهائیان），不會擋到詩人內扎米、樂團指揮、建築師謝赫巴哈伊。泰文沒有空格，ศาล（法院）另外排除 ศาลา（涼亭）、ศาลเจ้า（廟）。英文 protest 不會擋到 Protestant。新增總統、議會、普丁、澤倫斯基、invasion、junta、political 等。這是第一層；第 4 步再加第二層檢查 |
+| 政治、戰爭字詞 `politicsWords` | 所有來源，比對來源本身的語言**和英文**（很多泰文、波斯文來源的分類是英文），看標題、摘要和分類 | 英文和波斯文整個詞比對，波斯文另外允許常見詞尾（ها、های、ی、ان、ات），所以 تحریم‌ها、دولتی、جنگی 擋得到。日文、中文、泰文詞與詞之間沒有空格，照一般文字比對（「選挙ポスター」「俄烏戰爭中」擋得到）。波斯 جنگ 不會擋到 جنگل（森林）；「軍事」「領袖」「巴哈伊」改成詞組（نیروهای نظامی、رهبر جمهوری اسلامی、بهائیان），不會擋到詩人內扎米、樂團指揮、建築師謝赫巴哈伊。泰文 ศาล（法院）另外排除 ศาลา（涼亭）、ศาลเจ้า（廟）、ศาลพระภูมิ（神屋）、ศาลหลักเมือง（城柱神祠）。「總統」只擋「US president、President Trump」這類，不擋「前 RIBA 會長（president）」。英文 protest 不會擋到 Protestant。新增議會、普丁、澤倫斯基、俄國、基輔、invasion、junta、political 等。這是第一層；第 4 步再加第二層檢查 |
 | 業配字詞 `adWords`、`adPhrases` | 每種語言的所有來源 | 短標記只看標題和分類（英：Dezeen Showroom、sponsored、Promotions；日：PR、提供：、タイアップ；泰：advertorial、ประชาสัมพันธ์、โปรโมชั่น），所以內文順便提到 Dezeen Events Guide 的展覽回顧不會被擋；長句（in partnership with、sponsored by）整篇都看 |
 | 分類白名單 `includeCategories` | The Cloud、Radio Farda | The Cloud 只留設計、藝術、建築、室內分類；Farda 只留「فرهنگ و هنر」 |
 | 分類黑名單 `excludeCategories` | บ้านและสวน、The Cloud | บ้านและสวน 排除 advertorial、News Update（品牌稿放這裡）；The Cloud 排除彩券、占星、球賽、旅遊、商業、熱門新聞 |
 | 個別字詞 `excludeWords` | บ้านและสวน、Casa BRUTUS | บ้านและสวน 的品牌發表稿（TOA、SCG、ตราเพชร、SPC、年度流行色）和擇日、運勢文（ฤกษ์、ดูดวง）；不再用「แบรนด์（品牌）」這種太寬的字。Casa BRUTUS 的精品錶稿 |
-| 分類白名單（天文） | 泛科學 | 全站 RSS，只留天文、太空分類 |
+| 分類白名單（天文） | 泛科學 | 全站 RSS，只留天文、太空、行星、恆星等分類（不用單一個「星」字，免得「明星」也通過） |
 
 2027-01-02 的實際效果（Farda 看全部 20 則）：歐洲歌唱大賽抵制以色列、大學改名抗議、巴哈伊教徒受教權紀錄片、GTA 6 在伊朗被禁，這 4 則都被擋下。Dezeen Showroom 產品稿、Dezeen Awards 報名、Marantz 的 Promotions 稿、「新年快樂」這類文章也被擋下。
 
