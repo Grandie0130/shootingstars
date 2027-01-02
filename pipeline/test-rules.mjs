@@ -91,6 +91,7 @@ const cases = [
   ['dezeen', 'Thomas Dambo builds giant wooden trolls in a forest', KEEP],
   ['casabrutus', '国会議事堂の建築を読む', KEEP],
   ['baanlaesuan', 'ม็อบถูพื้นแบบไหนดี', KEEP],
+  ['baanlaesuan', 'ไม้ม็อบถูพื้น 5 แบบ', KEEP],
   ['pansci', '咖啡的化學', 'not in wanted', '', ['生活']],
   ['pansci', '黑洞合併的新觀測', KEEP, '', ['天文']],
 ];

@@ -39,7 +39,8 @@ export async function classify(items, filter, { apiKey = process.env.ANTHROPIC_A
     const batch = todo.slice(i, i + lim.itemsPerCall);
     if (calls >= lim.maxCallsPerDay) { for (const it of batch) out.set(it.id, { keep: true, reason: 'unchecked', note: 'call cap reached' }); continue; }
     calls++;
-    try {
+    // One retry: a failed batch would otherwise leave up to 25 items without a verdict.
+    for (let attempt = 1; attempt <= 2; attempt++) try {
       const resp = await client.messages.parse({
         model: lim.model,
         max_tokens: 4000,
@@ -54,8 +55,11 @@ export async function classify(items, filter, { apiKey = process.env.ANTHROPIC_A
         else if (!filter.policy.reasons.includes(v.reason)) out.set(it.id, { keep: true, reason: 'unchecked', note: `unknown reason "${String(v.reason).slice(0, 40)}"` });
         else out.set(it.id, { keep: v.keep, reason: v.reason, note: String(v.note).slice(0, 200) });
       }
+      break;
     } catch (e) {
+      if (attempt === 1 && calls < lim.maxCallsPerDay) { calls++; continue; }
       for (const it of batch) out.set(it.id, { keep: true, reason: 'unchecked', note: `model call failed: ${String(e.message).slice(0, 120)}` });
+      break;
     }
   }
   return { verdicts: out, calls };
