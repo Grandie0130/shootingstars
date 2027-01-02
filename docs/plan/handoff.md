@@ -51,3 +51,6 @@
 - 卡池組法在 pipeline/lib/pool.mjs（第 11 步 app 直接用）。
 - 第 6 步：寫卡測試 53279590962 產出 13 張（英 10、日 3），全文在 scratchpad/cards-run.json、cards.md。日文太少 → 加 AXIS、JDN、IMA ONLINE（config/feed-sources.json），User-Agent 改成爬蟲標準格式（sorae 才回應）。重跑 write-test 中。
 - 候選來源探測：config/candidate-feeds.json + probe-feeds.yml（run 53280577625）。
+
+## 規則更新（2027-01-02）
+- 每步最多審 5 輪（含程式碼審核），第 5 輪完整審；細節見 decisions.md。
