@@ -37,18 +37,19 @@ for (const lang of ['en', 'ja']) {
   const order = []; for (let i = 0; order.length < uniq.length && [...byTopic.values()].some(v => v.length > i); i++) for (const v of byTopic.values()) if (v[i]) order.push(v[i]);
   let made = 0, langCalls = 0;
   const callLimit = w.maxCardsPerRun[lang] * 5;   // up to 3 writes and their reviews per card, capped per language
-  for (const src of order) {
-    if (made >= perLang || langCalls >= callLimit) break;
+  // Four cards are written at the same time (one at a time took close to the 30-minute limit once the review pass was added).
+  const queue = [...order];
+  const one = async src => {
     let material = '';
     if (src.kind === 'article') {
       const body = await articleText(src.url);
       console.log(`  material ${safe(src.title).slice(0, 60)}: page text ${body.length} chars`);
       src.summary = [src.summary, src.body, body].filter(Boolean).join('\n').slice(0, 6000);
       material = `${src.title}\n${src.summary}`;
-      if (material.length < 200) { skipped.push({ id: src.id, title: src.title, why: 'source text too short to write 60 words without guessing' }); continue; }
+      if (material.length < 200) { skipped.push({ id: src.id, title: src.title, why: 'source text too short to write 60 words without guessing' }); return; }
     } else {
       // A reading card needs something true to say: only objects with the museum's own description.
-      if (!src.about || src.about.length < 150) { skipped.push({ id: src.id, title: src.title, why: 'museum record has no description (kept for image games in step 8)' }); continue; }
+      if (!src.about || src.about.length < 150) { skipped.push({ id: src.id, title: src.title, why: 'museum record has no description (kept for image games in step 8)' }); return; }
       material = `${src.title} ${src.author ?? ''} ${src.era ?? ''} ${src.region ?? ''} ${src.museumName} ${src.license}\n${src.about}`;
     }
     let card = null, problems = [], extra = '';
@@ -79,9 +80,14 @@ for (const lang of ['en', 'ja']) {
       if (!problems.length) break;
       extra = `Your previous card had these problems, fix all of them:\n- ${problems.join('\n- ')}`;
     }
-    if (card && !problems.length) { words.push(...card._words); delete card._words; cards.push({ ...card, _source: { title: src.title, material: material.slice(0, 3000) } }); made++; }
+    if (card && !problems.length) {
+      if (made >= perLang) return;   // another worker filled the batch meanwhile
+      words.push(...card._words); delete card._words; cards.push({ ...card, _source: { title: src.title, material: material.slice(0, 3000) } }); made++;
+    }
     else if (problems.length) failed.push({ id: src.id, title: src.title, problems });
-  }
+  };
+  const worker = async () => { while (queue.length && made < perLang && langCalls < callLimit) await one(queue.shift()); };
+  await Promise.all(Array.from({ length: 4 }, worker));
 }
 const rep = repeatedSentences(cards);
 mkdirSync(dirname(out), { recursive: true });
