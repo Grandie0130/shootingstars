@@ -82,6 +82,12 @@ for (const l of Object.keys(settings.langRatio)) {
   if (bad) fail(`a 0% or unknown language filled in for a short language (${bad} cards)`);
   const none = nextRound(sparse, { ...settings, langRatio: { en: 0, ja: 0, th: 0, fa: 0 } }, { rounds: [] }, {}, 7);
   if (none.length) fail(`every language at 0% still gave ${none.length} cards`);
+  // A card from the last round never comes back, even without titles (titles also block repeats).
+  const untitled = [...mk('en', 40), ...mk('ja', 5)].map(c => ({ ...c, title: undefined }));
+  const hu = { rounds: [] }; let again = 0;
+  for (let i = 0; i < 8; i++) { const r = nextRound(untitled, { ...settings, langRatio: { en: 0.5, ja: 0.5 } }, hu, {}, 70 + i); const last = new Set(hu.rounds.at(-1) ?? []); again += r.filter(c => last.has(c.id)).length; hu.rounds.push(r.map(c => c.id)); }
+  console.log(`untitled pool: ${again} cards repeated from the round before`);
+  if (again) fail(`${again} cards came back from the round just before`);
   // No bias toward the end of the pool: first picks spread over the whole list.
   const big = mk('en', 1000); const pos = [];
   for (let i = 0; i < 200; i++) pos.push(Number(nextRound(big, { ...settings, langRatio: { en: 1 } }, { rounds: [] }, {}, 900 + i, 1)[0].id.slice(2)));

@@ -19,9 +19,10 @@ export function normRegion(raw) {
 
 // Settings come from the owner's settings screen (step 11): keep every value a sane number.
 const num = (v, lo, hi, d) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d);
-export function cleanSettings(s = {}) {
+export function cleanSettings(s) {
+  s = s && typeof s === 'object' ? s : {};
   const ratio = {};
-  for (const [l, r] of Object.entries(s.langRatio ?? {})) if (/^[a-z]{2}$/.test(l)) ratio[l] = num(r, 0, 1, 0);
+  for (const [l, r] of Object.entries(s.langRatio ?? {})) if (/^[a-z]{2}$/.test(l)) ratio[l] = num(typeof r === 'string' && r.trim() !== '' ? Number(r) : r, 0, 1, 0);
   const strs = a => (Array.isArray(a) ? a.filter(x => typeof x === 'string').map(x => x.toLowerCase()) : []);
   return {
     roundSize: Math.round(num(s.roundSize, 1, 50, 15)), langRatio: ratio,
@@ -82,7 +83,8 @@ function buildRound(pool, settings, history, taste, seed, allowShift = false) {
     if (from && dest && from !== dest) { quota[from]--; quota[dest]++; shifted = 1; }
   }
   // Cards from the last 2 rounds are left out. If a language then has fewer cards than its quota,
-  // its cards from 2 rounds ago come back (never the last round's), so the owner's ratio holds.
+  // its cards from 2 rounds ago come back (never the last round's). A language with fewer cards than
+  // its quota over two rounds still falls short; the app warns about it (steps 10 and 25).
   const fresh = all.filter(c => c.ago > 2), freshN = {};
   for (const c of fresh) freshN[c.lang] = (freshN[c.lang] ?? 0) + 1;
   const short = new Set(Object.keys(quota).filter(l => (freshN[l] ?? 0) < quota[l]));
