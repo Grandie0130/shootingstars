@@ -22,7 +22,9 @@ jobs:
         run: |
           node pipeline/sample-kept.mjs 30 baanlaesuan readthecloud art4d
           node pipeline/sample-kept.mjs 30 farda-culture farda-culture-iran euronews-fa
-      - name: First run (with a broken source added)
+      - name: First run (with a broken source added; content check by the model)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node pipeline/gather.mjs --out out --broken-source-test
       - name: Second run (same day; must gather nothing already gathered)
         run: node pipeline/gather.mjs --out out

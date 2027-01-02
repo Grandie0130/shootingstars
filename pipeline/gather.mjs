@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from '
 import { createHash } from 'node:crypto';
 import { get, parseFeed, fetchKp } from './lib/feeds.mjs';
 import { dropReason, checkRules } from './lib/rules.mjs';
+import { classify } from './lib/classify.mjs';
 import { loadConfig } from './lib/config.mjs';
 
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : dflt; };
@@ -14,6 +15,7 @@ const date = arg('--date', new Date().toISOString().slice(0, 10));
 const OUT = arg('--out', new URL('../data/', import.meta.url).pathname);
 const MUSEUM_N = Number(arg('--museums', 12));
 const cfg = loadConfig();
+const filtered = [];   // every item dropped for its content, with layer and reason (step 4)
 const ruleErrors = checkRules(cfg);
 if (ruleErrors.length) { for (const e of ruleErrors) console.error(`bad rule: ${e}`); process.exit(2); }
 if (process.argv.includes('--broken-source-test')) cfg.text.push({ id: 'broken-test', name: 'Broken test source', lang: 'en', topics: ['art'], type: 'rss', url: 'https://broken.invalid/feed', home: 'https://broken.invalid/' });
@@ -39,27 +41,30 @@ function applyRules(src, items) {
   const now = Date.parse(`${date}T23:59:59Z`);
   const dropped = {};
   const drop = r => { dropped[r] = (dropped[r] ?? 0) + 1; return false; };
+  const flagged = [];   // caught by the politics word list: the model check decides whether politics is the main subject
   const kept = items.filter(it => {
     const ts = Date.parse(it.published);
     if (!it.title || !/^https:\/\//.test(normUrl(it.url || ''))) return drop('no title or link');
     if (!Number.isFinite(ts)) return drop('no date');
     if (now - ts > maxAge || ts - now > 864e5) return drop('too old');
-    const r = dropReason(src, it, cfg);
-    if (r) return drop(r);
     if (seen[key(it.url)] && seen[key(it.url)] !== date) return drop('already gathered earlier');
+    const r = dropReason(src, it, cfg);
+    if (r === 'politics or war words') { flagged.push(it); return drop(r); }
+    if (r) { filtered.push({ sourceId: src.id, title: String(it.title).slice(0, 300), url: normUrl(it.url), layer: 1, reason: r }); return drop(r); }
     return true;
   });
-  return { kept, dropped };
+  return { kept, dropped, flagged };
 }
 
 async function gatherFeed(src) {
   const started = Date.now();
   try {
     const items = parseFeed(await get(src.url, { timeout: 25000 }));
-    const { kept, dropped } = applyRules(src, items);
+    const { kept, dropped, flagged } = applyRules(src, items);
     return {
       log: { id: src.id, ok: true, fetched: items.length, kept: kept.length, dropped, ms: Date.now() - started },
-      items: kept.map(it => ({
+      items: [...kept, ...flagged].map((it, i) => ({
+        flaggedByWords: i >= kept.length,
         id: `${src.id}:${key(it.url)}`, sourceId: src.id, source: src.name, home: src.home, lang: src.lang, topics: src.topics, region: src.region,
         title: it.title, url: normUrl(it.url), summary: (it.text || '').slice(0, 900), published: new Date(Date.parse(it.published)).toISOString(),
         categories: it.categories ?? [],
@@ -122,6 +127,22 @@ const byUrl = new Map();
 for (const it of items) if (!byUrl.has(it.url)) byUrl.set(it.url, it);
 items = [...byUrl.values()].sort((a, b) => b.published.localeCompare(a.published));
 
+// ---- content filter layer 2: the model judges the main subject (config/filter-rules.json) ----
+const { verdicts, calls: modelCalls } = await classify(items, cfg.filter);
+items = items.filter(it => {
+  const v = verdicts.get(it.id) ?? { keep: true, reason: 'unchecked', note: 'not sent' };
+  const checked = v.reason !== 'unchecked';
+  const keep = it.flaggedByWords ? checked && v.keep : v.keep;
+  if (!keep) {
+    filtered.push({ sourceId: it.sourceId, title: it.title, url: it.url, layer: it.flaggedByWords ? (checked ? '1+2' : 1) : 2,
+      reason: it.flaggedByWords && !checked ? 'politics or war words (model check not available)' : `${v.reason}: ${v.note}` });
+    return false;
+  }
+  it.check = checked ? (it.flaggedByWords ? 'model kept it after the word list flagged it' : 'model') : 'word list only';
+  delete it.flaggedByWords;
+  return true;
+});
+
 for (const it of items) seen[key(it.url)] ??= date;
 for (const o of museums) seen[key(o.source)] ??= date;
 const cutoff = new Date(Date.parse(date) - KEEP_DAYS * 864e5).toISOString().slice(0, 10);
@@ -131,7 +152,7 @@ const count = {};
 for (const it of items) count[it.lang] = (count[it.lang] ?? 0) + 1;
 const mcount = {};
 for (const o of museums) mcount[o.lang] = (mcount[o.lang] ?? 0) + 1;
-const out = { date, generatedAt: new Date().toISOString(), counts: { articles: count, museumObjects: mcount }, sources: logs, kp, items, museums };
+const out = { date, generatedAt: new Date().toISOString(), counts: { articles: count, museumObjects: mcount, filteredOut: filtered.length, modelCalls }, sources: logs, kp, items, museums, filtered };
 
 mkdirSync(`${OUT}/raw`, { recursive: true });
 const write = (f, data) => { writeFileSync(`${f}.tmp`, JSON.stringify(data, null, 1)); renameSync(`${f}.tmp`, f); };
@@ -139,7 +160,8 @@ write(`${OUT}/raw/${date}.json`, out);
 write(SEEN, seen);
 
 const failed = logs.filter(l => !l.ok);
-console.log(`gathered ${items.length} articles and ${museums.length} museum objects in ${((Date.now() - started) / 1000).toFixed(0)}s`);
+console.log(`gathered ${items.length} articles and ${museums.length} museum objects in ${((Date.now() - started) / 1000).toFixed(0)}s; filtered out ${filtered.length} (model calls: ${modelCalls})`);
+for (const f of filtered) console.log(`  filtered [layer ${f.layer}] ${f.sourceId}: ${f.reason} | ${f.title.slice(0, 90)}`);
 for (const l of ['en', 'ja', 'th', 'fa']) console.log(`  ${l}: ${count[l] ?? 0} articles, ${mcount[l] ?? 0} museum objects`);
 console.log(`Kp: ${kp ? kp.kp : 'unavailable'}`);
 for (const l of logs) console.log(`  ${l.ok ? 'ok  ' : 'FAIL'} ${l.id}${l.ok ? ` fetched ${l.fetched ?? '-'} kept ${l.kept ?? '-'} ${Object.entries(l.dropped ?? {}).map(([k, v]) => `${k}: ${v}`).join(', ')}` : ` ${l.error}`}`);
