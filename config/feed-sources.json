@@ -112,7 +112,7 @@
       "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2026-12-31T01:00:00.000Z; last 7 days 3, kept 3)",
       "excludeCategories": "advertorial|News Update|โฆษณา|Promotion",
       "maxAgeDays": 7,
-      "excludeWords": "TOA|SCG|ตราเพชร|SPC|สีแห่งปี|Color of the Year|แบรนด์"
+      "excludeWords": "TOA|SCG|ตราเพชร|SPC|สีแห่งปี|Color of the Year|ฤกษ์|ดูดวง|โชคลาภ|เสริมดวง"
     },
     {
       "id": "readthecloud",
@@ -294,6 +294,10 @@
     {
       "name": "DW Persian",
       "why": "one feed for all news, no categories to select culture (GitHub runner, 2027-01-02)"
+    },
+    {
+      "name": "Persian Wikipedia category list",
+      "why": "tried as evergreen material; the category query returned 0 items on 2027-01-02. May return in a later step as a separate (non-feed) source"
     }
   ],
   "sky": [
@@ -303,14 +307,15 @@
       "lang": "en",
       "type": "apod",
       "home": "https://apod.nasa.gov/",
-      "images": "show",
+      "images": "none",
       "credit": "NASA APOD",
       "topics": [
         "sky"
       ],
       "licence": "per picture: show only when APOD gives no copyright line (NASA, public domain); pictures with a copyright line are link only",
       "tested": "2027-01-02 GitHub runner run 53243970265: ok (1 items, newest 2026-12-31T12:00:00.000Z)",
-      "url": "https://api.nasa.gov/planetary/apod"
+      "url": "https://api.nasa.gov/planetary/apod",
+      "imagesLater": "per-image licence check is built in step 5 (images); until then these are link only"
     },
     {
       "id": "nasa-iotd",
@@ -319,13 +324,14 @@
       "type": "rss",
       "url": "https://www.nasa.gov/feeds/iotd-feed/",
       "home": "https://www.nasa.gov/",
-      "images": "show",
+      "images": "none",
       "credit": "NASA",
       "topics": [
         "sky"
       ],
       "licence": "public-domain for NASA-made images; third-party images inside NASA feeds are not, so check each credit line",
-      "tested": "2027-01-02 GitHub runner run 53243970265: ok (60 items, newest 2026-12-31T15:38:00.000Z; last 7 days 4, kept 4)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (60 items, newest 2026-12-31T15:38:00.000Z; last 7 days 4, kept 4)",
+      "imagesLater": "per-image licence check is built in step 5 (images); until then these are link only"
     },
     {
       "id": "nasa-science",
@@ -334,13 +340,14 @@
       "type": "rss",
       "url": "https://science.nasa.gov/feed/",
       "home": "https://science.nasa.gov/",
-      "images": "show",
+      "images": "none",
       "credit": "NASA",
       "topics": [
         "sky"
       ],
       "licence": "public-domain for NASA-made images; check each credit line",
-      "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2027-01-01T21:34:20.000Z; last 7 days 10, kept 9 (dropped: politics or war words 1))"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2027-01-01T21:34:20.000Z; last 7 days 10, kept 9 (dropped: politics or war words 1))",
+      "imagesLater": "per-image licence check is built in step 5 (images); until then these are link only"
     },
     {
       "id": "esa",
@@ -349,13 +356,14 @@
       "type": "rss",
       "url": "https://www.esa.int/rssfeed/Our_Activities/Space_Science",
       "home": "https://www.esa.int/",
-      "images": "show",
+      "images": "none",
       "credit": "ESA",
       "topics": [
         "sky"
       ],
       "licence": "per image: many ESA images are CC BY-SA 3.0 IGO, some are not; check each image before showing",
-      "tested": "2027-01-02 GitHub runner run 53243970265: ok (15 items, newest 2027-01-02T00:00:54.000Z; last 7 days 0, kept 0)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (15 items, newest 2027-01-02T00:00:54.000Z; last 7 days 0, kept 0)",
+      "imagesLater": "per-image licence check is built in step 5 (images); until then these are link only"
     },
     {
       "id": "esa-webb",
@@ -458,7 +466,9 @@
       ],
       "licence": "copyright; summary and link",
       "use": "background facts only (zh is not a learning language)",
-      "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2027-01-01T00:00:00.000Z; last 7 days 5, kept 5)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2027-01-01T00:00:00.000Z; last 7 days 5, kept 5)",
+      "includeCategories": "天文|太空|宇宙|星|行星|銀河|黑洞",
+      "filter": "whole-site feed: keep only astronomy categories"
     },
     {
       "id": "jaxa",
@@ -507,38 +517,24 @@
     "includeCategories": "regex; keep an item only if one of its RSS categories matches",
     "excludeCategories": "regex; drop an item if any category matches",
     "excludeWords": "regex on title, summary and categories; drop matches (sponsored posts, product launches)",
-    "politicsWords / adWords": "per-language regex applied to every source in that language (first pass; step 4 adds a second, model-based check)",
+    "politicsWords / adWords": "per-language lists; politics words are matched as whole words in title, summary and categories, in the source's language and in English; ad words in title and categories; adPhrases anywhere (first pass; step 4 adds a second, model-based check)",
     "maxAgeDays": "only items published in the last N days (default 4)",
-    "rules code": "pipeline/lib/rules.mjs"
+    "rules code": "pipeline/lib/rules.mjs",
+    "tests": "node pipeline/test-rules.mjs (examples reviewers found, kept and dropped)"
   },
-  "candidates": [
-    {
-      "id": "fa-wikipedia",
-      "name": "Persian Wikipedia (architecture of Iran)",
-      "lang": "fa",
-      "topics": [
-        "architecture",
-        "art"
-      ],
-      "region": "per article",
-      "type": "rss",
-      "url": "https://fa.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=%D8%B1%D8%AF%D9%87:%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86&cmlimit=50&format=json",
-      "home": "https://fa.wikipedia.org/",
-      "images": "none",
-      "licence": "cc-by-sa (text); evergreen material, not news",
-      "note": "category query returned 0 items on 2027-01-02; category name to be fixed before use"
-    }
-  ],
   "politicsWords": {
-    "fa": "جنگ|حمله|اعدام|زندان|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|اعتراض|مجلس|رهبر|خامنه|ترامپ|هسته‌ای|نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|تحریم|بهائی|بهایی|سیاسی|دولت|وزیر|حکومت|پناهجو|مهاجر",
-    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|พรรค|สงคราม|ทหาร|โจมตี|ขีปนาวุธ|ประท้วง|ศาล|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน",
-    "en": "\\bwar\\b|missile|airstrike|election|protest|sanction|military|\\bTrump\\b|Gaza|Ukraine|Israel|Iran regime|genocide",
-    "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権"
+    "fa": "جنگ|جنگ‌های|حمله|حملات|اعدام|زندان|زندانی|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|معترضان|اعتراض|اعتراض‌ها|مجلس|رهبر جمهوری اسلامی|رهبری|رهبر طالبان|خامنه‌ای|ترامپ|پوتین|زلنسکی|کاخ سفید|پارلمان|رئیس‌جمهور|رئیس جمهور|هسته‌ای|نیروهای نظامی|حمله نظامی|عملیات نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|ممنوعه|بهائیان|بهاییان|جامعه بهائی|سیاسی|دولت|وزیر|حکومت|پناهجو|پناهجویان|تهاجم",
+    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|ประธานาธิบดี|พรรคการเมือง|สงคราม|ทหาร|รัฐประหาร|เผด็จการ|นักโทษการเมือง|โจมตี|ขีปนาวุธ|ประท้วง|ศาล(?!า|เจ้า)|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน",
+    "en": "wars?|warfare|missiles?|airstrikes?|elections?|protests?|protesters?|sanctions?|military|junta|dictatorship|political prisoners?|political|politics|invasion|invaded|Trump|Putin|Zelensky|president|parliament|White House|Gaza|Ukraine|Israel|genocide|regime",
+    "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権|大統領|侵攻",
+    "zh": "戰爭|战争|飛彈|選舉|抗議|制裁|軍事|總統|政黨"
   },
   "adWords": {
-    "en": "Dezeen Showroom|in partnership with|sponsored|\\bpromotions?\\b|paid partnership|\\bcompetition\\b.*\\benter\\b|Dezeen Jobs|Dezeen Events Guide|from Dezeen!",
-    "ja": "\\[PR\\]|【PR】|PR\\b|提供：|タイアップ|Sponsored",
+    "en": "Dezeen Showroom|\\bsponsored\\b|\\bpromotions?\\b|Dezeen Jobs|from Dezeen!|Dezeen Awards \\d{4} (?:set to )?open",
+    "ja": "\\[PR\\]|【PR】|\\bPR\\b|提供：|タイアップ|Sponsored",
     "th": "advertorial|PR News|ประชาสัมพันธ์|โปรโมชั่น|เปิดตัวผลิตภัณฑ์|สินค้าใหม่|ลดราคา|ส่วนลด",
-    "fa": "آگهی|تبلیغ|رپرتاژ"
-  }
+    "fa": "آگهی|تبلیغ|رپرتاژ",
+    "zh": "業配|廣告|Promo|贊助"
+  },
+  "adPhrases": "in partnership with|sponsored by|paid partnership|This article was written by .* as part of a partnership"
 }

@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22 }
       - run: npm ci --ignore-scripts
+      - run: node pipeline/test-rules.mjs
       - name: First run (with a broken source added)
         run: node pipeline/gather.mjs --out out --broken-source-test
       - name: Second run (same day; must gather nothing already gathered)

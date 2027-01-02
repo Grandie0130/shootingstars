@@ -62,14 +62,15 @@ async function checkFeed(s) {
     const dates = [...x.matchAll(/<(?:pubDate|updated|published|dc:date)>([^<]+)</g)].map(m => Date.parse(m[1])).filter(Number.isFinite);
     const newestMs = dates.length ? Math.max(...dates) : NaN;
     const stale = !(Date.now() - newestMs < STALE_DAYS * 864e5);
-    // Apply the same rules the site uses, to items from the last 7 days.
-    const parsed = parseFeed(x).filter(it => Date.now() - Date.parse(it.published) < 7 * 864e5);
+    // Apply the same rules and the same age window the daily gatherer uses.
+    const days = s.maxAgeDays ?? 4;
+    const parsed = parseFeed(x).filter(it => Date.now() - Date.parse(it.published) < days * 864e5);
     const dropped = {}; const kept = [];
     for (const it of parsed) { const r = dropReason(s, it, cfg); if (r) dropped[r] = (dropped[r] ?? 0) + 1; else kept.push({ title: clean(it.title), url: it.url, categories: it.categories }); }
     const catCount = {};
     for (const it of parseFeed(x)) for (const c of it.categories ?? []) catCount[c] = (catCount[c] ?? 0) + 1;
     const topCategories = Object.entries(catCount).sort((a, b) => b[1] - a[1]).slice(0, 15);
-    return { id: s.id, ok: items > 0 && !stale, items, newest: Number.isFinite(newestMs) ? new Date(newestMs).toISOString() : null, ...(stale ? { error: `newest item older than ${STALE_DAYS} days or undated` } : {}), last7days: parsed.length, keptAfterRules: kept.length, dropped, kept, topCategories };
+    return { id: s.id, ok: items > 0 && !stale, items, newest: Number.isFinite(newestMs) ? new Date(newestMs).toISOString() : null, ...(stale ? { error: `newest item older than ${STALE_DAYS} days or undated` } : {}), window: days, inWindow: parsed.length, keptAfterRules: kept.length, dropped, kept, topCategories };
   } catch (e) { return { id: s.id, ok: false, error: clean(e.message) }; }
 }
 
@@ -119,7 +120,7 @@ for (const m of cfg.museums) {
   save();
 }
 
-for (const r of out.text) console.log(r.ok ? 'ok  ' : 'FAIL', r.id, r.error ? clean(r.error) + (r.items ? ` (${r.items} items, newest ${r.newest})` : '') : `${r.items} items, newest ${r.newest}${r.kp != null ? `, Kp ${r.kp}` : ''}${r.last7days !== undefined ? `; last 7 days ${r.last7days}, kept ${r.keptAfterRules}${Object.keys(r.dropped).length ? ` (dropped: ${Object.entries(r.dropped).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}` : ''}`);
+for (const r of out.text) console.log(r.ok ? 'ok  ' : 'FAIL', r.id, r.error ? clean(r.error) + (r.items ? ` (${r.items} items, newest ${r.newest})` : '') : `${r.items} items, newest ${r.newest}${r.kp != null ? `, Kp ${r.kp}` : ''}${r.inWindow !== undefined ? `; last ${r.window} days ${r.inWindow}, kept ${r.keptAfterRules}${Object.keys(r.dropped).length ? ` (dropped: ${Object.entries(r.dropped).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}` : ''}`);
 for (const r of out.candidates) console.log(r.ok ? 'cand-ok  ' : 'cand-FAIL', r.id, r.error ?? `${r.items} items, newest ${r.newest}`);
 for (const r of out.museums) console.log(r.ok ? 'ok  ' : 'FAIL', r.id, r.error ?? `looked at ${r.looked}; ${r.kept} kept with image; ${r.publicDomain}/${r.sampled} public domain by their own record${r.errors ? `; ${r.errors} request errors` : ''}`);
 if (process.argv.includes('--details')) for (const r of out.text) if (r.topCategories) {
