@@ -47,8 +47,8 @@ async function checkFeed(s) {
         const h = (await get('https://apod.nasa.gov/apod/astropix.html')).slice(0, 50000);
         const m = h.match(/(\d{4}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})/);
         const when = m ? Date.parse(`${m[2]} ${m[3]}, ${m[1]} 12:00 UTC`) : NaN;
-        const ok = (/<img [^>]*src="image\//i.test(h) || /<iframe/i.test(h)) && Date.now() - when < 3 * 864e5;
-        return { id: s.id, ok, items: ok ? 1 : 0, newest: Number.isFinite(when) ? new Date(when).toISOString() : null, via: 'page' };
+        const ok = /<img |<iframe|<video/i.test(h) && Date.now() - when < 3 * 864e5;
+        return { id: s.id, ok, items: ok ? 1 : 0, newest: Number.isFinite(when) ? new Date(when).toISOString() : null, via: 'page', ...(ok ? {} : { error: `APOD page: date ${m ? m[0] : 'not found'}, picture ${/<img |<iframe|<video/i.test(h) ? 'found' : 'not found'}, ${h.length} characters` }) };
       }
     }
     if (s.type === 'kp') {
