@@ -141,3 +141,4 @@ main:focus { outline: none; }
 .pal-head .btn { min-height: 2.75rem; padding: 0 16px; }
 #panel-news { overflow-anchor: none; }   /* the app puts the story back itself; the browser's own anchoring would fight it */
 .plate { scroll-margin-top: 64px; }
+.plate:has(.mat.wide) .credit.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }   /* a wide picture leaves less room: the full credit is one tap away (讀全文) */

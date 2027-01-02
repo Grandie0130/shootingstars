@@ -132,7 +132,7 @@ try {
   {
     const [ctx, p] = await page({ colorScheme: 'dark' });
     const long = JSON.parse(sample); const pc = long.cards.find(c => c.image && c.type !== 'quiz');
-    pc.body[pc.lang] = 'A long museum text. '.repeat(22);
+    for (const c of long.cards) if (c?.image && c.type !== 'quiz') { c.body[c.lang] = 'A long museum text. '.repeat(22); c.image.title += ' (Sudden Shower over Shin-Ōhashi Bridge and Atake), from the series One Hundred Famous Views of Edo'; c.image.author += ' (Japanese, 1797–1858)'; }   // every picture card: long text and a long credit
     await ctx.route('**/data/feed/latest.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(long) }));
     await ctx.route(u => !u.hostname.includes('localhost'), (r, req) => req.resourceType() === 'image' ? r.fulfill({ status: 200, contentType: 'image/jpeg', body: readFileSync('pipeline/fixtures/wide.jpg') }) : r.abort());   // wide pictures with long text: the hardest case
     await p.goto(BASE);
