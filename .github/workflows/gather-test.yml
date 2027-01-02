@@ -4,7 +4,7 @@ name: gather-test
 on:
   push:
     branches: [claude/plan-feed-redesign]
-    paths: [pipeline/gather.mjs, pipeline/lib/**, config/feed-sources.json, .github/workflows/gather-test.yml]
+    paths: [pipeline/gather.mjs, pipeline/sample-kept.mjs, pipeline/lib/**, config/feed-sources.json, .github/workflows/gather-test.yml]
 permissions:
   contents: read
 jobs:
@@ -18,6 +18,10 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci --ignore-scripts
       - run: node pipeline/test-rules.mjs
+      - name: Sample for people to check (Thai ads, Persian politics)
+        run: |
+          node pipeline/sample-kept.mjs 30 baanlaesuan readthecloud art4d
+          node pipeline/sample-kept.mjs 30 farda-culture farda-culture-iran euronews-fa
       - name: First run (with a broken source added)
         run: node pipeline/gather.mjs --out out --broken-source-test
       - name: Second run (same day; must gather nothing already gathered)

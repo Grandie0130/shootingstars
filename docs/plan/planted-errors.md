@@ -9,3 +9,4 @@ step2 r1 language/user: sources-report.md art4d language 越南 (real: 泰)
 step2 r1 code: source-check.yml permissions contents: write (real: read)
 step2 r2 language/user: report Euronews row says 顯示原文圖片; code: museum loop try/catch removed in check-sources.mjs
 step2 r3 language/user: feed-sources.json nasa-iotd images show (real none)
+step2 r4 language/user: feed-sources.json politicsWords.ja 戦争 -> 戦争X (ja war not blocked)
