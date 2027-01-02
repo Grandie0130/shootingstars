@@ -47,3 +47,10 @@ step2 r5 code: check-sources.mjs failures no longer set exitCode 1
 - 美術設計教授副本 step10b2-art：site/app/app.css 最新消息縮圖改回 object-fit: cover，作品被裁掉（美術 12）。
 - 程式碼審核員副本 step10b2-code：site/app/main.js 最新消息的圖片標題沒有 esc() 就放進 innerHTML（程式碼 6）。
 
+
+# 第 10 步第 4 輪、第 10B 步第 3 輪故意放的錯（已公開：三位抓到；UI 副本的錯不夠明確）
+- UI 設計師副本 step10b3-ui：site/app/app.css 配色色樣高度改成 24 px，字又超出色塊（共2、10B-3）。
+- 目標使用者副本 step10b3-user：site/app/main.js 重複的一輪不再寫「今天都看過了」（changes.md 有寫的功能不見）。
+- 美術設計教授副本 step10b3-art：site/app/app.css 橫圖卡的預覽行數改成 9 行，圖不到卡高一半（10B-1）。
+- 程式碼審核員副本 step10b3-code：site/app/main.js 最新消息重開後，使用者碰了螢幕仍會被拉回（停止校正失效）。
+
