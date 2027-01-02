@@ -45,3 +45,9 @@
   - Dezeen、sorae 網頁擋 GitHub（403），所以材料用 RSS 全文（`body` 欄）和博物館說明（`about` 欄，Met 沒有）；沒有說明的藏品不寫閱讀卡，留給第 8 步看圖題。
   - 舊資料用 `pipeline/lib/recheck.mjs` 以目前規則再篩一次。
 - 2027-01-02 使用者要求：卡片不放中文（英英、日日；泰、波斯英日並列），中文只在最新消息和分享圖卡；取消點數換中文。已改 qa.md（第 8、16 步）、format.md、validate-feed.mjs（62 項自我測試）、範例檔、寫卡程式。見 decisions.md。
+
+## 2027-01-02 晚：第 5 步程式碼審核、第 6 步日文來源
+- 第 5 步：語言、使用者第 5 輪（完整審）都通過。程式碼審核第 1 輪退件（14 項），已改（commit c86a227），第 2 輪送審中（副本 scratchpad/review/step5code2，故意放的錯記在 scratchpad/planted-pending-code.md）。
+- 卡池組法在 pipeline/lib/pool.mjs（第 11 步 app 直接用）。
+- 第 6 步：寫卡測試 53279590962 產出 13 張（英 10、日 3），全文在 scratchpad/cards-run.json、cards.md。日文太少 → 加 AXIS、JDN、IMA ONLINE（config/feed-sources.json），User-Agent 改成爬蟲標準格式（sorae 才回應）。重跑 write-test 中。
+- 候選來源探測：config/candidate-feeds.json + probe-feeds.yml（run 53280577625）。
