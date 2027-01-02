@@ -1,17 +1,25 @@
 {
- "updated": "2027-01-02T02:20:28Z",
+ "updated": "2027-01-02T02:43:17Z",
  "state": "waiting",
  "stateText": "等你回覆",
- "doing": "照你的意見改成先做事前調查：調查計畫寫好了，等你在「SIDEREAL 事前調查」頁勾選、寫意見和回答 10 個問題。調查完再做功能勾選頁決定規模。",
+ "doing": "事前調查做完了。請在「SIDEREAL 功能勾選」頁勾選功能、做兩個小測試（手機發音、泰語波斯語樣本），然後按儲存。",
  "scale": "調查後再決定",
  "cost": {
   "usd": null,
   "note": "規劃階段的花費這個環境量不到精確數字；開工後每一步記一次。"
  },
  "pending": [
-  "在「SIDEREAL 事前調查」頁勾選要調查的項目、寫意見、回答 10 個關於你的問題，然後按儲存"
+  "在「SIDEREAL 功能勾選」頁勾選功能、寫意見、做兩個小測試，然後按儲存"
  ],
  "docs": [
+  {
+   "name": "調查報告",
+   "url": "https://github.com/Grandie0130/shootingstars/blob/claude/plan-feed-redesign/docs/plan/research-report.md"
+  },
+  {
+   "name": "功能勾選",
+   "url": "https://claude.ai/artifact/Bp4xXS7fDqfscVpx9GcqSL"
+  },
   {
    "name": "事前調查計畫",
    "url": "https://github.com/Grandie0130/shootingstars/blob/claude/plan-feed-redesign/docs/plan/research-plan.md"
@@ -27,10 +35,6 @@
   {
    "name": "研究紀錄",
    "url": "https://github.com/Grandie0130/shootingstars/blob/claude/plan-feed-redesign/docs/plan/research.md"
-  },
-  {
-   "name": "填寫事前調查",
-   "url": "https://claude.ai/artifact/RyXMWaDSC8nuZtGGT7ATdq"
   }
  ],
  "steps": [
@@ -44,7 +48,7 @@
    "actTok": null,
    "estRej": 0,
    "rej": 0,
-   "note": "甘特圖是草稿：調查完、你在功能勾選頁決定後才定案。"
+   "note": "事前調查完成（R1～R8）。甘特圖等你在功能勾選頁決定後才定案。"
   },
   {
    "n": 1,
