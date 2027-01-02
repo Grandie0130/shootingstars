@@ -6,7 +6,9 @@
   // Old links of the astronomy journal (#/issue/…, #/sky, #/topics, #/archive) now live in journal/.
   if (/^#\/(issue|sky|topics|archive)(\/|$)/.test(location.hash)) location.replace('journal/' + location.hash);
   // The chosen palette is applied before the first paint, so the page never flashes another palette.
-  try { const p = localStorage.getItem('sidereal.palette'); if (/^[a-z]+$/.test(p ?? '')) document.documentElement.dataset.palette = p; } catch {}
+  // THEME is generated from app/palettes.json (test-app.mjs checks they match): [day, night] background of each palette.
+  const THEME = {"sidereal": ["#F4EFE6", "#0B1026"], "olive": ["#FAF5E1", "#1A2218"], "indigo": ["#EEF1F7", "#081330"], "verdigris": ["#EDF3EE", "#112F2C"], "ink": ["#F6EFDF", "#111314"]};
+  try { const p = localStorage.getItem('sidereal.palette'); if (THEME[p]) { document.documentElement.dataset.palette = p; addEventListener('DOMContentLoaded', () => { const [d, n] = THEME[p]; document.querySelector('meta[name=theme-color][media*=light]').content = d; document.querySelector('meta[name=theme-color][media*=dark]').content = n; }); } } catch {}
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SIDEREAL · 星辰日誌</title>
@@ -19,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Web fonts never hold up the first screen: the stylesheet loads as "print" and switches on when it arrives. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=EB+Garamond:ital@0;1&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=EB+Garamond:ital@0;1&family=Noto+Serif+TC:wght@400;600&family=Noto+Serif+JP:wght@400;600&family=Noto+Serif+Thai:wght@400;600&family=Vazirmatn:wght@400;600&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="app/app.css">
 </head>
 <body>

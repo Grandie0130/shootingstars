@@ -38,14 +38,15 @@ function renderNews() {
   const coverAt = list.findIndex(n => safeUrl(n.image?.url));
   const cover = coverAt >= 0 ? list[coverAt] : null, rest = list.filter((_, i) => i !== coverAt);
   const tag = n => `<div class="tag"><b>${esc(TOPIC_NAME[n.topic] ?? n.topic ?? '')}</b><span>${esc(timeLabel(n.published))}</span><bdi>${esc(LANG_NAME[n.lang] ?? '')}</bdi></div>`;
-  const src = n => `<div class="src">${link(n.source?.url, `原文：${esc(n.source?.name)}`)}</div>`;
-  const credit = im => `<p class="credit">圖：${esc(im.title)} · ${esc(im.author)} · ${link(im.source, `來源 ${esc(host(im.source))}`)} · ${esc(LICENCE[im.license] ?? im.license)}</p>`;
+  const src = n => `<div class="links">${link(n.source?.url, `原文：${esc(n.source?.name)}`)}</div>`;
+  const credit = im => `<p class="credit">圖：<span lang="en">${esc(im.title)}</span> · <span lang="en">${esc(im.author)}</span> · ${esc(LICENCE[im.license] ?? im.license)}</p><div class="links">${link(im.source, `圖片來源 ${esc(host(im.source))}`)}</div>`;
   el.innerHTML = `
-    ${cover ? `<article class="cover"><img src="${esc(safeUrl(cover.image.url))}" alt="" decoding="async" referrerpolicy="no-referrer"><div class="scrim"></div>
+    ${cover ? `<article class="cover" data-id="${esc(cover.id)}"><img class="bd" src="${esc(safeUrl(cover.image.url))}" alt="" aria-hidden="true" decoding="async" referrerpolicy="no-referrer"><div class="scrim"></div>
+      <figure class="work"><img src="${esc(safeUrl(cover.image.url))}" alt="${esc(cover.image.title)}" decoding="async" referrerpolicy="no-referrer"></figure>
       <div class="txt">${tag(cover)}<h2>${esc(cover.title?.zh)}</h2><p>${esc(cover.summary?.zh)}</p>${src(cover)}${credit(cover.image)}</div></article>` : ''}
     <div class="section-head"><span class="en">Dispatches</span><span class="date">${esc(dayLabel(feed.generatedAt ?? feed.date))}</span></div>
     <ul class="news">${each(rest, n => `
-      <li><div class="txt">${tag(n)}<h2>${esc(n.title?.zh)}</h2><p>${esc(n.summary?.zh)}</p>${src(n)}</div>${safeUrl(n.image?.url) ? `<img class="thumb" src="${esc(safeUrl(n.image.url))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</li>`)}</ul>
+      <li data-id="${esc(n.id)}"><div class="txt">${tag(n)}<h2>${esc(n.title?.zh)}</h2><p>${esc(n.summary?.zh)}</p>${src(n)}${safeUrl(n.image?.url) ? credit(n.image) : ''}</div>${safeUrl(n.image?.url) ? `<img class="thumb" src="${esc(safeUrl(n.image.url))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</li>`)}</ul>
     <div class="end-news"><div class="en">Fin.</div><p>今天的消息看完了</p><a class="btn" href="#/play">去玩遊戲</a></div>`;
 }
 
@@ -55,12 +56,12 @@ function cardHtml(c, i = 0) {
   const rtl = c.dir === 'rtl' ? ' dir="rtl"' : '';
   const im = c.image && safeUrl(c.image.url) ? c.image : null;
   const head = `<div class="head"><span class="kicker">Pl. ${ROMAN[i % 20]} · ${esc(TOPIC_NAME[c.topic] ?? c.topic ?? '')}</span><span class="meta"><bdi>${esc(LANG_NAME[c.lang] ?? '')}</bdi></span></div>`;
-  const body = `<p class="text" lang="${esc(c.lang)}"${rtl}>${esc(text)}</p>`;
-  const src = `<div class="meta">${link(c.source?.url, `原文：${esc(c.source?.name)}`)}</div>`;
+  const body = `<p class="text${c.type === 'word' ? ' word' : ''}${im ? ' clamp' : ''}" lang="${esc(c.lang)}"${rtl}>${esc(text)}</p>`;
+  const src = `<div class="links">${link(c.source?.url, `原文：${esc(c.source?.name)}`)}</div>`;
   if (!im) return `<article class="plate type" data-id="${esc(c.id)}"><div class="mat"${rtl}><span class="mark" aria-hidden="true">“</span>${body}</div>${head}${src}</article>`;
   return `<article class="plate" data-id="${esc(c.id)}"><div class="mat"><img src="${esc(safeUrl(im.url))}" alt="${esc(im.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
-    ${head}${body}
-    <p class="credit">圖：<span lang="en">${esc(im.title)}</span> · <span lang="en">${esc(im.author)}</span> · ${link(im.source, `來源 ${esc(host(im.source))}`)} · ${esc(LICENCE[im.license] ?? im.license)}${c.source?.url ? `<br>${link(c.source.url, `原文：${esc(c.source.name)}`)}` : ''}</p></article>`;
+    ${head}${body}<button type="button" class="more" hidden><span>讀全文</span></button>
+    <p class="credit">圖：<span lang="en">${esc(im.title)}</span> · <span lang="en">${esc(im.author)}</span> · ${esc(LICENCE[im.license] ?? im.license)}</p><div class="links">${im.source === c.source?.url ? link(im.source, `原文與圖片來源：${esc(c.source?.name)}`) : link(im.source, `圖片來源 ${esc(host(im.source))}`) + link(c.source?.url, `原文：${esc(c.source?.name)}`)}</div></article>`;   // a museum card's page is both the text and the picture source: one link
 }
 
 // ---- 遊戲 tab (step 11): rounds picked by the diversity schedule, a stop card after each round ----
@@ -74,7 +75,7 @@ let settings = null, play = null, byId = new Map(), rendered = false;
 
 async function loadSettings() {
   const base = await fetch('app/schedule.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
-  let mine = {}; try { mine = JSON.parse(localStorage.getItem('sidereal.settings')) ?? {}; } catch { /* keep defaults */ }
+  let mine = {}; try { mine = JSON.parse(localStorage.getItem('sidereal.app.settings')) ?? {}; } catch { /* keep defaults */ }
   return { ...base, ...mine };   // the owner's own settings (step 31) win; cleanSettings in the schedule checks every value
 }
 
@@ -82,7 +83,8 @@ function daySeed(date, n) { let h = 2166136261; for (const ch of `${date}#${n}`)
 
 function newRound() {
   const pool = [...byId.values()].map(c => ({ id: c.id, lang: c.lang, topic: c.topic, region: c.region, obituary: !!c.obituary, museum: c.type === 'art', title: c.image?.title }));
-  const ids = nextRound(pool, settings, { rounds: play.rounds }, {}, daySeed(feed.date, play.rounds.length)).map(c => c.id);
+  let ids = nextRound(pool, settings, { rounds: play.rounds }, {}, daySeed(feed.date, play.rounds.length)).map(c => c.id);
+  if (!ids.length) ids = nextRound(pool, settings, { rounds: [] }, {}, daySeed(feed.date, play.rounds.length)).map(c => c.id);   // everything was seen lately: start over rather than show an empty round
   const pic = ids.findIndex(id => safeUrl(byId.get(id)?.image?.url));   // a round opens with a picture
   if (pic > 0) ids.unshift(...ids.splice(pic, 1));
   play.rounds.push(ids);
@@ -103,7 +105,7 @@ function stopHtml(ids, last) {
 }
 
 function roundHtml(ids, n, last) {
-  return `<div class="round" data-round="${n}"><div class="plates">${ids.map(id => byId.get(id)).filter(Boolean).map((c, i) => cardHtml(c, i)).join('')}</div>${stopHtml(ids, last)}</div>`;
+  return `<div class="round" data-round="${n}"><div class="plates">${each(ids.map(id => byId.get(id)).filter(Boolean).map((c, i) => ({ c, i })), x => cardHtml(x.c, x.i))}</div>${stopHtml(ids, last)}</div>`;
 }
 
 function renderPlay() {
@@ -120,7 +122,7 @@ function renderPlay() {
   const shown = play.rounds.slice(-3);   // the last three rounds are enough to scroll back through
   el.innerHTML = shown.map((ids, i) => roundHtml(ids, play.rounds.length - shown.length + i, i === shown.length - 1)).join('');
   rendered = true;
-  watchPosition();
+  watchPosition(); markLong(el);
   const at = play.at && el.querySelector(`[data-id="${CSS.escape(play.at)}"]`);
   if (at) requestAnimationFrame(() => at.scrollIntoView({ block: 'start' }));
 }
@@ -145,13 +147,20 @@ document.addEventListener('click', e => {
   $('panel-play').append(round);
   const rounds = $('panel-play').querySelectorAll('.round');
   if (rounds.length > 3) rounds[0].remove();   // the page never grows without end
-  watchPosition();
+  watchPosition(); markLong(round);
   round.querySelector('article')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
 });
 
 // Each tab keeps its own scroll position.
+const NEWS_AT = 'sidereal.newsAt';
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // the app puts each tab back itself
+let savedNews = null; try { savedNews = JSON.parse(localStorage.getItem(NEWS_AT)); } catch { /* none */ }
 const scrollAt = { news: 0, play: null };
+let saveTimer = 0, newsShown = false;
+addEventListener('scroll', () => { if (!$('panel-news').hidden && feed) { clearTimeout(saveTimer); saveTimer = setTimeout(() => { const top = [...$('panel-news').querySelectorAll('[data-id]')].find(e => e.getBoundingClientRect().bottom > 60); try { localStorage.setItem(NEWS_AT, JSON.stringify({ date: feed.date, id: top?.dataset.id, off: top ? Math.round(top.getBoundingClientRect().top) : 0 })); } catch { /* private mode */ } }, 200); } }, { passive: true });
 function route() {
+  if (location.hash && !location.hash.startsWith('#/')) return;   // 跳到內容 (#main) is not a tab change
+  if (!$('pal-sheet').hidden) { $('pal-sheet').hidden = true; $('pal-btn').setAttribute('aria-expanded', 'false'); }
   const isPlay = location.hash.startsWith('#/play');
   const leaving = $('panel-news').hidden ? 'play' : 'news';
   if ((leaving === 'play') !== isPlay) scrollAt[leaving] = window.scrollY;
@@ -159,7 +168,13 @@ function route() {
   $('tab-news').setAttribute('aria-selected', String(!isPlay));
   $('tab-play').setAttribute('aria-selected', String(isPlay));
   if (isPlay) { const first = !rendered; renderPlay(); if (!first && scrollAt.play !== null) window.scrollTo(0, scrollAt.play); }
-  else { renderNews(); window.scrollTo(0, scrollAt.news); }
+  else {
+    const firstNews = feed && !newsShown; renderNews(); if (feed) newsShown = true;
+    // Reopening: go back to the story that was at the top (by story, not by pixels, so pictures loading later do not move it).
+    const back = firstNews && savedNews?.date === feed.date && savedNews.id && $('panel-news').querySelector(`[data-id="${CSS.escape(savedNews.id)}"]`);
+    if (back) { const go = () => scrollTo(0, back.getBoundingClientRect().top + scrollY - savedNews.off); go(); $('panel-news').querySelectorAll('img').forEach(i => i.complete || i.addEventListener('load', go, { once: true })); }
+    else window.scrollTo(0, scrollAt.news);
+  }
 }
 
 async function start() {
@@ -178,23 +193,37 @@ document.addEventListener('load', e => {
   if (img.tagName === 'IMG' && img.parentElement?.classList.contains('mat') && img.naturalWidth > img.naturalHeight * 1.15) img.parentElement.classList.add('wide');
 }, true);
 
+
+// 讀全文: shown only when the text is really cut off.
+function markLong(root) { root.querySelectorAll('.text.clamp').forEach(t => { const b = t.nextElementSibling; if (b?.classList.contains('more')) b.hidden = t.scrollHeight <= t.clientHeight + 2; }); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('.more'); if (!b) return;
+  const t = b.previousElementSibling; t.classList.remove('clamp'); b.remove();
+});
+
 // ---- Palette picker: five palettes, each with a night and a day version that follows the phone's setting ----
 const PALETTES = [
   { id: 'sidereal', name: '星夜金', note: '原本天文日誌的深藍和金' },
-  { id: 'olive', name: '橄欖與肉桂', note: '和田三造配色：深石橄欖、硫黃黃、肉桂' },
-  { id: 'indigo', name: '深靛與杏黃', note: '和田三造配色：里昂藍、肉桂淺黃' },
-  { id: 'verdigris', name: '銅綠與珊瑚', note: '和田三造配色：深石綠、拿坡里黃、石榴粉' },
-  { id: 'ink', name: '墨與朱', note: '和田三造配色：黑、象牙、英國紅' },
+  { id: 'olive', name: '橄欖與肉桂', note: '和田三造《配色事典》第 310 組' },
+  { id: 'indigo', name: '深靛與杏黃', note: '和田三造《配色事典》第 344 組' },
+  { id: 'verdigris', name: '銅綠與珊瑚', note: '和田三造《配色事典》第 166 組' },
+  { id: 'ink', name: '墨與朱', note: '和田三造《配色事典》第 190 組' },
 ];
 let swatches = {};
-fetch('app/palettes.json').then(r => (r.ok ? r.json() : {})).then(j => { swatches = j; }).catch(() => {});
+// The phone's top bar takes the palette's background: night colour for dark mode, day colour for light mode.
+function setThemeColour() {
+  const s = swatches[currentPalette()]; if (!s) return;
+  document.querySelector('meta[name="theme-color"][media*="light"]')?.setAttribute('content', s.day.bg);
+  document.querySelector('meta[name="theme-color"][media*="dark"]')?.setAttribute('content', s.night.bg);
+}
+fetch('app/palettes.json').then(r => (r.ok ? r.json() : {})).then(j => { swatches = j; setThemeColour(); }).catch(() => {});
 function currentPalette() { return document.documentElement.dataset.palette || 'sidereal'; }
 function renderPalettes() {
   const cur = currentPalette();
-  $('pal-sheet').innerHTML = `<h2>Palette · 配色</h2><p>每組都有白天和夜間兩種，跟著手機的深淺色設定自動換。</p>${PALETTES.map(p => {
+  $('pal-sheet').innerHTML = `<div class="pal-head"><h2>Palette · 配色</h2><button type="button" class="btn" id="pal-close">關閉</button></div><p>每組都有白天和夜間兩種，跟著手機的深淺色設定自動換。</p>${PALETTES.map(p => {
     const s = swatches[p.id], sw = m => (s ? `<span style="background:${esc(s[m].bg)};color:${esc(s[m].fg)};border-color:${esc(s[m].gold)}">${m === 'night' ? '夜' : '日'}<b style="color:${esc(s[m].gold)}">✦</b></span>` : '');
     return `<button type="button" class="pal-opt" data-pal="${p.id}" aria-pressed="${p.id === cur}"><span class="sw">${sw('night')}${sw('day')}</span><span>${esc(p.name)}<small>${esc(p.note)}</small></span><span class="tick"></span></button>`;
-  }).join('')}<button type="button" class="btn" id="pal-close" style="margin-top:14px;width:100%">關閉</button>`;
+  }).join('')}`;
 }
 function togglePalettes(open) {
   const sheet = $('pal-sheet');
@@ -203,13 +232,12 @@ function togglePalettes(open) {
 }
 document.addEventListener('click', e => {
   if (e.target.closest('#pal-btn')) return togglePalettes($('pal-sheet').hidden);
-  if (e.target.closest('#pal-close')) return togglePalettes(false);
+  if (e.target.closest('#pal-close') || (!$('pal-sheet').hidden && !e.target.closest('#pal-sheet'))) return togglePalettes(false);   // tapping outside closes it too
   const opt = e.target.closest('.pal-opt');
   if (!opt) return;
   document.documentElement.dataset.palette = opt.dataset.pal;   // changes at once; kept for next time
   try { localStorage.setItem('sidereal.palette', opt.dataset.pal); } catch { /* private mode: kept for this visit only */ }
-  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', bg));
+  setThemeColour();
   renderPalettes(); $('pal-sheet').querySelector(`[data-pal="${CSS.escape(opt.dataset.pal)}"]`)?.focus();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pal-sheet').hidden) togglePalettes(false); });

@@ -69,15 +69,34 @@ try {
   }
 
   // 3. Contrast and size of every visible text, light and dark; no sideways scrolling at 360 px.
-  const PALETTES = Object.keys(JSON.parse(readFileSync('site/app/palettes.json', 'utf8')));
+  const PAL = JSON.parse(readFileSync('site/app/palettes.json', 'utf8')), PALETTES = Object.keys(PAL);
   ok(PALETTES.length === 5, `5 palettes to choose from (${PALETTES.join(', ')})`);
+  const hue = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (!d) return 0; const x = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return (x * 60 + 360) % 360; };
+  for (const k of PALETTES) { const a = hue(PAL[k].night.gold), b = hue(PAL[k].day.gold), diff = Math.min(Math.abs(a - b), 360 - Math.abs(a - b)); ok(diff <= 12 && PAL[k].source, `${k}: day and night accents are the same hue (${Math.round(a)}° / ${Math.round(b)}°) and the colours say where they come from`); }
+  const inline = JSON.parse(readFileSync('site/index.html', 'utf8').match(/const THEME = (\{.*?\});/)[1]);
+  ok(PALETTES.every(k => inline[k]?.[0] === PAL[k].day.bg && inline[k]?.[1] === PAL[k].night.bg), 'the early theme colours in index.html match palettes.json');
   for (const palette of PALETTES) for (const scheme of ['light', 'dark']) {
     for (const hash of ['#/', '#/play', '#/palette']) {
       const [ctx, p] = await page({ colorScheme: scheme, palette });
       await p.goto(BASE + (hash === '#/palette' ? '#/' : hash));
       await p.waitForSelector(hash === '#/play' ? '.plate' : '.news li');
       if (hash === '#/palette') { await p.click('#pal-btn'); await p.waitForSelector('.pal-opt'); }
-      ok(await p.evaluate(() => document.documentElement.dataset.palette) === palette, `${palette} ${scheme}: palette applied`);
+      const want = JSON.parse(readFileSync('site/app/palettes.json', 'utf8'))[palette][scheme === 'dark' ? 'night' : 'day'];
+      const got = await p.evaluate(() => { const s = getComputedStyle(document.documentElement); return ['bg', 'card', 'fg', 'muted', 'gold'].map(k => s.getPropertyValue('--' + k).trim().toUpperCase()); });
+      ok(await p.evaluate(() => document.documentElement.dataset.palette) === palette && got.join() === [want.bg, want.card, want.fg, want.muted, want.gold].join(), `${palette} ${scheme}: palette applied, colours match palettes.json`);
+      // Outlines that carry meaning (picture frames, option borders, the current-tab line) reach 3:1 against what is behind them.
+      const lines = await p.evaluate(() => {
+        const rgb = s => (s.match(/[\d.]+/g) || []).map(Number);
+        const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+        const bgOf = el => { for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length >= 3 && (c[3] ?? 1) > 0.9) return c; } return [255, 255, 255]; };
+        const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+        const out = [];
+        for (const el of document.querySelectorAll('.plate .mat, .pal-opt, .btn')) { const c = rgb(getComputedStyle(el).borderTopColor), w = parseFloat(getComputedStyle(el).borderTopWidth); if (w > 0 && (c[3] ?? 1) > 0) out.push({ what: el.className, r: cr(c, bgOf(el.parentElement)) }); }
+        const tab = document.querySelector('.tabs a[aria-selected="true"]'); if (tab) out.push({ what: 'current tab line', r: cr(rgb(getComputedStyle(tab, '::before').backgroundColor), bgOf(tab)) });
+        return out;
+      });
+      const weak = lines.filter(x => x.r < 3);
+      ok(lines.length && !weak.length, `${palette} ${scheme} ${hash}: ${lines.length} outlines reach 3:1${weak.length ? ' ' + JSON.stringify(weak.slice(0, 3)) : ''}`);
       const res = await p.evaluate(() => {
         const rgb = s => (s.match(/[\d.]+/g) || []).map(Number);
         const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
@@ -90,7 +109,7 @@ try {
           if (!walker.currentNode.textContent.trim() || seen.has(el)) continue;
           seen.add(el);
           const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-          if (!r.width || !r.height || cs.visibility === 'hidden' || el.closest('[hidden]') || r.left < -100 || el.closest('.sw')) continue;
+          if (!r.width || !r.height || cs.visibility === 'hidden' || el.closest('[hidden]') || r.left < -100) continue;
           const a = lum(rgb(cs.color)), b = lum(bgOf(el)), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
           const px = parseFloat(cs.fontSize), large = px >= 24 || (px >= 18.66 && Number(cs.fontWeight) >= 700);
           out.push({ text: el.textContent.trim().slice(0, 30), ratio: Math.round(ratio * 100) / 100, px, need: large ? 3 : 4.5, body: el.matches('p, li > p, .text') && !el.closest('.credit, .meta') })   // credit lines and dates are secondary text (14 px);
@@ -112,17 +131,34 @@ try {
   // 3a. Step 10B: pictures first, and the palette picker.
   {
     const [ctx, p] = await page({ colorScheme: 'dark' });
+    const long = JSON.parse(sample); const pc = long.cards.find(c => c.image && c.type !== 'quiz');
+    pc.body[pc.lang] = 'A long museum text. '.repeat(22);
+    await ctx.route('**/data/feed/latest.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(long) }));
     await p.goto(BASE);
     await p.waitForSelector('.news li');
-    const news = await p.evaluate(() => ({ cover: !!document.querySelector('.cover > img'), coverH: document.querySelector('.cover')?.getBoundingClientRect().height ?? 0, thumbs: document.querySelectorAll('.news .thumb').length, withImg: 0 }));
+    await p.evaluate(async () => { for (const i of document.querySelectorAll('.cover img, .thumb')) if (!i.complete) await new Promise(r => { i.onload = i.onerror = r; }); });
+    const news = await p.evaluate(() => { const c = document.querySelector('.cover'), w = document.querySelector('.cover .work img'); const r = w?.getBoundingClientRect(); return { cover: !!w, full: c ? c.getBoundingClientRect().width >= innerWidth - 1 : false, whole: w ? Math.abs(r.width / r.height - w.naturalWidth / w.naturalHeight) < 0.03 : false, big: r ? r.width >= innerWidth * 0.8 || r.height >= innerHeight * 0.45 : false, thumbs: document.querySelectorAll('.news .thumb').length, fits: [...document.querySelectorAll('.thumb, .plate .mat img, .cover .work img')].map(i => getComputedStyle(i).objectFit) }; });
     const sampleNews = JSON.parse(sample).news.filter(n => n.image);
-    ok(news.cover && news.coverH >= 740 * 0.6 && news.thumbs === sampleNews.length - 1, `最新消息 opens with a full-width cover picture (${Math.round(news.coverH)} px tall) and ${news.thumbs} thumbnails for the other news with pictures`);
+    ok(news.cover && news.full && news.whole && news.big && news.thumbs === sampleNews.length - 1, `最新消息 opens with a full-width cover: the work shown whole and large (${JSON.stringify(news).slice(0, 120)}), ${news.thumbs} thumbnails for the other news with pictures`);
+    ok(news.fits.every(f => f === 'contain'), `pictures of works are never cropped or stretched (object-fit: ${[...new Set(news.fits)].join(', ')})`);
     await p.click('#tab-play'); await p.waitForSelector('.plate');
     await p.evaluate(async () => { for (const i of document.querySelectorAll('.plate img')) { i.loading = 'eager'; if (!i.complete) await new Promise(r => { i.onload = i.onerror = r; }); } });
     const plates = await p.evaluate(() => [...document.querySelectorAll('.plate')].map(a => { const img = a.querySelector('.mat img'); const r = a.getBoundingClientRect(); return { img: !!img, share: img ? img.getBoundingClientRect().height / r.height : 0, wide: img ? img.getBoundingClientRect().width / a.querySelector('.mat').getBoundingClientRect().width : 0 }; }));
     ok(plates[0]?.img, 'a round opens with a picture card');
+    const more = await p.evaluate(() => { const t = [...document.querySelectorAll('.plate .text.clamp')].find(x => !x.nextElementSibling.hidden); if (!t) return null; const h = t.clientHeight; t.nextElementSibling.click(); return { h, after: t.clientHeight }; });
     const low = plates.filter(x => x.img && (x.share < 0.5 || x.wide < 0.9));
     ok(plates.some(x => x.img) && !low.length, `on every picture card the picture is at least half the card's height and fills its width (lowest ${Math.min(...plates.filter(x => x.img).map(x => x.share)).toFixed(2)})`);
+    const rounds = [];
+    for (let i = 0; i < 4; i++) { await p.locator('#again').scrollIntoViewIfNeeded(); await p.click('#again'); await p.waitForTimeout(150); rounds.push(await p.locator('.round').last().locator('article').count()); }
+    ok(rounds.every(n => n > 0), `再來一輪 never gives an empty round, even when the day's cards run out (${rounds.join(', ')})`);
+    ok(more && more.after > more.h * 1.5, `long text under a picture shows its first lines and 讀全文 opens the rest (${more ? more.h + ' → ' + more.after + ' px' : 'no long card'})`);
+    // Every link is really tappable over 44 px: scan it with elementFromPoint, so a neighbour drawn on top counts against it.
+    for (const tab of ['#/', '#/play']) {
+      await p.goto(BASE + tab); await p.waitForSelector(tab === '#/' ? '.news li' : '.plate'); await p.waitForTimeout(300);
+      const thin = await p.evaluate(async () => { const out = []; for (const a of document.querySelectorAll('main a')) { a.scrollIntoView({ block: 'center' }); await new Promise(r => requestAnimationFrame(r)); const b = a.getBoundingClientRect(); if (!b.height) continue; let hit = 0; for (let y = Math.floor(b.top); y < b.bottom; y++) { const e = document.elementFromPoint(b.left + Math.min(b.width / 2, 20), y); if (e && a.contains(e)) hit++; } if (hit < 44) out.push(a.textContent.trim().slice(0, 18) + ':' + hit); } return out; });
+      ok(!thin.length, `${tab}: every link is tappable over at least 44 px${thin.length ? ' ' + JSON.stringify(thin.slice(0, 4)) : ''}`);
+    }
+    await p.goto(BASE + '#/play'); await p.waitForSelector('.plate');
     // Palette: change at once, kept on reload.
     await p.click('#pal-btn'); await p.waitForSelector('.pal-opt');
     ok(await p.locator('.pal-opt').count() === 5 && await p.locator('.pal-opt[aria-pressed="true"] .tick').evaluate(e => getComputedStyle(e, '::after').content.includes('使用中')), 'the picker lists 5 palettes and marks the current one with the word 使用中');
@@ -130,6 +166,39 @@ try {
     ok(ms.t < 100 && ms.bg === 'rgb(8, 19, 48)', `choosing 深靛與杏黃 repaints the page in ${Math.round(ms.t)} ms (${ms.bg})`);
     await p.reload(); await p.waitForSelector('.plate');
     ok(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(8, 19, 48)', 'the chosen palette is still there after reopening');
+    await p.waitForTimeout(300);
+    const theme = await p.evaluate(() => [...document.querySelectorAll('meta[name="theme-color"]')].map(m => m.media + '=' + m.content).join(' '));
+    ok(theme.includes(`light)=${PAL.indigo.day.bg}`) && theme.includes(`dark)=${PAL.indigo.night.bg}`), `the phone's top bar takes the chosen palette, day and night (${theme})`);
+    await ctx.close();
+  }
+  {
+    // The cover's text stays readable over a white photo: measure real pixels behind each line.
+    const [ctx, p] = await page({ colorScheme: 'dark' });
+    await ctx.route(u => !u.hostname.includes('localhost'), (r, req) => req.resourceType() === 'image' ? r.fulfill({ status: 200, contentType: 'image/png', body: readFileSync('pipeline/fixtures/white.png') }) : r.abort());
+    await p.goto(BASE); await p.waitForSelector('.cover img'); await p.waitForTimeout(400);
+    const boxes = await p.evaluate(() => [...document.querySelectorAll('.cover .txt *')].filter(e => e.childNodes.length && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).map(e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, w: r.width, h: r.height, color: getComputedStyle(e).color, t: e.textContent.trim().slice(0, 12) }; }));
+    await p.addStyleTag({ content: '.cover .txt * { color: transparent !important; border-color: transparent !important; } .tabs, .top { visibility: hidden !important; }' });   // the fixed bars would sit over the lower lines
+    const shot = (await p.screenshot({ fullPage: true })).toString('base64');
+    const worst = await p.evaluate(async ({ shot, boxes }) => {
+      const img = new Image(); img.src = 'data:image/png;base64,' + shot; await img.decode();
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      const lum = ([r, gg, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(gg) + 0.0722 * f(b); };
+      let min = 99, at = '';
+      for (const b of boxes) { if (b.w < 1) continue; const d = g.getImageData(b.x, b.y, b.w, b.h).data; let L = 0; for (let i = 0; i < d.length; i += 4) L = Math.max(L, lum([d[i], d[i + 1], d[i + 2]])); const fg = lum(b.color.match(/[\d.]+/g).map(Number)); const r = (Math.max(fg, L) + 0.05) / (Math.min(fg, L) + 0.05); if (r < min) { min = r; at = b.t; } }
+      return { min: Math.round(min * 100) / 100, at };
+    }, { shot, boxes });
+    ok(worst.min >= 4.5, `cover text over a white photo: lowest contrast ${worst.min} (${worst.at})`);
+    await ctx.close();
+  }
+  {
+    // 最新消息 also reopens where you were reading.
+    const [ctx, p] = await page();
+    await p.goto(BASE); await p.waitForSelector('.news li');
+    await p.evaluate(() => scrollTo(0, 600)); await p.waitForTimeout(500);
+    const before = await p.evaluate(() => { const e = [...document.querySelectorAll('#panel-news [data-id]')].find(x => x.getBoundingClientRect().bottom > 60); return [e.dataset.id, Math.round(e.getBoundingClientRect().top)]; });
+    await p.reload(); await p.waitForSelector('.news li'); await p.waitForTimeout(800);
+    const after = await p.evaluate(id => Math.round(document.querySelector(`[data-id="${id}"]`).getBoundingClientRect().top), before[0]);
+    ok(Math.abs(after - before[1]) < 30, `最新消息 reopens at the same story (${before[0]} at ${before[1]} px → ${after} px)`);
     await ctx.close();
   }
   {

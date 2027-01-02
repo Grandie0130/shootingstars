@@ -220,6 +220,39 @@
   ],
   "news": [
     {
+      "id": "n-example-cma-hiroshige",
+      "type": "news",
+      "lang": "en",
+      "level": "c1",
+      "topic": "art",
+      "region": "japan",
+      "published": "2027-01-02T04:10:00Z",
+      "title": {
+        "en": "Hiroshige's Sudden Shower, free to use from the Cleveland Museum of Art",
+        "zh": "克里夫蘭美術館的廣重《大橋安宅驟雨》可以自由使用"
+      },
+      "summary": {
+        "en": "The museum's open-access collection includes Utagawa Hiroshige's print of a sudden shower over the Shin-Ōhashi Bridge, released under CC0.",
+        "zh": "克里夫蘭美術館的開放館藏裡有歌川廣重描繪新大橋驟雨的版畫，以 CC0 釋出，任何人都能使用。"
+      },
+      "words": [],
+      "source": {
+        "name": "Cleveland Museum of Art",
+        "url": "https://clevelandart.org/art/1921.318",
+        "home": "https://clevelandart.org/"
+      },
+      "text": {
+        "kind": "summary-link"
+      },
+      "image": {
+        "url": "https://openaccess-cdn.clevelandart.org/1921.318/1921.318_web.jpg",
+        "title": "Sudden Shower over Shin-Ōhashi Bridge and Atake, from One Hundred Famous Views of Edo",
+        "author": "Utagawa Hiroshige",
+        "source": "https://clevelandart.org/art/1921.318",
+        "license": "cc0"
+      }
+    },
+    {
       "id": "n-casabrutus-body",
       "type": "news",
       "lang": "ja",
@@ -245,13 +278,6 @@
       },
       "text": {
         "kind": "summary-link"
-      },
-      "image": {
-        "url": "https://images.metmuseum.org/CRDImages/is/web-large/DP368503.jpg",
-        "title": "Model of a House",
-        "author": "Unknown (Iran, 12th–13th century)",
-        "source": "https://www.metmuseum.org/art/collection/search/447294",
-        "license": "cc0"
       }
     },
     {
@@ -280,13 +306,6 @@
       },
       "text": {
         "kind": "summary-link"
-      },
-      "image": {
-        "url": "https://images.metmuseum.org/CRDImages/is/web-large/DP149557.jpg",
-        "title": "Tile",
-        "author": "Unknown (Iran, second half 17th century)",
-        "source": "https://www.metmuseum.org/art/collection/search/447244",
-        "license": "cc0"
       }
     },
     {
@@ -324,14 +343,7 @@
         "kind": "summary-link"
       },
       "titleRom": "Klint Istvud dargozasht",
-      "summaryRom": "bāzigar va kārgardān-e sinamā",
-      "image": {
-        "url": "https://openaccess-cdn.clevelandart.org/2011.34/2011.34_web.jpg",
-        "title": "Round Box with Bird and Peonies Design",
-        "author": "Unknown (China, late Southern Song to early Yuan dynasty)",
-        "source": "https://clevelandart.org/art/2011.34",
-        "license": "cc0"
-      }
+      "summaryRom": "bāzigar va kārgardān-e sinamā"
     },
     {
       "id": "n-baanlaesuan-3houses",

@@ -31,7 +31,7 @@ async function page(settings) {
   const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 1 });
   await ctx.route('**/data/feed/latest.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: feed }));
   await ctx.route(u => !u.hostname.includes('localhost'), r => r.abort());
-  if (settings) await ctx.addInitScript(s => localStorage.setItem('sidereal.settings', s), JSON.stringify(settings));
+  if (settings) await ctx.addInitScript(s => localStorage.setItem('sidereal.app.settings', s), JSON.stringify(settings));
   return [ctx, await ctx.newPage()];
 }
 

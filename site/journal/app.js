@@ -258,6 +258,7 @@
     }, () => toast('—'), { timeout: 10000 });
   }
   async function renderSky() {
+    if (!window.Astronomy) main.innerHTML = `<div class="wrap page"><p class="empty">${esc(u('loading'))}</p></div>`;   // something on screen while the star library loads
     const ok = await waitFor(() => window.Astronomy, 6000);
     if (!ok) { main.innerHTML = `<div class="wrap page"><p class="empty">${esc(u('skyNeedsLib'))}</p></div>`; return; }
     const L = loc || { lat: 25.03, lon: 121.56 };

@@ -1,5 +1,6 @@
 {
  "sidereal": {
+  "source": "原本天文日誌 journal/style.css（夜：#0B1026 / #141A33 / #F2EDE4 / 金 #C9A96E；日：#F4EFE6 / #EBE3D5 / #1A1A1F / 金 #8A6A2F）。調整：夜版灰字 #9A9FB2→#A4A9BB、日版金 #8A6A2F→#7A5C25（同色相加深），讓卡片底上也有 4.5:1。",
   "night": {
    "bg": "#0B1026",
    "card": "#141A33",
@@ -18,6 +19,7 @@
   }
  },
  "olive": {
+  "source": "和田三造《配色事典》第 310 組：Sulpher Yellow #F5ECC2、Pinkish Cinnamon #EEB480、Olive #837E31、Deep Slate Olive #253122。原色照用：夜版卡片 #253122、字 #F5ECC2、強調 #EEB480；日版卡片 #F5ECC2、字 #253122。調整：夜底＝#253122 加深、日底＝#F5ECC2 提亮；日版強調用夜版同一個 Pinkish Cinnamon，#EEB480→#9F5615（同色相加深到 4.5:1），日版底色帶硫黃黃。",
   "night": {
    "bg": "#1A2218",
    "card": "#253122",
@@ -27,15 +29,16 @@
    "btnfg": "#1A2218"
   },
   "day": {
-   "bg": "#F7F1DA",
-   "card": "#EDE4C2",
+   "bg": "#FAF5E1",
+   "card": "#F5ECC2",
    "fg": "#253122",
    "muted": "#5B5A40",
-   "gold": "#575A1B",
-   "btnfg": "#F7F1DA"
+   "gold": "#9F5615",
+   "btnfg": "#FAF5E1"
   }
  },
  "indigo": {
+  "source": "和田三造《配色事典》第 344 組：Cinnamon Buff #FDC57E、Deep Lyons Blue #1C4286、Aconite Violet #A36AA5、Black #111314。原色照用：夜版強調 #FDC57E。調整：夜底、卡片和日版字＝#1C4286 加深；日版底色、卡片＝#1C4286 極淡；日版強調用同一個 Cinnamon Buff，#FDC57E→#985602（同色相加深到 4.5:1）。",
   "night": {
    "bg": "#081330",
    "card": "#112049",
@@ -45,48 +48,50 @@
    "btnfg": "#081330"
   },
   "day": {
-   "bg": "#F5F0E6",
-   "card": "#E8E1D3",
+   "bg": "#EEF1F7",
+   "card": "#E3E8F0",
    "fg": "#0F1D44",
-   "muted": "#4E5670",
-   "gold": "#1C4286",
+   "muted": "#4A5370",
+   "gold": "#985602",
    "btnfg": "#F5F0E6"
   }
  },
  "verdigris": {
+  "source": "和田三造《配色事典》第 166 組：Grenadine Pink #F48067、Naples Yellow #FBE6A0、Deep Slate Green #112F2C。原色照用：夜底 #112F2C、夜版強調 #F48067、日版字 #112F2C。調整：夜版卡片＝#112F2C 提亮；夜版字＝#FBE6A0 提亮；日版底色、卡片＝#112F2C 極淡；日版強調用同一個 Grenadine Pink，#F48067→#C32E0E（同色相加深到 4.5:1）。",
   "night": {
-   "bg": "#0D2422",
-   "card": "#143330",
+   "bg": "#112F2C",
+   "card": "#1A3B37",
    "fg": "#FBEFD2",
-   "muted": "#A9BFB9",
-   "gold": "#F48F76",
-   "btnfg": "#0D2422"
+   "muted": "#AFC4BE",
+   "gold": "#F48067",
+   "btnfg": "#112F2C"
   },
   "day": {
-   "bg": "#F8F2E1",
-   "card": "#ECE4CD",
+   "bg": "#EDF3EE",
+   "card": "#E1EBE4",
    "fg": "#112F2C",
-   "muted": "#4C5E59",
-   "gold": "#1D5C55",
-   "btnfg": "#F8F2E1"
+   "muted": "#485A55",
+   "gold": "#C32E0E",
+   "btnfg": "#FCF5DF"
   }
  },
  "ink": {
+  "source": "和田三造《配色事典》第 190 組：Ivory Buff #EBD3A2、English Red #D96629、Black #111314。原色照用：夜底 #111314、夜版強調 #D96629、日版字 #111314、日版卡片 #EBD3A2。調整：夜版卡片＝#111314 提亮；字和日底＝#EBD3A2 提亮；日版強調 #D96629→#94441A（同色相加深到 4.5:1）。",
   "night": {
-   "bg": "#121314",
+   "bg": "#111314",
    "card": "#1D1E20",
    "fg": "#EDE4D3",
    "muted": "#ADA79C",
-   "gold": "#E3884F",
-   "btnfg": "#121314"
+   "gold": "#D96629",
+   "btnfg": "#111314"
   },
   "day": {
-   "bg": "#F3ECDD",
-   "card": "#E8DFCB",
-   "fg": "#151516",
-   "muted": "#59534A",
-   "gold": "#A3461B",
-   "btnfg": "#F3ECDD"
+   "bg": "#F6EFDF",
+   "card": "#EBD3A2",
+   "fg": "#111314",
+   "muted": "#574A33",
+   "gold": "#94441A",
+   "btnfg": "#F6EFDF"
   }
  }
 }
