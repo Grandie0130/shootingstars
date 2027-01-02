@@ -69,6 +69,9 @@ const cases = [
   ['euronews-fa', 'موزه تازه در اصفهان', KEEP],
   ['art4d', 'ศาลสั่งจำคุกนักกิจกรรม', 'politics'],
   ['art4d', 'รัฐสภาเปิดประชุม', 'politics'],
+  ['euronews-fa', 'وزارت ارشاد مجوز کنسرت را لغو کرد', 'politics'],
+  ['euronews-fa', 'پناهندگان در مرز', 'politics'],
+  ['casabrutus', 'シリア内戦の記憶と建築', 'politics'],
   ['pansci', '咖啡的化學', 'not in wanted', '', ['生活']],
   ['pansci', '黑洞合併的新觀測', KEEP, '', ['天文']],
 ];
