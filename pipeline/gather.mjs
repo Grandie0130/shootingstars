@@ -154,6 +154,20 @@ for (const o of museums) mcount[o.lang] = (mcount[o.lang] ?? 0) + 1;
 const out = { date, generatedAt: new Date().toISOString(), counts: { articles: count, museumObjects: mcount, filteredOut: filtered.length, modelCalls }, sources: logs, kp, items, museums, filtered };
 
 mkdirSync(`${OUT}/raw`, { recursive: true });
+// A second run on the same day adds to that day's file instead of replacing it, so a rerun
+// without the model check cannot shrink what an earlier, checked run kept.
+const dayFile = `${OUT}/raw/${date}.json`;
+if (existsSync(dayFile)) {
+  try {
+    const prev = JSON.parse(readFileSync(dayFile, 'utf8'));
+    const add = (a, b, k) => { const have = new Set(a.map(k)); return [...a, ...b.filter(x => !have.has(k(x)))]; };
+    out.items = add(prev.items ?? [], out.items, x => x.url);
+    out.museums = add(prev.museums ?? [], out.museums, x => x.source);
+    out.filtered = add(prev.filtered ?? [], out.filtered, x => x.url);
+    out.runs = [...(prev.runs ?? [{ generatedAt: prev.generatedAt, counts: prev.counts }]), { generatedAt: out.generatedAt, counts: out.counts }];
+    out.counts = { ...out.counts, articles: Object.fromEntries(Object.entries(Object.groupBy(out.items, x => x.lang)).map(([k, v]) => [k, v.length])) };
+  } catch (e) { console.log(`::warning::could not merge with ${dayFile}: ${e.message}`); }
+}
 const write = (f, data) => { writeFileSync(`${f}.tmp`, JSON.stringify(data, null, 1)); renameSync(`${f}.tmp`, f); };
 write(`${OUT}/raw/${date}.json`, out);
 write(SEEN, seen);
