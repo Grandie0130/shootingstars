@@ -70,3 +70,4 @@
 - 未提交：site/app/app.css 一行（寬圖卡連結排一列，未測），等使用者決定保留或撤銷。
 - 兩個測試分支 claude/api-probe-1798896249、claude/audit-apikey-1798896361 已清空，從這裡刪不掉，可由使用者在 GitHub 刪除。
 - 第 10B 步第 3 輪四位都退件，四份報告在 scratchpad/review/step10b3-*；還沒全部修完、還沒上進度頁。
+- 新增第 12B 步：補回 2026-03～12 的內容（見 decisions.md 最後一則）。排在第 12 步之後。
