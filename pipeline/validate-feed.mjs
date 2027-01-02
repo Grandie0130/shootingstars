@@ -42,7 +42,7 @@ export function validate(feed) {
     if (!LANGS.includes(w.lang)) bad(at, `lang must be one of ${LANGS}`);
     if (!str(w.text)) bad(at, 'text missing');
     if (w.tts !== TTS[w.lang]) bad(at, `tts must be ${TTS[w.lang]}`);
-    if (['th', 'fa', 'ja'].includes(w.lang) && !str(w.rom)) bad(at, 'rom (romanization) missing');
+    if (!str(w.rom)) bad(at, 'rom (romanization, or IPA for English) missing');
     for (const g of ['en', 'ja', 'zh']) if (!str(w.gloss?.[g])) bad(at, `gloss.${g} missing`);
   });
 
@@ -71,11 +71,22 @@ export function validate(feed) {
       if (!url(im?.source)) bad(at, 'image.source must be an https link to the original');
       if (!IMAGE_LICENSES.includes(im?.license)) bad(at, `image.license must be one of ${IMAGE_LICENSES}; other images are never shown`);
     }
+    if (c.about !== undefined && !str(c.about?.zh)) bad(at, 'about needs zh');
+    if (c.bodyRom !== undefined && !str(c.bodyRom)) bad(at, 'bodyRom must be text');
+    if (['th', 'fa'].includes(c.lang) && Array.isArray(c.words) && c.type !== 'quiz') {
+      const n = c.words.length, L = c.level;
+      if (L === 'start' && n !== 1) bad(at, `start level has exactly 1 word (has ${n})`);
+      if (L === 'phrase' && (n < 2 || n > 6)) bad(at, `phrase level has 2 to 4 words plus numbers (has ${n})`);
+      if (L === 'sentence' && n > 8) bad(at, `sentence level has at most 8 words (has ${n})`);
+      for (const k of Object.keys(c.body ?? {})) if (k === 'th' && /\S \S/.test(c.body.th)) bad(at, 'Thai text does not put spaces between words');
+    }
     if (c.series !== undefined) {
       const s = c.series;
       if (!str(s?.id) || !Number.isInteger(s?.ep) || !Number.isInteger(s?.of) || s.ep < 1 || s.ep > s.of || s.of < 3 || s.of > 7) bad(at, 'series needs id, ep and of (3 to 7 episodes)');
     }
   };
+
+  for (let i = 1; i < feed.news.length; i++) if (Date.parse(feed.news[i].published) > Date.parse(feed.news[i - 1].published)) bad(`news[${i}] ${feed.news[i].id}`, 'news must be sorted newest first');
 
   feed.news.forEach((n, i) => {
     const at = `news[${i}] ${n.id ?? ''}`;
@@ -87,9 +98,17 @@ export function validate(feed) {
     }
   });
 
+  const seen = new Set();
   feed.cards.forEach((c, i) => {
     const at = `cards[${i}] ${c.id ?? ''}`;
     common(c, at, CARD_TYPES);
+    if (c.type === 'word' && !c.image) bad(at, 'word (starter) cards need an open-licence image');
+    if (Array.isArray(c.words) && ['th', 'fa'].includes(c.lang)) {
+      const fresh = c.words.filter(id => !seen.has(id));
+      if (c.type === 'quiz' && fresh.length) bad(at, `quiz uses words not shown yet: ${fresh}`);
+      if (c.type !== 'quiz' && fresh.length > 1) bad(at, `at most 1 new word per card; new here: ${fresh}`);
+      c.words.forEach(id => seen.add(id));
+    }
     if (c.type === 'quiz') {
       const q = c.quiz;
       if (!QUIZ_KINDS.includes(q?.kind)) bad(at, `quiz.kind must be one of ${QUIZ_KINDS}`);
@@ -130,6 +149,13 @@ function selftest(feed) {
     ['secret-looking key', f => { f.cards[0].apiToken = 'x'; }],
     ['unknown word id', f => { f.cards[0].words.push('nope'); }],
     ['quiz with 2 options', f => { f.cards.find(c => c.type === 'quiz').quiz.options.pop(); }],
+    ['starter card without image', f => { delete f.cards.find(c => c.type === 'word').image; }],
+    ['news out of order', f => { f.news.reverse(); }],
+    ['two new words on one card', f => { const c = f.cards.find(c => c.lang === 'th' && c.type === 'word'); c.type = 'read'; c.level = 'phrase'; c.words = ['th-baan', 'th-song', 'th-gwaang']; }],
+    ['start level with 2 words', f => { const c = f.cards.find(c => c.type === 'word' && c.lang === 'fa'); c.words.push('fa-abi'); }],
+    ['quiz option not shown yet', f => { const q = f.cards.find(c => c.quiz?.kind === 'listen'); f.cards.splice(f.cards.indexOf(q), 1); f.cards.unshift(q); }],
+    ['spaces in Thai text', f => { f.cards.find(c => c.id === 'c-th-phrase-baanglawng').body.th = 'บ้าน กล่อง'; }],
+    ['English word without IPA', f => { delete f.words.find(w => w.lang === 'en').rom; }],
   ];
   for (const [name, mut] of extra) { const f = structuredClone(feed); mut(f); runs++; if (!validate(f).length) { fails++; console.log(`SELFTEST FAIL: ${name} was not caught`); } }
   console.log(`selftest: ${runs - fails}/${runs} broken copies caught`);

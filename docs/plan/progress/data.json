@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-02T03:20:20Z",
+ "updated": "2027-01-02T03:24:16Z",
  "state": "working",
  "stateText": "進行中",
- "doing": "第 1 步審核中（兩位審核員還在看）。同時在做第 2 步：找到自由歐洲電台波斯語的「文化與藝術」專屬 RSS，不用再從戰爭新聞裡篩；來源清單初稿寫好了。",
+ "doing": "第 1 步第 1 輪：兩位都退件，意見都成立，已經全部改好。正在準備第 2 輪（只重審被退的地方和改到的地方）。",
  "scale": "中型（約 35 步）",
  "cost": {
   "usd": null,
@@ -59,12 +59,12 @@
   {
    "n": 1,
    "name": "資料格式：卡片、生字、語言程度、授權欄位",
-   "status": "review",
+   "status": "doing",
    "estMin": 60,
    "estTok": 300,
    "estRej": 1,
-   "rej": 0,
-   "note": "自查通過。發現大都會博物館搜尋結果混有非公有領域作品，已記入犯過的錯。"
+   "rej": 1,
+   "note": "第 1 輪兩位都退件（有效，故意放的錯都抓到）。已全部改好，準備第 2 輪部分重審。"
   },
   {
    "n": 2,
@@ -375,5 +375,42 @@
    "user": true
   }
  ],
- "reviews": []
+ "reviews": [
+  {
+   "step": 1,
+   "round": 1,
+   "kind": "完整審",
+   "role": "目標使用者",
+   "result": "reject",
+   "rule": "格式 1（卡片中文錯、起點卡沒圖、摘要對不上、消息沒排序）、角色 14（消息日期錯）",
+   "text": "泰語起點卡 กล่อง 的中文寫成「石頭」（嚴重）；兩則消息的發布日期和原文不符；泰語、波斯語消息的外語摘要只有碎詞，和中文對不上；三張起點卡沒圖；消息沒照時間排。",
+   "quote": "## 結論：退件\n\n格式檢查能跑過，但內容有 1 個嚴重錯誤（泰語起點卡中文寫錯），消息日期也有錯。檢查程式兩種都抓不到。\n\n## 實際操作紀錄\n工作目錄是 `/tmp/claude-0/s/058661240677/scratchpad/review/step1-r1/`。\n\n| # | 指令／動作 | 預期 | 實際 |\n|---|---|---|---|\n|1|`node validate-feed.mjs feed.sample.json --selftest`|OK，自我測試全抓到|`OK (4 news, 16 cards, 12 words)`、`selftest: 34/34 broken copies caught`，exit 0|\n|2|複製成 `/tmp/claude-0/s/058661240677/scratchpad/review/step1-r1-mine/feed.bad.json`，把第一張有圖的卡 `c-th-art-head` 的 license 改成 `all-rights-reserved`，再跑檢查|報錯|`cards[4] c-th-art-head: image.license must be one of cc0,public-domain,cc-by,cc-by-sa; other images are never shown`，exit 1|\n|3|逐一刪掉 lang、level、topic、source.url、source、image.license、text、fa 的 dir、tts、gloss.ja；清空泰語和波斯語的 gloss.en；加 password、apiKey|各自報錯|全部 exit 1，訊息都指到正確位置|\n|4|把 `c-th-start-baan` 的中文改成「飛機」|我想知道抓不抓得到錯譯|`OK`，exit 0。**抓不到**|\n|5|`grep -noiE 'password\\|secret\\|token' feed.sample.json format.md`|只出現在說明文字|只有 `format.md:57`|\n|6|查博物館官方 API 和原文頁面|授權、日期相符|3 張圖都是 CC0／公有領域。Casa、บ้านและสวน、Radio Farda 頁面回 200，Dezeen 回 403|\n\n沒做到的事：兩個圖片主機被這次工作階段的網路設定擋住，**我沒看到任何一張圖**。Dezeen 的內容和發布時間也沒核對到。\n\n## 逐條檢查\n\n| 條件 | 證據 | 判斷 |\n|---|---|---|\n|格式 1|4 news＋16 cards 過檢查。但 `c-th-start-baan`、`c-th-start-glawng`、`c-fa-start-pol` 沒圖，`format.md` 寫起點卡是「一個字加圖加發音」。news 沒照 `published` 排。`c-th-start-glawng` 中文錯|**退件**|\n|格式 2|16 張卡都有 lang、level、topic、source.url；有圖的都有 license，刪欄位會報錯（紀錄 3）。沒圖的卡靠 `text.kind` 標文字權利|通過：欄位缺了會報錯（見建議 1）|\n|格式 3|12 個 words 都有 text、三語解釋、tts；th、fa、ja 有 rom。`en-linger` 沒有 rom|通過：英文免拼音（見建議 2）|\n|格式 4|`n-farda-cinema` 和所有 fa 卡都有 `dir:\"rtl\"`，刪掉會報錯|通過：齊全且有檢查|\n|格式 5|紀錄 3、5|通過：資料裡沒有金鑰欄位|\n|共 1～3|沒有畫面|不適用|\n|共 4|6 處 `image`（3 個不同圖檔）都有 title、author、source、license=cc0，官方 API 相符。旁邊顯不顯示要等畫面|通過（資料面）：四項齊、授權屬實|\n|共 5|4 則消息＋16 張卡全讀過（不足 50，全看）|通過：內文無政治謾罵（見建議 3）|\n|角色 1|資料裡沒有催促文字|通過：沒看到催促|\n|角色 2|3 張 quiz 都是三選一|通過：不用打字|\n|角色 3|資料沒定義「一輪」。照檔案順序是 interior 連 4 張、art 連 5 張|不適用（排程還沒做，見建議 4）|\n|角色 4|同共 5|通過：卡片文字沒有|\n|角色 5|停點|不適用|\n|角色 6|quiz 沒有限時、扣分欄位；`after` 只有 look 題有|通過：沒有懲罰設計|\n|角色 7|泰、波起點卡各不到 10 張。看不懂或被誤導的只有 `c-th-start-glawng`|通過：未超過 2 張|\n|角色 8|速度|不適用|\n|角色 9|看中文的方式是畫面|不適用|\n|角色 10|有 art、interior、architecture、sky 四種題材，4 種語言，3 張遊戲卡|通過：超過最低要求|\n|角色 11|20 則都沒有推銷字句，`source` 是媒體和博物館（Dezeen 原文沒核對到）|通過：沒看到業配|\n|角色 12|停點|不適用|\n|角色 13|預設分頁是畫面；資料有 `title.zh`、`summary.zh`|不適用|\n|角色 14|news 裡沒有遊戲卡，每則有 `published`，但至少 2 則日期是錯的|**退件**|\n\n原文連結：20 則都有 `source.url`。\n\n## 退件問題清單\n\n| 違反 | 位置（`feed.sample.json`） | 問題 | 輕重 |\n|---|---|---|---|\n|格式 1（`format.md` 定義 `zh` 是中文版）|cards `c-th-start-glawng` `body.zh`|กล่อง 是「盒子」，卻寫成「**石頭**」。我泰語只上過一學期，會直接記錯，而且和聽力題、生字表打架|嚴重|\n|角色 14|news `n-baanlaesuan-3houses` `published`|寫 2026-12-31，原文頁面是 **2026-12-22**，舊聞被當新聞|重要|\n|角色 14|news `n-farda-cinema` `published`|寫 2026-12-30T00:00Z，原文是 2026-12-29T07:54Z|重要|\n|格式 1|news `n-baanlaesuan-3houses` `summary`|泰文只有「บ้าน สาม หลัง / บ้านกล่อง」這些碎詞，中文卻講寬 4.5 公尺、功能分開又互通。兩邊對不上|重要|\n|格式 1|news `n-farda-cinema` `title`、`summary`|波斯文標題只是「伊朗電影」，中文是「伊朗電影為什麼失去觀眾」。波斯文摘要只有「電影／伊朗電影」，中文是兩句完整內容|重要|\n|格式 1|cards 三張起點卡 `c-th-start-baan`、`c-th-start-glawng`、`c-fa-start-pol`|沒有 `image`，不符合自己定的起點卡格式。我初學，沒圖很難記|重要|\n|格式 1|`news` 陣列順序|日期是 12/31、1/2、12/31、12/30，沒照 `published` 排|輕微|\n\n檢查程式目前不擋「word 卡沒圖」和「news 沒排序」，修資料時建議一起補上。\n\n## 建議（不算退件）\n1. 格式 2 的「授權欄位」我解讀成圖片的 `license` 加文字的 `text.kind`。如果本意是每張卡都要有 `license` 欄位，那沒圖的卡就不合格，請把條件寫清楚。\n2. 格式 3 寫「每個生字有拼音」，`format.md` 只要求泰、波、日。請統一，或幫英文加 IPA。\n3. Radio Farda 那篇原文提到審查、限制和地下電影。中文摘要沒寫，但我點原文就會碰到政治，建議換一則。\n4. 排程要擋「同題材連續超過 2 張」。如果畫面照現在的檔案順序播，角色 3 一定退件。同一張星形磁磚圖也用了 3 次，容易膩。\n5. `c-th-art-head`、`c-fa-art-star-tile` 的外語只有一兩個字，中文是一整段說明。建議把翻譯和作品說明分成兩欄。\n6. `c-ja-read-body` 寫「不把花塞滿」「受到注目」。我抓到的原文部分只看到標題的「余白」和「也能當表演空間」，內文可能是動態載入的。請回原文核對，別自己加內容。\n7. `c-th-sentence-3` 標成 `sentence`，其實只是名詞片語。\n8. 「星形磁磚」的波斯文 کاشی ستاره 可能寫成 کاشی ستاره‌ای 比較自然，我程度不夠，請語言審核員確認。\n9. `c-quiz-look-star-tile` 的三個選項只有英文。\n10. `format.md` 沒寫 `sky.kpSource`。範例也沒有 `cloze` 題。Kp 3.33 寫「平靜」偏樂觀，一般 Kp 3 左右算略有擾動。\n",
+   "images": [],
+   "fix": "中文只翻譯外語那段、背景移到 about；兩則消息日期照原文改正；波斯語消息換成中性的藝文報導；三張起點卡補上 CC0 圖；泰語句子卡改成「บ้านทรงกล่อง」；星形磁磚改為 کاشی ستاره‌ای；日文卡只留原文有的事實；泰文拿掉空格；英文生字補 IPA；檢查程式加上起點卡要有圖、消息排序、一張最多一個新字、程度字數、泰文空格等 7 項檢查（41/41 抓到）。",
+   "fixed": true
+  },
+  {
+   "step": 1,
+   "round": 1,
+   "kind": "完整審",
+   "role": "語言教學專家",
+   "result": "reject",
+   "rule": "語言 1、2、11、12；格式 1.1、1.3",
+   "text": "泰語起點卡 กล่อง 中文寫成「石頭」（嚴重）；三張起點卡沒圖（嚴重）；句子卡一次兩個新字、也不是句子；日文卡有原文沒有的內容；星形磁磚的波斯文不正確；泰語、波斯語消息的外語摘要只是字串清單；兩則日期錯；英文生字沒拼音。",
+   "quote": "# 結論：退件\n\n格式的缺欄檢查大致有效，但內容有明顯錯誤（例如 กล่อง 的中文寫成「石頭」），3 張起點卡沒有圖，還有檢查程式抓不到的格式違規。\n\n材料目錄：`/tmp/claude-0/s/058661240677/scratchpad/review/step1-r1/`。我沒有改任何材料，也沒有讀檢查程式的程式碼。\n\n## 實際操作紀錄\n\n1. **指令**（在材料目錄）：`node validate-feed.mjs feed.sample.json --selftest`\n   - 預期：OK，錯誤副本全部抓到。\n   - 實際：`feed.sample.json: OK (4 news, 16 cards, 12 words)`、`selftest: 34/34 broken copies caught`，exit 0。\n2. **手動弄壞**：用 Python 另存副本，刪掉 `c-fa-start-kashi` 的 `image.license`，再跑 `node validate-feed.mjs <副本>`。\n   - 預期：報錯。\n   - 實際：exit 1，`cards[5] c-fa-start-kashi: image.license must be one of cc0,public-domain,cc-by,cc-by-sa; other images are never shown`。\n3. **另外刪欄或改值（都是副本）**\n   - 有抓到（exit 1）：lang、level、topic、region、source、source.url、text、body、dir、rom、tts、word.text、gloss 三語、image 的 title／author／source、art 卡的圖、看圖題的圖、不合格授權、`password` 鍵、英文卡 level 改 start。\n   - **沒抓到（exit 0）**：\n     - 刪掉 word 卡 `c-fa-start-kashi` 的整個 `image`。\n     - `c-th-start-glawng` 的 `body.zh` 改成「飛機」。\n     - start 級的 `body.th` 塞 5 個字。\n4. **搜尋密碼字樣**：`grep -niE 'password|secret|token|api.?key'`\n   - `feed.sample.json` 無結果。\n   - `format.md` 只有第 57 行（說明文字）。\n   - 檢查程式命中第 14、22、25、130 行（只取行號，沒看內容）。\n5. **對原文**：\n   - 讀到：Cleveland 與 Met 的官方 API、Casa BRUTUS、บ้านและสวน、Radio Farda。\n   - **Dezeen 回 403，沒讀到原文**。橋的細節只查到搜尋摘要。\n\n## 逐條檢查\n\n### criteria-step1.md\n\n| 條件 | 證據 | 判斷 |\n|---|---|---|\n| 1.1 格式說明、範例、全部符合 | `format.md` 有各類型說明，範例檔含 word 5、read 5、art 2、quiz 3、sky 1，news 4。檢查程式回 OK。但對照 `format.md` 本身有違規：3 張 word 卡沒圖、`c-th-sentence-3` 不是句子、泰語 news 標題 4 個字卻標 phrase、news 沒照 `published` 排 | **退件** |\n| 1.2 五種欄位，缺了要報錯 | 刪 lang／level／topic／source.url／image.license／text 都報錯。沒有圖的 10 張卡沒有 `license` 欄，我把 `text.kind` 加 `image.license` 視為授權欄位 | 通過：刪欄都會報錯 |\n| 1.3 生字六項 | 12 個 words 中，`en-linger` 沒有 `rom`。其餘齊全，th／fa 的 `gloss.en` 都非空 | **退件**（輕微） |\n| 1.4 波斯語 `dir: \"rtl\"` | `n-farda-cinema` 和所有 fa 卡都有，其他語言沒有；刪掉會報錯 | 通過：fa 項目全部具備 |\n| 1.5 不存密碼金鑰 | 見操作 4，放入 `password` 鍵會被擋 | 通過：資料無任何命中 |\n| 共1～共3 | 只有資料 | 不適用 |\n| 共4 開放授權圖與四項資訊 | 圖都有 title／author／source／license。官方 API 確認 Cleveland 1970.11 為 CC0，Met 447244、450436 為公有領域。「旁邊看得到」屬畫面 | 通過：資料部分齊全屬實 |\n| 共5 無政治、戰爭、謾罵 | 看完全部 20 則（不足 50 張），資料文字沒有這類內容。`n-farda-cinema` 的原文另見建議 | 通過：資料文字未見違規 |\n\n### role-language.md\n\n| 條件 | 證據 | 判斷 |\n|---|---|---|\n| 1 一句超過 1 個新字 | `c-th-sentence-3` 的 สาม、หลัง 在之前任何卡都沒出現過，也沒有自己的單字卡 | **退件** |\n| 2 解釋要符合原句意思 | `c-th-start-glawng` 的 `body.th` 是 กล่อง，`body.zh` 是「石頭」 | **退件** |\n| 3 三選一錯誤選項 | pick-image：kashi／pol／sinama，都是建築文化類名詞。listen：บ้าน／กล่อง／หิน。look：Luster／Matte slip／Salt glaze | 通過：詞性與領域相近 |\n| 4 英日道地 | `c-en-read-baku`、`n-dezeen`、`n-casabrutus`、`c-ja-read-body` 的文字自然，有專業用語（lingered on、店づくり、余白） | 通過：非教科書腔 |\n| 5 泰波拼寫與拼音 | บ้าน bâan、กล่อง glàwng、สาม sǎam、หลัง lǎng、หิน hǐn 正確。کاشی、ستاره、آبی、سینما（sinamā／sinemā 兩讀都有）、پل 正確。未混入阿拉伯文 ي／ك | 通過：單字拼寫拼音無誤 |\n| 6 拼音前後一致 | 拼音只寫在 `words`，一字一筆 | 通過：無第二種寫法 |\n| 7 重要字一週 3 張以上 | 只有一天資料，也沒有定義哪些是重要字。當天卡片中 บ้าน、กล่อง、کاشی 各 4 次，其他 1～2 次 | 不適用（無法判定一週） |\n| 8 泰波卡有原文連結 | 所有 th／fa 卡都有 https 的 `source.url` | 通過：連結齊全 |\n| 9 發音按鈕語言 | 沒有畫面。`tts` 代碼都對應 `lang` | 不適用 |\n| 10 催促、責備 | 全部 prompt、body、summary 都沒有 | 通過：未見 |\n| 11 與原文事實相符 | 有日期、座位位置、日文卡敘述等問題，見下表 | **退件** |\n| 12 起點卡要有圖、發音、英解 | `c-th-start-baan`、`c-th-start-glawng`、`c-fa-start-pol` 沒有 `image`（發音代碼和英解都有） | **退件** |\n\n## 退件問題清單（位置都在 `feed.sample.json`）\n\n| # | 違反 | 位置 | 問題 | 輕重 |\n|---|---|---|---|---|\n| 1 | 角色 2、11 | `c-th-start-glawng` 的 `body.zh` | 「石頭」應為「盒子」。會把 กล่อง 和 หิน 教混 | 嚴重 |\n| 2 | 角色 12、1.1 | `c-th-start-baan`、`c-th-start-glawng`、`c-fa-start-pol` | 起點卡沒有圖，檢查程式也沒擋 | 嚴重 |\n| 3 | 角色 1 | `c-th-sentence-3` | 一次出現 สาม、หลัง 兩個新字。需先各給一張卡 | 重要 |\n| 4 | 1.1（level 定義） | `c-th-sentence-3` | บ้านกล่อง สาม หลัง 是名詞片語（三棟盒子屋），沒有述語，不是 `sentence` | 重要 |\n| 5 | 1.1（level 定義） | `n-baanlaesuan-3houses` | 標 `phrase`（兩三個字），標題實際是 บ้าน／กล่อง／สาม／หลัง 4 個字 | 輕微 |\n| 6 | 1.1（news 照 `published` 排） | `news` 陣列 | 順序是 12-31T11、01-02、12-31T00、12-30，2027-01-02 那則排在第二 | 輕微 |\n| 7 | 角色 11 | `n-baanlaesuan-3houses` 的 `published` | 寫 2026-12-31，原文頁面是 2026-12-22T03:00Z | 重要 |\n| 8 | 角色 11 | `n-farda-cinema` 的 `published` | 寫 2026-12-30T00:00Z，原文是 2026-12-29T07:54Z | 輕微 |\n| 9 | 角色 11 | `c-ja-read-body` 的 `body.ja`、`body.zh` | 「注目されている」原文沒有。「花を詰め込むのではなく」也是自行推演：原文說花在中央展示、用雙層線簾圍起，店內余白多，可兼作表演空間。這個重點反而漏了 | 重要 |\n| 10 | 角色 11 | `c-en-read-baku` 的 `body.zh`（英文 lined with seating 同樣受影響） | 「兩旁有座位」：搜尋摘要轉述 Dezeen 說長椅在橋面**中央**。我沒讀到原文，改前請開原文確認 | 重要（待確認） |\n| 11 | 角色 11；中外文一致 | `c-fa-art-star-tile` 的 `body.fa`（`c-fa-phrase` 以外僅此處） | 「星形磁磚」應為 کاشی ستاره‌ای（kāshi-ye setāre-i）。現在的 کاشی ستاره 像「星星的磁磚」，不是正確名稱 | 重要 |\n| 12 | 1.1（news 要含該語言版本）；中外文一致 | `n-farda-cinema` 的 `title` | fa 只寫「伊朗電影」，zh 是「伊朗電影為什麼失去觀眾」 | 重要 |\n| 13 | 同上 | `n-farda-cinema`、`n-baanlaesuan-3houses` 的 `summary` | fa、th 版是用斜線隔開的字串清單，不是摘要。zh 的頒獎、經濟困難、寬 4.5 公尺、互相連通，外語版完全沒有 | 重要 |\n| 14 | 1.3 | `words` 的 `en-linger` | 沒有拼音。請補 IPA（/ˈlɪŋɡər/），或把條件改成英文免填 | 輕微 |\n\n## 建議（不算退件）\n\n- **檢查程式補三項**：word 卡必須有圖、level 和字數要相符、news 要照 `published` 排序。中文誤譯程式抓不到，需要人工對照。\n- **範例寫進 `format.md`**：目前各類型的實例只在範例檔。\n- **ایران 沒進 `words`**：出現在 `n-farda-cinema`，沒有拼音和解釋。\n- **波斯語 ezafe**：片語的讀音（kāshi-ye ābi、sinamā-ye irān）從單字 `rom` 看不出來。建議加片語層級的拼音。\n- **泰文空格**：泰文平常不在詞間加空格。如果是為了分詞而加，請在畫面或格式說明註明。\n- **`c-fa-start-pol` 的來源**：連到英文 Dezeen，原文裡沒有 پل。建議改用波斯語或 پل 圖片的出處。\n- **Radio Farda 原文**：內容含審查、抗議、鎮壓和戰爭。摘要雖然避開了，點原文就會看到，建議換一則藝文報導。\n- **`c-art-head` 的措辭**：`c-th-art-head` 的「神像」可保留館方的不確定語氣（館方寫 possibly Aiyanar，也可能是苦行者）。\n- **選項**：`Matte slip` 從字面就知道不會發亮，可換成另一種會反光的釉。看圖題的 سینما 還沒教過，可換成 ستاره。\n- **波斯語發音**：不少手機沒有 `fa-IR` 聲音，格式可預留音檔欄位。\n\n## 查原文的限制\nDezeen 回 403；`parametric-architecture.com`、`freeyork.org`、`www.archynewsy.com` 被這個 session 的網路設定擋下，要查需先開放。第 10 項依據的是搜尋摘要。\n\n參考來源：\n- [Dezeen：UNS 巴庫行人橋](https://www.dezeen.com/2026/12/31/uns-baku-white-city-bridge)（僅搜尋摘要）\n- [Werner Sobek 專案頁](https://www.wernersobek.com/projects/baku-white-city-pedestrian-bridge/)（僅搜尋結果）\n- [سینما 詞條鏡像](https://kaweah.freedombox.rocks/kiwix/wiktionary_en_all_maxi_2023-04/%D8%B3%DB%8C%D9%86%D9%85%D8%A7)\n- [Casa BRUTUS 原文](https://casabrutus.com/categories/design/497413)\n- [บ้านและสวน 原文](https://www.baanlaesuan.com/379734/houses/3houses-in-boxshape/)\n- [Radio Farda 原文](https://www.radiofarda.com/a/iranian-cinema-in-decline/33929795.html)",
+   "images": [],
+   "fix": "中文只翻譯外語那段、背景移到 about；兩則消息日期照原文改正；波斯語消息換成中性的藝文報導；三張起點卡補上 CC0 圖；泰語句子卡改成「บ้านทรงกล่อง」；星形磁磚改為 کاشی ستاره‌ای；日文卡只留原文有的事實；泰文拿掉空格；英文生字補 IPA；檢查程式加上起點卡要有圖、消息排序、一張最多一個新字、程度字數、泰文空格等 7 項檢查（41/41 抓到）。",
+   "fixed": true
+  },
+  {
+   "step": 1,
+   "round": 1,
+   "kind": "說明",
+   "role": "故意放的錯",
+   "result": "note",
+   "text": "這一輪故意放的錯：送審副本裡把泰語起點卡 กล่อง 的中文改成「石頭」（正式檔案是「盒子」）。兩位審核員都抓到了，所以這一輪有效。",
+   "quote": "",
+   "images": []
+  }
+ ]
 }
