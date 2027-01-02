@@ -122,5 +122,9 @@ for (const m of cfg.museums) {
 for (const r of out.text) console.log(r.ok ? 'ok  ' : 'FAIL', r.id, r.error ? clean(r.error) + (r.items ? ` (${r.items} items, newest ${r.newest})` : '') : `${r.items} items, newest ${r.newest}${r.kp != null ? `, Kp ${r.kp}` : ''}${r.last7days !== undefined ? `; last 7 days ${r.last7days}, kept ${r.keptAfterRules}${Object.keys(r.dropped).length ? ` (dropped: ${Object.entries(r.dropped).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}` : ''}`);
 for (const r of out.candidates) console.log(r.ok ? 'cand-ok  ' : 'cand-FAIL', r.id, r.error ?? `${r.items} items, newest ${r.newest}`);
 for (const r of out.museums) console.log(r.ok ? 'ok  ' : 'FAIL', r.id, r.error ?? `looked at ${r.looked}; ${r.kept} kept with image; ${r.publicDomain}/${r.sampled} public domain by their own record${r.errors ? `; ${r.errors} request errors` : ''}`);
+if (process.argv.includes('--details')) for (const r of out.text) if (r.topCategories) {
+  console.log(`-- ${r.id} categories: ${r.topCategories.map(([c, n]) => `${clean(c)} ${n}`).join(' / ')}`);
+  for (const k of r.kept.slice(0, 8)) console.log(`   kept: ${k.title} [${(k.categories ?? []).slice(0, 3).map(clean).join(', ')}]`);
+}
 const failed = [...out.text, ...out.museums].filter(r => !r.ok);
 if (failed.length) { console.log(`${failed.length} source(s) failed: ${failed.map(r => r.id).join(', ')}`); process.exitCode = 1; }
