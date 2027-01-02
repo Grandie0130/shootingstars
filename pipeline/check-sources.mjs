@@ -39,6 +39,7 @@ async function checkFeed(s) {
       // The API's shared demo key is often rate-limited, so fall back to today's APOD page.
       try {
         const d = await get(`${s.url}?api_key=DEMO_KEY`, 'json');
+        if (typeof d?.date !== 'string') throw new Error('API answer without a date');
         const ok = typeof d?.date === 'string' && (d.media_type === 'video' || /^https:\/\//.test(d?.url ?? ''));
         const fresh = Date.now() - Date.parse(`${d?.date}T12:00:00Z`) < 3 * 864e5;
         return { id: s.id, ok: ok && fresh, items: ok ? 1 : 0, newest: clean(d?.date), via: 'api' };
