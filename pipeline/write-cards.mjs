@@ -55,7 +55,7 @@ for (const lang of ['en', 'ja']) {
   const order = []; for (let i = 0; order.length < uniq.length && [...byTopic.values()].some(v => v.length > i); i++) for (const v of byTopic.values()) if (v[i]) order.push(v[i]);
   let made = 0, langCalls = 0;
   for (const src of order) {
-    if (made >= perLang || langCalls >= w.maxCardsPerRun[lang] * 2) break;
+    if (made >= perLang || langCalls >= w.maxCardsPerRun[lang] * 3) break;
     let material = '';
     if (src.kind === 'article') {
       const body = await articleText(src.url);
@@ -69,7 +69,7 @@ for (const lang of ['en', 'ja']) {
       material = `${src.title} ${src.author ?? ''} ${src.era ?? ''} ${src.region ?? ''} ${src.museumName} ${src.license}\n${src.about}`;
     }
     let card = null, problems = [], extra = '';
-    for (let attempt = 1; attempt <= 2; attempt++) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
       calls++; langCalls++;
       let r;
       try { r = await writeCard(client, w, lang, src, extra); } catch (e) { problems = [`model call failed: ${e.message}`]; break; }
@@ -119,3 +119,8 @@ for (const f of failed) console.log(`  FAILED ${safe(f.title).slice(0, 80)}: ${s
 for (const c of cards) console.log(`\n[${c.id}] ${c.topic} | ${c.source.url}\n${safe(c.body[c.lang])}\n  phrases: ${c.phrases.map(p => `${safe(p.text)} — ${safe(p.note)} | e.g. ${safe(p.example)}`).join(' / ')}`);
 if (rep.length) { console.log('::error::the same sentence appears on more than one card'); process.exitCode = 1; }
 if (cards.length < perLang) console.log(`::warning::only ${cards.length} cards written`);
+
+// Full cards with their source material, for reviewers (the run's files cannot always be downloaded).
+console.log('BEGIN-CARDS-JSON');
+console.log(JSON.stringify({ cards, words }));
+console.log('END-CARDS-JSON');

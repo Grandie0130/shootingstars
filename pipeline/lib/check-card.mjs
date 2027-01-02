@@ -21,6 +21,21 @@ export function longestCopy(text, source, lang) {
   return best;
 }
 
+// A phrase is in the text if it appears as written, or (English) every content word appears with the same
+// first 4 letters in order ('hide in plain sight' ~ 'hides in plain sight'), or (Japanese) without its last kana.
+export function phraseInText(phrase, text, lang) {
+  const t = norm(text), ph = norm(phrase).replace(/^to /, '').replace(/[〜~]/g, '');
+  if (t.includes(ph)) return true;
+  if (lang === 'ja') return ph.length > 2 && t.includes(ph.slice(0, -1));
+  const tw = t.split(/[^a-z0-9’'-]+/).filter(Boolean), pw = ph.split(/[^a-z0-9’'-]+/).filter(w => w && !['a', 'b', 'sth', 'someone', 'something'].includes(w));
+  for (let i = 0; i < tw.length; i++) {
+    let k = 0;
+    for (let j = i; j < tw.length && k < pw.length && j < i + pw.length + 2; j++) if (tw[j].slice(0, 4) === pw[k].slice(0, 4)) k++;
+    if (k === pw.length) return true;
+  }
+  return false;
+}
+
 export function checkCard(card, source, w) {
   const out = [], lang = card.lang, text = card.body?.[lang] ?? '';
   const len = w.length[lang], n = len.unit === 'words' ? words(text) : chars(text);
@@ -28,7 +43,7 @@ export function checkCard(card, source, w) {
   const ph = card.phrases ?? [];
   if (ph.length < w.phrases.min || ph.length > w.phrases.max) out.push(`${ph.length} phrases, must be ${w.phrases.min}-${w.phrases.max}`);
   for (const p of ph) {
-    if (!norm(text).includes(norm(p.text))) out.push(`phrase "${p.text}" is not in the text`);
+    if (!phraseInText(p.text, text, lang)) out.push(`phrase "${p.text}" is not in the text`);
     if (!p.example || norm(p.example) === norm(text) || norm(text).includes(norm(p.example))) out.push(`phrase "${p.text}" needs its own example sentence`);
     if (!p.note) out.push(`phrase "${p.text}" has no note`);
     // The example is in the card's language (not Chinese), and the phrase is short enough to reuse.
