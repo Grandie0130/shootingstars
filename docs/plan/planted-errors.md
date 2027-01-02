@@ -1,1 +1,2 @@
 planted: cards c-th-start-glawng body.zh = 石頭 (should be 盒子)
+step1 r2 planted: news n-baanlaesuan-3houses summary.zh = 盒子屋寬 5.4 公尺 (should be 4.5)
