@@ -73,10 +73,10 @@ function newRound() {
 
 function stopHtml(ids, last) {
   const cards = ids.map(id => byId.get(id)).filter(Boolean);
-  const count = (key, names) => { const m = cards.reduce((m, c) => (m[c[key]] = (m[c[key]] ?? 0) + 1, m), {}); const order = Object.keys(names); return Object.entries(m).sort(([a, x], [b, y]) => y - x || order.indexOf(a) - order.indexOf(b)).map(([k, n]) => `${names[k] ?? k} ${n}`).join('、'); };
+  const count = (key, names) => { const m = cards.reduce((m, c) => (m[c[key]] = (m[c[key]] ?? 0) + 1, m), {}); const order = Object.keys(names); return Object.entries(m).sort(([a, x], [b, y]) => y - x || order.indexOf(a) - order.indexOf(b)).map(([k, n]) => `<bdi>${esc(names[k] ?? k)}</bdi> ${n}`).join('、'); };   // bdi: Persian names keep their own direction
   return `<section class="stop" aria-label="這一輪看完了">
     <h2>這一輪看完了</h2>
-    <p>${cards.length} 張卡。語言：${esc(count('lang', LANG_NAME))}。題材：${esc(count('topic', TOPIC_NAME))}。</p>
+    <p>${cards.length} 張卡。語言：${count('lang', LANG_NAME)}。題材：${count('topic', TOPIC_NAME)}。</p>
     ${last ? '<div class="stop-actions"><button type="button" class="btn" id="again">再來一輪</button><a class="btn ghost" href="#/">看最新消息</a></div>' : ''}
   </section>`;
 }
