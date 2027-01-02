@@ -16,6 +16,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node pipeline/check-sources.mjs --museum-sample 15
+      - run: node pipeline/check-sources.mjs --museum-sample 30
       - uses: actions/upload-artifact@v4
         with: { name: source-check, path: data/source-check.json }
