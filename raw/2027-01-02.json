@@ -1,11 +1,11 @@
 {
  "date": "2027-01-02",
- "generatedAt": "2027-01-02T07:25:08.812Z",
+ "generatedAt": "2027-01-02T07:59:14.500Z",
  "counts": {
   "articles": {
    "en": 59,
    "ja": 21,
-   "fa": 23,
+   "fa": 24,
    "th": 28
   },
   "museumObjects": {
@@ -14,8 +14,8 @@
    "ja": 12,
    "en": 8
   },
-  "filteredOut": 77,
-  "modelCalls": 13
+  "filteredOut": 87,
+  "modelCalls": 22
  },
  "sources": [
   {
@@ -27,7 +27,7 @@
     "advertising or sponsored": 1,
     "too old": 40
    },
-   "ms": 371
+   "ms": 246
   },
   {
    "id": "dezeen-interiors",
@@ -38,7 +38,7 @@
     "advertising or sponsored": 1,
     "too old": 49
    },
-   "ms": 347
+   "ms": 239
   },
   {
    "id": "itsnicethat",
@@ -48,17 +48,15 @@
    "dropped": {
     "too old": 20
    },
-   "ms": 138
+   "ms": 264
   },
   {
    "id": "casabrutus",
    "ok": true,
    "fetched": 10,
-   "kept": 9,
-   "dropped": {
-    "advertising or sponsored": 1
-   },
-   "ms": 119
+   "kept": 10,
+   "dropped": {},
+   "ms": 147
   },
   {
    "id": "art4d",
@@ -68,7 +66,7 @@
    "dropped": {
     "too old": 8
    },
-   "ms": 1135
+   "ms": 1025
   },
   {
    "id": "baanlaesuan",
@@ -79,7 +77,7 @@
     "advertising or sponsored": 1,
     "too old": 7
    },
-   "ms": 2686
+   "ms": 3584
   },
   {
    "id": "readthecloud",
@@ -87,11 +85,11 @@
    "fetched": 100,
    "kept": 44,
    "dropped": {
-    "excluded category": 41,
+    "excluded category": 42,
     "politics or war words": 1,
-    "too old": 14
+    "too old": 13
    },
-   "ms": 282
+   "ms": 478
   },
   {
    "id": "farda-culture",
@@ -102,7 +100,7 @@
     "politics or war words": 1,
     "too old": 17
    },
-   "ms": 366
+   "ms": 381
   },
   {
    "id": "farda-culture-iran",
@@ -113,7 +111,7 @@
     "politics or war words": 1,
     "too old": 6
    },
-   "ms": 372
+   "ms": 369
   },
   {
    "id": "euronews-fa",
@@ -124,7 +122,7 @@
     "politics or war words": 3,
     "too old": 25
    },
-   "ms": 297
+   "ms": 448
   },
   {
    "id": "nasa-iotd",
@@ -134,7 +132,7 @@
    "dropped": {
     "too old": 57
    },
-   "ms": 193
+   "ms": 353
   },
   {
    "id": "nasa-science",
@@ -144,7 +142,7 @@
    "dropped": {
     "politics or war words": 1
    },
-   "ms": 212
+   "ms": 391
   },
   {
    "id": "esa",
@@ -154,7 +152,7 @@
    "dropped": {
     "too old": 15
    },
-   "ms": 911
+   "ms": 1513
   },
   {
    "id": "esa-webb",
@@ -164,7 +162,7 @@
    "dropped": {
     "too old": 10
    },
-   "ms": 282
+   "ms": 729
   },
   {
    "id": "esa-hubble",
@@ -174,7 +172,7 @@
    "dropped": {
     "too old": 10
    },
-   "ms": 436
+   "ms": 664
   },
   {
    "id": "eso",
@@ -184,7 +182,7 @@
    "dropped": {
     "too old": 10
    },
-   "ms": 1043
+   "ms": 1915
   },
   {
    "id": "noirlab",
@@ -194,7 +192,7 @@
    "dropped": {
     "too old": 10
    },
-   "ms": 1292
+   "ms": 1616
   },
   {
    "id": "universetoday",
@@ -204,7 +202,7 @@
    "dropped": {
     "too old": 3
    },
-   "ms": 968
+   "ms": 1524
   },
   {
    "id": "space-com",
@@ -214,7 +212,7 @@
    "dropped": {
     "too old": 28
    },
-   "ms": 952
+   "ms": 1548
   },
   {
    "id": "pansci",
@@ -225,7 +223,7 @@
     "not in wanted categories": 4,
     "too old": 6
    },
-   "ms": 1694
+   "ms": 1735
   },
   {
    "id": "jaxa",
@@ -235,7 +233,7 @@
    "dropped": {
     "too old": 20
    },
-   "ms": 959
+   "ms": 1629
   },
   {
    "id": "sorae",
@@ -245,7 +243,7 @@
    "dropped": {
     "too old": 12
    },
-   "ms": 970
+   "ms": 1554
   },
   {
    "id": "met/fa",
@@ -353,7 +351,7 @@
     "interior",
     "graphic"
    ],
-   "region": "world",
+   "region": "france",
    "title": "Melt restaurant is a blend of American diner and Parisian brasserie",
    "url": "https://dezeen.com/2027/01/02/melt-restaurant-atelier-ha-paris",
    "summary": "Design studio Atelier HA placed motifs from American diners alongside quintessential features of a Parisian brasserie to form the interior of this barbecue restaurant in the French capital.",
@@ -364,7 +362,10 @@
     "Paris",
     "Restaurants"
    ],
-   "image": null
+   "image": null,
+   "check": "model",
+   "topic": "interior",
+   "obituary": false
   },
   {
    "id": "nasa-science:9ac45e5e2f28525dba27",
@@ -375,6 +376,7 @@
    "topics": [
     "sky"
    ],
+   "region": "space",
    "title": "APOD: 2027 January 2 – Galaxies in Space",
    "url": "https://science.nasa.gov/image-article/apod-2027-january-2-galaxies-in-space",
    "summary": "",
@@ -382,7 +384,2754 @@
    "categories": [
     "APOD"
    ],
-   "image": null
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:4dd3fdc036fe8d4bc37d",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "5 Survival Strategies for Life on Mars",
+   "url": "https://universetoday.com/articles/5-survival-strategies-for-life-on-mars",
+   "summary": "Astrobiologists have laid out five adaptation strategies that life forms could use to survive under the harsh conditions on Mars — and have even described a hypothetical microbe capable of combining several of those strategies.",
+   "published": "2027-01-01T21:37:00.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "nasa-science:fa19f49e3a2873041ffc",
+   "sourceId": "nasa-science",
+   "source": "NASA Science",
+   "home": "https://science.nasa.gov/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Cosmic Origins at AAS 249, Jan 2026",
+   "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/cosmic-origins-at-aas-249-jan-2026",
+   "summary": "The 249th AAS meeting (joint with the Historical Astronomy Division) will be held 10–14 January 2027 in Salt Lake City at the Salt Palace Convention Center.",
+   "published": "2027-01-01T21:34:20.000Z",
+   "categories": [
+    "Cosmic Origins Program"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "nasa-science:ee28c5959930a76af5b9",
+   "sourceId": "nasa-science",
+   "source": "NASA Science",
+   "home": "https://science.nasa.gov/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Fornax Initiative at AAS 249, January 2027",
+   "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/fornax-initiative-at-aas-249-january-2027",
+   "summary": "Cloud-Based Workflows for NASA Astrophysics Data. This Splinter will introduce astronomers to cloud-based workflows for discovering, accessing, visualizing, and analyzing NASA Astrophysics Data.",
+   "published": "2027-01-01T21:34:09.000Z",
+   "categories": [
+    "Cosmic Origins Program"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "nasa-science:ad6435f55d0af051fbc4",
+   "sourceId": "nasa-science",
+   "source": "NASA Science",
+   "home": "https://science.nasa.gov/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "AAS Meeting 249, Jan 2027",
+   "url": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/aas-meeting-249-jan-2027",
+   "summary": "AAS Meeting Joint with the Historical Astronomy Division, Salt Lake City, Utah 10-14 Jan 2027",
+   "published": "2027-01-01T21:34:03.000Z",
+   "categories": [
+    "Physics of the Cosmos"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "nasa-science:f1d7110e66003207d19c",
+   "sourceId": "nasa-science",
+   "source": "NASA Science",
+   "home": "https://science.nasa.gov/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Fornax Initiative at AAS 249, Jan 2027",
+   "url": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/fornax-initiative-at-aas-249-jan-2027",
+   "summary": "Cloud-Based Workflows for NASA Astrophysics Data. This Splinter will introduce astronomers to cloud-based workflows for discovering, accessing, visualizing, and analyzing NASA Astrophysics Data.",
+   "published": "2027-01-01T21:33:52.000Z",
+   "categories": [
+    "Physics of the Cosmos"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:bcdba5b9fe8b016cac7a",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "A Hot Active Star is Sucking the Gas Away from its Planet",
+   "url": "https://universetoday.com/articles/a-hot-active-star-is-sucking-the-gas-away-from-its-planet",
+   "summary": "Life can be tough for a newborn planet circling close to an active young star. Stellar winds can blow the planet's atmosphere into space, leaving behind a forlorn-looking surface. Radiation can bake the landscape, as well. Now, astronomers have spotted a young Neptune-sized planet that's having its atmosphere sucked away and funneled toward its parent star. That's in addition to radiation and stellar winds from the star. It's a first for exoplanet scientists: a never-before-seen example of magnetic siphoning, a type of phenomenon known as magnetic star-planet interaction.",
+   "published": "2027-01-01T21:17:52.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "space-com:e658f8bcf96c01cd0882",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "On this day in space! Jan. 1, 1801: Sicilian astronomer Giuseppe Piazzi discovers dwarf planet Ceres, the largest asteroid in the asteroid belt",
+   "url": "https://space.com/space-exploration/on-this-day-in-space-january-1-2027",
+   "summary": "On January 1, 1801, a Sicilian astronomer named Giuseppe Piazzi discovered the dwarf planet Ceres orbiting the sun between Mars and Jupiter. Here's why it mattered.",
+   "published": "2027-01-01T16:33:36.000Z",
+   "categories": [
+    "Space Exploration"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "space-com:75b87fd64af17dc85c7f",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "europe",
+   "title": "New Year's fireworks from space | Space photo of the day for Jan. 1, 2027",
+   "url": "https://space.com/space-exploration/international-space-station/new-years-fireworks-from-space-space-photo-of-the-day-for-jan-1-2027",
+   "summary": "Amid the shining night lights from cities across Europe, astronauts on the International Space Station could see the sparkle of fireworks in celebration of the New Year.",
+   "published": "2027-01-01T16:07:40.000Z",
+   "categories": [
+    "International Space Station",
+    "Space Exploration",
+    "Missions"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "photo",
+   "obituary": false
+  },
+  {
+   "id": "space-com:2ccce7cd5ce0b3d13c3d",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Venus, Mars and Jupiter put on a show this January — here's when to see them",
+   "url": "https://space.com/stargazing/venus-mars-and-jupiter-put-on-a-show-this-january-heres-when-to-see-them",
+   "summary": "From a dazzling Venus in the morning sky to Mars and Jupiter brightening ahead of opposition, January is a rewarding month for planet watchers.",
+   "published": "2027-01-01T16:00:00.000Z",
+   "categories": [
+    "Stargazing"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "space-com:c72b0d54c644c106438d",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Artemis III, Starship, Blue Moon and more: 12 space missions to watch in 2027",
+   "url": "https://space.com/space-exploration/missions/artemis-iii-starship-blue-moon-and-more-12-space-missions-to-watch-in-2027",
+   "summary": "From NASA's next Artemis mission and a new generation of lunar landers to Mars exploration and asteroid hunting, 2027 is shaping up to be another big year for spaceflight.",
+   "published": "2027-01-01T16:00:00.000Z",
+   "categories": [
+    "Missions",
+    "Space Exploration"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:2f20f2831dee4cbf8cbd",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Why We Still Can’t Agree If We’ve Found Alien Life—And How to Fix It",
+   "url": "https://universetoday.com/articles/why-we-still-cant-agree-if-weve-found-alien-lifeand-how-to-fix-it",
+   "summary": "It’s become a recurring theme in recent years: scientists find something that might indicate that there’s life on another planet. The media goes crazy, other scientists start arguing about the claims in public, then the press cycle moves on, the excitement fades away, and most people are unclear about whether we actually discovered anything in the first place. A new paper from Jacob Haqq-Misra of the Blue Marble Space Institute of Science, posted in preprint form on arXiv, explains why these debates seem to keep stalling out, and offers an alternative path to potentially finally resolving at least some of them. But unfortunately, after cataloging 11 different claims of extraterrestrial life over the past 100+ years, not a single one of them can be said to be “proven.”",
+   "published": "2027-01-01T15:49:15.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "nasa-science:c9265de7104cec36aed1",
+   "sourceId": "nasa-science",
+   "source": "NASA Science",
+   "home": "https://science.nasa.gov/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Get to Know Phytos",
+   "url": "https://science.nasa.gov/pace-phytopia-know",
+   "summary": "",
+   "published": "2027-01-01T14:30:34.000Z",
+   "categories": [
+    "PACE (Plankton, Aerosol, Cloud, Ocean Ecosystem)",
+    "Goddard Space Flight Center"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "space-com:d7b1f800e196bc827bee",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Full Moon names for 2027 — When to see them and how they got their names",
+   "url": "https://space.com/stargazing/full-moon-names-for-2027-when-to-see-them-and-how-they-got-their-names",
+   "summary": "From the Wolf Moon to the Cold Moon, discover the origins of each full moon's name and when to see them in 2027.",
+   "published": "2027-01-01T13:00:00.000Z",
+   "categories": [
+    "Stargazing"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "sorae:0407e13063305b8985b1",
+   "sourceId": "sorae",
+   "source": "sorae",
+   "home": "https://sorae.info/",
+   "lang": "ja",
+   "topics": [
+    "sky"
+   ],
+   "region": "france",
+   "title": "最古の「月の写真」は火災で失われた？ 撮影の始まりと、現存する最古の一枚",
+   "url": "https://sorae.info/astronomy/20270102-daguerre-moon.html",
+   "summary": "188年前の1839年1月2日（パリ現地日付）、フランスの発明家ルイ・ダゲール（Louis Daguerre）が、月を初めて写真に収めたとされています。APS（米国物理学会）の解説によると、その写真は同年3月、ダゲールの…",
+   "published": "2027-01-01T11:25:28.000Z",
+   "categories": [
+    "天文",
+    "月の話題"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "photo",
+   "obituary": false
+  },
+  {
+   "id": "sorae:7e22edf6472e6d9d3ce0",
+   "sourceId": "sorae",
+   "source": "sorae",
+   "home": "https://sorae.info/",
+   "lang": "ja",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "星が生まれる場所を示す“金色”の輝き 超大型望遠鏡VLTが観測した棒渦巻銀河「NGC 4303」",
+   "url": "https://sorae.info/astronomy/20270101-ngc-4303.html",
+   "summary": "こちらは、ESO（ヨーロッパ南天天文台）のVLT（超大型望遠鏡）が観測した棒渦巻銀河「NGC 4303」。おとめ座の方向、地球から約5500万光年先にあります。18世紀に作成された「メシエカタログ」での名前「M61（Me…",
+   "published": "2027-01-01T08:30:27.000Z",
+   "categories": [
+    "天文",
+    "VLT",
+    "ヨーロッパ南天天文台",
+    "棒渦巻銀河",
+    "銀河"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "nasa-science:1982679080b8dfe505c3",
+   "sourceId": "nasa-science",
+   "source": "NASA Science",
+   "home": "https://science.nasa.gov/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "APOD – 2027 January 1: An Atlas of the Southern Summer Sky",
+   "url": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky",
+   "summary": "",
+   "published": "2027-01-01T05:05:00.000Z",
+   "categories": [
+    "APOD"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "nasa-science:cea1751e1e30aead65ea",
+   "sourceId": "nasa-science",
+   "source": "NASA Science",
+   "home": "https://science.nasa.gov/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "unknown",
+   "title": "2027 and Still Counting",
+   "url": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting",
+   "summary": "Cyclones, rock, sediment, and snow spell out the new year, which brings a few milestone numbers of its own.",
+   "published": "2027-01-01T05:00:00.000Z",
+   "categories": [
+    "Earth Observatory",
+    "Aqua",
+    "Landsat 8 / LDCM (Landsat Data Continuity Mission)",
+    "Landsat 9",
+    "NOAA-20 (JPSS-1)",
+    "Terra"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:633375fadd571db28ea2",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Voyager 1 Sends Science Data Again After 33-Day Blackout",
+   "url": "https://universetoday.com/articles/voyager-1-sends-science-data-again-after-33-day-blackout",
+   "summary": "NASA’s Voyager 1 spacecraft has helped scientists and the space-faring public gain exciting new insights into Jupiter, Saturn, and its many moons before its trajectory took it on an exit path out of the solar system while its sister spacecraft, Voyager 2, continued onward to Uranus and Neptune. Even after traveling in space for almost 50 years, scientists continue using its data and images to conduct groundbreaking research. However, with age comes with operational decline, as Voyager 1 stopped transmitting science data on November 14.",
+   "published": "2027-01-01T02:09:22.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:525472edc13dcaf9e7f2",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Curiosity Hits 5,112 Sols, Breaks Mars Surface Record",
+   "url": "https://universetoday.com/articles/curiosity-hits-5112-sols-breaks-mars-surface-record",
+   "summary": "Arriving on Mars in August 2012, NASA’s Curiosity rover has spent more than 14 years exploring the impact basin and dry lakebed, Gale Crater, while providing scientists with new and exciting insights into Mars’ ancient and watery past. This includes finding evidence that flowing rivers fed lakes billions of years ago, finding evidence that Mars experienced several wet-and-dry cycles, and even finding evidence of organic molecules and carbon-based building blocks of life.",
+   "published": "2027-01-01T00:14:58.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:055b2661e40af34b0d4e",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "NASA's MAGGIE Mission Enters Phase II Development",
+   "url": "https://universetoday.com/articles/nasas-maggie-mission-enters-phase-ii-development",
+   "summary": "The Mars Aerial and Ground Global Intelligent Explorer (MAGGIE) concept, a compact, fixed-wing, solar-powered, electric, vertical takeoff/landing aircraft, has entered 2026 NAIC Phase II development.",
+   "published": "2026-12-31T22:00:34.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "nasa-science:b5224941411d7a5c5ac9",
+   "sourceId": "nasa-science",
+   "source": "NASA Science",
+   "home": "https://science.nasa.gov/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "antarctica",
+   "title": "Antarctic Resilience and Knowledge",
+   "url": "https://science.nasa.gov/sciact-team/antarctic-resilience-and-knowledge",
+   "summary": "Inviting the public to help scientists study Antarctica’s penguins, seals, whales, and their changing habitats using NASA satellite data",
+   "published": "2026-12-31T18:39:21.000Z",
+   "categories": [
+    "Science Activation"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "space-com:acdc9fb5a36a7b4ed4b5",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "NASA's OSIRIS-APEX probe used Earth as a stand-in to practice hunting for habitable planets",
+   "url": "https://space.com/astronomy/earth/nasas-osiris-apex-probe-used-earth-as-a-stand-in-to-practice-hunting-for-habitable-planets",
+   "summary": "NASA's OSIRIS-APEX studied Earth as if it were a distant exoplanet, using sunlight glinting off the oceans to help scientists search for habitable worlds.",
+   "published": "2026-12-31T16:00:00.000Z",
+   "categories": [
+    "Earth",
+    "Astronomy",
+    "Solar System"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "space-com:087bac4db4f51cc85e25",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "usa",
+   "title": "Party at the Artemis launch pad | Space photo of the day for Dec. 31, 2026",
+   "url": "https://space.com/space-exploration/artemis/party-at-the-artemis-launch-pad-space-photo-of-the-day-for-dec-31-2026",
+   "summary": "NASA's employees and their families came out to celebrate the Artemis team’s accomplishments in 2026 on Tuesday, Dec. 29 at the Kennedy Space Center Launch Complex 39B in Florida.",
+   "published": "2026-12-31T15:52:16.000Z",
+   "categories": [
+    "Artemis",
+    "Space Exploration",
+    "Missions"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "nasa-iotd:5d8a1ec898181659fbf6",
+   "sourceId": "nasa-iotd",
+   "source": "NASA Image of the Day",
+   "home": "https://www.nasa.gov/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "usa",
+   "title": "Artemis III SLS Short Stack Rolls Out",
+   "url": "https://nasa.gov/image-detail/artemis-iii-space-launch-system-short-stack-rollout",
+   "summary": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in its short stack configuration as it rolls out of the Vehicle Assembly Building to Launch Complex 39B, Monday, Dec. 28, 2026, at NASA’s Kennedy Space Center in Florida.",
+   "published": "2026-12-31T15:38:00.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:9f0b7bbf0432f231e457",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "europe",
+   "title": "طرح‌های برنده معماری در اروپا در مسیر «بازسازیِ بهتر» معماری را از نو تعریف کرده‌اند",
+   "url": "https://parsi.euronews.com/2026/12/31/build-back-better-the-award-winning-designs-in-europe-redefining-architecture",
+   "summary": "جشنواره جهانی معماری ۲۰۲۶ به پروژه‌هایی که رابطه میان ساختمان‌ها و کاربرانشان را بازاندیشی می‌کنند، جایزه داد؛ از بازاستفاده خلاقانه تا فضاهای مدنی، دفاتر و حمل‌ونقل. با پروژه‌های برنده در اروپا آشنا شوید.",
+   "published": "2026-12-31T15:28:59.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "space-com:7d51737d76a25e0c8081",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "On this day in space! Dec. 31, 2004: NASA's Cassini spacecraft flies by Saturn's walnut moon Iapetus",
+   "url": "https://space.com/space-exploration/on-this-day-in-space-december-31-2026",
+   "summary": "On Dec. 31, 2004, NASA's Cassini spacecraft flew by Iapetus, Saturn's third largest moon. Here's why the flyby mattered.",
+   "published": "2026-12-31T15:07:30.000Z",
+   "categories": [
+    "Space Exploration"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:63d55da24589c2a500d7",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "The Quadrantid Meteors, Earth at Perihelion and Venus at Dawn Kick Off the New Year",
+   "url": "https://universetoday.com/articles/the-quadrantid-meteors-earth-at-perihelion-and-venus-at-dawn-kick-off-the-new-year",
+   "summary": "You almost couldn’t ask for a better start for skywatching in 2027. The very first weekend of the year kicks off with multiple astronomical events, including Venus at its finest, Earth at perihelion, and a peak for the Quadrantid meteor shower. All of this occurs very near the first New Moon of the year.",
+   "published": "2026-12-31T13:59:54.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "space-com:c35309a95b8e76221e9b",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "15 must-see skywatching events in 2027, from supermoons to the 'eclipse of the century'",
+   "url": "https://space.com/stargazing/15-must-see-skywatching-events-in-2027-from-supermoons-to-the-eclipse-of-the-century",
+   "summary": "Two solar eclipses, a brilliant Mars and Jupiter, two supermoons and meteor showers under dark skies will make 2027 an exceptional year for skywatchers. Here are the dates you need to know.",
+   "published": "2026-12-31T13:00:00.000Z",
+   "categories": [
+    "Stargazing"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:a282bb027bd1826259a4",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "NASA Just Funded a Self-Refilling Balloon That Could Float in Venus’s Skies Indefinitely",
+   "url": "https://universetoday.com/articles/nasa-just-funded-a-self-refilling-balloon-that-could-float-in-venuss-skies-indefinitely",
+   "summary": "Venus’s surface is notoriously hostile, even to robots. Crushing pressure equivalent to a kilometer underwater on Earth combines with temperatures hot enough to melt lead. But if you read enough about the planet you’ll start to realize the middle part of its atmosphere isn’t really so bad. It’s the closest match in both pressure and temperature to our home planet anywhere else in the Solar System—it’s just full of carbon dioxide and clouds of sulfuric acid. Yet the first of those chemicals might be useful in keeping a balloon afloat, according to a new NASA Innovative Advanced Concepts (NIAC) Phase II award, given to Michael Hecht—who’s now at the Planetary Science Institute after having run the NIAC Phase I project from MIT—for what he’s calling Exploring Venus with Electrolysis, or EVE.",
+   "published": "2026-12-31T12:35:38.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:ae60e9bb316660de1fbf",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "per item",
+   "title": "در یادبود بزرگ‌ترین ستارگان و چهره‌های فرهنگی که در ۲۰۲۶ درگذشتند",
+   "url": "https://parsi.euronews.com/2026/12/31/rest-in-peace-our-tribute-to-the-biggest-stars-and-cultural-figures-we-lost-in-2026",
+   "summary": "یورونیوز کالچر به شماری از محبوب‌ترین هنرمندان و نمادهای فرهنگی جهان ادای احترام می‌کند؛ کسانی که آثار، اجراها و شخصیت‌شان زندگی میلیون‌ها نفر را شکل داده است.",
+   "published": "2026-12-31T12:17:57.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": true
+  },
+  {
+   "id": "sorae:1b902dd83a6ee3c62f1c",
+   "sourceId": "sorae",
+   "source": "sorae",
+   "home": "https://sorae.info/",
+   "lang": "ja",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "流出した大気が恒星へ流れ込む？ ハッブル宇宙望遠鏡が140光年先の太陽系外惑星で観測",
+   "url": "https://sorae.info/astronomy/20261231-ds-tuc-a-b.html",
+   "summary": "STScI（宇宙望遠鏡科学研究所）のLeonardo Dos Santos氏を筆頭とする研究チームは、きょしちょう座の方向、約140光年先の太陽系外惑星「きょしちょう座DS星A b（DS Tuc A b）」から流出した大…",
+   "published": "2026-12-31T11:12:55.000Z",
+   "categories": [
+    "天文",
+    "ハッブル宇宙望遠鏡",
+    "太陽系外惑星"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "dezeen:03d49cd491b51c7a9569",
+   "sourceId": "dezeen",
+   "source": "Dezeen",
+   "home": "https://www.dezeen.com/",
+   "lang": "en",
+   "topics": [
+    "architecture",
+    "interior",
+    "graphic"
+   ],
+   "region": "azerbaijan",
+   "title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\"",
+   "url": "https://dezeen.com/2026/12/31/uns-baku-white-city-bridge",
+   "summary": "Dutch architecture studio UNS has completed the Baku White City Pedestrian Bridge in Azerbaijan, creating a wide deck with seating to encourage passersby to linger.",
+   "published": "2026-12-31T11:00:00.000Z",
+   "categories": [
+    "all",
+    "Architecture",
+    "UNS",
+    "Bridges",
+    "Infrastructure",
+    "Public and leisure",
+    "Azerbaijan",
+    "Baku",
+    "Cable-stayed bridges"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "space-com:e4c05fe8b484e523a570",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Travel through cosmic time with the best astronomy images of 2026",
+   "url": "https://space.com/astronomy/travel-through-cosmic-time-with-the-best-astronomy-images-of-2026",
+   "summary": "Let's take a cosmic walk down memory lane.",
+   "published": "2026-12-31T11:00:00.000Z",
+   "categories": [
+    "Astronomy"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "dezeen:8a0d1b2b43e7bd634c08",
+   "sourceId": "dezeen",
+   "source": "Dezeen",
+   "home": "https://www.dezeen.com/",
+   "lang": "en",
+   "topics": [
+    "architecture",
+    "interior",
+    "graphic"
+   ],
+   "region": "world",
+   "title": "Dezeen's top 10 architecture and design videos of 2026",
+   "url": "https://dezeen.com/2026/12/31/top-architecture-design-videos-2026-review",
+   "summary": "We round up 10 of the best architecture and design videos produced by Dezeen in 2026, featuring Es Devlin, Lanza Atelier and Tola Ojuolape among others.",
+   "published": "2026-12-31T10:00:00.000Z",
+   "categories": [
+    "2026 review",
+    "all",
+    "Architecture",
+    "Design",
+    "Videos",
+    "Yearly Reviews",
+    "Videos by Dezeen",
+    "Design videos",
+    "Architecture videos",
+    "Roundups",
+    "videos"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:ea72938554ea8a539d34",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "A Puzzling Luminous Red Nova Remnant Is Dimming Once Again",
+   "url": "https://universetoday.com/articles/a-puzzling-luminous-red-nova-remnant-is-dimming-once-again",
+   "summary": "V838 Mon is the product of two stars coalescing into one unstable star, known as a luminous red nova. Such events are rare in our galaxy. But this red nova star's recent, continual dimming presents astronomers with an even greater stellar puzzle.",
+   "published": "2026-12-31T08:44:00.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:aba187b6036cd6926f49",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "per item",
+   "title": "«کتاب معجزات» کهن؛ جهان را با چشم‌های رنسانس ببینید",
+   "url": "https://parsi.euronews.com/2026/12/31/want-to-see-the-world-through-renaissance-eyes-look-inside-the-ancient-book-of-miracles",
+   "summary": "نگاهی بیندازید به «کتاب معجزات»، نسخهٔ خطی ۵۰۰ ساله‌ای با ۱۶۷ نگارهٔ رنگین؛ از موجودات شگفت‌انگیز و رویدادهای آسمانی عجیب تا پدیده‌های طبیعی خارق‌العاده، این صفحات نشان می‌دهند مردم سدهٔ شانزدهم جهان پیرامون خود را چگونه می‌دیدند و تفسیر می‌کردند.",
+   "published": "2026-12-31T07:16:37.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:aa21188f32e599fd354a",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "spain",
+   "title": "شاهکارهای نادر گویا به موزه پرادو رسیدند؛ چگونه فرانسوی‌ها نابغه اسپانیایی را کشف کردند؟",
+   "url": "https://parsi.euronews.com/2026/12/31/bound-by-goya-a-major-donation-to-the-prado-sheds-new-light-on-the-french-view-of-the-span",
+   "summary": "اهدای دو جلد از نسخه‌ای بسیار نادر از یک مجله فرانسوی به موزه پرادو در مادرید که تنها پنج نسخه از آن در سال ۱۸۷۷ چاپ شده بود، بار دیگر نقش فرانسه را در شهرت جهانی فرانسیسکو گویا و همچنین رقابت دو کشور بر سر میراث هنری این نقاش اسپانیایی برجسته کرده است.",
+   "published": "2026-12-31T06:44:59.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "dezeen:d656fbc5b526b1ce1d8b",
+   "sourceId": "dezeen",
+   "source": "Dezeen",
+   "home": "https://www.dezeen.com/",
+   "lang": "en",
+   "topics": [
+    "architecture",
+    "interior",
+    "graphic"
+   ],
+   "region": "germany",
+   "title": "Berlin design student reinvents wine glass to curb excessive drinking",
+   "url": "https://dezeen.com/2026/12/31/toni-muller-entkatert-glassware",
+   "summary": "German designer Toni Müller has created a glassware set that aims to promote the mindful consumption of alcoholic drinks by regulating the size of users' sips and the overall amount they consume.",
+   "published": "2026-12-31T06:00:00.000Z",
+   "categories": [
+    "all",
+    "Products",
+    "Design",
+    "Product design",
+    "Glasses",
+    "Glassware",
+    "Alcohol",
+    "Jugs, pitchers and carafes"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "interior",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:7f98879141f2c8c2b047",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "UV Light Turns Titan's Icy Clouds into Organic Factories",
+   "url": "https://universetoday.com/articles/uv-light-turns-titans-icy-clouds-into-organic-factories",
+   "summary": "Saturn’s moon, Titan, is almost an enigma, as it’s a moon, but it has a dense atmosphere. Not only that, but its atmosphere is event denser than Earth’s. While other solar system moons like Io, Triton, and Callisto have gas envelopes that can be considered “atmospheres”, Titan’s atmosphere still reigns supreme. This is mainly because it’s so dense we literally can’t see through it, needing infrared or radar instruments to penetrate it and see the surface. Along with its thickness, what makes Titan’s atmosphere so intriguing is the chemical processes taking place that could provide key insights into how life forms. But how could this be taking place on a distant moon orbiting Saturn?",
+   "published": "2026-12-31T02:36:00.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "sorae:8a4f15cff4fc2e129e43",
+   "sourceId": "sorae",
+   "source": "sorae",
+   "home": "https://sorae.info/",
+   "lang": "ja",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "NASAとCSAの宇宙飛行士がISSで船外活動を実施 故障した冷却用ポンプの交換作業を完了",
+   "url": "https://sorae.info/space/20261231-iss-spacewalk.html",
+   "summary": "NASA（アメリカ航空宇宙局）は2026年12月29日付で、ISS（国際宇宙ステーション）で船外活動が実施されたと発表しました。同年12月24日と27日に続き、NASAのAnil Menon宇宙飛行士とCSA（カナダ宇宙…",
+   "published": "2026-12-31T01:20:26.000Z",
+   "categories": [
+    "宇宙開発",
+    "NASA",
+    "国際宇宙ステーション",
+    "宇宙飛行士",
+    "有人宇宙"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:c7b143351bd30aed24b0",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Hubble Manages to take an Indirect Peek inside Haumea",
+   "url": "https://universetoday.com/articles/hubble-manages-to-take-an-indirect-peek-inside-haumea",
+   "summary": "The dwarf planet population in our outer solar system contains some really oddball-looking worlds. Take Haumea, for instance. It's egg-shaped and rotates on its axis in less than four hours. Something sculpted it into that strange shape, and some event in its history sent it whirling through space on a 285.5-year-long orbit. Astronomers can't look inside it directly, but they have discovered a way to peek inside indirectly.",
+   "published": "2026-12-30T19:00:00.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "space-com:ef2dcbf6b0554fd3d108",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "usa",
+   "title": "On this day in space! Dec. 30, 1930: US Army balloonist snaps 1st photo of the curvature of the Earth",
+   "url": "https://space.com/space-exploration/on-this-day-in-space-december-30-2026",
+   "summary": "On Dec. 30, 1930, the first-ever photo of the Earth's curvature was taken by a US Army Air Corps balloonist. Here's why it mattered.",
+   "published": "2026-12-30T16:44:32.000Z",
+   "categories": [
+    "Space Exploration"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "photo",
+   "obituary": false
+  },
+  {
+   "id": "nasa-iotd:786e65fae19849d5c5b1",
+   "sourceId": "nasa-iotd",
+   "source": "NASA Image of the Day",
+   "home": "https://www.nasa.gov/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "usa",
+   "title": "Snowy Chicago",
+   "url": "https://nasa.gov/image-detail/iss075e0327335",
+   "summary": "A wintry landscape surrounds Chicago, Illinois, along the southern shoreline of Lake Michigan in this photograph taken from the International Space Station as it orbited 259 miles above Earth.",
+   "published": "2026-12-30T16:36:00.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "photo",
+   "obituary": false
+  },
+  {
+   "id": "space-com:22fb07f8158a5a78ded6",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "usa",
+   "title": "Home of human spaceflight... from space | Space photo of the day for Dec. 30, 2026",
+   "url": "https://space.com/space-exploration/international-space-station/home-of-human-spaceflight-from-space-space-photo-of-the-day-for-dec-30-2026",
+   "summary": "Houston, Texas, home of the U.S. human spaceflight program and Mission Control, is seen in a photo taken during a Dec. 27, 2026 spacewalk outside of the International Space Station.",
+   "published": "2026-12-30T16:12:32.000Z",
+   "categories": [
+    "International Space Station",
+    "Space Exploration",
+    "Missions"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "photo",
+   "obituary": false
+  },
+  {
+   "id": "space-com:46904b207afc56897975",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Best spaceflight photos of 2026: 12 unforgettable moments from Artemis II to Mars and beyond",
+   "url": "https://space.com/space-exploration/launches-spacecraft/best-spaceflight-photos-of-2026-12-unforgettable-moments-from-artemis-ii-to-mars-and-beyond",
+   "summary": "As these 12 photos show, 2026 was a year of historic firsts, ambitious rocket demonstrations and breathtaking views of our planet and the worlds beyond.",
+   "published": "2026-12-30T16:00:00.000Z",
+   "categories": [
+    "Launches & Spacecraft",
+    "Space Exploration"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "photo",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:adf8b178a458f81b41c0",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "italy",
+   "title": "شهر «توره دل گرکو» در ایتالیا؛ جایی که «مرجان سرخ» به اثر هنری تبدیل می‌شود",
+   "url": "https://parsi.euronews.com/2026/12/30/torre-del-greco-italy-where-red-coral-is-transformed-into-works-of-art",
+   "summary": "از گردنبندهای ظریف و پرکار گرفته تا تندیس‌های مذهبی؛ مرجان سرخ باعث شده تا این شهر ساحلی «توره دل گرکو» در نزدیکی ناپل، شهرتی جهانی پیدا کند.",
+   "published": "2026-12-30T14:20:06.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "space-com:cc280a99ef89f9d09e6d",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "unknown",
+   "title": "Netflix unwraps a brutal battle for Earth in ‘3 Body Problem’ season 2 trailer (video)",
+   "url": "https://space.com/entertainment/space-movies-shows/netflix-unwraps-a-brutal-battle-for-earth-in-3-body-problem-season-2-trailer-video",
+   "summary": "“They’re afraid of what we’re doing, which means we’re doing something right.”",
+   "published": "2026-12-30T14:00:00.000Z",
+   "categories": [
+    "Space Movies & Shows",
+    "Entertainment"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "film",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:3bba5659f3565e0d401e",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "NASA Wants to Swap Out Astronauts’ Cellular Batteries to Survive Mars",
+   "url": "https://universetoday.com/articles/nasa-wants-to-swap-out-astronauts-cellular-batteries-to-survive-mars",
+   "summary": "Traveling to Mars is hard on human bodies. Outside of Earth’s protective magnetosphere, astronauts are constantly subjected to solar storms and galactic cosmic rays that can tear apart their tissue in a way that looks remarkably similar to faster aging. So, NASA is planning on testing a medical solution that sounds like it’s straight out of science fiction—repairing the cells of radiation-damaged astronauts by giving them new, healthy mitochondria.",
+   "published": "2026-12-30T13:32:35.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "sorae:f097f5e13299acd2031f",
+   "sourceId": "sorae",
+   "source": "sorae",
+   "home": "https://sorae.info/",
+   "lang": "ja",
+   "topics": [
+    "sky"
+   ],
+   "region": "china",
+   "title": "アポロ8号の乗組員が中国の核実験を偶然撮影していた？ 宇宙から撮影された核実験の写真の世界初の発見",
+   "url": "https://sorae.info/science/20261230-as08-16-2650.html",
+   "summary": "1968年12月27日、大きな出来事が2つありました。1つ目は、NASA（アメリカ航空宇宙局）の有人宇宙飛行ミッション「アポロ8号」の地球への帰還。2つ目は、中国の大気内核実験「21-75作戦（CHIC-8）」の実施であ…",
+   "published": "2026-12-30T12:36:11.000Z",
+   "categories": [
+    "科学",
+    "アポロ計画",
+    "地球"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:3e29c4d71e3205e4c536",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "per item",
+   "title": "«تصاویر بی‌نقص»؛ گتی ایمیجز عکس‌های سلبریتیِ شاخصِ ۲۰۲۶ را انتخاب کرد",
+   "url": "https://parsi.euronews.com/2026/12/30/picture-perfect-getty-images-selects-the-celebrity-photos-that-defined-2026",
+   "summary": "لیسا ماری رای، مدیر ارشد سرگرمی در گتی ایمیجز، به مهم‌ترین گرایش‌ها و لحظه‌های عکاسی ۲۰۲۶ نگاه می‌کند و برخی عکس‌هایی را برمی‌گزیند که سال را در دنیای مد و فرهنگ سلبریتی تعریف کردند.",
+   "published": "2026-12-30T12:17:13.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "photo",
+   "obituary": false
+  },
+  {
+   "id": "dezeen:534633b65d8b0a39b736",
+   "sourceId": "dezeen",
+   "source": "Dezeen",
+   "home": "https://www.dezeen.com/",
+   "lang": "en",
+   "topics": [
+    "architecture",
+    "interior",
+    "graphic"
+   ],
+   "region": "uk",
+   "title": "Wadhal and Max Radford revamp London home with recurring steel-mesh details",
+   "url": "https://dezeen.com/2026/12/30/wadhal-max-radford-stepwell-house",
+   "summary": "Architecture studio Wadhal and interior designer Max Radford have transformed The Stepwell House in Stoke Newington for an art collector, introducing a sculptural outdoor staircase and a private gallery.",
+   "published": "2026-12-30T11:00:00.000Z",
+   "categories": [
+    "all",
+    "Architecture",
+    "London",
+    "Residential architecture and interiors",
+    "UK",
+    "England",
+    "Houses",
+    "Galleries",
+    "Renovations",
+    "Wadhal"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "space-com:7ba26b1dfb864d8509c4",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "From Hubble to Roman to Webb, 2026 was the year of the space telescope",
+   "url": "https://space.com/astronomy/from-hubble-to-roman-to-webb-2026-was-the-year-of-the-space-telescope",
+   "summary": "The failed Swift reboost mission, Hubble's 200,000th orbit, and Roman's spectacular first photos are some of the telescope highlights in 2026",
+   "published": "2026-12-30T11:00:00.000Z",
+   "categories": [
+    "Astronomy"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "dezeen:848c4b8d2d4f017ca5c4",
+   "sourceId": "dezeen",
+   "source": "Dezeen",
+   "home": "https://www.dezeen.com/",
+   "lang": "en",
+   "topics": [
+    "architecture",
+    "interior",
+    "graphic"
+   ],
+   "region": "usa",
+   "title": "The 10 most significant US buildings of 2026",
+   "url": "https://dezeen.com/2026/12/30/most-significant-us-buildings-2026-review",
+   "summary": "Continuing Dezeen's review of 2026, we look at 10 completed architecture projects in the United States that garnered the most attention, for better or worse.",
+   "published": "2026-12-30T10:15:00.000Z",
+   "categories": [
+    "2026 review",
+    "all",
+    "Architecture",
+    "Yearly Reviews",
+    "USA",
+    "Roundups"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "sorae:8c2ef7ab97a6be999b41",
+   "sourceId": "sorae",
+   "source": "sorae",
+   "home": "https://sorae.info/",
+   "lang": "ja",
+   "topics": [
+    "sky"
+   ],
+   "region": "japan",
+   "title": "「宇宙×不動産」が拓く未来と、宇宙という“住まい”のリアル 元JAXA宇宙飛行士・古川聡氏インタビュー",
+   "url": "https://sorae.info/report/20261230-satoshi-furukawa-interview.html",
+   "summary": "ISS（国際宇宙ステーション）で2度の長期滞在を経験し、日本人歴代2位となる通算366日8時間34分の宇宙滞在記録を持つ元JAXA（宇宙航空研究開発機構）宇宙飛行士の古川聡氏。2026年3月末でJAXAを退職した後は、杏…",
+   "published": "2026-12-30T08:52:35.000Z",
+   "categories": [
+    "レポート",
+    "宇宙飛行士",
+    "民間宇宙"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "sorae:843cd39a29532b742628",
+   "sourceId": "sorae",
+   "source": "sorae",
+   "home": "https://sorae.info/",
+   "lang": "ja",
+   "topics": [
+    "sky"
+   ],
+   "region": "china",
+   "title": "中国、2026年のロケット打ち上げが過去最多の99回 商業打ち上げが3分の2",
+   "url": "https://sorae.info/space/20261230-china-launch-record.html",
+   "summary": "CNSA（中国国家航天局）は2026年12月29日付で、中国の2026年の宇宙打ち上げが過去最多の99回に達したと発表しました。このうち商業打ち上げは66回で、こちらも過去最多となり、全体の3分の2を占めました。 &#038;nb…",
+   "published": "2026-12-30T08:19:32.000Z",
+   "categories": [
+    "宇宙開発",
+    "中国宇宙開発"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "dezeen:107391850ff6a52aa059",
+   "sourceId": "dezeen",
+   "source": "Dezeen",
+   "home": "https://www.dezeen.com/",
+   "lang": "en",
+   "topics": [
+    "architecture",
+    "interior",
+    "graphic"
+   ],
+   "region": "uk",
+   "title": "Will Gamble Architects adds glass extension to former Thames-side pub",
+   "url": "https://dezeen.com/2026/12/30/fishermans-lodge-will-gamble-pub-thames-refurbishment",
+   "summary": "London studio Will Gamble Architects has refurbished a former riverside pub on the banks of the River Thames in Buckinghamshire, adding a glass extension and reorganising its interiors to create a contemporary family home. The redbrick property, now known as Fisherman's Lodge, dates from the late Georgian or early Victorian period and was formerly a …",
+   "published": "2026-12-30T08:00:00.000Z",
+   "categories": [
+    "all",
+    "Architecture",
+    "British houses",
+    "Houses",
+    "Renovations",
+    "Residential architecture and interiors",
+    "Residential conversions",
+    "UK",
+    "Will Gamble Architects"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:a176204ded392c55b46d",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Forming Planet WISPIT 2b Shows Moderately Eccentric Orbit",
+   "url": "https://universetoday.com/articles/forming-planet-wispit-2b-shows-moderately-eccentric-orbit",
+   "summary": "Studying protoplanets, also called planetary embryos or “baby” planets, is essential for understanding how the Earth formed and evolved and how we might search for life beyond Earth. To accomplish this, astronomers observe and analyze protoplanets in exoplanetary systems that display similar characteristics hypothesized to have existed in the early days of our solar system when our planets were forming and evolving. But how well can protoplanets be observed and studied and what can they teach us about planetary formation and evolution?",
+   "published": "2026-12-30T03:13:58.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:679326482f440e9c780b",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "ประทีป สุธาทองไทย ศิลปินวาดปกหนังสือเก่า มีผลงานอะไรบ้าง",
+   "url": "https://readthecloud.co/prateep-suthathongthai",
+   "summary": "ประทีป สุธาทองไทย เป็นศิลปินที่วาดปกหนังสือเก่าด้วยสีน้ … บทความ ประทีป สุธาทองไทย ศิลปินวาดปกหนังสือเก่า มีผลงานอะไรบ้าง เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-30T03:06:46.000Z",
+   "categories": [
+    "บุคคล People",
+    "ไลฟ์สไตล์ Lifestyle",
+    "จิตรกรรมสีน้ำมัน",
+    "ประทีป สุธาทองไทย",
+    "ประวัติศาสตร์การเมืองไทย",
+    "ภาพวาดเหมือนจริง",
+    "ศิลปะร่วมสมัย",
+    "ศิลปินไทย"
+   ],
+   "image": null,
+   "check": "model kept it after the word list flagged \"การเมือง\"",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:ec6a2a63325c9a558df9",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "russia",
+   "title": "Fabergé Museum มีไข่ฟาแบร์เช 9 ฟอง ค่าเข้าเท่าไร เปิดกี่โมง",
+   "url": "https://readthecloud.co/travelogue-31",
+   "summary": "Fabergé Museum ในเซนต์ปีเตอร์สเบิร์ก ประเทศรัสเซีย มีไข … บทความ Fabergé Museum มีไข่ฟาแบร์เช 9 ฟอง ค่าเข้าเท่าไร เปิดกี่โมง เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-30T02:47:54.000Z",
+   "categories": [
+    "ท่องเที่ยว Travel",
+    "Fabergé Museum",
+    "งานศิลปะชั้นสูง",
+    "พิพิธภัณฑ์รัสเซีย",
+    "ศิลปะรัสเซีย",
+    "เซนต์ปีเตอร์สเบิร์ก",
+    "เที่ยวรัสเซีย"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:06a870344b5a8746a55c",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "Slowstitch Studio ผ้าย้อมมือเชียงใหม่ ทำอย่างไร ซื้อที่ไหน",
+   "url": "https://readthecloud.co/slow-stitch-studio",
+   "summary": "Slowstitch Studio คือสตูดิโอผ้าย้อมมือจากเชียงใหม่ที่ใช … บทความ Slowstitch Studio ผ้าย้อมมือเชียงใหม่ ทำอย่างไร ซื้อที่ไหน เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-30T02:39:26.000Z",
+   "categories": [
+    "ธุรกิจ Business",
+    "Sergey Tishkin",
+    "Shibori",
+    "Slowstitch Studio",
+    "กรรณชลี งามดำรงค์",
+    "ผ้าชิโบริญี่ปุ่น",
+    "สีครามธรรมชาติ"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:70fcb50ad28ac2f78a76",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "ร้านตัดผมเก่ากรุงเทพ 5 ร้าน ที่อยู่ เบอร์โทร และราคาที่เคยแจ้ง",
+   "url": "https://readthecloud.co/take-me-out-barber",
+   "summary": "ร้านตัดผมเก่าในกรุงเทพฯ 5 ร้านนี้อยู่ในเขตพระนคร บางรัก … บทความ ร้านตัดผมเก่ากรุงเทพ 5 ร้าน ที่อยู่ เบอร์โทร และราคาที่เคยแจ้ง เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-30T02:18:26.000Z",
+   "categories": [
+    "ธุรกิจ Business",
+    "ดุสิตบาร์เบอร์",
+    "บัวทองบาร์เบอร์",
+    "ร้านตัดผมกรุงเทพฯ",
+    "ร้านบาร์เบอร์",
+    "สัมพันธ์เกศา",
+    "ห้องแต่งผมพงศ์เทพ"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "interior",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:e7e5c4fbfa03d783bd1b",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "ดร.ยุวรัตน์ เหมะศิลปิน สถาปนิกอนุรักษ์กับอาคารเก่า 5 หลัง",
+   "url": "https://readthecloud.co/yuwarat-hemasilpin",
+   "summary": "ดร.ยุวรัตน์ เหมะศิลปิน เป็นสถาปนิกอนุรักษ์ที่มีส่วนในงา … บทความ ดร.ยุวรัตน์ เหมะศิลปิน สถาปนิกอนุรักษ์กับอาคารเก่า 5 หลัง เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-30T02:09:53.000Z",
+   "categories": [
+    "บุคคล People",
+    "งานอนุรักษ์อาคาร",
+    "ดร.ยุวรัตน์ เหมะศิลปิน",
+    "ดร.โก้ ยุวรัตน์",
+    "บ้านตากอากาศหัวหิน",
+    "บ้านโบราณ",
+    "สถาปัตยกรรมไทย"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:a934b70faeb4fe07f1c6",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "Crafts Bangkok งานคราฟต์ไทยจัดที่ไหน และ 7 แบรนด์จากปี 2020",
+   "url": "https://readthecloud.co/craft-bangkok-2020",
+   "summary": "Crafts Bangkok เป็นงานขายงานฝีมือไทยที่จัดทุกปี ครั้งล่ … บทความ Crafts Bangkok งานคราฟต์ไทยจัดที่ไหน และ 7 แบรนด์จากปี 2020 เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-30T02:00:35.000Z",
+   "categories": [
+    "ธุรกิจ Business",
+    "Craft Bangkok 2020",
+    "Prann.Studio",
+    "SACICT",
+    "Wunderkammer",
+    "งานคราฟต์จากวัสดุเหลือใช้",
+    "สินค้าทำมือจากชุมชน"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "graphic",
+   "obituary": false
+  },
+  {
+   "id": "sorae:194284f0c04ee95f2935",
+   "sourceId": "sorae",
+   "source": "sorae",
+   "home": "https://sorae.info/",
+   "lang": "ja",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "NASAが「アルテミスIII」用のSLSを射点に移動 液体水素漏洩対策を検証するテストを実施へ",
+   "url": "https://sorae.info/space/20261230-artemis-iii-tanking-test.html",
+   "summary": "NASA（アメリカ航空宇宙局）は日本時間2026年12月28日から29日にかけて、2027年に実施予定の「Artemis III（アルテミスIII）」ミッションで使用される大型ロケット「SLS（スペース・ローンチ・システ…",
+   "published": "2026-12-30T01:57:42.000Z",
+   "categories": [
+    "宇宙開発",
+    "NASA",
+    "SLS",
+    "アルテミス計画"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:03d8c4fca1602b4d9696",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Gravity Shapes Seafloor Volcanoes on Ocean Worlds",
+   "url": "https://universetoday.com/articles/gravity-shapes-seafloor-volcanoes-on-ocean-worlds",
+   "summary": "When we think of ocean worlds, we often think of Earth since that’s the only planet we know of that has oceans. However, while the Earth has surface oceans, there are several planetary bodies within our own solar system that have subsurface oceans that could potentially be teeming with life as we know it, or even as we don’t know it. This includes worlds like Jupiter’s moon Europa and Saturn’s moon Enceladus, which booth harbor vast subsurface oceans whose liquid water volumes both dwarf Earth’s. But could the seafloors of these intriguing worlds have the volcanic and geologic similarities to Earth’s, and what processes could be responsible for forming them?",
+   "published": "2026-12-29T21:46:38.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:e35829b98c043fc6c661",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "JWST Spies More of the Earliest Stars in the Universe",
+   "url": "https://universetoday.com/articles/jwst-spies-more-of-the-earliest-stars-in-the-universe",
+   "summary": "The hunt for the first stars to form in the Universe continues to heat up with new data from the James Webb Space Telescope (Webb/JWST). They show up in a study of an ancient galaxy named Hebe that appears as it looked when the Universe was a scant 440 million years old. It seems to have a huge number of stars that very much fit the appearance and models of what the earliest stars should look like.",
+   "published": "2026-12-29T20:38:59.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "space-com:fba002e84df7b875dd24",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "On this day in space! Dec. 29, 1777: Captain James Cook observes an annular solar eclipse while searching for the Northwest Passage",
+   "url": "https://space.com/space-exploration/on-this-day-in-space-december-29-2026",
+   "summary": "On Dec. 29, 1777, Captain James Cook observed an annular solar eclipse, also known as a ring of fire in the sky. Here's why it mattered.",
+   "published": "2026-12-29T20:11:35.000Z",
+   "categories": [
+    "Space Exploration"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "dezeen:2b6f25e06c4df5bcaa75",
+   "sourceId": "dezeen",
+   "source": "Dezeen",
+   "home": "https://www.dezeen.com/",
+   "lang": "en",
+   "topics": [
+    "architecture",
+    "interior",
+    "graphic"
+   ],
+   "region": "usa",
+   "title": "Baird Architects creates \"uplifting work spaces\" at artist campus in Maine",
+   "url": "https://dezeen.com/2026/12/29/baird-architects-ellis-beauregard-foundation-maine",
+   "summary": "Green roofs and large skylights are featured at the net-zero campus for the Ellis-Beauregard Foundation, which US studio Baird Architects designed to generate more energy than it needs.",
+   "published": "2026-12-29T18:00:00.000Z",
+   "categories": [
+    "all",
+    "Architecture",
+    "USA",
+    "Solar power",
+    "Art centres",
+    "Green roofs",
+    "Skylights",
+    "Cross-laminated timber",
+    "Maine",
+    "Campuses",
+    "Carbon-neutral design",
+    "Net-zero"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "nasa-iotd:6dd0ef4b7bd45b0e5ab1",
+   "sourceId": "nasa-iotd",
+   "source": "NASA Image of the Day",
+   "home": "https://www.nasa.gov/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Dramatic, Colorful Scene in Orion A",
+   "url": "https://nasa.gov/image-detail/chandra-orion-a",
+   "summary": "Orion A is a star-forming region that resembles icicles.",
+   "published": "2026-12-29T15:25:00.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:955dd23b6ff40aa8b1cb",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "poland",
+   "title": "نقاشی «پروانه در پرواز» اثر یک شامپانزه در موزه ملی لهستان به نمایش درآمد",
+   "url": "https://parsi.euronews.com/2026/12/29/butterfly-in-flight-painting-by-23-year-old-chimpanzee-lucy-at-poland-national-museum",
+   "summary": "نقاشی یک شامپانزه ۲۳ ساله به نام لوسی با عنوان «پروانه در پرواز» در موزه ملی لهستان به نمایش گذاشته شده است؛ اثری که تعاریف متعارف از هنر را در یکی از نمایشگاه‌های مهم این کشور به چالش می‌کشد.",
+   "published": "2026-12-29T15:24:21.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "space-com:4ba83ef66d8f63298649",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Birds of a different feather | Space photo of the day for Dec. 29, 2026",
+   "url": "https://space.com/space-exploration/artemis/birds-of-a-different-feather-space-photo-of-the-day-for-dec-29-2026",
+   "summary": "An osprey rests in the grass as NASA's Artemis III SLS (Space Launch System) \"short stack\" rocket rolls out to Kennedy Space Center's Launch Pad 39B in Florida on Dec. 28, 2026.",
+   "published": "2026-12-29T14:47:07.000Z",
+   "categories": [
+    "Artemis",
+    "Space Exploration",
+    "Missions"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "photo",
+   "obituary": false
+  },
+  {
+   "id": "space-com:fe71f384bf2c5e9c5019",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "unknown",
+   "title": "The 10 best sci-fi TV shows of 2026: Star Trek, Fallout, For All Mankind & more",
+   "url": "https://space.com/entertainment/space-movies-shows/the-10-best-sci-fi-tv-shows-of-2026-star-trek-fallout-for-all-mankind-and-more",
+   "summary": "Blast into the new year with our roundup of 2026's science fiction favorites and see who heads the list!",
+   "published": "2026-12-29T14:00:00.000Z",
+   "categories": [
+    "Space Movies & Shows",
+    "Entertainment"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "film",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:dbed05cbfb5f1e63b259",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "NASA’s New Fleet of Rocket Drones and Mars Helicopters Will Scout Ahead for Future Astronauts",
+   "url": "https://universetoday.com/articles/nasas-new-fleet-of-rocket-drones-and-mars-helicopters-will-scout-ahead-for-future-astronauts",
+   "summary": "We’re beginning to ramp up the human exploration component of our move out into the wider solar system. But there are plenty of unmapped hazards that stand in the way of crewed missions on both the Moon and Mars. To map those out, and protect the lives of the astronauts, NASA plans to send robot scouts first, and a presentation by Shaun Ryan, a system safety engineer at NASA’s Jet Propulsion Laboratory (JPL), outlined two mission concepts to do just that—Moonfall (for the Moon) and Skyfall (for Mars).",
+   "published": "2026-12-29T13:39:01.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "sorae:14ea7f2c0cf559a74a88",
+   "sourceId": "sorae",
+   "source": "sorae",
+   "home": "https://sorae.info/",
+   "lang": "ja",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "寿命を終えた星の欠片は次の星へと ESOの望遠鏡が捉えた輝線星雲「えび星雲」の一角",
+   "url": "https://sorae.info/astronomy/20261229-gum-56.html",
+   "summary": "こちらは、ESO（ヨーロッパ南天天文台）のラ・シヤ天文台にあるMPG/ESO 2.2m望遠鏡で観測した輝線星雲「えび星雲（Prawn Nebula）」の一角。さそり座の方向、地球から約6000光年先にあります。 赤や紫に…",
+   "published": "2026-12-29T12:22:26.000Z",
+   "categories": [
+    "天文",
+    "ヨーロッパ南天天文台",
+    "星雲"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "dezeen:0ecf53e59e4494acb91a",
+   "sourceId": "dezeen",
+   "source": "Dezeen",
+   "home": "https://www.dezeen.com/",
+   "lang": "en",
+   "topics": [
+    "architecture",
+    "interior",
+    "graphic"
+   ],
+   "region": "france",
+   "title": "Dusapin & Associés Architectes unites stone farmhouse with oak extension in French countryside",
+   "url": "https://dezeen.com/2026/12/29/france-farmhouse-renovation-dusapin-associes-architectes",
+   "summary": "French studio Dusapin &#38; Associés Architectes has inserted an oak volume between two perpendicular farmhouse buildings to form this home in the countryside south of Paris. Originally built in 1930 to house farm animals, the farmhouse belongs to Line Sophie Dru, an architect at Dusapin &#38; Associés Architectes, who worked closely with studio founder Fabrice …",
+   "published": "2026-12-29T11:00:00.000Z",
+   "categories": [
+    "Architecture",
+    "Residential architecture and interiors",
+    "France",
+    "Oak",
+    "Extensions",
+    "Houses",
+    "Renovations",
+    "French houses",
+    "Farmhouses"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "space-com:55007ee756740b6e416d",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "The top 10 astronomical discoveries of 2026",
+   "url": "https://space.com/astronomy/the-top-10-astronomical-discoveries-of-2026",
+   "summary": "From giant celestial surveys to myriad new exoplanets, and titanic galaxy mergers to cosmic explosions billions of light years away, 2026 had it all.",
+   "published": "2026-12-29T11:00:00.000Z",
+   "categories": [
+    "Astronomy"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "space-com:1023a7898d3feadf3f8a",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Astronauts successfully finish cooling system fix on 3rd of 3 ISS spacewalks",
+   "url": "https://space.com/space-exploration/international-space-station/watch-live-as-2-astronauts-finish-coolant-pump-fix-on-iss-spacewalk-today",
+   "summary": "Two astronauts performed the third in a series of three spacewalks and replaced a failed coolant pump module outside of the International Space Station on Tuesday, Dec. 29, 2026.",
+   "published": "2026-12-29T11:00:00.000Z",
+   "categories": [
+    "International Space Station",
+    "Space Exploration",
+    "Missions"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "universetoday:0b82f4e3268cf7ed262c",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "Why E.T. Might Use Galactic Stellar Beacons To Attract Attention",
+   "url": "https://universetoday.com/articles/why-et-might-use-galactic-stellar-beacons-to-attract-attention",
+   "summary": "When searching for extraterrestrial intelligence, a civilization that felt particularly isolated might simply use a stellar beacon as a last-ditch effort to attract as much attention as possible. Or so says the author of a new independent paper.",
+   "published": "2026-12-29T10:09:41.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "sorae:5ed6bb8039cc609442ae",
+   "sourceId": "sorae",
+   "source": "sorae",
+   "home": "https://sorae.info/",
+   "lang": "ja",
+   "topics": [
+    "sky"
+   ],
+   "region": "space",
+   "title": "NASAが無人月探査「ムーンフォール」ミッションのドローンを製造へ 3機で南極域の氷を探査",
+   "url": "https://sorae.info/space/20261229-nasa-moonfall.html",
+   "summary": "NASA（アメリカ航空宇宙局）は2026年12月23日付で、月の南極域に3機の小型探査機を送り込むミッション「MoonFall（ムーンフォール）」の最新の開発状況を発表しました。月面を跳躍移動する探査機の設計は完了してお…",
+   "published": "2026-12-29T08:59:51.000Z",
+   "categories": [
+    "宇宙開発",
+    "NASA",
+    "月探査"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "sky",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:fa0128dd31a44b92adc0",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "finland",
+   "title": "شهر شمالی اولو در فنلاند؛ جاه‌طلبی‌های فراتر از سال پایتخت فرهنگی اروپا",
+   "url": "https://parsi.euronews.com/2026/12/29/northern-exposure-finlands-oulu-has-big-ambitions-beyond-its-year-as-european-capital-of-c",
+   "summary": "با الهام از جشنواره «جنوب از جنوب‌غربی» آستین (SXSW)، اولُو می‌خواهد دوره‌اش به‌عنوان پایتخت فرهنگی اروپا به سکوی فرهنگی سالانه‌ای بدل شود که طیف گسترده‌ای از هنرمندان و مهمانان آشنا به فناوری را جذب کند.",
+   "published": "2026-12-29T07:29:14.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:9d5282491e7ae199c0c0",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "Foundisan งานคราฟต์อีสานทำอะไรบ้าง ใครก่อตั้ง ซื้อที่ไหน",
+   "url": "https://readthecloud.co/foundisan",
+   "summary": "Foundisan (ฟาวด์อีสาน) เป็นโครงการไม่แสวงกำไรที่ทำเสื่อ … บทความ Foundisan งานคราฟต์อีสานทำอะไรบ้าง ใครก่อตั้ง ซื้อที่ไหน เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-29T03:36:09.000Z",
+   "categories": [
+    "ไลฟ์สไตล์ Lifestyle",
+    "Foundisan",
+    "งานคราฟต์ไทย",
+    "งานจักสานพื้นบ้าน",
+    "ณัฐธิดา พละศักดิ์",
+    "ผ้าขิดอีสาน",
+    "อีสานโมเดิร์น"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:13c71802eb8b507282c5",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "ออกแบบ ชุติมณฑน์ ผลงาน รางวัล Emmy และซีรีส์ไต้หวันเรื่องใหม่",
+   "url": "https://readthecloud.co/aokbab-chutimon",
+   "summary": "ออกแบบ ชุติมณฑน์ จึงเจริญสุขยิ่ง เป็นนักแสดงไทยคนแรกที่ … บทความ ออกแบบ ชุติมณฑน์ ผลงาน รางวัล Emmy และซีรีส์ไต้หวันเรื่องใหม่ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-29T03:25:52.000Z",
+   "categories": [
+    "บุคคล People",
+    "ฉลาดเกมส์โกง Bad Genius",
+    "ชุติมณฑน์ จึงเจริญสุขยิ่ง",
+    "นักแสดงไทย",
+    "ภาพยนตร์ไทย",
+    "วงการบันเทิงจีน",
+    "ออกแบบ ชุติมณฑน์ จึงเจริญสุขยิ่ง"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "film",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:e0f79ee8cc7680184804",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "โอเล่ ชิษณุชา สุขสร้อย ผ้าไหมพิมพ์ลายด้วยข้าว ทำอย่างไร",
+   "url": "https://readthecloud.co/khor",
+   "summary": "โอเล่ ชิษณุชา สุขสร้อย ใช้แป้งข้าวกันสีบนผ้าไหม ส่วนที่ … บทความ โอเล่ ชิษณุชา สุขสร้อย ผ้าไหมพิมพ์ลายด้วยข้าว ทำอย่างไร เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-29T02:55:37.000Z",
+   "categories": [
+    "บุคคล People",
+    "ขอ Khor",
+    "ผ้าย้อมคราม",
+    "ผ้าไหมทอมือสกลนคร",
+    "ผ้าไหมสกลนคร",
+    "สีธรรมชาติ",
+    "โอเล่ ชิษณุชา สุขสร้อย"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:9fa700fd3c7410b68913",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "japan",
+   "title": "Miyashita Park ชิบูย่า สวนดาดฟ้าเข้าฟรี มีอะไรบ้าง กี่โมงเปิด",
+   "url": "https://readthecloud.co/miyashita-park",
+   "summary": "Miyashita Park คือสวนสาธารณะบนดาดฟ้าศูนย์การค้าในชิบูย่ … บทความ Miyashita Park ชิบูย่า สวนดาดฟ้าเข้าฟรี มีอะไรบ้าง กี่โมงเปิด เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-29T02:37:46.000Z",
+   "categories": [
+    "ท่องเที่ยว Travel",
+    "ไลฟ์สไตล์ Lifestyle",
+    "Miyashita Park",
+    "NIKKEN SEKKEI",
+    "ชิบูย่า",
+    "พื้นที่สีเขียวกรุงเทพฯ",
+    "สถาปัตยกรรมญี่ปุ่น",
+    "โตเกียว"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:774e8c240e30e4fecd29",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "จีจินเกาะ คลองสาน เปิดกี่โมง ไปอย่างไร เจดีย์จีนและเต็กก่าคืออะไร",
+   "url": "https://readthecloud.co/cheechinkhor",
+   "summary": "จีจินเกาะ เป็นสถานที่ไหว้เจ้าและที่ทำการของสมาคมเต็กก่า … บทความ จีจินเกาะ คลองสาน เปิดกี่โมง ไปอย่างไร เจดีย์จีนและเต็กก่าคืออะไร เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-29T02:18:26.000Z",
+   "categories": [
+    "ไลฟ์สไตล์ Lifestyle",
+    "ท่องเที่ยว Travel",
+    "ความเชื่อจีน",
+    "จีจินเกาะ",
+    "พุทธมหายาน",
+    "ลัทธิขงจื๊อ",
+    "ลัทธิเต๋า",
+    "สมาคมเผยแผ่คุณธรรม",
+    "เต็กก่า"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:0a57e13a62eb2c0541e4",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "india",
+   "title": "เที่ยวมุมไบ 1 วัน เดินเมืองเก่า ไปไหนบ้าง ค่าเข้า วีซ่าคนไทย",
+   "url": "https://readthecloud.co/one-day-trip-mumbai",
+   "summary": "เที่ยวมุมไบ 1 วันให้คุ้ม ควรอยู่ในเมืองเก่าทางใต้ของเมื … บทความ เที่ยวมุมไบ 1 วัน เดินเมืองเก่า ไปไหนบ้าง ค่าเข้า วีซ่าคนไทย เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-29T02:00:03.000Z",
+   "categories": [
+    "ท่องเที่ยว Travel",
+    "บอมเบย์",
+    "ประวัติศาสตร์อินเดีย",
+    "มุมไบ",
+    "สถาปัตยกรรมอาณานิคม",
+    "เที่ยวมุมไบ",
+    "เที่ยวอินเดีย",
+    "เมืองเก่าอินเดีย"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:192117a9fff420a63f8f",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "sweden",
+   "title": "حمایت اتحادیه اروپا از اسب‌های چوبی سوئد؛ حفاظت از هنری چندصدساله",
+   "url": "https://parsi.euronews.com/2026/12/28/sweden-iconic-wooden-dala-horse-gains-eu-geographical-protection",
+   "summary": "اسب‌های چوبی رنگارنگ «دالا» که از مشهورترین نمادهای فرهنگی و سوغات سوئد به شمار می‌روند، تحت حمایت مقررات جدید اتحادیه اروپا قرار گرفتند؛ اقدامی که با هدف حفاظت از صنایع دستی بومی در برابر نمونه‌های تقلیدی وارداتی انجام شده است.",
+   "published": "2026-12-28T17:59:50.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:eb6b1006e7b3d31cdd4f",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "iraq",
+   "title": "کشف سردیس ۲۵۰۰ ساله دیو بین‌النهرین، الهام‌بخش فیلم «جن‌گیر»، در فرودگاه لندن",
+   "url": "https://parsi.euronews.com/2026/12/28/2500-year-old-mesopotamian-demon-pazuzu-exorcist-seized-at-london-airport",
+   "summary": "ماموران مرزی بریتانیا در فرودگاه هیتروی لندن سردیس سنگی ۲۵۰۰ ساله «پازوزو»، از دیوهای اساطیر بین‌النهرین را که الهام‌بخش فیلم ترسناک مشهور «جن‌گیر» بود، از مسافری به مقصد دبی ضبط کردند.",
+   "published": "2026-12-28T15:25:11.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "art4d:a4dbcd491293a22b2f1c",
+   "sourceId": "art4d",
+   "source": "art4d",
+   "home": "https://art4d.com/",
+   "lang": "th",
+   "topics": [
+    "architecture",
+    "interior",
+    "art",
+    "graphic"
+   ],
+   "region": "thailand",
+   "title": "GOLDEN PIN DESIGN AWARD 2026",
+   "url": "https://art4d.com/2026/12/golden-pin-design-award-2026",
+   "summary": "สำรวจผลงานที่ได้รับรางวัลจากเวที Golden Pin Design Award 2026 ที่สะท้อนศักยภาพของงานออกแบบในการสร้างคุณค่าและตอบโจทย์ความเปลี่ยนแปลงของโลกในหลากหลายมิติ",
+   "published": "2026-12-28T14:20:09.000Z",
+   "categories": [
+    "DESIGN",
+    "UPDATE",
+    "Special Award",
+    "Best Concept Design Award",
+    "Golden Pin Concept Design Award",
+    "Honorary Award",
+    "product design",
+    "communication design",
+    "Integration Design",
+    "spatial design",
+    "Golden Pin Design Award 2026",
+    "Best Design Award"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "graphic",
+   "obituary": false
+  },
+  {
+   "id": "baanlaesuan:ba3a89a4fab09c7d7858",
+   "sourceId": "baanlaesuan",
+   "source": "บ้านและสวน",
+   "home": "https://www.baanlaesuan.com/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture"
+   ],
+   "region": "thailand",
+   "title": "10 บ้านสวยยอดนิยม ที่มียอดเข้าชมสูงสุด ประจำปี 2026",
+   "url": "https://baanlaesuan.com/380331/houses/houses-of-the-year-2026",
+   "summary": "รวม 10 บ้านยอดนิยม ปี 2026 กับไอเดียแบบบ้านอยู่สบายที่ออกแบบตามชีวิตจริง ที่นักอ่าน บ้านและสวน ชื่นชอบมากที่สุด",
+   "published": "2026-12-28T12:31:27.000Z",
+   "categories": [
+    "Houses",
+    "บ้านสวย"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "interior",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:0e780975bc20f1df6996",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "egypt",
+   "title": "«برند نوبی»؛ چگونه «پادشاه» مصر محمد منیر عشق به زبان را از نیل تا اروپا برد؟",
+   "url": "https://parsi.euronews.com/2026/12/28/brand-nubian-how-egypts-king-mohamed-mounir-spread-his-love-of-language-from-the-nile-to-e",
+   "summary": "محمد منیر، خواننده مصری که هفته پیش در ۷۲سالگی درگذشت، با ترانه‌های عربی در جهان عرب مشهور بود؛ اما در اروپا به نوبی می‌خواند، زبانی که نگران از بین رفتن آن در میان نسل جوان بود.",
+   "published": "2026-12-28T11:38:18.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": true
+  },
+  {
+   "id": "euronews-fa:e308e89deeff9fafb142",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "armenia",
+   "title": "موزه آکروپولیس؛ تمدن ناشناخته ارمنستان پیش از مسیحیت و پیوندهایش با جهان یونان",
+   "url": "https://parsi.euronews.com/2026/12/28/the-acropolis-museum-armenias-pre-christian-civilization-and-its-links-to-the-greek-worl",
+   "summary": "نمایشگاهی دوره‌ای و چشمگیر که با ۲۰۰ شیء باستانی، فرهنگ ارمنستان را از دوران پارینه‌سنگی تا ظهور مسیحیت در قرن چهارم میلادی معرفی می‌کند.",
+   "published": "2026-12-28T08:30:10.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "art4d:eb85da11a9ac281d408c",
+   "sourceId": "art4d",
+   "source": "art4d",
+   "home": "https://art4d.com/",
+   "lang": "th",
+   "topics": [
+    "architecture",
+    "interior",
+    "art",
+    "graphic"
+   ],
+   "region": "thailand",
+   "title": "CENTRAL NORTHVILLE",
+   "url": "https://art4d.com/2026/12/central-northville",
+   "summary": "เมื่อธรรมชาติกลายเป็นหัวใจสำคัญของงานออกแบบ Central Northville จึงนำเสนอการผสานสถาปัตยกรรมและธรรมชาติผ่านประสบการณ์ที่สัมผัสได้จริง",
+   "published": "2026-12-28T04:12:54.000Z",
+   "categories": [
+    "UPDATE",
+    "DESIGN",
+    "plant",
+    "people",
+    "Nature",
+    "Central Northville",
+    "Plan Associates",
+    "Urban Green Landmark",
+    "PHTAA",
+    "shopping centers",
+    "everyday living",
+    "Community",
+    "leisure",
+    "Landscape Collaboration",
+    "experience",
+    "architecture",
+    "biophilic design",
+    "design"
+   ],
+   "image": null,
+   "check": "word list only",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:af961f4eac47186e930a",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "japan",
+   "title": "Shinzaburo Hanpu กระเป๋าผ้าใบเกียวโต ซ่อมได้ ซื้อที่ไหน",
+   "url": "https://readthecloud.co/makoto-ichizawa-shinzaburo-hanpu",
+   "summary": "Ichizawa Shinzaburo Hanpu คือร้านกระเป๋าผ้าใบจากเกียวโต … บทความ Shinzaburo Hanpu กระเป๋าผ้าใบเกียวโต ซ่อมได้ ซื้อที่ไหน เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-28T03:15:48.000Z",
+   "categories": [
+    "ธุรกิจ Business",
+    "Shinzaburo Hanpu Kaban",
+    "กระเป๋าญี่ปุ่น",
+    "กระเป๋าผ้าเกียวโต",
+    "กระเป๋าแฮนด์เมด",
+    "งานฝีมือญี่ปุ่น",
+    "แบรนด์ญี่ปุ่น"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:27e1ecccd79683e28a65",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "usa",
+   "title": "The Bear ซีรีส์ครัวเดือดจากร้านแซนด์วิชจริง มีกี่ซีซัน ดูที่ไหน",
+   "url": "https://readthecloud.co/the-bear",
+   "summary": "The Bear คือซีรีส์เกี่ยวกับเชฟหนุ่มที่กลับมารับช่วงร้าน … บทความ The Bear ซีรีส์ครัวเดือดจากร้านแซนด์วิชจริง มีกี่ซีซัน ดูที่ไหน เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-28T02:58:08.000Z",
+   "categories": [
+    "บันเทิง Entertainment",
+    "disney",
+    "The Bear",
+    "ซีรีส์ FX",
+    "ซีรีส์ฝรั่ง",
+    "วงการร้านอาหาร",
+    "เชฟมืออาชีพ"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "film",
+   "obituary": false
+  },
+  {
+   "id": "baanlaesuan:5a51c68e8dee63e875a6",
+   "sourceId": "baanlaesuan",
+   "source": "บ้านและสวน",
+   "home": "https://www.baanlaesuan.com/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture"
+   ],
+   "region": "thailand",
+   "title": "10 สวนสวยยอดฮิต ครองใจนักอ่านบ้านและสวน ประจำปี 2026",
+   "url": "https://baanlaesuan.com/380297/gardens/gardens-of-the-year-2026",
+   "summary": "รวม 10 สวนสวยยอดฮิต ปี 2026 กับไอเดียจัดสวนในบ้านที่สวยและใช้งานได้จริง โดนใจนักอ่าน บ้านและสวน เลือกแรงบันดาลใจที่ใช่ แล้วเปลี่ยนพื้นที่ข้างบ้านให้เป็นมุมโปรดของทุกคน",
+   "published": "2026-12-28T00:00:00.000Z",
+   "categories": [
+    "Gardens",
+    "สวนสวย"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:5cd5cd60a51bf36d33f2",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "france",
+   "title": "از دیدرو تا دالی؛ آسیاب کاغذسازی قرون وسطایی فرانسه همچنان فعال است",
+   "url": "https://parsi.euronews.com/2026/12/27/from-diderot-to-dali-an-old-medieval-mill-has-stood-the-test-of-time-and-still-produces-it",
+   "summary": "آسیابی قدیمی در مرکز فرانسه پس از گذشت چندین قرن همچنان به تولید کاغذ به روش سنتی ادامه می‌دهد؛ کاغذهایی که از دایرةالمعارف دیدرو و قانون اساسی فرانسه گرفته تا آثار پابلو پیکاسو و سالوادور دالی، میزبان بخش‌هایی از تاریخ اندیشه، سیاست و هنر اروپا بوده‌اند.",
+   "published": "2026-12-27T12:33:28.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:087d684fca3031cfe07f",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "iran",
+   "title": "مسعود فردمنش، ترانه‌سرای «حکایت» و صدای آشنای موسیقی پاپ ایران درگذشت",
+   "url": "https://parsi.euronews.com/2026/12/27/masoud-fardmanesh-iranian-songwriter-singer-hekayat-dies-at-76",
+   "summary": "مسعود فردمنش، شاعر، ترانه‌سرا، آهنگساز و خواننده ایرانی که با مجموعه آلبوم‌های «حکایت» و همکاری با خوانندگانی چون ابی، معین، گوگوش و سیاوش قمیشی به شهرت رسید، پس از سال‌ها ابتلا به بیماری پارکینسون در آمریکا درگذشت.",
+   "published": "2026-12-27T11:29:51.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": true
+  },
+  {
+   "id": "farda-culture:6afc34e41b5811f11be4",
+   "sourceId": "farda-culture",
+   "source": "رادیو فردا · فرهنگ و هنر",
+   "home": "https://www.radiofarda.com/",
+   "lang": "fa",
+   "topics": [
+    "film",
+    "art"
+   ],
+   "region": "iran",
+   "title": "مسعود فردمنش، ترانه‌سرا و خواننده سرشناس، بر اثر بیماری درگذشت",
+   "url": "https://radiofarda.com/a/33928600.html",
+   "summary": "مسعود فردمنش، شاعر و ترانه‌سرا و خواننده، که بیشتر به خاطر دکلمه‌های خود معروف بود روز شنبه، پنجم دی‌ماه، در ۷۶ سالگی در آمریکا درگذشت. فَتیِه عامری، همسر او، در شبکه اینستاگرام خبر داد که مسعود فردمنش در پی ابتلا به بیماری پارکیسنون درگذشته است. فردمنش از جمله آن دسته از ترانه‌سرایان ایران بود که آثارشان در شکل‌گیری خاطرات چند نسل از مخاطبان موسیقی پاپ کشور نقش داشته است. نخستین ترانه شناخته‌شده او «عروس نازت می‌شم» بود که نسرین آن را خواند و اجرا کرد. مسعود فردمنش پیش از انقلاب همافر و...",
+   "published": "2026-12-27T08:24:08.000Z",
+   "categories": [
+    "خبرهای کوتاه",
+    "ايران",
+    "فرهنگ و هنر",
+    "بایگانی"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": true
+  },
+  {
+   "id": "euronews-fa:57e9eb9444b3d35f60e3",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "france",
+   "title": "خاطره‌های ماندگار؛ آشنایی با فرانسوی‌هایی که فیلم‌های خانگی قدیمی را زنده می‌کنند",
+   "url": "https://parsi.euronews.com/2026/12/27/lasting-memories-meet-the-french-film-fans-giving-old-home-movies-a-new-lease-of-life",
+   "summary": "گروهی آرشیودار سیار در فرانسه با دیجیتالی کردن حلقه‌های ۸ میلی‌متری و نوارهای ویدئویی قدیمی، فیلم‌های خانوادگی فراموش‌شده را حفظ می‌کنند. این تصاویر زندگی روزمره نسل‌ها را نشان می‌دهد و پیوند خانواده‌ها با گذشته‌شان را زنده می‌کند.",
+   "published": "2026-12-27T07:17:56.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "film",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:a15ebb41ad68e3ed25ff",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "12 ดอกไม้โบราณปลูกง่าย ชอบแดด มีอะไรบ้าง ต้นไหนมีพิษ",
+   "url": "https://readthecloud.co/vintage-flower",
+   "summary": "ดอกไม้โบราณที่ปลูกง่ายและชอบแดด 12 ชนิดมีดังนี้ สีม่วงแ … บทความ 12 ดอกไม้โบราณปลูกง่าย ชอบแดด มีอะไรบ้าง ต้นไหนมีพิษ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-27T03:34:18.000Z",
+   "categories": [
+    "ไลฟ์สไตล์ Lifestyle",
+    "12 vintage flower",
+    "จัดสวน",
+    "ดอกไม้ปลูกง่าย",
+    "ดอกไม้ย้อนยุค",
+    "ดอกไม้ไทย",
+    "ไม้ดอกไม้ประดับ"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:5ccbccfb3935712993d8",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "The Memory at On On Hotel ภูเก็ต ราคาห้องและประวัติ",
+   "url": "https://readthecloud.co/stay-5",
+   "summary": "The Memory at On On Hotel คือโรงแรมออนออนเดิม ตั้งอยู่ท … บทความ The Memory at On On Hotel ภูเก็ต ราคาห้องและประวัติ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-27T03:27:35.000Z",
+   "categories": [
+    "ท่องเที่ยว Travel",
+    "The Memory at On On Hotel",
+    "ชิโนโปรตุกีส",
+    "ที่พักภูเก็ต",
+    "ภูเก็ต",
+    "สถาปัตยกรรมเก่า",
+    "โรงแรมออน ออน"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:edb6fdf7599e939d5fb6",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "Thailand Biennale 2023 เชียงราย ผลงานถาวร 3 แห่งหลังงานจบ",
+   "url": "https://readthecloud.co/thailandbiennale-chiangrai-2023",
+   "summary": "Thailand Biennale เชียงราย จบลงเมื่อวันที่ 30 เมษายน 25 … บทความ Thailand Biennale 2023 เชียงราย ผลงานถาวร 3 แห่งหลังงานจบ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-27T03:06:28.000Z",
+   "categories": [
+    "ท่องเที่ยว Travel",
+    "Thailand Biennale 2023",
+    "งานศิลปะร่วมสมัย",
+    "ศิลปินนานาชาติ",
+    "ศิลปินไทย",
+    "เชียงราย",
+    "เทศกาลศิลปะ"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:183eda3542b9760ec7ca",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "6 ร้านเก่าเยาวราชที่ยังเปิดอยู่ เวลาเปิด วันหยุด และราคา",
+   "url": "https://readthecloud.co/chinatown-shophouses",
+   "summary": "ร้านเก่าเยาวราชหกร้านนี้เปิดไม่พร้อมกัน เอ็กเต็งผู่กี่ช … บทความ 6 ร้านเก่าเยาวราชที่ยังเปิดอยู่ เวลาเปิด วันหยุด และราคา เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-27T02:55:44.000Z",
+   "categories": [
+    "ท่องเที่ยว Travel",
+    "7 ร้านเก่าเยาวราช",
+    "ซอยวานิช 1",
+    "ประวัติศาสตร์การค้า",
+    "สำเพ็ง",
+    "เยาวราช",
+    "ไชนาทาวน์กรุงเทพฯ"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:fc5a9deb40d6835bda8f",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "พิพิธภัณฑ์อุดรธานี อาคารเรียนสตรีเก่าที่กลายเป็นแหล่งเรียนรู้",
+   "url": "https://readthecloud.co/udonthani-museum",
+   "summary": "พิพิธภัณฑ์อุดรธานี เล่าประวัติของเมืองไว้ในอาคารสองชั้น … บทความ พิพิธภัณฑ์อุดรธานี อาคารเรียนสตรีเก่าที่กลายเป็นแหล่งเรียนรู้ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-27T02:45:58.000Z",
+   "categories": [
+    "ท่องเที่ยว Travel",
+    "บ้านเชียง",
+    "ประวัติศาสตร์ไทย",
+    "พิพิธภัณฑ์",
+    "สถาปัตยกรรมตะวันตก",
+    "อุดรธานี",
+    "โรงเรียนสตรี"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "architecture",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:b34af27311b6edf0cce1",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "วิภาวดี พัฒนพงศ์พิบูล ออกแบบโรงแรมไหนบ้าง รวมผลงาน P49",
+   "url": "https://readthecloud.co/designer-9",
+   "summary": "วิภาวดี พัฒนพงศ์พิบูล คือนักออกแบบภายในผู้ก่อตั้งบริษัท … บทความ วิภาวดี พัฒนพงศ์พิบูล ออกแบบโรงแรมไหนบ้าง รวมผลงาน P49 เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-27T02:32:23.000Z",
+   "categories": [
+    "ธุรกิจ Business",
+    "บุคคล People",
+    "P49DEESIGN AND ASSOCIATES",
+    "นักออกแบบไทย",
+    "มัณฑนากร",
+    "วิภาวดี พัฒนพงศ์พิบูล",
+    "ออกแบบภายใน",
+    "ออกแบบโรงแรม"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "interior",
+   "obituary": false
+  },
+  {
+   "id": "readthecloud:44b860027286755979ef",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "เจี๊ยบ วรรธนา วีรยวรรธน กับเพลงและบทละครในนามเนปาลี",
+   "url": "https://readthecloud.co/wattana-weerayawattana",
+   "summary": "เจี๊ยบ วรรธนา วีรยวรรธน เป็นนักแต่งเพลงเจ้าของผลงานอย่า … บทความ เจี๊ยบ วรรธนา วีรยวรรธน กับเพลงและบทละครในนามเนปาลี เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-27T02:00:58.000Z",
+   "categories": [
+    "บุคคล People",
+    "การเตรียมตัวเกษียณ",
+    "ชีวิตวัย 50",
+    "นักเขียนบทละคร",
+    "นักแต่งเพลง",
+    "วรรธนา วีรยวรรธน",
+    "เจี๊ยบ วรรธนา วีรยวรรธน"
+   ],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:cbfaf5f27742c5f5aa17",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "estonia",
+   "title": "از بوم نقاشی تا لباس؛ همکاری دو هنرمند استونیایی در دوسالانه ونیز",
+   "url": "https://parsi.euronews.com/2026/12/26/estonian-designer-painter-fashion-collection-venice-biennale-2026",
+   "summary": "دو هنرمند استونیایی در دوسالانه ونیز مد و نقاشی را به هم پیوند زدند. لیلی یاهیلو مجموعه‌ای از لباس‌ها را برای مریک استنا طراحی کرد که هنگام نقاشی زنده در برابر بازدیدکنندگان می‌پوشید. این همکاری با الهام از مادری، زنانگی و هنر رنسانس شکل گرفت و سرانجام به یک مجموعه تجاری تبدیل شد.",
+   "published": "2026-12-26T16:29:27.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
+  },
+  {
+   "id": "euronews-fa:b16a9f0bccf947468694",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "iran",
+   "title": "احمد طالبی‌نژاد به یورونیوز: بیضایی شکسپیر ایران است",
+   "url": "https://parsi.euronews.com/2026/12/26/exclusive-interview-ahmad-talebinejad-iran-cinema-bahram-bayzai",
+   "summary": "پنجم دی، روز تولد و مرگ بهرام بیضایی است؛ هنرمندی که احتمالا در تاریخ ایران بی‌تکرار خواهد بود. بیضایی با مجموعه آثار پرشمارش، بر غنای فرهنگ و هنر و ادبیات ایران افزود ولی دلخوری‌های عمیق و برحق او از آنچه در ایران بر او رفت، سبب شد نهایتا ترجیح دهد در خاکی غیر از خاک ایران دفن شود.",
+   "published": "2026-12-26T13:35:38.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "film",
+   "obituary": true
+  },
+  {
+   "id": "euronews-fa:b9fb10ab4c6378d0ab3a",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "iran",
+   "title": "۱۸ اثر تاریخی دوره‌های سلجوقی و ایلخانی چطور از ترکیه به ایران بازگردانده شد؟",
+   "url": "https://parsi.euronews.com/2026/12/26/turkey-returns-18-iranian-seljuk-ilkhanid-artifacts-istanbul-private-collector",
+   "summary": "یک مجموعه‌دار در استانبول برای ثبت تعدادی از اشیای تاریخی در مجموعه شخصی خود به موزه باستان‌شناسی این شهر مراجعه کرد. اما بررسی کارشناسان سرنوشت دیگری برای این آثار رقم زد؛ آثاری که قدمت برخی از آنها به نزدیک هزار سال پیش می‌رسد.",
+   "published": "2026-12-26T13:30:17.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model",
+   "topic": "art",
+   "obituary": false
   },
   {
    "id": "casabrutus:6193300cc7857e294bc9",
@@ -420,279 +3169,6 @@
    "summary": "村上隆が歌川広重の「名所江戸百景」をオマージュしたシリーズを毎週末に紹介する連載【今日の名所江戸百景 by 村上隆】。西洋の画家たちに「認知革命」を引き起こした日本美術の衝撃を村上隆が読み解きます。",
    "published": "2027-01-01T22:00:02.000Z",
    "categories": [],
-   "image": null
-  },
-  {
-   "id": "universetoday:4dd3fdc036fe8d4bc37d",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "5 Survival Strategies for Life on Mars",
-   "url": "https://universetoday.com/articles/5-survival-strategies-for-life-on-mars",
-   "summary": "Astrobiologists have laid out five adaptation strategies that life forms could use to survive under the harsh conditions on Mars — and have even described a hypothetical microbe capable of combining several of those strategies.",
-   "published": "2027-01-01T21:37:00.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "nasa-science:fa19f49e3a2873041ffc",
-   "sourceId": "nasa-science",
-   "source": "NASA Science",
-   "home": "https://science.nasa.gov/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Cosmic Origins at AAS 249, Jan 2026",
-   "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/cosmic-origins-at-aas-249-jan-2026",
-   "summary": "The 249th AAS meeting (joint with the Historical Astronomy Division) will be held 10–14 January 2027 in Salt Lake City at the Salt Palace Convention Center.",
-   "published": "2027-01-01T21:34:20.000Z",
-   "categories": [
-    "Cosmic Origins Program"
-   ],
-   "image": null
-  },
-  {
-   "id": "nasa-science:ee28c5959930a76af5b9",
-   "sourceId": "nasa-science",
-   "source": "NASA Science",
-   "home": "https://science.nasa.gov/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Fornax Initiative at AAS 249, January 2027",
-   "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/fornax-initiative-at-aas-249-january-2027",
-   "summary": "Cloud-Based Workflows for NASA Astrophysics Data. This Splinter will introduce astronomers to cloud-based workflows for discovering, accessing, visualizing, and analyzing NASA Astrophysics Data.",
-   "published": "2027-01-01T21:34:09.000Z",
-   "categories": [
-    "Cosmic Origins Program"
-   ],
-   "image": null
-  },
-  {
-   "id": "nasa-science:ad6435f55d0af051fbc4",
-   "sourceId": "nasa-science",
-   "source": "NASA Science",
-   "home": "https://science.nasa.gov/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "AAS Meeting 249, Jan 2027",
-   "url": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/aas-meeting-249-jan-2027",
-   "summary": "AAS Meeting Joint with the Historical Astronomy Division, Salt Lake City, Utah 10-14 Jan 2027",
-   "published": "2027-01-01T21:34:03.000Z",
-   "categories": [
-    "Physics of the Cosmos"
-   ],
-   "image": null
-  },
-  {
-   "id": "nasa-science:f1d7110e66003207d19c",
-   "sourceId": "nasa-science",
-   "source": "NASA Science",
-   "home": "https://science.nasa.gov/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Fornax Initiative at AAS 249, Jan 2027",
-   "url": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/fornax-initiative-at-aas-249-jan-2027",
-   "summary": "Cloud-Based Workflows for NASA Astrophysics Data. This Splinter will introduce astronomers to cloud-based workflows for discovering, accessing, visualizing, and analyzing NASA Astrophysics Data.",
-   "published": "2027-01-01T21:33:52.000Z",
-   "categories": [
-    "Physics of the Cosmos"
-   ],
-   "image": null
-  },
-  {
-   "id": "universetoday:bcdba5b9fe8b016cac7a",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "A Hot Active Star is Sucking the Gas Away from its Planet",
-   "url": "https://universetoday.com/articles/a-hot-active-star-is-sucking-the-gas-away-from-its-planet",
-   "summary": "Life can be tough for a newborn planet circling close to an active young star. Stellar winds can blow the planet's atmosphere into space, leaving behind a forlorn-looking surface. Radiation can bake the landscape, as well. Now, astronomers have spotted a young Neptune-sized planet that's having its atmosphere sucked away and funneled toward its parent star. That's in addition to radiation and stellar winds from the star. It's a first for exoplanet scientists: a never-before-seen example of magnetic siphoning, a type of phenomenon known as magnetic star-planet interaction.",
-   "published": "2027-01-01T21:17:52.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "space-com:e658f8bcf96c01cd0882",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "On this day in space! Jan. 1, 1801: Sicilian astronomer Giuseppe Piazzi discovers dwarf planet Ceres, the largest asteroid in the asteroid belt",
-   "url": "https://space.com/space-exploration/on-this-day-in-space-january-1-2027",
-   "summary": "On January 1, 1801, a Sicilian astronomer named Giuseppe Piazzi discovered the dwarf planet Ceres orbiting the sun between Mars and Jupiter. Here's why it mattered.",
-   "published": "2027-01-01T16:33:36.000Z",
-   "categories": [
-    "Space Exploration"
-   ],
-   "image": null
-  },
-  {
-   "id": "space-com:75b87fd64af17dc85c7f",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "New Year's fireworks from space | Space photo of the day for Jan. 1, 2027",
-   "url": "https://space.com/space-exploration/international-space-station/new-years-fireworks-from-space-space-photo-of-the-day-for-jan-1-2027",
-   "summary": "Amid the shining night lights from cities across Europe, astronauts on the International Space Station could see the sparkle of fireworks in celebration of the New Year.",
-   "published": "2027-01-01T16:07:40.000Z",
-   "categories": [
-    "International Space Station",
-    "Space Exploration",
-    "Missions"
-   ],
-   "image": null
-  },
-  {
-   "id": "space-com:2ccce7cd5ce0b3d13c3d",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Venus, Mars and Jupiter put on a show this January — here's when to see them",
-   "url": "https://space.com/stargazing/venus-mars-and-jupiter-put-on-a-show-this-january-heres-when-to-see-them",
-   "summary": "From a dazzling Venus in the morning sky to Mars and Jupiter brightening ahead of opposition, January is a rewarding month for planet watchers.",
-   "published": "2027-01-01T16:00:00.000Z",
-   "categories": [
-    "Stargazing"
-   ],
-   "image": null
-  },
-  {
-   "id": "space-com:c72b0d54c644c106438d",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Artemis III, Starship, Blue Moon and more: 12 space missions to watch in 2027",
-   "url": "https://space.com/space-exploration/missions/artemis-iii-starship-blue-moon-and-more-12-space-missions-to-watch-in-2027",
-   "summary": "From NASA's next Artemis mission and a new generation of lunar landers to Mars exploration and asteroid hunting, 2027 is shaping up to be another big year for spaceflight.",
-   "published": "2027-01-01T16:00:00.000Z",
-   "categories": [
-    "Missions",
-    "Space Exploration"
-   ],
-   "image": null
-  },
-  {
-   "id": "universetoday:2f20f2831dee4cbf8cbd",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Why We Still Can’t Agree If We’ve Found Alien Life—And How to Fix It",
-   "url": "https://universetoday.com/articles/why-we-still-cant-agree-if-weve-found-alien-lifeand-how-to-fix-it",
-   "summary": "It’s become a recurring theme in recent years: scientists find something that might indicate that there’s life on another planet. The media goes crazy, other scientists start arguing about the claims in public, then the press cycle moves on, the excitement fades away, and most people are unclear about whether we actually discovered anything in the first place. A new paper from Jacob Haqq-Misra of the Blue Marble Space Institute of Science, posted in preprint form on arXiv, explains why these debates seem to keep stalling out, and offers an alternative path to potentially finally resolving at least some of them. But unfortunately, after cataloging 11 different claims of extraterrestrial life over the past 100+ years, not a single one of them can be said to be “proven.”",
-   "published": "2027-01-01T15:49:15.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "nasa-science:c9265de7104cec36aed1",
-   "sourceId": "nasa-science",
-   "source": "NASA Science",
-   "home": "https://science.nasa.gov/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Get to Know Phytos",
-   "url": "https://science.nasa.gov/pace-phytopia-know",
-   "summary": "",
-   "published": "2027-01-01T14:30:34.000Z",
-   "categories": [
-    "PACE (Plankton, Aerosol, Cloud, Ocean Ecosystem)",
-    "Goddard Space Flight Center"
-   ],
-   "image": null
-  },
-  {
-   "id": "space-com:d7b1f800e196bc827bee",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Full Moon names for 2027 — When to see them and how they got their names",
-   "url": "https://space.com/stargazing/full-moon-names-for-2027-when-to-see-them-and-how-they-got-their-names",
-   "summary": "From the Wolf Moon to the Cold Moon, discover the origins of each full moon's name and when to see them in 2027.",
-   "published": "2027-01-01T13:00:00.000Z",
-   "categories": [
-    "Stargazing"
-   ],
-   "image": null
-  },
-  {
-   "id": "sorae:0407e13063305b8985b1",
-   "sourceId": "sorae",
-   "source": "sorae",
-   "home": "https://sorae.info/",
-   "lang": "ja",
-   "topics": [
-    "sky"
-   ],
-   "title": "最古の「月の写真」は火災で失われた？ 撮影の始まりと、現存する最古の一枚",
-   "url": "https://sorae.info/astronomy/20270102-daguerre-moon.html",
-   "summary": "188年前の1839年1月2日（パリ現地日付）、フランスの発明家ルイ・ダゲール（Louis Daguerre）が、月を初めて写真に収めたとされています。APS（米国物理学会）の解説によると、その写真は同年3月、ダゲールの…",
-   "published": "2027-01-01T11:25:28.000Z",
-   "categories": [
-    "天文",
-    "月の話題"
-   ],
-   "image": null
-  },
-  {
-   "id": "sorae:7e22edf6472e6d9d3ce0",
-   "sourceId": "sorae",
-   "source": "sorae",
-   "home": "https://sorae.info/",
-   "lang": "ja",
-   "topics": [
-    "sky"
-   ],
-   "title": "星が生まれる場所を示す“金色”の輝き 超大型望遠鏡VLTが観測した棒渦巻銀河「NGC 4303」",
-   "url": "https://sorae.info/astronomy/20270101-ngc-4303.html",
-   "summary": "こちらは、ESO（ヨーロッパ南天天文台）のVLT（超大型望遠鏡）が観測した棒渦巻銀河「NGC 4303」。おとめ座の方向、地球から約5500万光年先にあります。18世紀に作成された「メシエカタログ」での名前「M61（Me…",
-   "published": "2027-01-01T08:30:27.000Z",
-   "categories": [
-    "天文",
-    "VLT",
-    "ヨーロッパ南天天文台",
-    "棒渦巻銀河",
-    "銀河"
-   ],
    "image": null
   },
   {
@@ -772,47 +3248,6 @@
    "image": null
   },
   {
-   "id": "nasa-science:1982679080b8dfe505c3",
-   "sourceId": "nasa-science",
-   "source": "NASA Science",
-   "home": "https://science.nasa.gov/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "APOD – 2027 January 1: An Atlas of the Southern Summer Sky",
-   "url": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky",
-   "summary": "",
-   "published": "2027-01-01T05:05:00.000Z",
-   "categories": [
-    "APOD"
-   ],
-   "image": null
-  },
-  {
-   "id": "nasa-science:cea1751e1e30aead65ea",
-   "sourceId": "nasa-science",
-   "source": "NASA Science",
-   "home": "https://science.nasa.gov/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "2027 and Still Counting",
-   "url": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting",
-   "summary": "Cyclones, rock, sediment, and snow spell out the new year, which brings a few milestone numbers of its own.",
-   "published": "2027-01-01T05:00:00.000Z",
-   "categories": [
-    "Earth Observatory",
-    "Aqua",
-    "Landsat 8 / LDCM (Landsat Data Continuity Mission)",
-    "Landsat 9",
-    "NOAA-20 (JPSS-1)",
-    "Terra"
-   ],
-   "image": null
-  },
-  {
    "id": "casabrutus:426388a98a51b4488548",
    "sourceId": "casabrutus",
    "source": "Casa BRUTUS",
@@ -828,22 +3263,6 @@
    "url": "https://casabrutus.com/categories/design/497729",
    "summary": "〈スマイソン〉と〈バーバリー〉が初コラボレーション。",
    "published": "2027-01-01T02:25:40.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "universetoday:633375fadd571db28ea2",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Voyager 1 Sends Science Data Again After 33-Day Blackout",
-   "url": "https://universetoday.com/articles/voyager-1-sends-science-data-again-after-33-day-blackout",
-   "summary": "NASA’s Voyager 1 spacecraft has helped scientists and the space-faring public gain exciting new insights into Jupiter, Saturn, and its many moons before its trajectory took it on an exit path out of the solar system while its sister spacecraft, Voyager 2, continued onward to Uranus and Neptune. Even after traveling in space for almost 50 years, scientists continue using its data and images to conduct groundbreaking research. However, with age comes with operational decline, as Voyager 1 stopped transmitting science data on November 14.",
-   "published": "2027-01-01T02:09:22.000Z",
    "categories": [],
    "image": null
   },
@@ -867,56 +3286,6 @@
    "image": null
   },
   {
-   "id": "universetoday:525472edc13dcaf9e7f2",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Curiosity Hits 5,112 Sols, Breaks Mars Surface Record",
-   "url": "https://universetoday.com/articles/curiosity-hits-5112-sols-breaks-mars-surface-record",
-   "summary": "Arriving on Mars in August 2012, NASA’s Curiosity rover has spent more than 14 years exploring the impact basin and dry lakebed, Gale Crater, while providing scientists with new and exciting insights into Mars’ ancient and watery past. This includes finding evidence that flowing rivers fed lakes billions of years ago, finding evidence that Mars experienced several wet-and-dry cycles, and even finding evidence of organic molecules and carbon-based building blocks of life.",
-   "published": "2027-01-01T00:14:58.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "universetoday:055b2661e40af34b0d4e",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "NASA's MAGGIE Mission Enters Phase II Development",
-   "url": "https://universetoday.com/articles/nasas-maggie-mission-enters-phase-ii-development",
-   "summary": "The Mars Aerial and Ground Global Intelligent Explorer (MAGGIE) concept, a compact, fixed-wing, solar-powered, electric, vertical takeoff/landing aircraft, has entered 2026 NAIC Phase II development.",
-   "published": "2026-12-31T22:00:34.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "nasa-science:b5224941411d7a5c5ac9",
-   "sourceId": "nasa-science",
-   "source": "NASA Science",
-   "home": "https://science.nasa.gov/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Antarctic Resilience and Knowledge",
-   "url": "https://science.nasa.gov/sciact-team/antarctic-resilience-and-knowledge",
-   "summary": "Inviting the public to help scientists study Antarctica’s penguins, seals, whales, and their changing habitats using NASA satellite data",
-   "published": "2026-12-31T18:39:21.000Z",
-   "categories": [
-    "Science Activation"
-   ],
-   "image": null
-  },
-  {
    "id": "euronews-fa:3061f25c679514449996",
    "sourceId": "euronews-fa",
    "source": "Euronews Persian (culture)",
@@ -936,266 +3305,6 @@
    "image": null
   },
   {
-   "id": "space-com:acdc9fb5a36a7b4ed4b5",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "NASA's OSIRIS-APEX probe used Earth as a stand-in to practice hunting for habitable planets",
-   "url": "https://space.com/astronomy/earth/nasas-osiris-apex-probe-used-earth-as-a-stand-in-to-practice-hunting-for-habitable-planets",
-   "summary": "NASA's OSIRIS-APEX studied Earth as if it were a distant exoplanet, using sunlight glinting off the oceans to help scientists search for habitable worlds.",
-   "published": "2026-12-31T16:00:00.000Z",
-   "categories": [
-    "Earth",
-    "Astronomy",
-    "Solar System"
-   ],
-   "image": null
-  },
-  {
-   "id": "space-com:087bac4db4f51cc85e25",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Party at the Artemis launch pad | Space photo of the day for Dec. 31, 2026",
-   "url": "https://space.com/space-exploration/artemis/party-at-the-artemis-launch-pad-space-photo-of-the-day-for-dec-31-2026",
-   "summary": "NASA's employees and their families came out to celebrate the Artemis team’s accomplishments in 2026 on Tuesday, Dec. 29 at the Kennedy Space Center Launch Complex 39B in Florida.",
-   "published": "2026-12-31T15:52:16.000Z",
-   "categories": [
-    "Artemis",
-    "Space Exploration",
-    "Missions"
-   ],
-   "image": null
-  },
-  {
-   "id": "nasa-iotd:5d8a1ec898181659fbf6",
-   "sourceId": "nasa-iotd",
-   "source": "NASA Image of the Day",
-   "home": "https://www.nasa.gov/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Artemis III SLS Short Stack Rolls Out",
-   "url": "https://nasa.gov/image-detail/artemis-iii-space-launch-system-short-stack-rollout",
-   "summary": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in its short stack configuration as it rolls out of the Vehicle Assembly Building to Launch Complex 39B, Monday, Dec. 28, 2026, at NASA’s Kennedy Space Center in Florida.",
-   "published": "2026-12-31T15:38:00.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "euronews-fa:9f0b7bbf0432f231e457",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "طرح‌های برنده معماری در اروپا در مسیر «بازسازیِ بهتر» معماری را از نو تعریف کرده‌اند",
-   "url": "https://parsi.euronews.com/2026/12/31/build-back-better-the-award-winning-designs-in-europe-redefining-architecture",
-   "summary": "جشنواره جهانی معماری ۲۰۲۶ به پروژه‌هایی که رابطه میان ساختمان‌ها و کاربرانشان را بازاندیشی می‌کنند، جایزه داد؛ از بازاستفاده خلاقانه تا فضاهای مدنی، دفاتر و حمل‌ونقل. با پروژه‌های برنده در اروپا آشنا شوید.",
-   "published": "2026-12-31T15:28:59.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "space-com:7d51737d76a25e0c8081",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "On this day in space! Dec. 31, 2004: NASA's Cassini spacecraft flies by Saturn's walnut moon Iapetus",
-   "url": "https://space.com/space-exploration/on-this-day-in-space-december-31-2026",
-   "summary": "On Dec. 31, 2004, NASA's Cassini spacecraft flew by Iapetus, Saturn's third largest moon. Here's why the flyby mattered.",
-   "published": "2026-12-31T15:07:30.000Z",
-   "categories": [
-    "Space Exploration"
-   ],
-   "image": null
-  },
-  {
-   "id": "universetoday:63d55da24589c2a500d7",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "The Quadrantid Meteors, Earth at Perihelion and Venus at Dawn Kick Off the New Year",
-   "url": "https://universetoday.com/articles/the-quadrantid-meteors-earth-at-perihelion-and-venus-at-dawn-kick-off-the-new-year",
-   "summary": "You almost couldn’t ask for a better start for skywatching in 2027. The very first weekend of the year kicks off with multiple astronomical events, including Venus at its finest, Earth at perihelion, and a peak for the Quadrantid meteor shower. All of this occurs very near the first New Moon of the year.",
-   "published": "2026-12-31T13:59:54.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "space-com:c35309a95b8e76221e9b",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "15 must-see skywatching events in 2027, from supermoons to the 'eclipse of the century'",
-   "url": "https://space.com/stargazing/15-must-see-skywatching-events-in-2027-from-supermoons-to-the-eclipse-of-the-century",
-   "summary": "Two solar eclipses, a brilliant Mars and Jupiter, two supermoons and meteor showers under dark skies will make 2027 an exceptional year for skywatchers. Here are the dates you need to know.",
-   "published": "2026-12-31T13:00:00.000Z",
-   "categories": [
-    "Stargazing"
-   ],
-   "image": null
-  },
-  {
-   "id": "universetoday:a282bb027bd1826259a4",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "NASA Just Funded a Self-Refilling Balloon That Could Float in Venus’s Skies Indefinitely",
-   "url": "https://universetoday.com/articles/nasa-just-funded-a-self-refilling-balloon-that-could-float-in-venuss-skies-indefinitely",
-   "summary": "Venus’s surface is notoriously hostile, even to robots. Crushing pressure equivalent to a kilometer underwater on Earth combines with temperatures hot enough to melt lead. But if you read enough about the planet you’ll start to realize the middle part of its atmosphere isn’t really so bad. It’s the closest match in both pressure and temperature to our home planet anywhere else in the Solar System—it’s just full of carbon dioxide and clouds of sulfuric acid. Yet the first of those chemicals might be useful in keeping a balloon afloat, according to a new NASA Innovative Advanced Concepts (NIAC) Phase II award, given to Michael Hecht—who’s now at the Planetary Science Institute after having run the NIAC Phase I project from MIT—for what he’s calling Exploring Venus with Electrolysis, or EVE.",
-   "published": "2026-12-31T12:35:38.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "euronews-fa:ae60e9bb316660de1fbf",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "در یادبود بزرگ‌ترین ستارگان و چهره‌های فرهنگی که در ۲۰۲۶ درگذشتند",
-   "url": "https://parsi.euronews.com/2026/12/31/rest-in-peace-our-tribute-to-the-biggest-stars-and-cultural-figures-we-lost-in-2026",
-   "summary": "یورونیوز کالچر به شماری از محبوب‌ترین هنرمندان و نمادهای فرهنگی جهان ادای احترام می‌کند؛ کسانی که آثار، اجراها و شخصیت‌شان زندگی میلیون‌ها نفر را شکل داده است.",
-   "published": "2026-12-31T12:17:57.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "sorae:1b902dd83a6ee3c62f1c",
-   "sourceId": "sorae",
-   "source": "sorae",
-   "home": "https://sorae.info/",
-   "lang": "ja",
-   "topics": [
-    "sky"
-   ],
-   "title": "流出した大気が恒星へ流れ込む？ ハッブル宇宙望遠鏡が140光年先の太陽系外惑星で観測",
-   "url": "https://sorae.info/astronomy/20261231-ds-tuc-a-b.html",
-   "summary": "STScI（宇宙望遠鏡科学研究所）のLeonardo Dos Santos氏を筆頭とする研究チームは、きょしちょう座の方向、約140光年先の太陽系外惑星「きょしちょう座DS星A b（DS Tuc A b）」から流出した大…",
-   "published": "2026-12-31T11:12:55.000Z",
-   "categories": [
-    "天文",
-    "ハッブル宇宙望遠鏡",
-    "太陽系外惑星"
-   ],
-   "image": null
-  },
-  {
-   "id": "dezeen:03d49cd491b51c7a9569",
-   "sourceId": "dezeen",
-   "source": "Dezeen",
-   "home": "https://www.dezeen.com/",
-   "lang": "en",
-   "topics": [
-    "architecture",
-    "interior",
-    "graphic"
-   ],
-   "region": "world",
-   "title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\"",
-   "url": "https://dezeen.com/2026/12/31/uns-baku-white-city-bridge",
-   "summary": "Dutch architecture studio UNS has completed the Baku White City Pedestrian Bridge in Azerbaijan, creating a wide deck with seating to encourage passersby to linger.",
-   "published": "2026-12-31T11:00:00.000Z",
-   "categories": [
-    "all",
-    "Architecture",
-    "UNS",
-    "Bridges",
-    "Infrastructure",
-    "Public and leisure",
-    "Azerbaijan",
-    "Baku",
-    "Cable-stayed bridges"
-   ],
-   "image": null
-  },
-  {
-   "id": "space-com:e4c05fe8b484e523a570",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Travel through cosmic time with the best astronomy images of 2026",
-   "url": "https://space.com/astronomy/travel-through-cosmic-time-with-the-best-astronomy-images-of-2026",
-   "summary": "Let's take a cosmic walk down memory lane.",
-   "published": "2026-12-31T11:00:00.000Z",
-   "categories": [
-    "Astronomy"
-   ],
-   "image": null
-  },
-  {
-   "id": "dezeen:8a0d1b2b43e7bd634c08",
-   "sourceId": "dezeen",
-   "source": "Dezeen",
-   "home": "https://www.dezeen.com/",
-   "lang": "en",
-   "topics": [
-    "architecture",
-    "interior",
-    "graphic"
-   ],
-   "region": "world",
-   "title": "Dezeen's top 10 architecture and design videos of 2026",
-   "url": "https://dezeen.com/2026/12/31/top-architecture-design-videos-2026-review",
-   "summary": "We round up 10 of the best architecture and design videos produced by Dezeen in 2026, featuring Es Devlin, Lanza Atelier and Tola Ojuolape among others.",
-   "published": "2026-12-31T10:00:00.000Z",
-   "categories": [
-    "2026 review",
-    "all",
-    "Architecture",
-    "Design",
-    "Videos",
-    "Yearly Reviews",
-    "Videos by Dezeen",
-    "Design videos",
-    "Architecture videos",
-    "Roundups",
-    "videos"
-   ],
-   "image": null
-  },
-  {
    "id": "casabrutus:8cdf29c31601fde781b1",
    "sourceId": "casabrutus",
    "source": "Casa BRUTUS",
@@ -1211,22 +3320,6 @@
    "url": "https://casabrutus.com/categories/architecture/498589",
    "summary": "明治時代に、カナダ生まれの宣教師、A・C・ショーがひと夏を過ごしたのをきっかけに西洋文化が根付き、避暑地として発展を遂げた軽井沢。教会、別荘、ホテルと、歴史的な名建築が多いことでも知られている。今回は、約5年半におよぶ保存修理事業を経て、生まれ変わった〈重要文化財 旧三笠ホテル〉や、新店舗のオープンが相次ぎ話題の軽井沢レイクニュータウンを訪れた。",
    "published": "2026-12-31T09:25:43.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "universetoday:ea72938554ea8a539d34",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "A Puzzling Luminous Red Nova Remnant Is Dimming Once Again",
-   "url": "https://universetoday.com/articles/a-puzzling-luminous-red-nova-remnant-is-dimming-once-again",
-   "summary": "V838 Mon is the product of two stars coalescing into one unstable star, known as a luminous red nova. Such events are rare in our galaxy. But this red nova star's recent, continual dimming presents astronomers with an even greater stellar puzzle.",
-   "published": "2026-12-31T08:44:00.000Z",
    "categories": [],
    "image": null
   },
@@ -1289,88 +3382,6 @@
    "image": null
   },
   {
-   "id": "euronews-fa:aba187b6036cd6926f49",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "«کتاب معجزات» کهن؛ جهان را با چشم‌های رنسانس ببینید",
-   "url": "https://parsi.euronews.com/2026/12/31/want-to-see-the-world-through-renaissance-eyes-look-inside-the-ancient-book-of-miracles",
-   "summary": "نگاهی بیندازید به «کتاب معجزات»، نسخهٔ خطی ۵۰۰ ساله‌ای با ۱۶۷ نگارهٔ رنگین؛ از موجودات شگفت‌انگیز و رویدادهای آسمانی عجیب تا پدیده‌های طبیعی خارق‌العاده، این صفحات نشان می‌دهند مردم سدهٔ شانزدهم جهان پیرامون خود را چگونه می‌دیدند و تفسیر می‌کردند.",
-   "published": "2026-12-31T07:16:37.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "euronews-fa:aa21188f32e599fd354a",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "شاهکارهای نادر گویا به موزه پرادو رسیدند؛ چگونه فرانسوی‌ها نابغه اسپانیایی را کشف کردند؟",
-   "url": "https://parsi.euronews.com/2026/12/31/bound-by-goya-a-major-donation-to-the-prado-sheds-new-light-on-the-french-view-of-the-span",
-   "summary": "اهدای دو جلد از نسخه‌ای بسیار نادر از یک مجله فرانسوی به موزه پرادو در مادرید که تنها پنج نسخه از آن در سال ۱۸۷۷ چاپ شده بود، بار دیگر نقش فرانسه را در شهرت جهانی فرانسیسکو گویا و همچنین رقابت دو کشور بر سر میراث هنری این نقاش اسپانیایی برجسته کرده است.",
-   "published": "2026-12-31T06:44:59.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "dezeen:d656fbc5b526b1ce1d8b",
-   "sourceId": "dezeen",
-   "source": "Dezeen",
-   "home": "https://www.dezeen.com/",
-   "lang": "en",
-   "topics": [
-    "architecture",
-    "interior",
-    "graphic"
-   ],
-   "region": "world",
-   "title": "Berlin design student reinvents wine glass to curb excessive drinking",
-   "url": "https://dezeen.com/2026/12/31/toni-muller-entkatert-glassware",
-   "summary": "German designer Toni Müller has created a glassware set that aims to promote the mindful consumption of alcoholic drinks by regulating the size of users' sips and the overall amount they consume.",
-   "published": "2026-12-31T06:00:00.000Z",
-   "categories": [
-    "all",
-    "Products",
-    "Design",
-    "Product design",
-    "Glasses",
-    "Glassware",
-    "Alcohol",
-    "Jugs, pitchers and carafes"
-   ],
-   "image": null
-  },
-  {
-   "id": "universetoday:7f98879141f2c8c2b047",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "UV Light Turns Titan's Icy Clouds into Organic Factories",
-   "url": "https://universetoday.com/articles/uv-light-turns-titans-icy-clouds-into-organic-factories",
-   "summary": "Saturn’s moon, Titan, is almost an enigma, as it’s a moon, but it has a dense atmosphere. Not only that, but its atmosphere is event denser than Earth’s. While other solar system moons like Io, Triton, and Callisto have gas envelopes that can be considered “atmospheres”, Titan’s atmosphere still reigns supreme. This is mainly because it’s so dense we literally can’t see through it, needing infrared or radar instruments to penetrate it and see the surface. Along with its thickness, what makes Titan’s atmosphere so intriguing is the chemical processes taking place that could provide key insights into how life forms. But how could this be taking place on a distant moon orbiting Saturn?",
-   "published": "2026-12-31T02:36:00.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
    "id": "casabrutus:693a297f66d6004403a8",
    "sourceId": "casabrutus",
    "source": "Casa BRUTUS",
@@ -1390,171 +3401,6 @@
    "image": null
   },
   {
-   "id": "sorae:8a4f15cff4fc2e129e43",
-   "sourceId": "sorae",
-   "source": "sorae",
-   "home": "https://sorae.info/",
-   "lang": "ja",
-   "topics": [
-    "sky"
-   ],
-   "title": "NASAとCSAの宇宙飛行士がISSで船外活動を実施 故障した冷却用ポンプの交換作業を完了",
-   "url": "https://sorae.info/space/20261231-iss-spacewalk.html",
-   "summary": "NASA（アメリカ航空宇宙局）は2026年12月29日付で、ISS（国際宇宙ステーション）で船外活動が実施されたと発表しました。同年12月24日と27日に続き、NASAのAnil Menon宇宙飛行士とCSA（カナダ宇宙…",
-   "published": "2026-12-31T01:20:26.000Z",
-   "categories": [
-    "宇宙開発",
-    "NASA",
-    "国際宇宙ステーション",
-    "宇宙飛行士",
-    "有人宇宙"
-   ],
-   "image": null
-  },
-  {
-   "id": "universetoday:c7b143351bd30aed24b0",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Hubble Manages to take an Indirect Peek inside Haumea",
-   "url": "https://universetoday.com/articles/hubble-manages-to-take-an-indirect-peek-inside-haumea",
-   "summary": "The dwarf planet population in our outer solar system contains some really oddball-looking worlds. Take Haumea, for instance. It's egg-shaped and rotates on its axis in less than four hours. Something sculpted it into that strange shape, and some event in its history sent it whirling through space on a 285.5-year-long orbit. Astronomers can't look inside it directly, but they have discovered a way to peek inside indirectly.",
-   "published": "2026-12-30T19:00:00.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "space-com:ef2dcbf6b0554fd3d108",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "On this day in space! Dec. 30, 1930: US Army balloonist snaps 1st photo of the curvature of the Earth",
-   "url": "https://space.com/space-exploration/on-this-day-in-space-december-30-2026",
-   "summary": "On Dec. 30, 1930, the first-ever photo of the Earth's curvature was taken by a US Army Air Corps balloonist. Here's why it mattered.",
-   "published": "2026-12-30T16:44:32.000Z",
-   "categories": [
-    "Space Exploration"
-   ],
-   "image": null
-  },
-  {
-   "id": "nasa-iotd:786e65fae19849d5c5b1",
-   "sourceId": "nasa-iotd",
-   "source": "NASA Image of the Day",
-   "home": "https://www.nasa.gov/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Snowy Chicago",
-   "url": "https://nasa.gov/image-detail/iss075e0327335",
-   "summary": "A wintry landscape surrounds Chicago, Illinois, along the southern shoreline of Lake Michigan in this photograph taken from the International Space Station as it orbited 259 miles above Earth.",
-   "published": "2026-12-30T16:36:00.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "space-com:22fb07f8158a5a78ded6",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Home of human spaceflight... from space | Space photo of the day for Dec. 30, 2026",
-   "url": "https://space.com/space-exploration/international-space-station/home-of-human-spaceflight-from-space-space-photo-of-the-day-for-dec-30-2026",
-   "summary": "Houston, Texas, home of the U.S. human spaceflight program and Mission Control, is seen in a photo taken during a Dec. 27, 2026 spacewalk outside of the International Space Station.",
-   "published": "2026-12-30T16:12:32.000Z",
-   "categories": [
-    "International Space Station",
-    "Space Exploration",
-    "Missions"
-   ],
-   "image": null
-  },
-  {
-   "id": "space-com:46904b207afc56897975",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Best spaceflight photos of 2026: 12 unforgettable moments from Artemis II to Mars and beyond",
-   "url": "https://space.com/space-exploration/launches-spacecraft/best-spaceflight-photos-of-2026-12-unforgettable-moments-from-artemis-ii-to-mars-and-beyond",
-   "summary": "As these 12 photos show, 2026 was a year of historic firsts, ambitious rocket demonstrations and breathtaking views of our planet and the worlds beyond.",
-   "published": "2026-12-30T16:00:00.000Z",
-   "categories": [
-    "Launches & Spacecraft",
-    "Space Exploration"
-   ],
-   "image": null
-  },
-  {
-   "id": "euronews-fa:adf8b178a458f81b41c0",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "شهر «توره دل گرکو» در ایتالیا؛ جایی که «مرجان سرخ» به اثر هنری تبدیل می‌شود",
-   "url": "https://parsi.euronews.com/2026/12/30/torre-del-greco-italy-where-red-coral-is-transformed-into-works-of-art",
-   "summary": "از گردنبندهای ظریف و پرکار گرفته تا تندیس‌های مذهبی؛ مرجان سرخ باعث شده تا این شهر ساحلی «توره دل گرکو» در نزدیکی ناپل، شهرتی جهانی پیدا کند.",
-   "published": "2026-12-30T14:20:06.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "space-com:cc280a99ef89f9d09e6d",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Netflix unwraps a brutal battle for Earth in ‘3 Body Problem’ season 2 trailer (video)",
-   "url": "https://space.com/entertainment/space-movies-shows/netflix-unwraps-a-brutal-battle-for-earth-in-3-body-problem-season-2-trailer-video",
-   "summary": "“They’re afraid of what we’re doing, which means we’re doing something right.”",
-   "published": "2026-12-30T14:00:00.000Z",
-   "categories": [
-    "Space Movies & Shows",
-    "Entertainment"
-   ],
-   "image": null
-  },
-  {
-   "id": "universetoday:3bba5659f3565e0d401e",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "NASA Wants to Swap Out Astronauts’ Cellular Batteries to Survive Mars",
-   "url": "https://universetoday.com/articles/nasa-wants-to-swap-out-astronauts-cellular-batteries-to-survive-mars",
-   "summary": "Traveling to Mars is hard on human bodies. Outside of Earth’s protective magnetosphere, astronauts are constantly subjected to solar storms and galactic cosmic rays that can tear apart their tissue in a way that looks remarkably similar to faster aging. So, NASA is planning on testing a medical solution that sounds like it’s straight out of science fiction—repairing the cells of radiation-damaged astronauts by giving them new, healthy mitochondria.",
-   "published": "2026-12-30T13:32:35.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
    "id": "space-com:5160366ecc418eb636e0",
    "sourceId": "space-com",
    "source": "Space.com",
@@ -1570,252 +3416,6 @@
    "categories": [
     "Space Games",
     "Entertainment"
-   ],
-   "image": null
-  },
-  {
-   "id": "sorae:f097f5e13299acd2031f",
-   "sourceId": "sorae",
-   "source": "sorae",
-   "home": "https://sorae.info/",
-   "lang": "ja",
-   "topics": [
-    "sky"
-   ],
-   "title": "アポロ8号の乗組員が中国の核実験を偶然撮影していた？ 宇宙から撮影された核実験の写真の世界初の発見",
-   "url": "https://sorae.info/science/20261230-as08-16-2650.html",
-   "summary": "1968年12月27日、大きな出来事が2つありました。1つ目は、NASA（アメリカ航空宇宙局）の有人宇宙飛行ミッション「アポロ8号」の地球への帰還。2つ目は、中国の大気内核実験「21-75作戦（CHIC-8）」の実施であ…",
-   "published": "2026-12-30T12:36:11.000Z",
-   "categories": [
-    "科学",
-    "アポロ計画",
-    "地球"
-   ],
-   "image": null
-  },
-  {
-   "id": "euronews-fa:3e29c4d71e3205e4c536",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "«تصاویر بی‌نقص»؛ گتی ایمیجز عکس‌های سلبریتیِ شاخصِ ۲۰۲۶ را انتخاب کرد",
-   "url": "https://parsi.euronews.com/2026/12/30/picture-perfect-getty-images-selects-the-celebrity-photos-that-defined-2026",
-   "summary": "لیسا ماری رای، مدیر ارشد سرگرمی در گتی ایمیجز، به مهم‌ترین گرایش‌ها و لحظه‌های عکاسی ۲۰۲۶ نگاه می‌کند و برخی عکس‌هایی را برمی‌گزیند که سال را در دنیای مد و فرهنگ سلبریتی تعریف کردند.",
-   "published": "2026-12-30T12:17:13.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "dezeen:534633b65d8b0a39b736",
-   "sourceId": "dezeen",
-   "source": "Dezeen",
-   "home": "https://www.dezeen.com/",
-   "lang": "en",
-   "topics": [
-    "architecture",
-    "interior",
-    "graphic"
-   ],
-   "region": "world",
-   "title": "Wadhal and Max Radford revamp London home with recurring steel-mesh details",
-   "url": "https://dezeen.com/2026/12/30/wadhal-max-radford-stepwell-house",
-   "summary": "Architecture studio Wadhal and interior designer Max Radford have transformed The Stepwell House in Stoke Newington for an art collector, introducing a sculptural outdoor staircase and a private gallery.",
-   "published": "2026-12-30T11:00:00.000Z",
-   "categories": [
-    "all",
-    "Architecture",
-    "London",
-    "Residential architecture and interiors",
-    "UK",
-    "England",
-    "Houses",
-    "Galleries",
-    "Renovations",
-    "Wadhal"
-   ],
-   "image": null
-  },
-  {
-   "id": "space-com:7ba26b1dfb864d8509c4",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "From Hubble to Roman to Webb, 2026 was the year of the space telescope",
-   "url": "https://space.com/astronomy/from-hubble-to-roman-to-webb-2026-was-the-year-of-the-space-telescope",
-   "summary": "The failed Swift reboost mission, Hubble's 200,000th orbit, and Roman's spectacular first photos are some of the telescope highlights in 2026",
-   "published": "2026-12-30T11:00:00.000Z",
-   "categories": [
-    "Astronomy"
-   ],
-   "image": null
-  },
-  {
-   "id": "dezeen:848c4b8d2d4f017ca5c4",
-   "sourceId": "dezeen",
-   "source": "Dezeen",
-   "home": "https://www.dezeen.com/",
-   "lang": "en",
-   "topics": [
-    "architecture",
-    "interior",
-    "graphic"
-   ],
-   "region": "world",
-   "title": "The 10 most significant US buildings of 2026",
-   "url": "https://dezeen.com/2026/12/30/most-significant-us-buildings-2026-review",
-   "summary": "Continuing Dezeen's review of 2026, we look at 10 completed architecture projects in the United States that garnered the most attention, for better or worse.",
-   "published": "2026-12-30T10:15:00.000Z",
-   "categories": [
-    "2026 review",
-    "all",
-    "Architecture",
-    "Yearly Reviews",
-    "USA",
-    "Roundups"
-   ],
-   "image": null
-  },
-  {
-   "id": "sorae:8c2ef7ab97a6be999b41",
-   "sourceId": "sorae",
-   "source": "sorae",
-   "home": "https://sorae.info/",
-   "lang": "ja",
-   "topics": [
-    "sky"
-   ],
-   "title": "「宇宙×不動産」が拓く未来と、宇宙という“住まい”のリアル 元JAXA宇宙飛行士・古川聡氏インタビュー",
-   "url": "https://sorae.info/report/20261230-satoshi-furukawa-interview.html",
-   "summary": "ISS（国際宇宙ステーション）で2度の長期滞在を経験し、日本人歴代2位となる通算366日8時間34分の宇宙滞在記録を持つ元JAXA（宇宙航空研究開発機構）宇宙飛行士の古川聡氏。2026年3月末でJAXAを退職した後は、杏…",
-   "published": "2026-12-30T08:52:35.000Z",
-   "categories": [
-    "レポート",
-    "宇宙飛行士",
-    "民間宇宙"
-   ],
-   "image": null
-  },
-  {
-   "id": "sorae:843cd39a29532b742628",
-   "sourceId": "sorae",
-   "source": "sorae",
-   "home": "https://sorae.info/",
-   "lang": "ja",
-   "topics": [
-    "sky"
-   ],
-   "title": "中国、2026年のロケット打ち上げが過去最多の99回 商業打ち上げが3分の2",
-   "url": "https://sorae.info/space/20261230-china-launch-record.html",
-   "summary": "CNSA（中国国家航天局）は2026年12月29日付で、中国の2026年の宇宙打ち上げが過去最多の99回に達したと発表しました。このうち商業打ち上げは66回で、こちらも過去最多となり、全体の3分の2を占めました。 &#038;nb…",
-   "published": "2026-12-30T08:19:32.000Z",
-   "categories": [
-    "宇宙開発",
-    "中国宇宙開発"
-   ],
-   "image": null
-  },
-  {
-   "id": "dezeen:107391850ff6a52aa059",
-   "sourceId": "dezeen",
-   "source": "Dezeen",
-   "home": "https://www.dezeen.com/",
-   "lang": "en",
-   "topics": [
-    "architecture",
-    "interior",
-    "graphic"
-   ],
-   "region": "world",
-   "title": "Will Gamble Architects adds glass extension to former Thames-side pub",
-   "url": "https://dezeen.com/2026/12/30/fishermans-lodge-will-gamble-pub-thames-refurbishment",
-   "summary": "London studio Will Gamble Architects has refurbished a former riverside pub on the banks of the River Thames in Buckinghamshire, adding a glass extension and reorganising its interiors to create a contemporary family home. The redbrick property, now known as Fisherman's Lodge, dates from the late Georgian or early Victorian period and was formerly a …",
-   "published": "2026-12-30T08:00:00.000Z",
-   "categories": [
-    "all",
-    "Architecture",
-    "British houses",
-    "Houses",
-    "Renovations",
-    "Residential architecture and interiors",
-    "Residential conversions",
-    "UK",
-    "Will Gamble Architects"
-   ],
-   "image": null
-  },
-  {
-   "id": "universetoday:a176204ded392c55b46d",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Forming Planet WISPIT 2b Shows Moderately Eccentric Orbit",
-   "url": "https://universetoday.com/articles/forming-planet-wispit-2b-shows-moderately-eccentric-orbit",
-   "summary": "Studying protoplanets, also called planetary embryos or “baby” planets, is essential for understanding how the Earth formed and evolved and how we might search for life beyond Earth. To accomplish this, astronomers observe and analyze protoplanets in exoplanetary systems that display similar characteristics hypothesized to have existed in the early days of our solar system when our planets were forming and evolving. But how well can protoplanets be observed and studied and what can they teach us about planetary formation and evolution?",
-   "published": "2026-12-30T03:13:58.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "readthecloud:e7e5c4fbfa03d783bd1b",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "ดร.ยุวรัตน์ เหมะศิลปิน สถาปนิกอนุรักษ์กับอาคารเก่า 5 หลัง",
-   "url": "https://readthecloud.co/yuwarat-hemasilpin",
-   "summary": "ดร.ยุวรัตน์ เหมะศิลปิน เป็นสถาปนิกอนุรักษ์ที่มีส่วนในงา … บทความ ดร.ยุวรัตน์ เหมะศิลปิน สถาปนิกอนุรักษ์กับอาคารเก่า 5 หลัง เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-30T02:09:53.000Z",
-   "categories": [
-    "บุคคล People",
-    "งานอนุรักษ์อาคาร",
-    "ดร.ยุวรัตน์ เหมะศิลปิน",
-    "ดร.โก้ ยุวรัตน์",
-    "บ้านตากอากาศหัวหิน",
-    "บ้านโบราณ",
-    "สถาปัตยกรรมไทย"
-   ],
-   "image": null
-  },
-  {
-   "id": "sorae:194284f0c04ee95f2935",
-   "sourceId": "sorae",
-   "source": "sorae",
-   "home": "https://sorae.info/",
-   "lang": "ja",
-   "topics": [
-    "sky"
-   ],
-   "title": "NASAが「アルテミスIII」用のSLSを射点に移動 液体水素漏洩対策を検証するテストを実施へ",
-   "url": "https://sorae.info/space/20261230-artemis-iii-tanking-test.html",
-   "summary": "NASA（アメリカ航空宇宙局）は日本時間2026年12月28日から29日にかけて、2027年に実施予定の「Artemis III（アルテミスIII）」ミッションで使用される大型ロケット「SLS（スペース・ローンチ・システ…",
-   "published": "2026-12-30T01:57:42.000Z",
-   "categories": [
-    "宇宙開発",
-    "NASA",
-    "SLS",
-    "アルテミス計画"
    ],
    "image": null
   },
@@ -1843,25 +3443,6 @@
    "image": null
   },
   {
-   "id": "euronews-fa:955dd23b6ff40aa8b1cb",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "نقاشی «پروانه در پرواز» اثر یک شامپانزه در موزه ملی لهستان به نمایش درآمد",
-   "url": "https://parsi.euronews.com/2026/12/29/butterfly-in-flight-painting-by-23-year-old-chimpanzee-lucy-at-poland-national-museum",
-   "summary": "نقاشی یک شامپانزه ۲۳ ساله به نام لوسی با عنوان «پروانه در پرواز» در موزه ملی لهستان به نمایش گذاشته شده است؛ اثری که تعاریف متعارف از هنر را در یکی از نمایشگاه‌های مهم این کشور به چالش می‌کشد.",
-   "published": "2026-12-29T15:24:21.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
    "id": "euronews-fa:6d906f6c9044835faa9e",
    "sourceId": "euronews-fa",
    "source": "Euronews Persian (culture)",
@@ -1879,587 +3460,6 @@
    "published": "2026-12-29T12:06:49.000Z",
    "categories": [],
    "image": null
-  },
-  {
-   "id": "euronews-fa:fa0128dd31a44b92adc0",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "شهر شمالی اولو در فنلاند؛ جاه‌طلبی‌های فراتر از سال پایتخت فرهنگی اروپا",
-   "url": "https://parsi.euronews.com/2026/12/29/northern-exposure-finlands-oulu-has-big-ambitions-beyond-its-year-as-european-capital-of-c",
-   "summary": "با الهام از جشنواره «جنوب از جنوب‌غربی» آستین (SXSW)، اولُو می‌خواهد دوره‌اش به‌عنوان پایتخت فرهنگی اروپا به سکوی فرهنگی سالانه‌ای بدل شود که طیف گسترده‌ای از هنرمندان و مهمانان آشنا به فناوری را جذب کند.",
-   "published": "2026-12-29T07:29:14.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "readthecloud:9d5282491e7ae199c0c0",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "Foundisan งานคราฟต์อีสานทำอะไรบ้าง ใครก่อตั้ง ซื้อที่ไหน",
-   "url": "https://readthecloud.co/foundisan",
-   "summary": "Foundisan (ฟาวด์อีสาน) เป็นโครงการไม่แสวงกำไรที่ทำเสื่อ … บทความ Foundisan งานคราฟต์อีสานทำอะไรบ้าง ใครก่อตั้ง ซื้อที่ไหน เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-29T03:36:09.000Z",
-   "categories": [
-    "ไลฟ์สไตล์ Lifestyle",
-    "Foundisan",
-    "งานคราฟต์ไทย",
-    "งานจักสานพื้นบ้าน",
-    "ณัฐธิดา พละศักดิ์",
-    "ผ้าขิดอีสาน",
-    "อีสานโมเดิร์น"
-   ],
-   "image": null
-  },
-  {
-   "id": "readthecloud:13c71802eb8b507282c5",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "ออกแบบ ชุติมณฑน์ ผลงาน รางวัล Emmy และซีรีส์ไต้หวันเรื่องใหม่",
-   "url": "https://readthecloud.co/aokbab-chutimon",
-   "summary": "ออกแบบ ชุติมณฑน์ จึงเจริญสุขยิ่ง เป็นนักแสดงไทยคนแรกที่ … บทความ ออกแบบ ชุติมณฑน์ ผลงาน รางวัล Emmy และซีรีส์ไต้หวันเรื่องใหม่ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-29T03:25:52.000Z",
-   "categories": [
-    "บุคคล People",
-    "ฉลาดเกมส์โกง Bad Genius",
-    "ชุติมณฑน์ จึงเจริญสุขยิ่ง",
-    "นักแสดงไทย",
-    "ภาพยนตร์ไทย",
-    "วงการบันเทิงจีน",
-    "ออกแบบ ชุติมณฑน์ จึงเจริญสุขยิ่ง"
-   ],
-   "image": null
-  },
-  {
-   "id": "euronews-fa:192117a9fff420a63f8f",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "حمایت اتحادیه اروپا از اسب‌های چوبی سوئد؛ حفاظت از هنری چندصدساله",
-   "url": "https://parsi.euronews.com/2026/12/28/sweden-iconic-wooden-dala-horse-gains-eu-geographical-protection",
-   "summary": "اسب‌های چوبی رنگارنگ «دالا» که از مشهورترین نمادهای فرهنگی و سوغات سوئد به شمار می‌روند، تحت حمایت مقررات جدید اتحادیه اروپا قرار گرفتند؛ اقدامی که با هدف حفاظت از صنایع دستی بومی در برابر نمونه‌های تقلیدی وارداتی انجام شده است.",
-   "published": "2026-12-28T17:59:50.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "euronews-fa:eb6b1006e7b3d31cdd4f",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "کشف سردیس ۲۵۰۰ ساله دیو بین‌النهرین، الهام‌بخش فیلم «جن‌گیر»، در فرودگاه لندن",
-   "url": "https://parsi.euronews.com/2026/12/28/2500-year-old-mesopotamian-demon-pazuzu-exorcist-seized-at-london-airport",
-   "summary": "ماموران مرزی بریتانیا در فرودگاه هیتروی لندن سردیس سنگی ۲۵۰۰ ساله «پازوزو»، از دیوهای اساطیر بین‌النهرین را که الهام‌بخش فیلم ترسناک مشهور «جن‌گیر» بود، از مسافری به مقصد دبی ضبط کردند.",
-   "published": "2026-12-28T15:25:11.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "art4d:a4dbcd491293a22b2f1c",
-   "sourceId": "art4d",
-   "source": "art4d",
-   "home": "https://art4d.com/",
-   "lang": "th",
-   "topics": [
-    "architecture",
-    "interior",
-    "art",
-    "graphic"
-   ],
-   "region": "thailand",
-   "title": "GOLDEN PIN DESIGN AWARD 2026",
-   "url": "https://art4d.com/2026/12/golden-pin-design-award-2026",
-   "summary": "สำรวจผลงานที่ได้รับรางวัลจากเวที Golden Pin Design Award 2026 ที่สะท้อนศักยภาพของงานออกแบบในการสร้างคุณค่าและตอบโจทย์ความเปลี่ยนแปลงของโลกในหลากหลายมิติ",
-   "published": "2026-12-28T14:20:09.000Z",
-   "categories": [
-    "DESIGN",
-    "UPDATE",
-    "Special Award",
-    "Best Concept Design Award",
-    "Golden Pin Concept Design Award",
-    "Honorary Award",
-    "product design",
-    "communication design",
-    "Integration Design",
-    "spatial design",
-    "Golden Pin Design Award 2026",
-    "Best Design Award"
-   ],
-   "image": null
-  },
-  {
-   "id": "baanlaesuan:ba3a89a4fab09c7d7858",
-   "sourceId": "baanlaesuan",
-   "source": "บ้านและสวน",
-   "home": "https://www.baanlaesuan.com/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture"
-   ],
-   "region": "thailand",
-   "title": "10 บ้านสวยยอดนิยม ที่มียอดเข้าชมสูงสุด ประจำปี 2026",
-   "url": "https://baanlaesuan.com/380331/houses/houses-of-the-year-2026",
-   "summary": "รวม 10 บ้านยอดนิยม ปี 2026 กับไอเดียแบบบ้านอยู่สบายที่ออกแบบตามชีวิตจริง ที่นักอ่าน บ้านและสวน ชื่นชอบมากที่สุด",
-   "published": "2026-12-28T12:31:27.000Z",
-   "categories": [
-    "Houses",
-    "บ้านสวย"
-   ],
-   "image": null
-  },
-  {
-   "id": "euronews-fa:0e780975bc20f1df6996",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "«برند نوبی»؛ چگونه «پادشاه» مصر محمد منیر عشق به زبان را از نیل تا اروپا برد؟",
-   "url": "https://parsi.euronews.com/2026/12/28/brand-nubian-how-egypts-king-mohamed-mounir-spread-his-love-of-language-from-the-nile-to-e",
-   "summary": "محمد منیر، خواننده مصری که هفته پیش در ۷۲سالگی درگذشت، با ترانه‌های عربی در جهان عرب مشهور بود؛ اما در اروپا به نوبی می‌خواند، زبانی که نگران از بین رفتن آن در میان نسل جوان بود.",
-   "published": "2026-12-28T11:38:18.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "euronews-fa:e308e89deeff9fafb142",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "موزه آکروپولیس؛ تمدن ناشناخته ارمنستان پیش از مسیحیت و پیوندهایش با جهان یونان",
-   "url": "https://parsi.euronews.com/2026/12/28/the-acropolis-museum-armenias-pre-christian-civilization-and-its-links-to-the-greek-worl",
-   "summary": "نمایشگاهی دوره‌ای و چشمگیر که با ۲۰۰ شیء باستانی، فرهنگ ارمنستان را از دوران پارینه‌سنگی تا ظهور مسیحیت در قرن چهارم میلادی معرفی می‌کند.",
-   "published": "2026-12-28T08:30:10.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "art4d:eb85da11a9ac281d408c",
-   "sourceId": "art4d",
-   "source": "art4d",
-   "home": "https://art4d.com/",
-   "lang": "th",
-   "topics": [
-    "architecture",
-    "interior",
-    "art",
-    "graphic"
-   ],
-   "region": "thailand",
-   "title": "CENTRAL NORTHVILLE",
-   "url": "https://art4d.com/2026/12/central-northville",
-   "summary": "เมื่อธรรมชาติกลายเป็นหัวใจสำคัญของงานออกแบบ Central Northville จึงนำเสนอการผสานสถาปัตยกรรมและธรรมชาติผ่านประสบการณ์ที่สัมผัสได้จริง",
-   "published": "2026-12-28T04:12:54.000Z",
-   "categories": [
-    "UPDATE",
-    "DESIGN",
-    "plant",
-    "people",
-    "Nature",
-    "Central Northville",
-    "Plan Associates",
-    "Urban Green Landmark",
-    "PHTAA",
-    "shopping centers",
-    "everyday living",
-    "Community",
-    "leisure",
-    "Landscape Collaboration",
-    "experience",
-    "architecture",
-    "biophilic design",
-    "design"
-   ],
-   "image": null
-  },
-  {
-   "id": "baanlaesuan:5a51c68e8dee63e875a6",
-   "sourceId": "baanlaesuan",
-   "source": "บ้านและสวน",
-   "home": "https://www.baanlaesuan.com/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture"
-   ],
-   "region": "thailand",
-   "title": "10 สวนสวยยอดฮิต ครองใจนักอ่านบ้านและสวน ประจำปี 2026",
-   "url": "https://baanlaesuan.com/380297/gardens/gardens-of-the-year-2026",
-   "summary": "รวม 10 สวนสวยยอดฮิต ปี 2026 กับไอเดียจัดสวนในบ้านที่สวยและใช้งานได้จริง โดนใจนักอ่าน บ้านและสวน เลือกแรงบันดาลใจที่ใช่ แล้วเปลี่ยนพื้นที่ข้างบ้านให้เป็นมุมโปรดของทุกคน",
-   "published": "2026-12-28T00:00:00.000Z",
-   "categories": [
-    "Gardens",
-    "สวนสวย"
-   ],
-   "image": null
-  },
-  {
-   "id": "euronews-fa:5cd5cd60a51bf36d33f2",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "از دیدرو تا دالی؛ آسیاب کاغذسازی قرون وسطایی فرانسه همچنان فعال است",
-   "url": "https://parsi.euronews.com/2026/12/27/from-diderot-to-dali-an-old-medieval-mill-has-stood-the-test-of-time-and-still-produces-it",
-   "summary": "آسیابی قدیمی در مرکز فرانسه پس از گذشت چندین قرن همچنان به تولید کاغذ به روش سنتی ادامه می‌دهد؛ کاغذهایی که از دایرةالمعارف دیدرو و قانون اساسی فرانسه گرفته تا آثار پابلو پیکاسو و سالوادور دالی، میزبان بخش‌هایی از تاریخ اندیشه، سیاست و هنر اروپا بوده‌اند.",
-   "published": "2026-12-27T12:33:28.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "euronews-fa:087d684fca3031cfe07f",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "مسعود فردمنش، ترانه‌سرای «حکایت» و صدای آشنای موسیقی پاپ ایران درگذشت",
-   "url": "https://parsi.euronews.com/2026/12/27/masoud-fardmanesh-iranian-songwriter-singer-hekayat-dies-at-76",
-   "summary": "مسعود فردمنش، شاعر، ترانه‌سرا، آهنگساز و خواننده ایرانی که با مجموعه آلبوم‌های «حکایت» و همکاری با خوانندگانی چون ابی، معین، گوگوش و سیاوش قمیشی به شهرت رسید، پس از سال‌ها ابتلا به بیماری پارکینسون در آمریکا درگذشت.",
-   "published": "2026-12-27T11:29:51.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "farda-culture:6afc34e41b5811f11be4",
-   "sourceId": "farda-culture",
-   "source": "رادیو فردا · فرهنگ و هنر",
-   "home": "https://www.radiofarda.com/",
-   "lang": "fa",
-   "topics": [
-    "film",
-    "art"
-   ],
-   "region": "iran",
-   "title": "مسعود فردمنش، ترانه‌سرا و خواننده سرشناس، بر اثر بیماری درگذشت",
-   "url": "https://radiofarda.com/a/33928600.html",
-   "summary": "مسعود فردمنش، شاعر و ترانه‌سرا و خواننده، که بیشتر به خاطر دکلمه‌های خود معروف بود روز شنبه، پنجم دی‌ماه، در ۷۶ سالگی در آمریکا درگذشت. فَتیِه عامری، همسر او، در شبکه اینستاگرام خبر داد که مسعود فردمنش در پی ابتلا به بیماری پارکیسنون درگذشته است. فردمنش از جمله آن دسته از ترانه‌سرایان ایران بود که آثارشان در شکل‌گیری خاطرات چند نسل از مخاطبان موسیقی پاپ کشور نقش داشته است. نخستین ترانه شناخته‌شده او «عروس نازت می‌شم» بود که نسرین آن را خواند و اجرا کرد. مسعود فردمنش پیش از انقلاب همافر و...",
-   "published": "2026-12-27T08:24:08.000Z",
-   "categories": [
-    "خبرهای کوتاه",
-    "ايران",
-    "فرهنگ و هنر",
-    "بایگانی"
-   ],
-   "image": null
-  },
-  {
-   "id": "euronews-fa:57e9eb9444b3d35f60e3",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "خاطره‌های ماندگار؛ آشنایی با فرانسوی‌هایی که فیلم‌های خانگی قدیمی را زنده می‌کنند",
-   "url": "https://parsi.euronews.com/2026/12/27/lasting-memories-meet-the-french-film-fans-giving-old-home-movies-a-new-lease-of-life",
-   "summary": "گروهی آرشیودار سیار در فرانسه با دیجیتالی کردن حلقه‌های ۸ میلی‌متری و نوارهای ویدئویی قدیمی، فیلم‌های خانوادگی فراموش‌شده را حفظ می‌کنند. این تصاویر زندگی روزمره نسل‌ها را نشان می‌دهد و پیوند خانواده‌ها با گذشته‌شان را زنده می‌کند.",
-   "published": "2026-12-27T07:17:56.000Z",
-   "categories": [],
-   "image": null
-  },
-  {
-   "id": "readthecloud:679326482f440e9c780b",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "ประทีป สุธาทองไทย ศิลปินวาดปกหนังสือเก่า มีผลงานอะไรบ้าง",
-   "url": "https://readthecloud.co/prateep-suthathongthai",
-   "summary": "ประทีป สุธาทองไทย เป็นศิลปินที่วาดปกหนังสือเก่าด้วยสีน้ … บทความ ประทีป สุธาทองไทย ศิลปินวาดปกหนังสือเก่า มีผลงานอะไรบ้าง เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-30T03:06:46.000Z",
-   "categories": [
-    "บุคคล People",
-    "ไลฟ์สไตล์ Lifestyle",
-    "จิตรกรรมสีน้ำมัน",
-    "ประทีป สุธาทองไทย",
-    "ประวัติศาสตร์การเมืองไทย",
-    "ภาพวาดเหมือนจริง",
-    "ศิลปะร่วมสมัย",
-    "ศิลปินไทย"
-   ],
-   "image": null,
-   "check": "model kept it after the word list flagged \"การเมือง\""
-  },
-  {
-   "id": "readthecloud:ec6a2a63325c9a558df9",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "Fabergé Museum มีไข่ฟาแบร์เช 9 ฟอง ค่าเข้าเท่าไร เปิดกี่โมง",
-   "url": "https://readthecloud.co/travelogue-31",
-   "summary": "Fabergé Museum ในเซนต์ปีเตอร์สเบิร์ก ประเทศรัสเซีย มีไข … บทความ Fabergé Museum มีไข่ฟาแบร์เช 9 ฟอง ค่าเข้าเท่าไร เปิดกี่โมง เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-30T02:47:54.000Z",
-   "categories": [
-    "ท่องเที่ยว Travel",
-    "Fabergé Museum",
-    "งานศิลปะชั้นสูง",
-    "พิพิธภัณฑ์รัสเซีย",
-    "ศิลปะรัสเซีย",
-    "เซนต์ปีเตอร์สเบิร์ก",
-    "เที่ยวรัสเซีย"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:06a870344b5a8746a55c",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "Slowstitch Studio ผ้าย้อมมือเชียงใหม่ ทำอย่างไร ซื้อที่ไหน",
-   "url": "https://readthecloud.co/slow-stitch-studio",
-   "summary": "Slowstitch Studio คือสตูดิโอผ้าย้อมมือจากเชียงใหม่ที่ใช … บทความ Slowstitch Studio ผ้าย้อมมือเชียงใหม่ ทำอย่างไร ซื้อที่ไหน เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-30T02:39:26.000Z",
-   "categories": [
-    "ธุรกิจ Business",
-    "Sergey Tishkin",
-    "Shibori",
-    "Slowstitch Studio",
-    "กรรณชลี งามดำรงค์",
-    "ผ้าชิโบริญี่ปุ่น",
-    "สีครามธรรมชาติ"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:70fcb50ad28ac2f78a76",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "ร้านตัดผมเก่ากรุงเทพ 5 ร้าน ที่อยู่ เบอร์โทร และราคาที่เคยแจ้ง",
-   "url": "https://readthecloud.co/take-me-out-barber",
-   "summary": "ร้านตัดผมเก่าในกรุงเทพฯ 5 ร้านนี้อยู่ในเขตพระนคร บางรัก … บทความ ร้านตัดผมเก่ากรุงเทพ 5 ร้าน ที่อยู่ เบอร์โทร และราคาที่เคยแจ้ง เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-30T02:18:26.000Z",
-   "categories": [
-    "ธุรกิจ Business",
-    "ดุสิตบาร์เบอร์",
-    "บัวทองบาร์เบอร์",
-    "ร้านตัดผมกรุงเทพฯ",
-    "ร้านบาร์เบอร์",
-    "สัมพันธ์เกศา",
-    "ห้องแต่งผมพงศ์เทพ"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:a934b70faeb4fe07f1c6",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "Crafts Bangkok งานคราฟต์ไทยจัดที่ไหน และ 7 แบรนด์จากปี 2020",
-   "url": "https://readthecloud.co/craft-bangkok-2020",
-   "summary": "Crafts Bangkok เป็นงานขายงานฝีมือไทยที่จัดทุกปี ครั้งล่ … บทความ Crafts Bangkok งานคราฟต์ไทยจัดที่ไหน และ 7 แบรนด์จากปี 2020 เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-30T02:00:35.000Z",
-   "categories": [
-    "ธุรกิจ Business",
-    "Craft Bangkok 2020",
-    "Prann.Studio",
-    "SACICT",
-    "Wunderkammer",
-    "งานคราฟต์จากวัสดุเหลือใช้",
-    "สินค้าทำมือจากชุมชน"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:e0f79ee8cc7680184804",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "โอเล่ ชิษณุชา สุขสร้อย ผ้าไหมพิมพ์ลายด้วยข้าว ทำอย่างไร",
-   "url": "https://readthecloud.co/khor",
-   "summary": "โอเล่ ชิษณุชา สุขสร้อย ใช้แป้งข้าวกันสีบนผ้าไหม ส่วนที่ … บทความ โอเล่ ชิษณุชา สุขสร้อย ผ้าไหมพิมพ์ลายด้วยข้าว ทำอย่างไร เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-29T02:55:37.000Z",
-   "categories": [
-    "บุคคล People",
-    "ขอ Khor",
-    "ผ้าย้อมคราม",
-    "ผ้าไหมทอมือสกลนคร",
-    "ผ้าไหมสกลนคร",
-    "สีธรรมชาติ",
-    "โอเล่ ชิษณุชา สุขสร้อย"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:9fa700fd3c7410b68913",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "Miyashita Park ชิบูย่า สวนดาดฟ้าเข้าฟรี มีอะไรบ้าง กี่โมงเปิด",
-   "url": "https://readthecloud.co/miyashita-park",
-   "summary": "Miyashita Park คือสวนสาธารณะบนดาดฟ้าศูนย์การค้าในชิบูย่ … บทความ Miyashita Park ชิบูย่า สวนดาดฟ้าเข้าฟรี มีอะไรบ้าง กี่โมงเปิด เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-29T02:37:46.000Z",
-   "categories": [
-    "ท่องเที่ยว Travel",
-    "ไลฟ์สไตล์ Lifestyle",
-    "Miyashita Park",
-    "NIKKEN SEKKEI",
-    "ชิบูย่า",
-    "พื้นที่สีเขียวกรุงเทพฯ",
-    "สถาปัตยกรรมญี่ปุ่น",
-    "โตเกียว"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:774e8c240e30e4fecd29",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "จีจินเกาะ คลองสาน เปิดกี่โมง ไปอย่างไร เจดีย์จีนและเต็กก่าคืออะไร",
-   "url": "https://readthecloud.co/cheechinkhor",
-   "summary": "จีจินเกาะ เป็นสถานที่ไหว้เจ้าและที่ทำการของสมาคมเต็กก่า … บทความ จีจินเกาะ คลองสาน เปิดกี่โมง ไปอย่างไร เจดีย์จีนและเต็กก่าคืออะไร เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-29T02:18:26.000Z",
-   "categories": [
-    "ไลฟ์สไตล์ Lifestyle",
-    "ท่องเที่ยว Travel",
-    "ความเชื่อจีน",
-    "จีจินเกาะ",
-    "พุทธมหายาน",
-    "ลัทธิขงจื๊อ",
-    "ลัทธิเต๋า",
-    "สมาคมเผยแผ่คุณธรรม",
-    "เต็กก่า"
-   ],
-   "image": null,
-   "check": "model"
   },
   {
    "id": "readthecloud:9199d3664d77d447550d",
@@ -2486,64 +3486,6 @@
     "บอส ฉัตรเฉลิม เลิศเอนกวัฒนา",
     "บาริสต้าไทย",
     "วงการกาแฟไทย"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:af961f4eac47186e930a",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "Shinzaburo Hanpu กระเป๋าผ้าใบเกียวโต ซ่อมได้ ซื้อที่ไหน",
-   "url": "https://readthecloud.co/makoto-ichizawa-shinzaburo-hanpu",
-   "summary": "Ichizawa Shinzaburo Hanpu คือร้านกระเป๋าผ้าใบจากเกียวโต … บทความ Shinzaburo Hanpu กระเป๋าผ้าใบเกียวโต ซ่อมได้ ซื้อที่ไหน เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-28T03:15:48.000Z",
-   "categories": [
-    "ธุรกิจ Business",
-    "Shinzaburo Hanpu Kaban",
-    "กระเป๋าญี่ปุ่น",
-    "กระเป๋าผ้าเกียวโต",
-    "กระเป๋าแฮนด์เมด",
-    "งานฝีมือญี่ปุ่น",
-    "แบรนด์ญี่ปุ่น"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:27e1ecccd79683e28a65",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "The Bear ซีรีส์ครัวเดือดจากร้านแซนด์วิชจริง มีกี่ซีซัน ดูที่ไหน",
-   "url": "https://readthecloud.co/the-bear",
-   "summary": "The Bear คือซีรีส์เกี่ยวกับเชฟหนุ่มที่กลับมารับช่วงร้าน … บทความ The Bear ซีรีส์ครัวเดือดจากร้านแซนด์วิชจริง มีกี่ซีซัน ดูที่ไหน เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-28T02:58:08.000Z",
-   "categories": [
-    "บันเทิง Entertainment",
-    "disney",
-    "The Bear",
-    "ซีรีส์ FX",
-    "ซีรีส์ฝรั่ง",
-    "วงการร้านอาหาร",
-    "เชฟมืออาชีพ"
    ],
    "image": null,
    "check": "model"
@@ -2579,210 +3521,6 @@
    "check": "model"
   },
   {
-   "id": "readthecloud:a15ebb41ad68e3ed25ff",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "12 ดอกไม้โบราณปลูกง่าย ชอบแดด มีอะไรบ้าง ต้นไหนมีพิษ",
-   "url": "https://readthecloud.co/vintage-flower",
-   "summary": "ดอกไม้โบราณที่ปลูกง่ายและชอบแดด 12 ชนิดมีดังนี้ สีม่วงแ … บทความ 12 ดอกไม้โบราณปลูกง่าย ชอบแดด มีอะไรบ้าง ต้นไหนมีพิษ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-27T03:34:18.000Z",
-   "categories": [
-    "ไลฟ์สไตล์ Lifestyle",
-    "12 vintage flower",
-    "จัดสวน",
-    "ดอกไม้ปลูกง่าย",
-    "ดอกไม้ย้อนยุค",
-    "ดอกไม้ไทย",
-    "ไม้ดอกไม้ประดับ"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:5ccbccfb3935712993d8",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "The Memory at On On Hotel ภูเก็ต ราคาห้องและประวัติ",
-   "url": "https://readthecloud.co/stay-5",
-   "summary": "The Memory at On On Hotel คือโรงแรมออนออนเดิม ตั้งอยู่ท … บทความ The Memory at On On Hotel ภูเก็ต ราคาห้องและประวัติ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-27T03:27:35.000Z",
-   "categories": [
-    "ท่องเที่ยว Travel",
-    "The Memory at On On Hotel",
-    "ชิโนโปรตุกีส",
-    "ที่พักภูเก็ต",
-    "ภูเก็ต",
-    "สถาปัตยกรรมเก่า",
-    "โรงแรมออน ออน"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:edb6fdf7599e939d5fb6",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "Thailand Biennale 2023 เชียงราย ผลงานถาวร 3 แห่งหลังงานจบ",
-   "url": "https://readthecloud.co/thailandbiennale-chiangrai-2023",
-   "summary": "Thailand Biennale เชียงราย จบลงเมื่อวันที่ 30 เมษายน 25 … บทความ Thailand Biennale 2023 เชียงราย ผลงานถาวร 3 แห่งหลังงานจบ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-27T03:06:28.000Z",
-   "categories": [
-    "ท่องเที่ยว Travel",
-    "Thailand Biennale 2023",
-    "งานศิลปะร่วมสมัย",
-    "ศิลปินนานาชาติ",
-    "ศิลปินไทย",
-    "เชียงราย",
-    "เทศกาลศิลปะ"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:183eda3542b9760ec7ca",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "6 ร้านเก่าเยาวราชที่ยังเปิดอยู่ เวลาเปิด วันหยุด และราคา",
-   "url": "https://readthecloud.co/chinatown-shophouses",
-   "summary": "ร้านเก่าเยาวราชหกร้านนี้เปิดไม่พร้อมกัน เอ็กเต็งผู่กี่ช … บทความ 6 ร้านเก่าเยาวราชที่ยังเปิดอยู่ เวลาเปิด วันหยุด และราคา เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-27T02:55:44.000Z",
-   "categories": [
-    "ท่องเที่ยว Travel",
-    "7 ร้านเก่าเยาวราช",
-    "ซอยวานิช 1",
-    "ประวัติศาสตร์การค้า",
-    "สำเพ็ง",
-    "เยาวราช",
-    "ไชนาทาวน์กรุงเทพฯ"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:fc5a9deb40d6835bda8f",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "พิพิธภัณฑ์อุดรธานี อาคารเรียนสตรีเก่าที่กลายเป็นแหล่งเรียนรู้",
-   "url": "https://readthecloud.co/udonthani-museum",
-   "summary": "พิพิธภัณฑ์อุดรธานี เล่าประวัติของเมืองไว้ในอาคารสองชั้น … บทความ พิพิธภัณฑ์อุดรธานี อาคารเรียนสตรีเก่าที่กลายเป็นแหล่งเรียนรู้ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-27T02:45:58.000Z",
-   "categories": [
-    "ท่องเที่ยว Travel",
-    "บ้านเชียง",
-    "ประวัติศาสตร์ไทย",
-    "พิพิธภัณฑ์",
-    "สถาปัตยกรรมตะวันตก",
-    "อุดรธานี",
-    "โรงเรียนสตรี"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:b34af27311b6edf0cce1",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "วิภาวดี พัฒนพงศ์พิบูล ออกแบบโรงแรมไหนบ้าง รวมผลงาน P49",
-   "url": "https://readthecloud.co/designer-9",
-   "summary": "วิภาวดี พัฒนพงศ์พิบูล คือนักออกแบบภายในผู้ก่อตั้งบริษัท … บทความ วิภาวดี พัฒนพงศ์พิบูล ออกแบบโรงแรมไหนบ้าง รวมผลงาน P49 เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-27T02:32:23.000Z",
-   "categories": [
-    "ธุรกิจ Business",
-    "บุคคล People",
-    "P49DEESIGN AND ASSOCIATES",
-    "นักออกแบบไทย",
-    "มัณฑนากร",
-    "วิภาวดี พัฒนพงศ์พิบูล",
-    "ออกแบบภายใน",
-    "ออกแบบโรงแรม"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:44b860027286755979ef",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "เจี๊ยบ วรรธนา วีรยวรรธน กับเพลงและบทละครในนามเนปาลี",
-   "url": "https://readthecloud.co/wattana-weerayawattana",
-   "summary": "เจี๊ยบ วรรธนา วีรยวรรธน เป็นนักแต่งเพลงเจ้าของผลงานอย่า … บทความ เจี๊ยบ วรรธนา วีรยวรรธน กับเพลงและบทละครในนามเนปาลี เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-27T02:00:58.000Z",
-   "categories": [
-    "บุคคล People",
-    "การเตรียมตัวเกษียณ",
-    "ชีวิตวัย 50",
-    "นักเขียนบทละคร",
-    "นักแต่งเพลง",
-    "วรรธนา วีรยวรรธน",
-    "เจี๊ยบ วรรธนา วีรยวรรธน"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
    "id": "readthecloud:87fc897b0bb9c8475b85",
    "sourceId": "readthecloud",
    "source": "The Cloud",
@@ -2808,366 +3546,6 @@
     "แบรนด์ไทย",
     "โฆษณาความงาม"
    ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "universetoday:03d8c4fca1602b4d9696",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Gravity Shapes Seafloor Volcanoes on Ocean Worlds",
-   "url": "https://universetoday.com/articles/gravity-shapes-seafloor-volcanoes-on-ocean-worlds",
-   "summary": "When we think of ocean worlds, we often think of Earth since that’s the only planet we know of that has oceans. However, while the Earth has surface oceans, there are several planetary bodies within our own solar system that have subsurface oceans that could potentially be teeming with life as we know it, or even as we don’t know it. This includes worlds like Jupiter’s moon Europa and Saturn’s moon Enceladus, which booth harbor vast subsurface oceans whose liquid water volumes both dwarf Earth’s. But could the seafloors of these intriguing worlds have the volcanic and geologic similarities to Earth’s, and what processes could be responsible for forming them?",
-   "published": "2026-12-29T21:46:38.000Z",
-   "categories": [],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "universetoday:e35829b98c043fc6c661",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "JWST Spies More of the Earliest Stars in the Universe",
-   "url": "https://universetoday.com/articles/jwst-spies-more-of-the-earliest-stars-in-the-universe",
-   "summary": "The hunt for the first stars to form in the Universe continues to heat up with new data from the James Webb Space Telescope (Webb/JWST). They show up in a study of an ancient galaxy named Hebe that appears as it looked when the Universe was a scant 440 million years old. It seems to have a huge number of stars that very much fit the appearance and models of what the earliest stars should look like.",
-   "published": "2026-12-29T20:38:59.000Z",
-   "categories": [],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "space-com:fba002e84df7b875dd24",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "On this day in space! Dec. 29, 1777: Captain James Cook observes an annular solar eclipse while searching for the Northwest Passage",
-   "url": "https://space.com/space-exploration/on-this-day-in-space-december-29-2026",
-   "summary": "On Dec. 29, 1777, Captain James Cook observed an annular solar eclipse, also known as a ring of fire in the sky. Here's why it mattered.",
-   "published": "2026-12-29T20:11:35.000Z",
-   "categories": [
-    "Space Exploration"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "dezeen:2b6f25e06c4df5bcaa75",
-   "sourceId": "dezeen",
-   "source": "Dezeen",
-   "home": "https://www.dezeen.com/",
-   "lang": "en",
-   "topics": [
-    "architecture",
-    "interior",
-    "graphic"
-   ],
-   "region": "world",
-   "title": "Baird Architects creates \"uplifting work spaces\" at artist campus in Maine",
-   "url": "https://dezeen.com/2026/12/29/baird-architects-ellis-beauregard-foundation-maine",
-   "summary": "Green roofs and large skylights are featured at the net-zero campus for the Ellis-Beauregard Foundation, which US studio Baird Architects designed to generate more energy than it needs.",
-   "published": "2026-12-29T18:00:00.000Z",
-   "categories": [
-    "all",
-    "Architecture",
-    "USA",
-    "Solar power",
-    "Art centres",
-    "Green roofs",
-    "Skylights",
-    "Cross-laminated timber",
-    "Maine",
-    "Campuses",
-    "Carbon-neutral design",
-    "Net-zero"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "nasa-iotd:6dd0ef4b7bd45b0e5ab1",
-   "sourceId": "nasa-iotd",
-   "source": "NASA Image of the Day",
-   "home": "https://www.nasa.gov/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Dramatic, Colorful Scene in Orion A",
-   "url": "https://nasa.gov/image-detail/chandra-orion-a",
-   "summary": "Orion A is a star-forming region that resembles icicles.",
-   "published": "2026-12-29T15:25:00.000Z",
-   "categories": [],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "space-com:4ba83ef66d8f63298649",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Birds of a different feather | Space photo of the day for Dec. 29, 2026",
-   "url": "https://space.com/space-exploration/artemis/birds-of-a-different-feather-space-photo-of-the-day-for-dec-29-2026",
-   "summary": "An osprey rests in the grass as NASA's Artemis III SLS (Space Launch System) \"short stack\" rocket rolls out to Kennedy Space Center's Launch Pad 39B in Florida on Dec. 28, 2026.",
-   "published": "2026-12-29T14:47:07.000Z",
-   "categories": [
-    "Artemis",
-    "Space Exploration",
-    "Missions"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "space-com:fe71f384bf2c5e9c5019",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "The 10 best sci-fi TV shows of 2026: Star Trek, Fallout, For All Mankind & more",
-   "url": "https://space.com/entertainment/space-movies-shows/the-10-best-sci-fi-tv-shows-of-2026-star-trek-fallout-for-all-mankind-and-more",
-   "summary": "Blast into the new year with our roundup of 2026's science fiction favorites and see who heads the list!",
-   "published": "2026-12-29T14:00:00.000Z",
-   "categories": [
-    "Space Movies & Shows",
-    "Entertainment"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "universetoday:dbed05cbfb5f1e63b259",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "NASA’s New Fleet of Rocket Drones and Mars Helicopters Will Scout Ahead for Future Astronauts",
-   "url": "https://universetoday.com/articles/nasas-new-fleet-of-rocket-drones-and-mars-helicopters-will-scout-ahead-for-future-astronauts",
-   "summary": "We’re beginning to ramp up the human exploration component of our move out into the wider solar system. But there are plenty of unmapped hazards that stand in the way of crewed missions on both the Moon and Mars. To map those out, and protect the lives of the astronauts, NASA plans to send robot scouts first, and a presentation by Shaun Ryan, a system safety engineer at NASA’s Jet Propulsion Laboratory (JPL), outlined two mission concepts to do just that—Moonfall (for the Moon) and Skyfall (for Mars).",
-   "published": "2026-12-29T13:39:01.000Z",
-   "categories": [],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "sorae:14ea7f2c0cf559a74a88",
-   "sourceId": "sorae",
-   "source": "sorae",
-   "home": "https://sorae.info/",
-   "lang": "ja",
-   "topics": [
-    "sky"
-   ],
-   "title": "寿命を終えた星の欠片は次の星へと ESOの望遠鏡が捉えた輝線星雲「えび星雲」の一角",
-   "url": "https://sorae.info/astronomy/20261229-gum-56.html",
-   "summary": "こちらは、ESO（ヨーロッパ南天天文台）のラ・シヤ天文台にあるMPG/ESO 2.2m望遠鏡で観測した輝線星雲「えび星雲（Prawn Nebula）」の一角。さそり座の方向、地球から約6000光年先にあります。 赤や紫に…",
-   "published": "2026-12-29T12:22:26.000Z",
-   "categories": [
-    "天文",
-    "ヨーロッパ南天天文台",
-    "星雲"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "dezeen:0ecf53e59e4494acb91a",
-   "sourceId": "dezeen",
-   "source": "Dezeen",
-   "home": "https://www.dezeen.com/",
-   "lang": "en",
-   "topics": [
-    "architecture",
-    "interior",
-    "graphic"
-   ],
-   "region": "world",
-   "title": "Dusapin & Associés Architectes unites stone farmhouse with oak extension in French countryside",
-   "url": "https://dezeen.com/2026/12/29/france-farmhouse-renovation-dusapin-associes-architectes",
-   "summary": "French studio Dusapin &#38; Associés Architectes has inserted an oak volume between two perpendicular farmhouse buildings to form this home in the countryside south of Paris. Originally built in 1930 to house farm animals, the farmhouse belongs to Line Sophie Dru, an architect at Dusapin &#38; Associés Architectes, who worked closely with studio founder Fabrice …",
-   "published": "2026-12-29T11:00:00.000Z",
-   "categories": [
-    "Architecture",
-    "Residential architecture and interiors",
-    "France",
-    "Oak",
-    "Extensions",
-    "Houses",
-    "Renovations",
-    "French houses",
-    "Farmhouses"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "space-com:1023a7898d3feadf3f8a",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Astronauts successfully finish cooling system fix on 3rd of 3 ISS spacewalks",
-   "url": "https://space.com/space-exploration/international-space-station/watch-live-as-2-astronauts-finish-coolant-pump-fix-on-iss-spacewalk-today",
-   "summary": "Two astronauts performed the third in a series of three spacewalks and replaced a failed coolant pump module outside of the International Space Station on Tuesday, Dec. 29, 2026.",
-   "published": "2026-12-29T11:00:00.000Z",
-   "categories": [
-    "International Space Station",
-    "Space Exploration",
-    "Missions"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "space-com:55007ee756740b6e416d",
-   "sourceId": "space-com",
-   "source": "Space.com",
-   "home": "https://www.space.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "The top 10 astronomical discoveries of 2026",
-   "url": "https://space.com/astronomy/the-top-10-astronomical-discoveries-of-2026",
-   "summary": "From giant celestial surveys to myriad new exoplanets, and titanic galaxy mergers to cosmic explosions billions of light years away, 2026 had it all.",
-   "published": "2026-12-29T11:00:00.000Z",
-   "categories": [
-    "Astronomy"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "universetoday:0b82f4e3268cf7ed262c",
-   "sourceId": "universetoday",
-   "source": "Universe Today",
-   "home": "https://www.universetoday.com/",
-   "lang": "en",
-   "topics": [
-    "sky"
-   ],
-   "title": "Why E.T. Might Use Galactic Stellar Beacons To Attract Attention",
-   "url": "https://universetoday.com/articles/why-et-might-use-galactic-stellar-beacons-to-attract-attention",
-   "summary": "When searching for extraterrestrial intelligence, a civilization that felt particularly isolated might simply use a stellar beacon as a last-ditch effort to attract as much attention as possible. Or so says the author of a new independent paper.",
-   "published": "2026-12-29T10:09:41.000Z",
-   "categories": [],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "sorae:5ed6bb8039cc609442ae",
-   "sourceId": "sorae",
-   "source": "sorae",
-   "home": "https://sorae.info/",
-   "lang": "ja",
-   "topics": [
-    "sky"
-   ],
-   "title": "NASAが無人月探査「ムーンフォール」ミッションのドローンを製造へ 3機で南極域の氷を探査",
-   "url": "https://sorae.info/space/20261229-nasa-moonfall.html",
-   "summary": "NASA（アメリカ航空宇宙局）は2026年12月23日付で、月の南極域に3機の小型探査機を送り込むミッション「MoonFall（ムーンフォール）」の最新の開発状況を発表しました。月面を跳躍移動する探査機の設計は完了してお…",
-   "published": "2026-12-29T08:59:51.000Z",
-   "categories": [
-    "宇宙開発",
-    "NASA",
-    "月探査"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "readthecloud:0a57e13a62eb2c0541e4",
-   "sourceId": "readthecloud",
-   "source": "The Cloud",
-   "home": "https://readthecloud.co/",
-   "lang": "th",
-   "topics": [
-    "interior",
-    "architecture",
-    "art",
-    "photo"
-   ],
-   "region": "thailand",
-   "title": "เที่ยวมุมไบ 1 วัน เดินเมืองเก่า ไปไหนบ้าง ค่าเข้า วีซ่าคนไทย",
-   "url": "https://readthecloud.co/one-day-trip-mumbai",
-   "summary": "เที่ยวมุมไบ 1 วันให้คุ้ม ควรอยู่ในเมืองเก่าทางใต้ของเมื … บทความ เที่ยวมุมไบ 1 วัน เดินเมืองเก่า ไปไหนบ้าง ค่าเข้า วีซ่าคนไทย เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
-   "published": "2026-12-29T02:00:03.000Z",
-   "categories": [
-    "ท่องเที่ยว Travel",
-    "บอมเบย์",
-    "ประวัติศาสตร์อินเดีย",
-    "มุมไบ",
-    "สถาปัตยกรรมอาณานิคม",
-    "เที่ยวมุมไบ",
-    "เที่ยวอินเดีย",
-    "เมืองเก่าอินเดีย"
-   ],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "euronews-fa:b16a9f0bccf947468694",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "احمد طالبی‌نژاد به یورونیوز: بیضایی شکسپیر ایران است",
-   "url": "https://parsi.euronews.com/2026/12/26/exclusive-interview-ahmad-talebinejad-iran-cinema-bahram-bayzai",
-   "summary": "پنجم دی، روز تولد و مرگ بهرام بیضایی است؛ هنرمندی که احتمالا در تاریخ ایران بی‌تکرار خواهد بود. بیضایی با مجموعه آثار پرشمارش، بر غنای فرهنگ و هنر و ادبیات ایران افزود ولی دلخوری‌های عمیق و برحق او از آنچه در ایران بر او رفت، سبب شد نهایتا ترجیح دهد در خاکی غیر از خاک ایران دفن شود.",
-   "published": "2026-12-26T13:35:38.000Z",
-   "categories": [],
-   "image": null,
-   "check": "model"
-  },
-  {
-   "id": "euronews-fa:b9fb10ab4c6378d0ab3a",
-   "sourceId": "euronews-fa",
-   "source": "Euronews Persian (culture)",
-   "home": "https://parsi.euronews.com/",
-   "lang": "fa",
-   "topics": [
-    "art",
-    "architecture",
-    "film"
-   ],
-   "region": "per item",
-   "title": "۱۸ اثر تاریخی دوره‌های سلجوقی و ایلخانی چطور از ترکیه به ایران بازگردانده شد؟",
-   "url": "https://parsi.euronews.com/2026/12/26/turkey-returns-18-iranian-seljuk-ilkhanid-artifacts-istanbul-private-collector",
-   "summary": "یک مجموعه‌دار در استانبول برای ثبت تعدادی از اشیای تاریخی در مجموعه شخصی خود به موزه باستان‌شناسی این شهر مراجعه کرد. اما بررسی کارشناسان سرنوشت دیگری برای این آثار رقم زد؛ آثاری که قدمت برخی از آنها به نزدیک هزار سال پیش می‌رسد.",
-   "published": "2026-12-26T13:30:17.000Z",
-   "categories": [],
    "image": null,
    "check": "model"
   }
@@ -4280,11 +4658,81 @@
    "reason": "off-topic: Business news about SpaceX going public and its revenue from AI; finance rather than space science."
   },
   {
-   "sourceId": "euronews-fa",
-   "title": "از بوم نقاشی تا لباس؛ همکاری دو هنرمند استونیایی در دوسالانه ونیز",
-   "url": "https://parsi.euronews.com/2026/12/26/estonian-designer-painter-fashion-collection-venice-biennale-2026",
+   "sourceId": "readthecloud",
+   "title": "พัคโบยอง เส้นทางนักแสดงจาก “น้องสาว” สู่รางวัลใหญ่",
+   "url": "https://readthecloud.co/%e0%b8%9e%e0%b8%b1%e0%b8%84%e0%b9%82%e0%b8%9a%e0%b8%a2%e0%b8%ad%e0%b8%87",
+   "layer": 1,
+   "reason": "excluded category \"ข่าวมาแรง\""
+  },
+  {
+   "sourceId": "casabrutus",
+   "title": "【魚座｜2027年上半期の運勢】全体/仕事/恋愛/対人/お金/健康に、開運アドバイス！",
+   "url": "https://casabrutus.com/categories/culture/498935",
    "layer": 2,
-   "reason": "held: news-type source and model check not available (no verdict returned for this id); tried again next run"
+   "reason": "off-topic: Horoscope for Pisces; horoscopes are off-topic for the feed."
+  },
+  {
+   "sourceId": "casabrutus",
+   "title": "【水瓶座｜2027年上半期の運勢】全体/仕事/恋愛/対人/お金/健康に、開運アドバイス！",
+   "url": "https://casabrutus.com/categories/culture/498933",
+   "layer": 2,
+   "reason": "off-topic: Horoscope for Aquarius; horoscopes are off-topic for the feed."
+  },
+  {
+   "sourceId": "casabrutus",
+   "title": "【山羊座｜2027年上半期の運勢】全体/仕事/恋愛/対人/お金/健康に、開運アドバイス！",
+   "url": "https://casabrutus.com/categories/culture/498930",
+   "layer": 2,
+   "reason": "off-topic: Horoscope for Capricorn; horoscopes are off-topic for the feed."
+  },
+  {
+   "sourceId": "casabrutus",
+   "title": "【射手座｜2027年上半期の運勢】全体/仕事/恋愛/対人/お金/健康に、開運アドバイス！",
+   "url": "https://casabrutus.com/categories/culture/498924",
+   "layer": 2,
+   "reason": "off-topic: Horoscope for Sagittarius; horoscopes are off-topic for the feed."
+  },
+  {
+   "sourceId": "casabrutus",
+   "title": "【蠍座｜2027年上半期の運勢】全体/仕事/恋愛/対人/お金/健康に、開運アドバイス！",
+   "url": "https://casabrutus.com/categories/culture/498922",
+   "layer": 2,
+   "reason": "off-topic: Horoscope for Scorpio; horoscopes are off-topic for the feed."
+  },
+  {
+   "sourceId": "casabrutus",
+   "title": "【天秤座｜2027年上半期の運勢】全体/仕事/恋愛/対人/お金/健康に、開運アドバイス！",
+   "url": "https://casabrutus.com/categories/culture/498917",
+   "layer": 2,
+   "reason": "off-topic: Horoscope for Libra; horoscopes are off-topic for the feed."
+  },
+  {
+   "sourceId": "casabrutus",
+   "title": "【乙女座｜2027年上半期の運勢】全体/仕事/恋愛/対人/お金/健康に、開運アドバイス！",
+   "url": "https://casabrutus.com/categories/culture/498913",
+   "layer": 2,
+   "reason": "off-topic: Horoscope for Virgo; horoscopes are off-topic for the feed."
+  },
+  {
+   "sourceId": "casabrutus",
+   "title": "【獅子座｜2027年上半期の運勢】全体/仕事/恋愛/対人/お金/健康に、開運アドバイス！",
+   "url": "https://casabrutus.com/categories/culture/498911",
+   "layer": 2,
+   "reason": "off-topic: Horoscope for Leo; horoscopes are off-topic for the feed."
+  },
+  {
+   "sourceId": "casabrutus",
+   "title": "【蟹座｜2027年上半期の運勢】全体/仕事/恋愛/対人/お金/健康に、開運アドバイス！",
+   "url": "https://casabrutus.com/categories/culture/498907",
+   "layer": 2,
+   "reason": "off-topic: Horoscope for Cancer; horoscopes are off-topic for the feed."
+  },
+  {
+   "sourceId": "casabrutus",
+   "title": "【双子座｜2027年上半期の運勢】全体/仕事/恋愛/対人/お金/健康に、開運アドバイス！",
+   "url": "https://casabrutus.com/categories/culture/498903",
+   "layer": 2,
+   "reason": "off-topic: Horoscope for Gemini; horoscopes are off-topic for the feed."
   }
  ],
  "runs": [
@@ -4341,6 +4789,25 @@
     },
     "filteredOut": 84,
     "modelCalls": 7
+   }
+  },
+  {
+   "generatedAt": "2027-01-02T07:59:14.500Z",
+   "counts": {
+    "articles": {
+     "en": 58,
+     "ja": 10,
+     "fa": 19,
+     "th": 25
+    },
+    "museumObjects": {
+     "fa": 12,
+     "th": 12,
+     "ja": 12,
+     "en": 8
+    },
+    "filteredOut": 97,
+    "modelCalls": 9
    }
   }
  ]
