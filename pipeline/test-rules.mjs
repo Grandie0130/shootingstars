@@ -2,7 +2,8 @@
 // Usage: node pipeline/test-rules.mjs   (exit 1 on any mismatch)
 import { readFileSync } from 'node:fs';
 import { dropReason, checkRules } from './lib/rules.mjs';
-const cfg = JSON.parse(readFileSync(new URL('../config/feed-sources.json', import.meta.url), 'utf8'));
+import { loadConfig } from './lib/config.mjs';
+const cfg = loadConfig();
 const src = id => [...cfg.text, ...cfg.sky].find(s => s.id === id);
 const KEEP = null;
 const cases = [

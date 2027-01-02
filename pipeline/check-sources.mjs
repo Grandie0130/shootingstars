@@ -4,8 +4,9 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { parseFeed } from './lib/feeds.mjs';
 import { dropReason, checkRules } from './lib/rules.mjs';
+import { loadConfig } from './lib/config.mjs';
 
-const cfg = JSON.parse(readFileSync(new URL('../config/feed-sources.json', import.meta.url), 'utf8'));
+const cfg = loadConfig();
 const ai = process.argv.indexOf('--museum-sample');
 const N = ai > 0 ? Number(process.argv[ai + 1]) : 30;
 if (!Number.isInteger(N) || N < 1 || N > 60) { console.error('--museum-sample must be a whole number from 1 to 60'); process.exit(2); }

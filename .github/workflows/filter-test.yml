@@ -1,0 +1,26 @@
+# Step 4 QA: run the 40-item filter test set through both layers (word rules and the model check).
+# Planning branch only; read-only; uses the repository's ANTHROPIC_API_KEY secret (at most one call of 25 items x 2).
+name: filter-test
+on:
+  push:
+    branches: [claude/plan-feed-redesign]
+    paths: [config/filter-rules.json, data/filter-testset.json, pipeline/test-filter.mjs, pipeline/lib/**, .github/workflows/filter-test.yml]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts
+      - run: node pipeline/test-rules.mjs
+      - name: Rules only
+        run: node pipeline/test-filter.mjs --rules-only || true
+      - name: Both layers
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node pipeline/test-filter.mjs

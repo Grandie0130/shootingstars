@@ -4,7 +4,7 @@ name: source-check
 on:
   push:
     branches: [claude/plan-feed-redesign]
-    paths: [config/feed-sources.json, pipeline/check-sources.mjs, pipeline/test-rules.mjs, pipeline/lib/**, .github/workflows/source-check.yml]
+    paths: [config/feed-sources.json, config/filter-rules.json, pipeline/check-sources.mjs, pipeline/test-rules.mjs, pipeline/lib/**, .github/workflows/source-check.yml]
   workflow_dispatch:
 permissions:
   contents: read

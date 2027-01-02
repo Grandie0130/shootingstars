@@ -7,12 +7,13 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from '
 import { createHash } from 'node:crypto';
 import { get, parseFeed, fetchKp } from './lib/feeds.mjs';
 import { dropReason, checkRules } from './lib/rules.mjs';
+import { loadConfig } from './lib/config.mjs';
 
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : dflt; };
 const date = arg('--date', new Date().toISOString().slice(0, 10));
 const OUT = arg('--out', new URL('../data/', import.meta.url).pathname);
 const MUSEUM_N = Number(arg('--museums', 12));
-const cfg = JSON.parse(readFileSync(new URL('../config/feed-sources.json', import.meta.url), 'utf8'));
+const cfg = loadConfig();
 const ruleErrors = checkRules(cfg);
 if (ruleErrors.length) { for (const e of ruleErrors) console.error(`bad rule: ${e}`); process.exit(2); }
 if (process.argv.includes('--broken-source-test')) cfg.text.push({ id: 'broken-test', name: 'Broken test source', lang: 'en', topics: ['art'], type: 'rss', url: 'https://broken.invalid/feed', home: 'https://broken.invalid/' });

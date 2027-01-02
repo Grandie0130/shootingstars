@@ -4,7 +4,8 @@
 import { readFileSync } from 'node:fs';
 import { get, parseFeed } from './lib/feeds.mjs';
 import { dropReason } from './lib/rules.mjs';
-const cfg = JSON.parse(readFileSync(new URL('../config/feed-sources.json', import.meta.url), 'utf8'));
+import { loadConfig } from './lib/config.mjs';
+const cfg = loadConfig();
 const [n, ...ids] = process.argv.slice(2);
 const kept = [];
 for (const id of ids) {
