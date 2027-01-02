@@ -1,7 +1,10 @@
 // Checks one written English/Japanese card against config/writing.json (step 6). Returns a list of problems.
 const words = s => (s.match(/[A-Za-z0-9’'-]+/g) ?? []).length;
 const chars = s => s.replace(/\s/g, '').length;
-const nums = s => (s.normalize('NFKC').replace(/(\d),(\d{3})/g, '$1$2').match(/\d+(?:\.\d+)?/g) ?? []);
+const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+// English month names count as their numbers ('May' is left out: it is also a verb) (a translation may write December as 12月).
+const withMonths = s => s.replace(/\b(january|february|march|april|june|july|august|september|october|november|december)\b/gi, m => ` ${MONTHS.indexOf(m.toLowerCase()) + 1} `);
+const nums = s => (withMonths(s).normalize('NFKC').replace(/(\d),(\d{3})/g, '$1$2').match(/\d+(?:\.\d+)?/g) ?? []);
 const norm = s => s.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ');
 
 // Longest run copied from the source: words for English, characters for Japanese.

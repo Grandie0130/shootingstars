@@ -99,7 +99,15 @@ mkdirSync(dirname(out), { recursive: true });
 // Same cards in the daily feed format, so validate-feed.mjs can check them.
 // Deliver order: no topic three times in a row (the real order comes from the step 5 schedule).
 const ordered = []; const rest = [...cards];
-while (rest.length) { const l2 = ordered.slice(-2).map(c => c.topic); const i = rest.findIndex(c => !(l2.length === 2 && l2[0] === l2[1] && l2[0] === c.topic)); ordered.push(rest.splice(i < 0 ? 0 : i, 1)[0]); }
+while (rest.length) {
+  const l2 = ordered.slice(-2).map(c => c.topic), bad = c => l2.length === 2 && l2[0] === l2[1] && l2[0] === c.topic;
+  // Take the most common remaining topic that is allowed, so one topic is not left for the end.
+  const n = t => rest.filter(c => c.topic === t).length;
+  const ok = rest.filter(c => !bad(c)).sort((a, b) => n(b.topic) - n(a.topic));
+  const pick = ok[0] ?? rest[0];
+  if (!ok.length) { console.log(`::warning::${rest.length} ${pick.topic} card(s) left that would make three in a row; left out of the test feed`); break; }
+  ordered.push(rest.splice(rest.indexOf(pick), 1)[0]);
+}
 cards.splice(0, cards.length, ...ordered);
 const feed = { version: 1, date: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' }), generatedAt: new Date().toISOString(), words, news: [], cards: cards.map(({ _source, ...c }) => c) };
 writeFileSync(out.replace(/\.json$/, '') + '.feed.json', JSON.stringify(feed, null, 1));

@@ -136,12 +136,24 @@ export function roundProblems(round, settings, cap, prevTail = [], capOf = () =>
 // Greedy picking can paint itself into a corner (for example when one language only has art left),
 // so each round is built several times with different random choices and the one with fewest rule breaks is kept.
 export function nextRound(pool, settings, history = { rounds: [] }, taste = {}, seed = 1, tries = 30) {
-  let best = null;
-  for (let t = 0; t < tries; t++) {
-    const { round, cap, prevTail, capOf } = buildRound(pool, settings, history, taste, seed * 7919 + t);
-    const p = roundProblems(round, settings, cap, prevTail, capOf);
-    if (!best || p < best.p) best = { round, p };
-    if (p === 0) break;
-  }
-  return best.round;
+  const pickBest = (tasteNow, extra = () => 0) => {
+    let best = null;
+    for (let t = 0; t < tries; t++) {
+      const { round, cap, prevTail, capOf } = buildRound(pool, settings, history, tasteNow, seed * 7919 + t);
+      const p = roundProblems(round, settings, cap, prevTail, capOf) + extra(round, cap);
+      if (!best || p < best.p) best = { round, p };
+      if (p === 0) break;
+    }
+    return best.round;
+  };
+  const liked = Object.keys(taste).filter(t => taste[t] > 0);
+  if (!liked.length) return pickBest(taste);
+  // A like may bring a topic up to its cap, but never above what the same round would have without likes
+  // (when the pool itself forces a topic over the cap, the like must not add to it).
+  const base = {}; for (const c of pickBest({})) base[c.topic] = (base[c.topic] ?? 0) + 1;
+  return pickBest(taste, (round, cap) => {
+    let p = 0;
+    for (const t of liked) { const k = round.filter(c => c.topic === t).length; if (k > Math.max(cap, base[t] ?? 0)) p += 20 * (k - Math.max(cap, base[t] ?? 0)); }
+    return p;
+  });
 }
