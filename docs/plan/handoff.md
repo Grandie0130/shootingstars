@@ -21,3 +21,9 @@
 - 品質保證 qa.md、審核員 reviewers.md，等使用者確認。專家來源的原文快取在 scratchpad/exp（會消失，來源連結都在 qa.md）。
 - 發音測試要用 Chrome 重做（Claude app 內建瀏覽器沒有 speechSynthesis）。
 - 下一步：使用者確認 → 第 1 步資料格式。
+
+## 2027-01-02 第 2 步通過
+- 來源清單 config/feed-sources.json、規則 pipeline/lib/rules.mjs（測試 pipeline/test-rules.mjs，75 個）、檢查 pipeline/check-sources.mjs（workflow source-check，只在規劃分支觸發）。
+- 第 3 步：pipeline/gather.mjs、pipeline/sample-kept.mjs、workflow gather-test（分支），報告草稿 docs/plan/gather-report.md。
+- 卡住：泰文 30 則抽查要累積資料，需要在 main 加每日抓取排程——已問使用者，等回覆。
+- 審核員 agent：語言 a7b069f41d5238370、使用者 a58f94a11e7ca926a、程式碼 a038300b21d2a5571（SendMessage 接續）。

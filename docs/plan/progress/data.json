@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-02T04:03:34Z",
+ "updated": "2027-01-02T04:06:20Z",
  "state": "working",
  "stateText": "進行中",
- "doing": "第 2 步最後一輪：語言教學專家、目標使用者都只退了故意放的錯（通過）。等程式碼審核員。另外等你回覆：要不要在 main 加每日抓取排程。",
+ "doing": "第 2 步通過。第 3 步（每日抓取）已在 GitHub 試跑；泰文業配抽查需要累積幾天資料——等你決定要不要在 main 加每日抓取排程。",
  "scale": "中型（約 35 步）",
  "cost": {
   "usd": null,
@@ -69,16 +69,17 @@
   {
    "n": 2,
    "name": "來源清單和授權（英日泰波、博物館 CC0）",
-   "status": "doing",
+   "status": "done",
    "estMin": 60,
    "estTok": 300,
    "estRej": 1,
-   "rej": 4
+   "rej": 4,
+   "note": "5 輪通過：語言教學專家、目標使用者最後一輪完整審只退了故意放的錯；程式碼審核員通過。共退件 4 輪。"
   },
   {
    "n": 3,
    "name": "抓取流程：RSS、文化分類、博物館 API",
-   "status": "todo",
+   "status": "doing",
    "estMin": 90,
    "estTok": 450,
    "estRej": 2,
@@ -771,6 +772,29 @@
    "role": "故意放的錯",
    "result": "note",
    "text": "第 5 輪故意放的錯：送審清單 euronews-fa 的 lang 寫 ar（正式版是 fa）。兩位都抓到了。程式碼審核那份的錯等他審完再公布。（語言教學專家提醒第 3～5 輪送審稿都和分支差一個值——那正是每輪故意放的錯。）",
+   "quote": "",
+   "images": []
+  },
+  {
+   "step": 2,
+   "round": 5,
+   "kind": "程式碼審核（完整，最後一輪）",
+   "role": "程式碼審核員",
+   "result": "pass",
+   "rule": "",
+   "text": "role-code 12 條皆符合或不適用。建議 1（失敗不回傳 1）是故意放的錯，有抓到；其他建議：fetchSource 少分類、規則誤擋、解析器上限等。",
+   "quote": "## 結論：通過（role-code 12 條皆符合或不適用）\n\n**但有一個嚴重問題要先修，修好前不要相信 Actions 的綠燈。** `check-sources.mjs:135` 的 `process.exitCode = 1` 不見了，來源全部失敗仍然回傳 0。上一版有這行，是這次改寫弄丟的。\n\n它不在 role-code 的 12 條裡，所以我沒有據此退件。如果你把「檢查程式判斷錯誤」也當退件條件，結論就是退件。補法是在 135 行的大括號裡加回 `process.exitCode = 1;`。\n\n受審目錄是 `/tmp/claude-0/s/058661240677/scratchpad/review/step2r5/code/`，我沒有修改裡面的檔案。\n\n## 執行紀錄\n\n`fast-xml-parser` 用 repo lock 檔的版本 4.5.7。測試檔在 `/tmp/claude-0/s/058661240677/scratchpad/t5/w/`。\n\n| 測試 | 結果 |\n|---|---|\n| `test-rules.mjs` | 61/61，exit 0 |\n| 假 `fetch`：全部回 500 | 27 個 FAIL 全部列出，**exit 0** |\n| 假 `fetch`：Met 或 Cleveland 出錯、回 `null` | 只有該館 FAIL，其他照跑 |\n| 假 `fetch`：Met 單件 404、Kp `null`、APOD 日期夾帶指令 | 分別照跑、FAIL、沒有注入 |\n| 規則寫錯（`\"(\"`） | 啟動就報錯，exit 2 |\n| 真實連線（副本、通用 User-Agent、抽 3 件） | 9 個文字來源和 3 間博物館 ok；15 個 `fetch failed`（這個容器連不到，**未實測**）；**有 15 個失敗仍 exit 0** |\n| 規則範例、耗時、實體上限 | 見下面 |\n\n沒有觸發 GitHub Actions。\n\n## 逐條檢查\n\n| 條 | 證據 | 判定 |\n|---|---|---|\n| 1 密碼、金鑰 | `check-sources.mjs:41`、`feeds.mjs:95` 的 `DEMO_KEY` 是 NASA 公開示範字串；其他沒有 | 通過（Git 紀錄沒提供） |\n| 2～5 登入、cookie、API | 沒有 | 不適用 |\n| 6 插進 HTML | 沒有 HTML 輸出 | 不適用 |\n| 7、8 學習紀錄、同步 | 沒有 | 不適用 |\n| 9 單一來源失敗停掉流程 | `check-sources.mjs:37,77`、`118-122`；`feeds.mjs:120,145`；實測單館出錯不影響其他 | 通過（上輪退件已改好；極端情況見問題 4） |\n| 10 快取上限 | `rules.mjs:12-22` 只快取設定檔的規則，單條上限 4000 字元 | 不適用 |\n| 11 Actions 權限 | `source-check.yml:9-10,17` | 通過 |\n| 12 AI 費用 | 沒有 AI 呼叫 | 不適用 |\n\n## 上一輪建議 A～L\n\n| 項 | 現在的證據 | 判定 |\n|---|---|---|\n| A 規則誤擋 | 上輪列的例子在 61 個測試裡通過 | 原例改好；有新的誤擋，見問題 3 |\n| B `fetchSource` 沒帶 `categories` | `feeds.mjs:131-143` 仍然沒有 | **沒改**，見問題 2 |\n| C NASA、ESA 圖沒逐張驗 | 設定檔改成 `images: \"none\"` | 改好了 |\n| D 漏擋 | 俄羅斯入侵、`warfare`、阿拉伯字母 `ي ك` | 改好了；有其他漏網，見問題 8 |\n| E 平方成長的正規式 | 已拿掉；最壞情況的 `dropReason` 不到 0.02 秒 | 改好了 |\n| F `stripHtml` | `feeds.mjs:33` 限 10 萬字元 | 部分，見問題 4 |\n| G 啟動先編譯 | 12–13 行 | 改好了 |\n| H 時間窗 | `check-sources.mjs:69` | 部分：天數一致了，但篩選仍和 `fetchSource` 不同，見問題 5 |\n| I 全丟掉沒提示 | 133 行 | 改好了 |\n| J 未來日期 | 65 行 | 改好了 |\n| K RDF 分類 | `feeds.mjs:78` | 改好了 |\n| L 舊欄位 | 已刪 | 改好了 |\n\n更早的建議 1（永遠回傳 0）**又壞了**，見問題 1。\n\n## 退件問題清單\n\n照 role-code 沒有。\n\n## 建議（本輪全部問題）\n\n**嚴重**\n\n1. **`check-sources.mjs:135`：失敗不回傳 1。** 第 3 行註解說 `exit 1 if any source fails`，實際永遠是 0，Actions 會顯示成功。\n\n**重要**\n\n2. **`feeds.mjs:131-143`：輸出沒有 `categories`。** 實測 readthecloud 經 `fetchSource` 再進 `dropReason`，結果是 `not in wanted categories`。兩個 farda 和 pansci 也有 `includeCategories`，會同樣全部被丟；`excludeCategories` 則擋不到廣告。加上 `categories: it.categories` 即可。每日抓取程式不在材料裡。\n3. **規則仍誤擋常見題材（以下都實測被丟掉）：**\n\n   | 內容 | 原因 |\n   |---|---|\n   | A **white house** in Portugal | `White House` 不分大小寫，「白色房子」是建築常用詞 |\n   | **Star Wars** concept art | `wars?` |\n   | Scottish **Parliament** building | `parliament` |\n   | บ้านริมคลองในสมุทร**สงคราม**（府名） | `สงคราม` |\n   | บ้านสวนใต้ต้นราช**พฤกษ์**、สวน**พฤกษ์** | `ฤกษ์`，「植物」也被當成擇吉日廣告 |\n   | باغ دولت آباد（中間打空格） | `دولت`；用半形空格的寫法沒被排除 |\n\n   建議 `White House`、`Parliament` 分大小寫並收窄，`ฤกษ์` 改成 `(?<!พ)ฤกษ์`（`ดาวฤกษ์`「恆星」也要排除），`สงคราม` 排除 `สมุทรสงคราม`。\n4. **`feeds.mjs:32-41`：大量沒閉合的 `<` 會讓解析卡很久。** 10 萬字元的欄位要 4 秒。1 MB 的來源（10 篇）解析一次要 39 秒，而 `check-sources.mjs:70,74` 會解析兩次。照比例推算，10 MB 會超過工作的 10 分鐘上限。這是同步運算，8 分鐘期限管不到；若發生在第一批，結果一筆都沒存。只有來源壞掉或惡意時才會遇到。建議單一欄位限到 2 萬字元、每個來源只取前 100 篇、`parseFeed` 只呼叫一次。\n5. **`feeds.mjs:124-130` 和檢查程式的篩選不一致：**\n   - 沒有日期的文章被當成「現在」（127 行，實測），檢查程式則是排除。\n   - `http://` 連結放行（126 行，實測），但 `format.md` 要求 https，之後整期可能因此驗不過。\n   - `maxAgeDays` 要呼叫端自己傳。\n6. **`fast-xml-parser` 4.5.7 的實體上限是 1000。** CDATA 外的 `&#8217;`、`&nbsp;`、`&lt;` 超過 1000 個，整個來源就解析失敗（實測；`&amp;` 和 CDATA 內的不算）。連得到的 9 個來源目前沒踩到，其他 15 個沒驗證。建議在解析器設定調高上限（仍要有上限），或解析前先處理。\n\n**輕微**\n\n7. **`feeds.mjs:111-115`：`fetchKp` 的 `null` 會變成 Kp 0**（實測）。`check-sources.mjs:58` 已擋，這裡沒有。\n8. **漏擋（實測）：** `ضدجنگ`、`جنگ‌طلبی`、`بازداشت‌شدگان` 這類複合詞。\n9. **`feed-sources.json` 的 `_rules`** 說 `excludeWords` 比對標題、摘要和分類，但 `rules.mjs:49-50` 只比標題和分類。實測內文寫 TOA 沒被擋。\n10. **`check-sources.mjs:49`：** APOD 備援的 `<img [^>]*src=` 遇到大量沒閉合的 `<img` 會平方成長，400 KB 要 13 秒。先截短頁面即可。\n11. **`rules.mjs:31-34`：** `checkRules` 分開編譯 `adWords` 和 `excludeWords`，執行時是合併後編譯（49 行）。合併超過 4000 字元時，啟動檢查抓不到。這是讀程式得知，沒實測。\n\n**已確認沒問題：** DTD 自訂實體灌爆和超深巢狀都會丟例外；回應大小上限兩支程式都有；APOD 的外部日期字串已清過。",
+   "images": [],
+   "fix": "正式版本來就會回傳 1。建議照改：fetchSource 帶分類、只收 https 和有日期的文章；解析器欄位 2 萬字、每來源 100 篇、只解析一次、實體上限調高；Kp 空值不當 0；white house、Star Wars、蘇格蘭議會大樓、泰國府名、植物「พฤกษ์」、波斯庭園「دولت آباد」不再誤擋；補波斯複合詞；測試 75 個。",
+   "fixed": true
+  },
+  {
+   "step": 2,
+   "round": 5,
+   "kind": "說明",
+   "role": "故意放的錯",
+   "result": "note",
+   "text": "程式碼審核最後一輪故意放的錯：送審的 check-sources.mjs 拿掉失敗時的 process.exitCode = 1（正式版有）。程式碼審核員抓到了（列為嚴重）。",
    "quote": "",
    "images": []
   }
