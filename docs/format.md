@@ -64,7 +64,7 @@
 | --- | --- |
 | `id`、`lang`、`text` | 必填。 |
 | `rom` | 必填。泰語、波斯語、日文是拼音；英文是 IPA 音標。 |
-| `pos` | 詞性：`noun`、`verb`、`adjective`、`adverb`、`number`、`classifier`、`particle`、`pronoun`、`preposition`、`conjunction`、`phrase`。泰語、波斯語必填（程度規則要用）。 |
+| `pos` | 詞性：`noun`、`verb`、`adjective`、`adverb`、`number`、`classifier`、`particle`、`pronoun`、`determiner`（名詞前的「這、那」）、`preposition`、`conjunction`、`phrase`。泰語、波斯語必填（程度規則要用）。 |
 | `tts` | 發音語言代碼，必須對應 `lang`：`en-US`、`ja-JP`、`th-TH`、`fa-IR`。 |
 | `gloss.en`、`gloss.ja` | 英文字用 `gloss.ja`（日文解釋），日文字用 `gloss.en`（英文解釋）；泰語、波斯語字兩種都要有，畫面並列。不放中文解釋。 |
 

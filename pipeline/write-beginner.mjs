@@ -21,7 +21,7 @@ const cfg = loadConfig();
 const safe = s => String(s).replace(/[\r\n]+/g, ' ').replace(/::/g, ': :');
 if (!process.env.ANTHROPIC_API_KEY) { console.log('::error::no ANTHROPIC_API_KEY, cannot write cards'); process.exit(1); }
 
-const POS = ['noun', 'verb', 'adjective', 'adverb', 'number', 'classifier', 'particle', 'pronoun', 'preposition', 'conjunction'];
+const POS = ['noun', 'verb', 'adjective', 'adverb', 'number', 'classifier', 'particle', 'pronoun', 'determiner', 'preposition', 'conjunction'];
 const Lesson = z.object({
   words: z.array(z.object({
     text: z.string(), rom: z.string(), pos: z.enum(POS),
@@ -44,13 +44,15 @@ Words:
 - Teach ${B.newWordsPerLesson[0]} to ${B.newWordsPerLesson[1]} NEW words. At least 3 are nouns for things you can see and photograph that come from the article (spelled exactly as in the article). Prefer everyday words that will come back in other articles about art, design, architecture, interiors, photography, film or the sky.
 - Words the reader already knows (use them freely, do not list them again): ${known.length ? known.join(' ') : '(none yet)'}.
 - List every word the cards use in "words" (known words may be left out), with: rom (${B.rom[lang]}); pos; gloss_en and gloss_ja giving the meaning AS USED in these cards (natural Japanese, not romaji); picture (see schema).
-- Function words (particles, classifiers, pronouns, prepositions, conjunctions, common verbs like "is/has") count as words too.
+- Function words (particles, classifiers, pronouns, determiners such as this/that before a noun, prepositions, conjunctions, common verbs like "is/has") count as words too. Tag a demonstrative before a noun as determiner, not pronoun.
+- Use ONE romanisation convention for the whole lesson; the same letter is always written the same way.
 
 Cards:
 - One "start" card for each new picturable noun: the noun alone.
 - Each card may add AT MOST ONE word that is neither known nor used on an earlier card. Plan the order so this holds.
 - "phrase": 2 to 4 words besides numbers, NO verb (e.g. noun + adjective, noun + classifier + number).
-- "sentence": has a verb or an adjective as predicate, at most 8 words besides numbers, says one true, simple thing about the article or its pictures.
+- "sentence": has a verb or an adjective as predicate, at most 8 words besides numbers, says one simple thing the article states (what something is, is made of, has, where it is, what it is for). No judgement the article does not make: do not call things beautiful, new, big, old and so on unless the article says so.
+- Only complete, natural phrases and sentences; a phrase is never a single word with a number.
 - Each new content word should appear on at least 3 cards in total (its start card, a phrase, a sentence).
 - tokens: the card text split into the listed words, in order, so that joining them spells the text exactly (punctuation may be left out).
 - rom: the whole card in the same romanisation. meaning_en and meaning_ja: natural translations of the whole card.
@@ -77,7 +79,7 @@ const known = knownFile && existsSync(knownFile) ? JSON.parse(readFileSync(known
 const pool = [];
 for (const f of files) {
   const d = JSON.parse(readFileSync(f, 'utf8'));
-  for (const it of recheck(d.items ?? [], cfg).kept) if (it.check && (it.lang === 'th' || it.lang === 'fa')) pool.push(it);
+  for (const it of recheck(d.items ?? [], cfg).kept) if (it.check && !it.obituary && (it.lang === 'th' || it.lang === 'fa')) pool.push(it);   // obituaries make poor lessons
 }
 const seenUrl = new Set();
 const uniq = pool.filter(p => !seenUrl.has(p.url) && seenUrl.add(p.url));

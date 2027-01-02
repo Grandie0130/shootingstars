@@ -14,7 +14,7 @@ const TEXT_KINDS = ['original', 'summary-link'];
 const TTS = { en: 'en-US', ja: 'ja-JP', th: 'th-TH', fa: 'fa-IR' };
 // Explanation languages (owner's request 2027-01-02): English is explained in Japanese, Japanese in English, Thai and Persian in both.
 const GLOSS_LANGS = l => l === 'en' ? ['ja'] : l === 'ja' ? ['en'] : ['en', 'ja'];
-const POS = ['noun', 'verb', 'adjective', 'adverb', 'number', 'classifier', 'particle', 'pronoun', 'preposition', 'conjunction', 'phrase'];
+const POS = ['noun', 'verb', 'adjective', 'adverb', 'number', 'classifier', 'particle', 'pronoun', 'determiner', 'preposition', 'conjunction', 'phrase'];
 const SECRET_KEY = /pass(word)?|secret|token|api[-_ ]?key/i;
 const MAX_BYTES = 5 * 1024 * 1024;
 const MAX_DEPTH = 32;
@@ -46,7 +46,7 @@ function numbers(text) {
 const THAI_SPACE = /[\u0E01-\u0E2E\u0E30-\u0E45\u0E47-\u0E4E] +[\u0E01-\u0E45\u0E47-\u0E4E]/;
 const S = v => (typeof v === 'string' ? v : JSON.stringify(v) ?? String(v));
 
-export function validate(feed) {
+export function validate(feed, { batch = false } = {}) {
   const errs = [];
   const bad = (where, msg) => errs.push(`${where}: ${msg}`);
 
@@ -177,7 +177,8 @@ export function validate(feed) {
     if (b > a) bad(`news[${i}]`, 'news must be sorted newest first');
   }
 
-  for (let i = 2; i < feed.cards.length; i++) {
+  // A writer's batch (--batch) is not yet arranged for reading; the schedule (step 5) spreads topics out.
+  for (let i = 2; !batch && i < feed.cards.length; i++) {
     const t = feed.cards[i].topic;
     if (t && t === feed.cards[i - 1].topic && t === feed.cards[i - 2].topic) bad(`cards[${i}]`, `three ${S(t)} cards in a row`);
   }
@@ -293,14 +294,14 @@ function selftest(feed) {
 
 function main(argv) {
   const file = argv[2];
-  if (!file) { console.error('usage: node pipeline/validate-feed.mjs <feed.json> [--selftest]'); return 2; }
+  if (!file) { console.error('usage: node pipeline/validate-feed.mjs <feed.json> [--selftest] [--batch]'); return 2; }
   let feed;
   try {
     if (statSync(file).size > MAX_BYTES) { console.log(`${file}: larger than ${MAX_BYTES} bytes, refused`); return 1; }
     feed = JSON.parse(readFileSync(file, 'utf8'));
   } catch (e) { console.log(`${file}: cannot read as JSON (${e.message})`); return 1; }
   let errs;
-  try { errs = validate(feed); } catch (e) { console.log(`${file}: validator crashed on this data (${e.message}); treat as invalid`); return 1; }
+  try { errs = validate(feed, { batch: argv.includes('--batch') }); } catch (e) { console.log(`${file}: validator crashed on this data (${e.message}); treat as invalid`); return 1; }
   const n = k => (Array.isArray(feed?.[k]) ? feed[k].length : 0);
   const counts = `${n('news')} news, ${n('cards')} cards, ${n('words')} words`;
   if (errs.length) { console.log(`${file}: ${errs.length} problem(s) (${counts})`); errs.forEach(e => console.log('  ' + e)); }

@@ -28,7 +28,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node pipeline/write-beginner.mjs --out out/beginner.json $(ls feed-data/raw/*.json | sort | tail -3)
       - name: Cards pass the format check (levels, one new word per card, pictures)
-        run: node pipeline/validate-feed.mjs out/beginner.feed.json
+        run: node pipeline/validate-feed.mjs out/beginner.feed.json --batch
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with: { name: beginner, path: out/ }

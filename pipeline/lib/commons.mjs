@@ -23,13 +23,13 @@ export async function findImage(query, { timeout = 20000 } = {}) {
     gsrsearch: `${query} filetype:bitmap`, prop: 'imageinfo', iiprop: 'url|extmetadata|mime|size', iiurlwidth: '640',
   });
   let j;
-  for (let attempt = 0; attempt < 4; attempt++) {   // Commons search answers "too busy" at times; wait and ask again
+  for (let attempt = 0; attempt < 6; attempt++) {   // Commons search answers "too busy" at times; wait and ask again
     const r = await fetch(`${API}?${params}`, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(timeout) });
     if (!r.ok) throw new Error(`Commons HTTP ${r.status}`);
     j = await r.json();
     if (!j.error) break;
-    if (attempt === 3) throw new Error(`Commons: ${j.error.code}`);
-    await new Promise(res => setTimeout(res, 3000 * (attempt + 1)));
+    if (attempt === 5) throw new Error(`Commons: ${j.error.code}`);
+    await new Promise(res => setTimeout(res, 5000 * (attempt + 1)));
   }
   const pages = (j.query?.pages ?? []).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
   const words = query.toLowerCase().split(/\s+/).filter(w => w.length > 2);
