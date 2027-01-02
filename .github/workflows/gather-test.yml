@@ -29,7 +29,7 @@ jobs:
       - name: Second run (same day; must gather nothing already gathered)
         run: node pipeline/gather.mjs --out out
       - name: Third run (next day; must not repeat anything)
-        run: node pipeline/gather.mjs --out out --date "$(date -u -d tomorrow +%F)"
+        run: node pipeline/gather.mjs --out out --date "$(TZ=Asia/Taipei date -d tomorrow +%F)"
       - name: Duplicate check across runs
         run: node -e "const fs=require('fs');const fsd=fs.readdirSync('out/raw');const seen=new Map();let dup=0;for(const f of fsd){const j=JSON.parse(fs.readFileSync('out/raw/'+f));for(const it of [...j.items,...j.museums]){const u=it.url&&!it.museum?it.url:it.source;if(seen.has(u)&&seen.get(u)!==f){dup++;console.log('DUP',u)}seen.set(u,f)}}console.log('files',fsd.join(','),'duplicates across days:',dup);process.exitCode=dup?1:0"
       - if: always()

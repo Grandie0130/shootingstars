@@ -17,6 +17,8 @@ const date = arg('--date', new Date().toLocaleDateString('sv-SE', { timeZone: 'A
 const OUT = arg('--out', new URL('../data/', import.meta.url).pathname);
 const MUSEUM_N = Number(arg('--museums', 12));
 const cfg = loadConfig();
+// Text from feeds, sources and the model is printed on one line without '::' so it cannot become an Actions command.
+const safe = s => String(s).replace(/[\r\n\u2028\u2029]+/g, ' ').replace(/::/g, ': :');
 const filtered = [];   // every item dropped for its content, with layer and reason (step 4)
 const ruleErrors = checkRules(cfg);
 if (ruleErrors.length) { for (const e of ruleErrors) console.error(`bad rule: ${e}`); process.exit(2); }
@@ -40,7 +42,8 @@ const key = u => createHash('sha256').update(normUrl(u)).digest('hex').slice(0, 
 
 function applyRules(src, items) {
   const maxAge = (src.maxAgeDays ?? 4) * 864e5;
-  const now = Date.parse(`${date}T23:59:59Z`);
+  // The age window counts from the moment of the run; with --date, from the end of that day in Taiwan.
+  const now = process.argv.includes('--date') ? Date.parse(`${date}T23:59:59+08:00`) : Date.now();
   const dropped = {};
   const drop = r => { dropped[r] = (dropped[r] ?? 0) + 1; return false; };
   const flagged = [];   // caught by the politics word list: the model check decides whether politics is the main subject
@@ -167,8 +170,9 @@ if (existsSync(dayFile)) {
     const keptUrls = new Set(out.items.map(x => x.url));
     out.filtered = add(prev.filtered ?? [], out.filtered, x => x.url).filter(x => !keptUrls.has(x.url));
     out.runs = [...(prev.runs ?? [{ generatedAt: prev.generatedAt, counts: prev.counts }]), { generatedAt: out.generatedAt, counts: out.counts }];
-    out.counts = { ...out.counts, filteredOut: out.filtered.length, articles: Object.fromEntries(Object.entries(Object.groupBy(out.items, x => x.lang)).map(([k, v]) => [k, v.length])) };
-  } catch (e) { console.log(`::error::could not merge with ${dayFile}, not overwriting it: ${e.message}`); process.exit(1); }
+    const byLang = list => list.reduce((m, x) => (m[x.lang] = (m[x.lang] ?? 0) + 1, m), {});
+    out.counts = { ...out.counts, filteredOut: out.filtered.length, articles: byLang(out.items), museumObjects: byLang(out.museums), modelCalls: (prev.runs ?? [{ counts: prev.counts }]).reduce((n, r) => n + (r.counts?.modelCalls ?? 0), 0) + modelCalls };
+  } catch (e) { console.log(`::error::could not merge with ${dayFile}, not overwriting it: ${safe(e.message)}`); process.exit(1); }
 }
 const write = (f, data) => { writeFileSync(`${f}.tmp`, JSON.stringify(data, null, 1)); renameSync(`${f}.tmp`, f); };
 write(`${OUT}/raw/${date}.json`, out);
@@ -177,14 +181,13 @@ write(SEEN, seen);
 const failed = logs.filter(l => !l.ok);
 const unchecked = items.filter(it => it.check === 'word list only').length;
 console.log(`gathered ${items.length} articles and ${museums.length} museum objects in ${((Date.now() - started) / 1000).toFixed(0)}s; filtered out ${filtered.length}; model calls ${modelCalls}; kept on the word lists alone (no model verdict): ${unchecked}`);
-// Text from feeds and the model is printed on one line without '::' so it cannot become an Actions command.
-const safe = s => String(s).replace(/[\r\n\u2028\u2029]+/g, ' ').replace(/::/g, ': :');
 for (const f of filtered) console.log(`  filtered [layer ${f.layer}] ${f.sourceId}: ${safe(f.reason)} | ${safe(f.title).slice(0, 90)}`);
 const heldCount = filtered.filter(f => String(f.reason).startsWith('held:')).length;
-if (process.env.ANTHROPIC_API_KEY && (unchecked || heldCount || filtered.some(f => /model check not available/.test(f.reason))))
+if (!process.env.ANTHROPIC_API_KEY) console.log('::warning::no ANTHROPIC_API_KEY: content was checked by the word lists only');
+else if (unchecked || heldCount || filtered.some(f => /model check not available/.test(f.reason)))
   console.log(`::warning::model check missing for some items (kept on word lists ${unchecked}, held ${heldCount}); check the API key and the log`);
 for (const l of ['en', 'ja', 'th', 'fa']) console.log(`  ${l}: ${count[l] ?? 0} articles, ${mcount[l] ?? 0} museum objects`);
 console.log(`Kp: ${kp ? kp.kp : 'unavailable'}`);
-for (const l of logs) console.log(`  ${l.ok ? 'ok  ' : 'FAIL'} ${l.id}${l.ok ? ` fetched ${l.fetched ?? '-'} kept ${l.kept ?? '-'} ${Object.entries(l.dropped ?? {}).map(([k, v]) => `${k}: ${v}`).join(', ')}` : ` ${l.error}`}`);
+for (const l of logs) console.log(`  ${l.ok ? 'ok  ' : 'FAIL'} ${l.id}${l.ok ? ` fetched ${l.fetched ?? '-'} kept ${l.kept ?? '-'} ${Object.entries(l.dropped ?? {}).map(([k, v]) => `${k}: ${v}`).join(', ')}` : ` ${safe(l.error)}`}`);
 if (failed.length) console.log(`::warning::${failed.length} source(s) failed: ${failed.map(l => l.id).join(', ')}`);
 process.exitCode = items.length + museums.length ? 0 : 1;

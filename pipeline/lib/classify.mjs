@@ -55,7 +55,9 @@ export async function classify(items, filter, { apiKey = process.env.ANTHROPIC_A
         const v = got.get(it.id);
         if (!v) out.set(it.id, { keep: true, reason: 'unchecked', note: 'no verdict returned for this id' });
         else if (!filter.policy.reasons.includes(v.reason)) out.set(it.id, { keep: true, reason: 'unchecked', note: `unknown reason "${String(v.reason).slice(0, 40)}"` });
-        else if (v.keep !== (v.reason === 'ok')) out.set(it.id, { keep: true, reason: 'unchecked', note: `verdict contradicts itself (keep ${v.keep}, reason ${v.reason})` });
+        // A "drop" is always honoured (safe side); a "keep" with a blocking reason is not trusted.
+        else if (!v.keep && v.reason === 'ok') out.set(it.id, { keep: false, reason: 'off-topic', note: `model said drop without a reason: ${String(v.note).slice(0, 160)}` });
+        else if (v.keep && v.reason !== 'ok') out.set(it.id, { keep: true, reason: 'unchecked', note: `verdict contradicts itself (keep true, reason ${v.reason})` });
         else out.set(it.id, { keep: v.keep, reason: v.reason, note: String(v.note).slice(0, 200) });
       }
       break;
