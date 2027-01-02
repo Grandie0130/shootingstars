@@ -81,7 +81,7 @@ try {
           if (!r.width || !r.height || cs.visibility === 'hidden' || el.closest('[hidden]') || r.left < -100) continue;
           const a = lum(rgb(cs.color)), b = lum(bgOf(el)), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
           const px = parseFloat(cs.fontSize), large = px >= 24 || (px >= 18.66 && Number(cs.fontWeight) >= 700);
-          out.push({ text: el.textContent.trim().slice(0, 30), ratio: Math.round(ratio * 100) / 100, px, need: large ? 3 : 4.5, body: el.matches('p, li > p, .text') });
+          out.push({ text: el.textContent.trim().slice(0, 30), ratio: Math.round(ratio * 100) / 100, px, need: large ? 3 : 4.5, body: el.matches('p, li > p, .text') && !el.closest('.credit, .meta') })   // credit lines and dates are secondary text (14 px);
         }
         return { out, wide: document.documentElement.scrollWidth > window.innerWidth };
       });
@@ -94,6 +94,49 @@ try {
       if (shots) await p.screenshot({ path: `${shots}/${scheme}-${hash === '#/' ? 'news' : 'play'}.png`, fullPage: false });
       await ctx.close();
     }
+  }
+
+  // 3b. Phone text size at 125 %: still no sideways scrolling, and the text really got bigger.
+  for (const hash of ['#/', '#/play']) {
+    const [ctx, p] = await page();
+    await p.goto(BASE + hash);
+    await p.waitForSelector(hash === '#/' ? '.news li' : '.card');
+    const before = await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.meta')).fontSize));
+    await p.addStyleTag({ content: 'html { font-size: 125% !important; }' });
+    const r = await p.evaluate(() => ({ wide: document.documentElement.scrollWidth > window.innerWidth, px: parseFloat(getComputedStyle(document.querySelector('.meta')).fontSize) }));
+    ok(!r.wide && r.px >= before * 1.2, `${hash}: text at 125 % (${before} → ${r.px} px) without sideways scrolling`);
+    if (shots) await p.screenshot({ path: `${shots}/zoom125-${hash === '#/' ? 'news' : 'play'}.png` });
+    await ctx.close();
+  }
+
+  // 3c. Tapping a tab shows the change within 0.1 s.
+  {
+    const [ctx, p] = await page();
+    await p.goto(BASE);
+    await p.waitForSelector('.news li');
+    for (const tab of ['#tab-play', '#tab-news']) {
+      const ms = await p.evaluate(sel => new Promise(res => {
+        const el = document.querySelector(sel), t0 = performance.now();
+        const mo = new MutationObserver(() => { if (el.getAttribute('aria-selected') === 'true') { mo.disconnect(); requestAnimationFrame(() => res(performance.now() - t0)); } });
+        mo.observe(el, { attributes: true });
+        el.click();
+      }), tab);
+      ok(ms < 100, `tap ${tab}: visible change after ${Math.round(ms)} ms (limit 100)`);
+    }
+    await ctx.close();
+  }
+
+  // 3d. The service worker keeps only the app's files and today's feed (the cache cannot grow without end).
+  {
+    const [ctx, p] = await page();
+    await p.goto(BASE);
+    await p.evaluate(() => navigator.serviceWorker.ready);
+    await p.reload(); await p.waitForSelector('.news li');
+    await p.goto(BASE + 'journal/#/'); await p.waitForTimeout(1500);
+    await p.goto(BASE); await p.waitForSelector('.news li');
+    const keys = await p.evaluate(async () => { const out = []; for (const n of await caches.keys()) for (const r of await (await caches.open(n)).keys()) out.push(new URL(r.url).pathname); return out; });
+    ok(keys.length > 0 && keys.length <= 8 && !keys.some(k => k.includes('/journal/') || k.includes('/data/issues/')), `cache holds ${keys.length} fixed entries, no journal pages: ${keys.join(' ')}`);
+    await ctx.close();
   }
 
   // 4. Tabs: logged-out visitors land on 最新消息; the tab switch works.
