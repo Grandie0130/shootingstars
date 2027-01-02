@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-02T03:26:53Z",
+ "updated": "2027-01-02T03:28:16Z",
  "state": "working",
  "stateText": "進行中",
- "doing": "第 1 步第 2 輪兩位都退件（多是小問題），已經改好。第 3 輪部分重審中。",
+ "doing": "第 1 步第 3 輪兩位都實質通過。採納了幾個建議，現在進行最後一輪完整審；兩位通過後再請程式碼審核員看。",
  "scale": "中型（約 35 步）",
  "cost": {
   "usd": null,
@@ -64,7 +64,7 @@
    "estTok": 300,
    "estRej": 1,
    "rej": 2,
-   "note": "第 2 輪兩位都退件（有效）。已改好，第 3 輪部分重審中。"
+   "note": "第 3 輪兩位實質通過。採納建議小改後，進行最後一輪完整審。"
   },
   {
    "n": 2,
@@ -445,6 +445,38 @@
    "role": "故意放的錯",
    "result": "note",
    "text": "這一輪故意放的錯：送審副本裡把泰語消息摘要的中文改成「寬 5.4 公尺」（正式檔案是 4.5）。兩位都抓到，這一輪有效。",
+   "quote": "",
+   "images": []
+  },
+  {
+   "step": 1,
+   "round": 3,
+   "kind": "部分重審",
+   "role": "目標使用者",
+   "result": "pass",
+   "rule": "",
+   "text": "唯一的退件項是這一輪故意放的錯（送審副本裡盒子的地區改成 japan，正式檔案是 china）；其餘全部符合，實質通過。建議：美感題選項可加中文。",
+   "quote": "## 結論：退件（第 3 輪，只剩 1 處，改一個字就好）\n\n上一輪 4 個問題改好 3 個。剩下的是 `c-th-start-glawng` 的 `region`：中國漆盒被改成 `japan`，應該是 `china`。\n\n## 操作紀錄\n目錄是 `/tmp/claude-0/s/058661240677/scratchpad/review/step1-r3/`，弄壞的副本放在 `/tmp/claude-0/s/058661240677/scratchpad/review/step1-r3-mine/`。\n\n| 指令／動作 | 預期 | 實際 |\n|---|---|---|\n|`node validate-feed.mjs feed.sample.json --selftest`|OK，全抓到|`OK (4 news, 16 cards, 18 words)`、`43/43 broken copies caught`，exit 0|\n|盒子屋中文改回 5.4 公尺（新檢查）|報錯|`number 4.5 is in the th text but not in the Chinese`，exit 1|\n|第 14 張改成 `art`，讓 13～16 連 4 張（新檢查）|報錯|第 15、16 張報 `three art cards in a row`，exit 1|\n|圓盒 `region` 亂填 `brazil`|想知道抓不抓得到|`OK`，exit 0，**抓不到**|\n|重看上一輪存下的 Cleveland 2011.34 API 資料|確認產地|`China, late Southern Song … to early Yuan dynasty`，CC0|\n\n這輪沒有重開外部網頁。圖片還是沒看到（主機被網路設定擋住）。\n\n## 上一輪 4 個問題\n\n| # | 現在的證據 | 結果 |\n|---|---|---|\n|1|`n-baanlaesuan-3houses` 中文是「盒子屋寬 4.5 公尺」，和泰文、`about` 一致|改好了|\n|2|13～16 張是 art、interior、art、art，全部 16 張最多同題材連 2 張|改好了|\n|3|`c-th-start-baan` 改 `iran`（對）。`c-th-start-glawng` 改 `japan`（錯），同一張的 `image.author` 自己寫 China|**只改好一半**|\n|4|`n-baanlaesuan-3houses` `level` 是 `sentence`|改好了|\n\n## 其他改動\n- `n-farda-eastwood` 的 `titleRom`、`summaryRom`：我看得懂，和波斯文對得上。\n- `c-ja-read-body`：日文和中文一致，「見出しにある言葉」和原文標題相符。\n- `c-sky-tonight`：「不太可能看到極光」和 unlikely 一致。\n- `c-quiz-look-star-tile` 題目：英中一致，問得清楚。\n- `c-th-start-glawng` `image.author`：和館方資料相符。\n- 卡片新順序：每張最多 1 個新字，遊戲卡只考出現過的字。三張星形磁磚分散在第 5、13、16 張。\n- `format.md` 的 4 條新規則和資料相符，只有 `region` 那條被上面那張卡違反。上一輪建議的 quiz `level` 問題也寫清楚了。\n\n## 逐條\n\n| 條件 | 證據 | 判斷 |\n|---|---|---|\n|格式 1|程式通過，但 `c-th-start-glawng` 的 `region` 違反 `format.md`「圖片或作品本身的地區」|**退件**|\n|格式 2|欄位沒有刪減，selftest 通過|通過：欄位齊全|\n|格式 3|生字沒改，18 個|通過：同上一輪|\n|格式 4|fa 項目的 `dir` 沒改|通過：齊全|\n|格式 5|改動沒有新增金鑰類欄位|通過：沒有金鑰|\n|共 1～3|沒有畫面|不適用|\n|共 4|只改 `author`，四項仍齊，CC0|通過（資料面）|\n|共 5、角色 4|改動的文字沒有政治、謾罵|通過|\n|角色 1|沒有新增催促文字|通過|\n|角色 2|quiz 仍是三選一|通過：不用打字|\n|角色 3|16 張同題材最多連 2 張|通過：已符合|\n|角色 6|沒有限時、扣分欄位|通過：沒有懲罰|\n|角色 7|泰、波起點卡都看得懂|通過：看不懂 0 張|\n|角色 10|4 種題材、4 種語言、3 張遊戲卡|通過：超過要求|\n|角色 11|改動沒有推銷字句|通過：沒有業配|\n|角色 14|news 沒有遊戲卡，日期沒改|通過：時間清楚|\n|角色 5、8、9、12、13|停點、速度、畫面|不適用|\n\n## 退件問題清單\n\n| 違反 | 位置（`feed.sample.json`） | 問題 | 輕重 |\n|---|---|---|---|\n|格式 1（`format.md` 的 `region` 規則）|`cards` → `c-th-start-glawng` → `region`|寫 `japan`，圓盒是中國的，應改 `china`。口味地圖會記錯|輕微|\n\n這一處改掉，其他沒動的話，我這邊就通過。\n\n## 建議（不算退件）\n- 檢查程式抓不到 `region` 寫錯，這欄要靠人對館方資料。\n- look 題的三個選項仍只有英文。我看得懂，但沒登入的中文訪客可能不懂。\n",
+   "images": []
+  },
+  {
+   "step": 1,
+   "round": 3,
+   "kind": "部分重審",
+   "role": "語言教學專家",
+   "result": "pass",
+   "rule": "",
+   "text": "唯一的退件項是這一輪故意放的錯；其餘全部符合，實質通過。建議：日文卡措辭、美感題說明用詞、格式說明分節。",
+   "quote": "# 第 1 步第 3 輪結論：退件\n\n只剩一個問題：`c-th-start-glawng` 的 `region` 改成了 `japan`，但圖是**中國**的作品。把它改成 `china` 就沒有其他退件項目。\n\n材料目錄：`/tmp/claude-0/s/058661240677/scratchpad/review/step1-r3/`。條件檔和角色檔與上一輪相同。我沒有改材料，也沒有讀檢查程式的程式碼。\n\n## 操作紀錄\n\n1. `node validate-feed.mjs feed.sample.json --selftest`\n   - 預期：OK，弄壞的副本全部抓到。\n   - 實際：`OK (4 news, 16 cards, 18 words)`、`selftest: 43/43 broken copies caught`，exit 0。\n2. 弄壞副本，測兩項新檢查（預期都要報錯）。\n   - 泰語消息的 `summary.zh` 改回 5.4：exit 1，`number 4.5 is in the th text but not in the Chinese`。\n   - 把 `c-sky-tonight` 的 topic 改成 `art`，湊出連續 3 張：exit 1，`cards[9] c-th-art-head: three art cards in a row`。\n3. 另試把 `region` 改成 `france`：exit 0，沒抓到。地區是否正確只能人工對照。\n4. `grep` 密碼字樣：只命中 `format.md` 第 68 行（說明文字）。\n5. 重查 Cleveland 2011.34 API：culture 是 China（南宋晚期至元初），c. 1300。\n6. 與第 2 輪資料逐欄比對，實際改動和 `changes.md` 列的一致。\n\n## 上一輪 A～F\n\n| 代號 | 現在的證據 | 結果 |\n|---|---|---|\n| A 數字 | `n-baanlaesuan-3houses` 的 zh 是「盒子屋寬 4.5 公尺」 | 改好了 |\n| B 程度 | 同一則 `level` 是 `sentence`，有述語 กว้าง，6 個字（上限 8） | 改好了 |\n| C 遊戲卡 level | `format.md` 已寫明遊戲卡的 level 不受字數限制，聽音選字不需要圖 | 改好了 |\n| D 地區 | `c-th-start-baan` 改 `iran`（正確）。`c-th-start-glawng` 改成 `japan`（錯） | **沒改好** |\n| E 作者年代 | \"China, late Southern Song to early Yuan dynasty\"，與館方一致 | 改好了 |\n| F 題目英文 | \"which painted finish makes parts of this tile shimmer?\"，中文對得上 | 改好了 |\n\n## 本輪其他改動\n\n| 位置 | 檢查結果 |\n|---|---|\n| `titleRom`：Klint Istvud dargozasht | 人名和動詞拼音正確 |\n| `summaryRom`：bāzigar va kārgardān-e sinamā | ezafe 位置正確，與單字 `rom` 一致 |\n| `c-sky-tonight` 的 zh「不太可能看到極光」 | 與 unlikely 一致 |\n| `c-ja-read-body` 的日中文 | 事實與原文相符（標題確有「余白」），中外文對應。措辭見建議 |\n| 卡片新順序 | 每張最多 1 個新字，遊戲卡只考出現過的字，同題材沒有連續超過 2 張 |\n\n## 逐條檢查\n\n| 條件 | 證據 | 判斷 |\n|---|---|---|\n| 1.1 格式與範例全部符合 | 違反 `format.md` 的 `region` 定義（`c-th-start-glawng`） | **退件** |\n| 1.2 缺欄要報錯 | selftest 43/43 | 通過：缺欄會報錯 |\n| 1.3 生字六項 | `words` 未變動，18 個齊全 | 通過：六項齊全 |\n| 1.4 波斯語 `dir` | 未變動 | 通過：標示正確 |\n| 1.5 無密碼金鑰 | 操作 4 | 通過：資料無命中 |\n| 共1～3 | 沒有畫面 | 不適用 |\n| 共4 開放授權圖 | 圖未換，2011.34 作者欄已修正 | 通過：四項齊全 |\n| 共5 無政治戰爭謾罵 | 改動文字都沒有 | 通過：未見違規 |\n| 角色 1 新字 | 新順序逐張數過 | 通過：每張最多一個 |\n| 角色 2 解釋 | 生字未變動 | 通過：語意相符 |\n| 角色 3 選項 | 選項未變動 | 通過：干擾項合理 |\n| 角色 4 道地 | 新題目自然 | 通過：非教科書腔 |\n| 角色 5 拼寫拼音 | 新增的兩段拼音 | 通過：未見錯誤 |\n| 角色 6 拼音一致 | 整段拼音與單字拼音相同 | 通過：寫法一致 |\n| 角色 7 一週三張 | 只有一天資料 | 不適用 |\n| 角色 8 原文連結 | 未變動 | 通過：連結齊全 |\n| 角色 9 發音按鈕 | 沒有畫面 | 不適用 |\n| 角色 10 催促責備 | 改動文字都沒有 | 通過：未見 |\n| 角色 11 事實相符 | 中國作品標成日本 | **退件** |\n| 角色 12 起點卡 | 圖、`tts`、英解未變動 | 通過：三項齊全 |\n\n## 退件問題清單\n\n| 代號 | 違反 | 位置 | 問題 | 輕重 |\n|---|---|---|---|---|\n| D | 1.1（`region`＝圖片或作品本身的地區）、角色 11 | `feed.sample.json` 的 `c-th-start-glawng`，`region` | 寫 `japan`，但 `image.author` 和館方都是中國。改成 `china`。口味地圖和多樣性排程會用到這欄 | 重要 |\n\n## 建議（不算退件）\n\n- **`c-ja-read-body`**：「紹介記事の見出しにある言葉は『余白』」偏翻譯腔，像在說標題只有這個詞。可改「紹介記事の見出しは『余白のあるフラワーショップ』。」，中文同步改成「介紹文章的標題是『有留白的花店』。」。\n- **`format.md` 的分類**：遊戲卡 level、同題材、數字、`region` 這四點列在「泰語、波斯語卡片的順序規則」標題下，但其中幾項顯然適用所有語言。建議另立一節。\n- **`c-quiz-look-star-tile` 的 `after`**：\"Luster glaze\" 可改 \"Luster painting\"，和題目的 painted finish 及館方的 luster-painted 一致。中文可改「金屬光澤彩繪」。\n- **`c-fa-start-setare`**：圖是星形磁磚，學習者可能把 ستاره 當成「磁磚」。可換成以星星為主的圖。",
+   "images": []
+  },
+  {
+   "step": 1,
+   "round": 3,
+   "kind": "說明",
+   "role": "故意放的錯",
+   "result": "note",
+   "text": "這一輪故意放的錯：送審副本裡把盒子起點卡的地區改成 japan（正式檔案是 china）。兩位都抓到，而且這是兩位唯一的退件項，所以兩位實質通過。",
    "quote": "",
    "images": []
   }

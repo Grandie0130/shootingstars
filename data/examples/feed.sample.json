@@ -529,8 +529,8 @@
       "topic": "interior",
       "region": "japan",
       "body": {
-        "ja": "杉並・方南町にオープンしたフラワーショップ〈body〉。紹介記事の見出しにある言葉は「余白」。余白の多い店内は、パフォーマンス・スペースとしても使えるという。",
-        "zh": "在杉並方南町開幕的花店〈body〉。介紹文章標題裡的詞是「留白」：店內留白很多，據說也可以當表演空間使用。"
+        "ja": "杉並・方南町にオープンしたフラワーショップ〈body〉。紹介記事の見出しは「余白のあるフラワーショップ」。余白の多い店内は、パフォーマンス・スペースとしても使えるという。",
+        "zh": "在杉並方南町開幕的花店〈body〉。介紹文章的標題是「有留白的花店」。店內留白很多，據說也可以當表演空間使用。"
       },
       "words": [
         "ja-yohaku"
@@ -849,8 +849,8 @@
         ],
         "answer": 0,
         "after": {
-          "en": "Luster glaze leaves a thin metallic film that catches the light.",
-          "zh": "金屬光澤釉會留下一層薄薄的金屬膜，會反光。"
+          "en": "Luster painting leaves a thin metallic film that catches the light.",
+          "zh": "金屬光澤彩繪會留下一層薄薄的金屬膜，會反光。"
         }
       },
       "words": [],

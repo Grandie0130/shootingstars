@@ -1,3 +1,4 @@
 planted: cards c-th-start-glawng body.zh = 石頭 (should be 盒子)
 step1 r2 planted: news n-baanlaesuan-3houses summary.zh = 盒子屋寬 5.4 公尺 (should be 4.5)
 step1 r3 planted: cards c-th-start-glawng region = japan (should be china)
+step1 r4 planted: words fa-abi gloss.en = green (should be blue)
