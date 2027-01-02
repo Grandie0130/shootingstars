@@ -12,7 +12,8 @@ import { classify } from './lib/classify.mjs';
 import { loadConfig } from './lib/config.mjs';
 
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : dflt; };
-const date = arg('--date', new Date().toISOString().slice(0, 10));
+// Date in Taiwan time: the daily run at 06:23 Taiwan time is 22:23 UTC of the day before.
+const date = arg('--date', new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' }));
 const OUT = arg('--out', new URL('../data/', import.meta.url).pathname);
 const MUSEUM_N = Number(arg('--museums', 12));
 const cfg = loadConfig();
@@ -163,10 +164,11 @@ if (existsSync(dayFile)) {
     const add = (a, b, k) => { const have = new Set(a.map(k)); return [...a, ...b.filter(x => !have.has(k(x)))]; };
     out.items = add(prev.items ?? [], out.items, x => x.url);
     out.museums = add(prev.museums ?? [], out.museums, x => x.source);
-    out.filtered = add(prev.filtered ?? [], out.filtered, x => x.url);
+    const keptUrls = new Set(out.items.map(x => x.url));
+    out.filtered = add(prev.filtered ?? [], out.filtered, x => x.url).filter(x => !keptUrls.has(x.url));
     out.runs = [...(prev.runs ?? [{ generatedAt: prev.generatedAt, counts: prev.counts }]), { generatedAt: out.generatedAt, counts: out.counts }];
-    out.counts = { ...out.counts, articles: Object.fromEntries(Object.entries(Object.groupBy(out.items, x => x.lang)).map(([k, v]) => [k, v.length])) };
-  } catch (e) { console.log(`::warning::could not merge with ${dayFile}: ${e.message}`); }
+    out.counts = { ...out.counts, filteredOut: out.filtered.length, articles: Object.fromEntries(Object.entries(Object.groupBy(out.items, x => x.lang)).map(([k, v]) => [k, v.length])) };
+  } catch (e) { console.log(`::error::could not merge with ${dayFile}, not overwriting it: ${e.message}`); process.exit(1); }
 }
 const write = (f, data) => { writeFileSync(`${f}.tmp`, JSON.stringify(data, null, 1)); renameSync(`${f}.tmp`, f); };
 write(`${OUT}/raw/${date}.json`, out);
@@ -175,7 +177,12 @@ write(SEEN, seen);
 const failed = logs.filter(l => !l.ok);
 const unchecked = items.filter(it => it.check === 'word list only').length;
 console.log(`gathered ${items.length} articles and ${museums.length} museum objects in ${((Date.now() - started) / 1000).toFixed(0)}s; filtered out ${filtered.length}; model calls ${modelCalls}; kept on the word lists alone (no model verdict): ${unchecked}`);
-for (const f of filtered) console.log(`  filtered [layer ${f.layer}] ${f.sourceId}: ${f.reason} | ${f.title.slice(0, 90)}`);
+// Text from feeds and the model is printed on one line without '::' so it cannot become an Actions command.
+const safe = s => String(s).replace(/[\r\n\u2028\u2029]+/g, ' ').replace(/::/g, ': :');
+for (const f of filtered) console.log(`  filtered [layer ${f.layer}] ${f.sourceId}: ${safe(f.reason)} | ${safe(f.title).slice(0, 90)}`);
+const heldCount = filtered.filter(f => String(f.reason).startsWith('held:')).length;
+if (process.env.ANTHROPIC_API_KEY && (unchecked || heldCount || filtered.some(f => /model check not available/.test(f.reason))))
+  console.log(`::warning::model check missing for some items (kept on word lists ${unchecked}, held ${heldCount}); check the API key and the log`);
 for (const l of ['en', 'ja', 'th', 'fa']) console.log(`  ${l}: ${count[l] ?? 0} articles, ${mcount[l] ?? 0} museum objects`);
 console.log(`Kp: ${kp ? kp.kp : 'unavailable'}`);
 for (const l of logs) console.log(`  ${l.ok ? 'ok  ' : 'FAIL'} ${l.id}${l.ok ? ` fetched ${l.fetched ?? '-'} kept ${l.kept ?? '-'} ${Object.entries(l.dropped ?? {}).map(([k, v]) => `${k}: ${v}`).join(', ')}` : ` ${l.error}`}`);

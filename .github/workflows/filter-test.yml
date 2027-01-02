@@ -1,5 +1,5 @@
 # Step 4 QA: run the 40-item filter test set through both layers (word rules and the model check).
-# Planning branch only; read-only; uses the repository's ANTHROPIC_API_KEY secret (at most one call of 25 items x 2).
+# Planning branch only; read-only; uses the repository's ANTHROPIC_API_KEY secret (the 36 items sent go in 2 calls of up to 25, at most 4 with retries).
 name: filter-test
 on:
   push:
