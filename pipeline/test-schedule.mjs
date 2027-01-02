@@ -3,6 +3,9 @@
 import { readFileSync } from 'node:fs';
 import { nextRound, normRegion } from './lib/schedule.mjs';
 import { museumTopic } from './lib/museum-topic.mjs';
+import { loadConfig } from './lib/config.mjs';
+import { recheck } from './lib/recheck.mjs';
+const cfg = loadConfig();
 const settings = JSON.parse(readFileSync(new URL('../config/schedule.json', import.meta.url), 'utf8'));
 const files = process.argv.slice(2).filter(a => !a.startsWith('--'));
 // Only items that passed the content check (they carry `check`); --include-unchecked for data gathered before the check existed.
@@ -11,7 +14,9 @@ if (!files.length) { console.error('give one or more raw day files'); process.ex
 const pool = [];
 for (const f of files) {
   const d = JSON.parse(readFileSync(f, 'utf8'));
-  for (const it of (d.items ?? []).filter(x => anyCheck || x.check)) pool.push({ id: it.id, lang: it.lang, topic: it.topic ?? it.topics?.[0] ?? 'art', region: it.region ?? 'unknown', obituary: !!it.obituary, title: it.title });
+  const { kept, dropped } = recheck((d.items ?? []).filter(x => anyCheck || x.check), cfg);
+  for (const x of dropped) console.log(`rechecked out: ${x.reason} "${x.match}" | ${String(x.title).slice(0, 70)}`);
+  for (const it of kept) pool.push({ id: it.id, lang: it.lang, topic: it.topic ?? it.topics?.[0] ?? 'art', region: it.region ?? 'unknown', obituary: !!it.obituary, title: it.title });
   for (const m of (d.museums ?? []).filter(x => anyCheck || x.check)) pool.push({ museum: true, id: m.id, lang: m.lang, topic: museumTopic(m.title), region: m.region ?? 'unknown', title: m.title });
 }
 const ids = new Set(); const uniq = pool.filter(c => !ids.has(c.id) && ids.add(c.id));

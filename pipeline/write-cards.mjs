@@ -5,6 +5,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { makeClient, writeCard } from './lib/write.mjs';
 import { checkCard, repeatedSentences } from './lib/check-card.mjs';
+import { loadConfig } from './lib/config.mjs';
+import { recheck } from './lib/recheck.mjs';
+const cfg = loadConfig();
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
@@ -36,7 +39,7 @@ async function articleText(url) {
 const pool = [];
 for (const f of files) {
   const d = JSON.parse(readFileSync(f, 'utf8'));
-  for (const it of d.items ?? []) if (it.check && (it.lang === 'en' || it.lang === 'ja')) pool.push({ kind: 'article', ...it, sourceName: it.source });
+  for (const it of recheck(d.items ?? [], cfg).kept) if (it.check && (it.lang === 'en' || it.lang === 'ja')) pool.push({ kind: 'article', ...it, sourceName: it.source });
   for (const m of d.museums ?? []) if (m.check && (m.lang === 'en' || m.lang === 'ja')) pool.push({ kind: 'museum', ...m, museumName: { met: 'The Metropolitan Museum of Art', aic: 'Art Institute of Chicago', cleveland: 'Cleveland Museum of Art' }[m.museum] ?? m.museum });
 }
 const seenUrl = new Set();

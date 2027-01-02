@@ -159,6 +159,8 @@ for (const { o, check } of museumChecks) {
 }
 items = items.filter(it => {
   const d = decide(it, verdicts.get(it.id), cfg.filter);
+  // Keep the word that flagged it: recheck.mjs later knows the model judged the item with that word in view.
+  if (d.keep && it.layer1 && it.match) it.flagged = it.match;
   delete it.layer1; delete it.match;
   if (d.keep) {
     it.check = d.check;
