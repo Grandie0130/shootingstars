@@ -3,7 +3,7 @@ name: write-test
 on:
   push:
     branches: [claude/plan-feed-redesign]
-    paths: [pipeline/write-cards.mjs, config/filter-rules.json, pipeline/gather.mjs, pipeline/lib/feeds.mjs, pipeline/lib/write.mjs, pipeline/lib/check-card.mjs, config/writing.json, pipeline/validate-feed.mjs, .github/workflows/write-test.yml]
+    paths: [pipeline/write-cards.mjs, pipeline/lib/article-text.mjs, config/filter-rules.json, pipeline/gather.mjs, pipeline/lib/feeds.mjs, pipeline/lib/write.mjs, pipeline/lib/check-card.mjs, config/writing.json, pipeline/validate-feed.mjs, .github/workflows/write-test.yml]
   workflow_dispatch:
 permissions:
   contents: read

@@ -28,6 +28,7 @@
 | `source` | ✓ | `name`、`url`（原文）、`home`，都要是 `https://` 開頭的有效網址，不能帶帳號密碼。每張卡都看得到原文連結。 |
 | `text.kind` | ✓ | `summary-link`＝依原文改寫的摘要加連結（版權文字來源）；`original`＝自己寫的（單字卡、博物館作品卡）。不複製原文全文。 |
 | `image` | | 有圖才寫。`url`、`title`、`author`、`source`、`license` 五項都要有；`license` 只能是 `cc0`、`public-domain`、`cc-by`、`cc-by-sa`，其他的圖一律不顯示。 |
+| `meaning` | | 只有泰語、波斯語卡：整張卡的意思，`en` 和 `ja` 兩種都要有，畫面並列。不放中文。 |
 | `about` | | 背景說明：最新消息用 `{zh}`；英文卡用 `ja`、日文卡用 `en`、泰語和波斯語卡用 `en` 和 `ja`。 |
 | `bodyRom`、`titleRom`、`summaryRom` | | 整段拼音（例如波斯語的 ezafe：`kāshi-ye ābi`；人名 `Klint Istvud`），單字拼音看不出連音或句子裡有人名時用。 |
 | `series` | | 策展系列：`id`、`ep`（第幾集）、`of`（共幾集，3～7）。 |

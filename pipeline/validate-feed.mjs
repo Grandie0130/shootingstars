@@ -124,6 +124,12 @@ export function validate(feed) {
         if (c.level === 'sentence' && (n > 8 || !hasPredicate)) bad(at, 'sentence level has a verb or predicate adjective and at most 8 words');
       }
     }
+    // Thai and Persian cards may carry the whole card's meaning in English and Japanese, side by side (2027-01-02).
+    if (c.meaning !== undefined) {
+      if (!['th', 'fa'].includes(c.lang)) bad(at, 'meaning is only for Thai and Persian cards');
+      else for (const g of ['en', 'ja']) if (!str(c.meaning?.[g])) bad(at, `meaning.${g} missing`);
+      if (c.meaning?.zh !== undefined) bad(at, 'meaning.zh: no Chinese on cards');
+    }
     if (c.type === 'word' && Array.isArray(c.words) && c.words.length !== 1) bad(at, 'word cards teach exactly 1 word');
     if ((c.level === 'start' || c.type === 'word') && c.type !== 'quiz' && !c.image) bad(at, 'start level and word cards need an open-licence image');
     if (c.image !== undefined) {
