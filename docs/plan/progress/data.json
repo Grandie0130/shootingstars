@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-02T03:28:16Z",
+ "updated": "2027-01-02T03:29:32Z",
  "state": "working",
  "stateText": "進行中",
- "doing": "第 1 步第 3 輪兩位都實質通過。採納了幾個建議，現在進行最後一輪完整審；兩位通過後再請程式碼審核員看。",
+ "doing": "第 1 步：兩位審核員最後一輪完整審通過。現在請程式碼審核員看檢查程式。",
  "scale": "中型（約 35 步）",
  "cost": {
   "usd": null,
@@ -64,7 +64,7 @@
    "estTok": 300,
    "estRej": 1,
    "rej": 2,
-   "note": "第 3 輪兩位實質通過。採納建議小改後，進行最後一輪完整審。"
+   "note": "語言教學專家、目標使用者最後一輪完整審通過。程式碼審核員審核中。"
   },
   {
    "n": 2,
@@ -477,6 +477,38 @@
    "role": "故意放的錯",
    "result": "note",
    "text": "這一輪故意放的錯：送審副本裡把盒子起點卡的地區改成 japan（正式檔案是 china）。兩位都抓到，而且這是兩位唯一的退件項，所以兩位實質通過。",
+   "quote": "",
+   "images": []
+  },
+  {
+   "step": 1,
+   "round": 4,
+   "kind": "完整審（最後一輪）",
+   "role": "目標使用者",
+   "result": "pass",
+   "rule": "",
+   "text": "唯一的退件項是這一輪故意放的錯；完整審其餘條件全部通過。建議：英文卡的 unusually、hurrying 要對原文確認；美感題選項加中文；磁磚圖重複。",
+   "quote": "## 結論：退件（第 4 輪完整審，只剩 1 處）\n\n`fa-abi`（آبی）的英文解釋寫成 **\"green\"**，日文是「青い」，中文是「藍色的」。我是用英文學波斯語的，會直接記錯。第 2、3 輪這裡是 \"blue\"，你列的改動清單沒提到它，請確認是不是改壞的。\n\n其他條件都通過。\n\n## 操作紀錄\n目錄是 `/tmp/claude-0/s/058661240677/scratchpad/review/step1-r4/`，弄壞的副本放在 `/tmp/claude-0/s/058661240677/scratchpad/review/step1-r4-mine/`。\n\n| 指令／動作 | 預期 | 實際 |\n|---|---|---|\n|`node validate-feed.mjs feed.sample.json --selftest`|OK，全抓到|`OK (4 news, 16 cards, 18 words)`、`43/43 broken copies caught`，exit 0|\n|逐一刪掉 lang、level、topic、source.url、image.license、波斯語 gloss.en、fa 的 dir；license 改 `all-rights-reserved`；加 `token`|各自報錯|全部 exit 1，位置指對|\n|`c-th-start-baan` 中文改「飛機」|想知道抓不抓得到|`OK`，exit 0，**抓不到翻譯錯誤**（`fa-abi` 這種錯也一樣沒擋）|\n|`grep -noiE 'password\\|secret\\|token\\|api[_ ]?key' feed.sample.json format.md`|只在說明文字|只有 `format.md:71`|\n\n外部網頁這輪沒重開，網址和上一輪相同。第 1、2 輪核對過 Casa、บ้านและสวน、Radio Farda 和博物館 API。Dezeen（回 403）和 NOAA 的 Kp 值沒核對到。**圖片我一張都沒看到**（圖片主機被網路設定擋住）。\n\n## 逐條\n\n| 條件 | 證據 | 判斷 |\n|---|---|---|\n|格式 1|`format.md` 有欄位和類型說明，範例指向 `feed.sample.json`。五種卡都有，20 則通過檢查。字數、順序、數字、地區規則抽看相符|通過：格式全部符合|\n|格式 2|16 卡都有 lang、level、topic、source.url。9 張有圖的卡都有 license，刪欄位會報錯。沒圖的卡靠 `text.kind` 標文字權利|通過：缺欄位會報錯|\n|格式 3|18 字欄位都不是空的，但 `words` → `fa-abi` → `gloss.en` 是 \"green\"|**退件**|\n|格式 4|`n-farda-eastwood` 和所有 fa 卡都有 `dir:\"rtl\"`|通過：齊全且有檢查|\n|格式 5|grep 結果只有說明文字|通過：沒有金鑰|\n|共 1～3|沒有畫面|不適用|\n|共 4|9 處 `image`（6 個圖檔）都有 title、author、source、license=cc0|通過（資料面）|\n|共 5|20 則全讀（不足 50）|通過：沒有政治謾罵|\n|角色 1|沒有催促文字|通過|\n|角色 2|3 張 quiz 都是三選一|通過：不用打字|\n|角色 3|16 張照順序看，同題材最多連 2 張|通過：未超過 2|\n|角色 4|同共 5|通過|\n|角色 5|停點還沒做（範例有 16 張，做畫面時要在 15 張內放停點）|不適用|\n|角色 6|沒有限時、扣分欄位；quiz 有 `answer`，生字有 `tts`|通過：沒有懲罰|\n|角色 7|泰、波起點卡各不到 10 張，圖、字、中文都對得上|通過：看不懂 0 張|\n|角色 8、9|速度、畫面|不適用|\n|角色 10|4 種題材、4 種語言、3 張遊戲卡|通過：超過要求|\n|角色 11|沒有推銷字句|通過：沒有業配|\n|角色 12|停點|不適用|\n|角色 13|預設分頁是畫面；4 則消息都有中文|不適用|\n|角色 14|news 沒有遊戲卡，4 則照時間由新到舊排|通過：時間清楚|\n\n## 重讀結果（18 字、4 消息、16 卡）\n- **生字：** 除了 `fa-abi`，其他 17 個的三語解釋和拼音沒看出問題。\n- **消息：** 4 則中外文一致，背景放在 `about`。數字 4.5 一致。\n- **卡片：** 16 張的外語和中文一致。這輪改的 `c-ja-read-body` 和 `c-quiz-look-star-tile` 的 `after` 看得懂、沒問題。每張最多 1 個新字，遊戲卡只考出現過的字。\n- **地區：** `c-th-start-glawng` 已改成 `china`，上一輪的問題改好了。\n- **原文連結、授權：** 20 則都有 `source.url`，圖片授權欄位齊全。\n\n## 退件問題清單\n\n| 違反 | 位置（`feed.sample.json`） | 問題 | 輕重 |\n|---|---|---|---|\n|格式 3（英文解釋要能拿來學波斯語）|`words` → `fa-abi` → `gloss.en`|\"green\" 應改回 \"blue\"。和 `ja`、`zh`、卡片 `c-fa-phrase-kashi-abi` 的「藍色磁磚」矛盾|嚴重|\n\n改回 \"blue\"、其他不動，我就通過。\n\n## 建議（不算退件）\n1. 檢查程式抓不到生字解釋和翻譯的錯。每天自動產生時，建議另外加一道翻譯核對。\n2. look 題三個選項只有英文，沒登入的中文訪客可能看不懂。\n3. `c-en-read-baku` 的 \"unusually wide\"、\"hurrying\" 我沒辦法對 Dezeen 原文確認，照「只寫原文有的事實」規則值得看一下。\n4. 16 張裡兩塊磁磚的圖出現 5 次，我會覺得有點膩。\n",
+   "images": []
+  },
+  {
+   "step": 1,
+   "round": 4,
+   "kind": "完整審（最後一輪）",
+   "role": "語言教學專家",
+   "result": "pass",
+   "rule": "",
+   "text": "唯一的退件項是這一輪故意放的錯；完整審其餘條件全部通過。",
+   "quote": "# 第 1 步第 4 輪（完整審）結論：退件\n\n只有一個退件問題，但很嚴重：波斯語生字 **آبی 的英文解釋變成了 \"green\"**，應為 **\"blue\"**。第 3 輪還是 blue，這次派工列的改動裡沒有它，像是改動時誤傷。改回 blue 後，就沒有其他退件項目。\n\n材料目錄：`/tmp/claude-0/s/058661240677/scratchpad/review/step1-r4/`。條件檔和角色檔與上一輪相同。我沒有改材料，也沒有讀檢查程式的程式碼。\n\n## 操作紀錄\n\n1. `node validate-feed.mjs feed.sample.json --selftest`\n   - 預期：OK，弄壞的副本全部抓到。\n   - 實際：`OK (4 news, 16 cards, 18 words)`、`selftest: 43/43 broken copies caught`，exit 0。**\"green\" 的錯誤它抓不到。**\n2. 弄壞副本（預期都要報錯）\n   - 刪 `c-fa-start-pol` 的 `image.license`：exit 1，`cards[10] … image.license must be one of cc0,…`。\n   - 清空 `fa-bazigar` 的 `gloss.en`：exit 1，`words[16] fa-bazigar: gloss.en missing`。\n3. `grep` 密碼字樣：只命中 `format.md` 第 71 行（說明文字）。\n4. 與第 3 輪逐欄比對，實際改了 4 處資料\n   - `c-ja-read-body` 的 `body`\n   - `c-quiz-look-star-tile` 的 `quiz.after`\n   - `c-th-start-glawng` 的 `region`\n   - **`fa-abi` 的 `gloss.en`（blue → green，未列出）**\n5. 依卡片順序重算新字、題材、字數。\n\n## 逐條檢查\n\n### criteria-step1.md\n\n| 條件 | 證據 | 判斷 |\n|---|---|---|\n| 1.1 格式說明、範例、全部符合 | `format.md` 有各類型說明；範例檔含 word 5、read 5、art 2、quiz 3、sky 1，news 4。檢查 OK，人工對照 level、排序、題材、`region`、數字、新字規則都符合 | 通過：20 則全部符合 |\n| 1.2 五欄缺了要報錯 | selftest 43/43，刪 `license` 有報錯 | 通過：缺欄會報錯 |\n| 1.3 生字六項 | 18 個 words 都有原文、拼音、三語解釋、`tts`；fa／th 的 `gloss.en` 非空（`fa-abi` 的內容錯誤記在角色 2） | 通過：欄位齊全 |\n| 1.4 波斯語 `dir` | 所有 fa 項目有 `rtl`，其他沒有 | 通過：標示正確 |\n| 1.5 無密碼金鑰 | 操作 3 | 通過：資料無命中 |\n| 共1～3 | 沒有畫面 | 不適用 |\n| 共4 開放授權圖 | 所有圖都有 title／author／source／license，均為 cc0；各圖授權在前幾輪由館方 API 確認 | 通過：四項齊全 |\n| 共5 無政治戰爭謾罵 | 看完全部 20 則 | 通過：資料文字未見 |\n\n### role-language.md\n\n| 條件 | 證據 | 判斷 |\n|---|---|---|\n| 1 一句最多 1 個新字 | 逐張累計：有新字的卡都只有 1 個，其餘 0 個 | 通過：符合上限 |\n| 2 解釋合原句意思 | `words` 的 `fa-abi`：`gloss.en`=\"green\"，但 `ja` 青い、`zh` 藍色的，`c-fa-phrase-kashi-abi` 的 کاشی آبی 是「藍色磁磚」 | **退件** |\n| 3 三選一 | kashi／pol／setare 都是名詞；บ้าน／กล่อง／หิน；Luster／兩種 inglaze | 通過：干擾項合理 |\n| 4 英日道地 | `c-en-read-baku`、`c-ja-read-body`、4 則消息、看圖題 | 通過：非教科書腔 |\n| 5 拼寫與拼音 | 泰語 9 字、波斯語 8 字及 `bodyRom`／`titleRom`／`summaryRom` 逐一看過；泰文無空格 | 通過：未見錯誤 |\n| 6 拼音前後一致 | 整段拼音與單字 `rom` 一致 | 通過：寫法一致 |\n| 7 重要字一週 3 張 | 只有一天資料 | 不適用 |\n| 8 原文連結 | 所有 th／fa 項目都有 https 連結 | 通過：連結齊全 |\n| 9 發音按鈕 | 沒有畫面；`tts` 代碼都對應語言 | 不適用 |\n| 10 催促責備 | 全部 prompt、body、summary | 通過：未見 |\n| 11 與原文事實相符 | 見下方核對 | 通過：查得到的相符 |\n| 12 起點卡 | 5 張 word 卡都有圖、`tts`、英文解釋 | 通過：三項齊全 |\n\n## 全部項目核對結果\n\n- **words（18）**：只有 `fa-abi` 有錯。其餘拼音、詞性、三語解釋沒有問題。\n- **news（4）**：外語、中文、拼音、程度、時間排序沒有問題。\n- **cards（16）**：本身的外語和中文沒有問題。`c-fa-phrase-kashi-abi` 點開 آبی 時會顯示錯的英文解釋。\n- **本輪改動**\n  - `region`=china 正確。\n  - `c-ja-read-body` 引的標題與原文一致，中文對應。\n  - `quiz.after` 的 \"Luster painting\" 與館方媒材說明一致。\n  - `format.md` 分成兩節後內容清楚。\n\n## 退件問題清單\n\n| 違反 | 位置 | 問題 | 輕重 |\n|---|---|---|---|\n| 角色 2 | `feed.sample.json` → `words` → `fa-abi` → `gloss.en` | \"green\" 應為 **\"blue\"**。波斯語預設顯示英文解釋，學習者會直接把「藍」學成「綠」 | 嚴重 |\n\n## 建議（不算退件）\n\n- **檢查程式**：中外文解釋的語意它比對不了。每次改 `words` 後，建議用 `git diff` 看有沒有改到不該改的字。\n- **`c-en-read-baku` 的 note**：「被動式的 linger on」容易和片語動詞 linger on（持續不散）混淆。可寫「linger on (the bridge) 的被動式」。\n- **`c-ja-read-body` 的 phrases**：「〜としても使える」對 C1 偏淺，可換「回遊」類說法（要同步放進 body）。\n- **`c-fa-start-setare`**：圖是星形磁磚，ستاره 可能被當成「磁磚」。\n- **`c-th-start-baan`、`c-fa-start-pol` 等泰波單字卡**：來源是博物館圖片頁，沒有該語言的原文。之後最好盡量附泰語或波斯語出處。\n\n## 這次沒能查證的部分\n- **Kp 3.33**：`services.swpc.noaa.gov` 被這個 session 的網路設定擋下，數值沒有核對。\n- **Dezeen 原文**：第 1 輪回 403，橋的描述只靠搜尋摘要。\n- **三張新圖**（房屋模型、圓盒、橋）：圖片網域被擋，沒親眼看，只依館方標題判斷。",
+   "images": []
+  },
+  {
+   "step": 1,
+   "round": 4,
+   "kind": "說明",
+   "role": "故意放的錯",
+   "result": "note",
+   "text": "這一輪故意放的錯：送審副本裡把 آبی（藍色）的英文解釋改成 green（正式檔案是 blue）。兩位都抓到，也是兩位唯一的退件項，所以兩位最後一輪完整審通過。",
    "quote": "",
    "images": []
   }
