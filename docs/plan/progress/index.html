@@ -76,6 +76,8 @@ label.t{display:block;font-size:15px;color:var(--muted);margin:10px 0 4px}
 .bar b{position:absolute;top:0;bottom:0;background:var(--gold)}
 .step .more{padding:0 0 16px 3.2em;font-size:15px;color:var(--muted)}
 .step .more p{margin:4px 0}
+.step h4{margin:12px 0 4px;color:var(--ink);font-size:15px}.qa{margin:0;padding-left:1.4em;color:var(--ink)}.qa li{margin:0 0 8px;overflow-wrap:anywhere}.bad{color:var(--bad)}
+#common ol{padding-left:1.4em}#common li{margin:0 0 8px}
 .step.cur{background:linear-gradient(90deg,var(--card),transparent)}
 .showall{margin-top:12px}
 
@@ -138,7 +140,8 @@ footer{color:var(--muted);font-size:14px}
 <section class="band" id="steps-band">
   <div class="wrap">
     <h2>每一步</h2>
-    <p class="sub">點一步看細節。時間條：淡色是預計，深色是實際。</p>
+    <p class="sub">點一步看細節和品質保證（合格條件）。時間條：淡色是預計，深色是實際。</p>
+    <details id="common" class="step"><summary><span class="no">共</span><span class="nm">每一步都要符合的共用條件</span><span class="st todo">全部步驟</span></summary><div class="more"><ol id="commonList"></ol></div></details>
     <ol class="steps" id="steps"></ol>
     <button class="showall" id="showall" type="button">顯示已通過的步驟</button>
   </div>
@@ -252,6 +255,7 @@ function steps() {
         <p>時間：預計 ${esc(s.estMin ?? '–')} 分${s.actMin ? `，實際 ${esc(s.actMin)} 分` : ''}　token：預計 ${esc(s.estTok ?? '–')} 千${s.actTok ? `，實際 ${esc(s.actTok)} 千` : ''}</p>
         <p>退件：預計 ${esc(s.estRej ?? '–')} 次，實際 ${esc(s.rej ?? 0)} 次　審核意見 ${rv.length} 份${rv.length ? `（<a href="#reviews-band" data-go="${esc(s.n)}">看這一步的</a>）` : ''}</p>
         ${s.note ? `<p>${esc(s.note)}</p>` : ''}
+        ${(s.qa || []).length ? `<h4>品質保證（合格條件 ${s.qa.length} 條，另加共用 ${(data.qaCommon || []).length} 條）</h4><ol class="qa">${s.qa.map(q => `<li>${esc(q)}</li>`).join('')}</ol>` : '<p class="bad">這一步還沒寫品質保證。</p>'}
       </div></details></li>`;
   }).join('');
   $('showall').textContent = showAll ? '只看還沒通過的步驟' : `顯示已通過的步驟（${data.steps.filter(isDone).length}）`;
@@ -276,6 +280,7 @@ function reviews() {
 }
 
 function render() { cover(); decisions(); steps(); reviews();
+  $('commonList').innerHTML = (data.qaCommon || []).map(q => `<li>${esc(q)}</li>`).join('');
   $('docs').innerHTML = (data.docs || []).map(d => `<a href="${esc(d.url)}">${esc(d.name)}</a>`).join(''); }
 
 async function load() {
