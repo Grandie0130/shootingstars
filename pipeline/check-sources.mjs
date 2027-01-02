@@ -2,6 +2,8 @@
 // Museums: looks at objects one by one and keeps only those whose own record says CC0 / public domain.
 // Usage: node pipeline/check-sources.mjs [--museum-sample N]   (writes data/source-check.json; exit 1 if any source fails)
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { parseFeed } from './lib/feeds.mjs';
+import { dropReason } from './lib/rules.mjs';
 
 const cfg = JSON.parse(readFileSync(new URL('../config/feed-sources.json', import.meta.url), 'utf8'));
 const ai = process.argv.indexOf('--museum-sample');
@@ -32,9 +34,18 @@ const save = () => { mkdirSync(new URL('../data/', import.meta.url), { recursive
 async function checkFeed(s) {
   try {
     if (s.type === 'apod') {
-      const d = await get('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY', 'json');
-      const ok = typeof d?.date === 'string' && (d.media_type === 'video' || /^https:\/\//.test(d?.url ?? ''));
-      return { id: s.id, ok, items: ok ? 1 : 0, newest: d?.date ?? null };
+      // The API's shared demo key is often rate-limited, so fall back to today's APOD page.
+      try {
+        const d = await get(`${s.url}?api_key=DEMO_KEY`, 'json');
+        const ok = typeof d?.date === 'string' && (d.media_type === 'video' || /^https:\/\//.test(d?.url ?? ''));
+        return { id: s.id, ok, items: ok ? 1 : 0, newest: d?.date ?? null, via: 'api' };
+      } catch {
+        const h = await get('https://apod.nasa.gov/apod/astropix.html');
+        const m = h.match(/(\d{4}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})/);
+        const when = m ? Date.parse(`${m[2]} ${m[3]}, ${m[1]} 12:00 UTC`) : NaN;
+        const ok = (/<img [^>]*src="image\//i.test(h) || /<iframe/i.test(h)) && Date.now() - when < 3 * 864e5;
+        return { id: s.id, ok, items: ok ? 1 : 0, newest: Number.isFinite(when) ? new Date(when).toISOString() : null, via: 'page' };
+      }
     }
     if (s.type === 'kp') {
       const k = await get(s.url, 'json');
@@ -51,8 +62,14 @@ async function checkFeed(s) {
     const dates = [...x.matchAll(/<(?:pubDate|updated|published|dc:date)>([^<]+)</g)].map(m => Date.parse(m[1])).filter(Number.isFinite);
     const newestMs = dates.length ? Math.max(...dates) : NaN;
     const stale = !(Date.now() - newestMs < STALE_DAYS * 864e5);
-    const ads = s.excludeCategories ? (x.match(/<category>(?:<!\[CDATA\[)?([^<\]]*)/g) ?? []).filter(c => new RegExp(s.excludeCategories, 'i').test(c)).length : 0;
-    return { id: s.id, ok: items > 0 && !stale, items, newest: Number.isFinite(newestMs) ? new Date(newestMs).toISOString() : null, ...(stale ? { error: `newest item older than ${STALE_DAYS} days or undated` } : {}), excludedCategoryHits: ads };
+    // Apply the same rules the site uses, to items from the last 7 days.
+    const parsed = parseFeed(x).filter(it => Date.now() - Date.parse(it.published) < 7 * 864e5);
+    const dropped = {}; const kept = [];
+    for (const it of parsed) { const r = dropReason(s, it, cfg); if (r) dropped[r] = (dropped[r] ?? 0) + 1; else kept.push({ title: clean(it.title), url: it.url, categories: it.categories }); }
+    const catCount = {};
+    for (const it of parseFeed(x)) for (const c of it.categories ?? []) catCount[c] = (catCount[c] ?? 0) + 1;
+    const topCategories = Object.entries(catCount).sort((a, b) => b[1] - a[1]).slice(0, 15);
+    return { id: s.id, ok: items > 0 && !stale, items, newest: Number.isFinite(newestMs) ? new Date(newestMs).toISOString() : null, ...(stale ? { error: `newest item older than ${STALE_DAYS} days or undated` } : {}), last7days: parsed.length, keptAfterRules: kept.length, dropped, kept, topCategories };
   } catch (e) { return { id: s.id, ok: false, error: clean(e.message) }; }
 }
 
@@ -102,7 +119,7 @@ for (const m of cfg.museums) {
   save();
 }
 
-for (const r of out.text) console.log(r.ok ? 'ok  ' : 'FAIL', r.id, r.error ? clean(r.error) + (r.items ? ` (${r.items} items, newest ${r.newest})` : '') : `${r.items} items, newest ${r.newest}${r.kp != null ? `, Kp ${r.kp}` : ''}${r.excludedCategoryHits ? `, ${r.excludedCategoryHits} excluded-category items` : ''}`);
+for (const r of out.text) console.log(r.ok ? 'ok  ' : 'FAIL', r.id, r.error ? clean(r.error) + (r.items ? ` (${r.items} items, newest ${r.newest})` : '') : `${r.items} items, newest ${r.newest}${r.kp != null ? `, Kp ${r.kp}` : ''}${r.last7days !== undefined ? `; last 7 days ${r.last7days}, kept ${r.keptAfterRules}${Object.keys(r.dropped).length ? ` (dropped: ${Object.entries(r.dropped).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}` : ''}`);
 for (const r of out.candidates) console.log(r.ok ? 'cand-ok  ' : 'cand-FAIL', r.id, r.error ?? `${r.items} items, newest ${r.newest}`);
 for (const r of out.museums) console.log(r.ok ? 'ok  ' : 'FAIL', r.id, r.error ?? `looked at ${r.looked}; ${r.kept} kept with image; ${r.publicDomain}/${r.sampled} public domain by their own record${r.errors ? `; ${r.errors} request errors` : ''}`);
 const failed = [...out.text, ...out.museums].filter(r => !r.ok);

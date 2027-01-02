@@ -1,68 +1,1039 @@
 {
- "checkedAt": "2027-01-02T03:39:49.951Z",
+ "checkedAt": "2027-01-02T03:45:50.746Z",
  "text": [
   {
    "id": "dezeen",
    "ok": true,
    "items": 50,
    "newest": "2027-01-01T06:00:00.000Z",
-   "excludedCategoryHits": 0
+   "last7days": 21,
+   "keptAfterRules": 21,
+   "dropped": {},
+   "kept": [
+    {
+     "title": "Happy new year from Dezeen!",
+     "url": "https://www.dezeen.com/2027/01/01/happy-new-year-2027/",
+     "categories": [
+      "all",
+      "Architecture",
+      "Interiors",
+      "Design",
+      "News"
+     ]
+    },
+    {
+     "title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\"",
+     "url": "https://www.dezeen.com/2026/12/31/uns-baku-white-city-bridge/",
+     "categories": [
+      "all",
+      "Architecture",
+      "UNS",
+      "Bridges",
+      "Infrastructure",
+      "Public and leisure",
+      "Azerbaijan",
+      "Baku",
+      "Cable-stayed bridges"
+     ]
+    },
+    {
+     "title": "Dezeen's top 10 architecture and design videos of 2026",
+     "url": "https://www.dezeen.com/2026/12/31/top-architecture-design-videos-2026-review/",
+     "categories": [
+      "2026 review",
+      "all",
+      "Architecture",
+      "Design",
+      "Videos",
+      "Yearly Reviews",
+      "Videos by Dezeen",
+      "Design videos",
+      "Architecture videos",
+      "Roundups",
+      "videos"
+     ]
+    },
+    {
+     "title": "Berlin design student reinvents wine glass to curb excessive drinking",
+     "url": "https://www.dezeen.com/2026/12/31/toni-muller-entkatert-glassware/",
+     "categories": [
+      "all",
+      "Products",
+      "Design",
+      "Product design",
+      "Glasses",
+      "Glassware",
+      "Alcohol",
+      "Jugs, pitchers and carafes"
+     ]
+    },
+    {
+     "title": "Wadhal and Max Radford revamp London home with recurring steel-mesh details",
+     "url": "https://www.dezeen.com/2026/12/30/wadhal-max-radford-stepwell-house/",
+     "categories": [
+      "all",
+      "Architecture",
+      "London",
+      "Residential architecture and interiors",
+      "UK",
+      "England",
+      "Houses",
+      "Galleries",
+      "Renovations",
+      "Wadhal"
+     ]
+    },
+    {
+     "title": "The 10 most significant US buildings of 2026",
+     "url": "https://www.dezeen.com/2026/12/30/most-significant-us-buildings-2026-review/",
+     "categories": [
+      "2026 review",
+      "all",
+      "Architecture",
+      "Yearly Reviews",
+      "USA",
+      "Roundups"
+     ]
+    },
+    {
+     "title": "Will Gamble Architects adds glass extension to former Thames-side pub",
+     "url": "https://www.dezeen.com/2026/12/30/fishermans-lodge-will-gamble-pub-thames-refurbishment/",
+     "categories": [
+      "all",
+      "Architecture",
+      "British houses",
+      "Houses",
+      "Renovations",
+      "Residential architecture and interiors",
+      "Residential conversions",
+      "UK",
+      "Will Gamble Architects"
+     ]
+    },
+    {
+     "title": "Baird Architects creates \"uplifting work spaces\" at artist campus in Maine",
+     "url": "https://www.dezeen.com/2026/12/29/baird-architects-ellis-beauregard-foundation-maine/",
+     "categories": [
+      "all",
+      "Architecture",
+      "USA",
+      "Solar power",
+      "Art centres",
+      "Green roofs",
+      "Skylights",
+      "Cross-laminated timber",
+      "Maine",
+      "Campuses",
+      "Carbon-neutral design",
+      "Net-zero"
+     ]
+    },
+    {
+     "title": "Dusapin & Associés Architectes unites stone farmhouse with oak extension in French countryside",
+     "url": "https://www.dezeen.com/2026/12/29/france-farmhouse-renovation-dusapin-associes-architectes/",
+     "categories": [
+      "Architecture",
+      "Residential architecture and interiors",
+      "France",
+      "Oak",
+      "Extensions",
+      "Houses",
+      "Renovations",
+      "French houses",
+      "Farmhouses"
+     ]
+    },
+    {
+     "title": "Biodesign meets collectible objects in the insect resin lights of Ori Orisun Merhav",
+     "url": "https://www.dezeen.com/2026/12/29/made-by-insects-ori-orisun-merhav/",
+     "categories": [
+      "all",
+      "Lighting",
+      "Products",
+      "Materials",
+      "Design",
+      "Technology",
+      "Design Academy Eindhoven",
+      "Dutch Design Week",
+      "Insects",
+      "3D printing",
+      "Sculptures",
+      "Resin",
+      "Collectible design",
+      "Biomaterials"
+     ]
+    },
+    {
+     "title": "Pavillon models metal Quebec chalet on memory of destroyed 1970s cottage",
+     "url": "https://www.dezeen.com/2026/12/28/pavillon-models-metal-quebec-chalet-on-memory-of-destroyed-1970s-cottage/",
+     "categories": [
+      "all",
+      "Architecture",
+      "Metal",
+      "Houses",
+      "Corrugated metal",
+      "Canada",
+      "Québec",
+      "Winter retreats",
+      "Waterfront properties",
+      "Architects' and designers' houses",
+      "Lake houses"
+     ]
+    },
+    {
+     "title": "Folding timber shutters front Cotswolds coach house revamped by Stamp",
+     "url": "https://www.dezeen.com/2026/12/28/cotswold-coach-house-stamp/",
+     "categories": [
+      "all",
+      "Architecture",
+      "Exclusives",
+      "Residential architecture and interiors",
+      "UK",
+      "England",
+      "Houses",
+      "Renovations",
+      "Shutters",
+      "British houses",
+      "Cotswolds"
+     ]
+    },
+    {
+     "title": "The top 10 UK architecture projects of 2026",
+     "url": "https://www.dezeen.com/2026/12/28/top-uk-architecture-projects-2026-review/",
+     "categories": [
+      "2026 review",
+      "all",
+      "Architecture",
+      "Yearly Reviews",
+      "Roundups",
+      "UK"
+     ]
+    },
+    {
+     "title": "Heirloom designs Ardan as a workplace robot \"you’ll want to hug\"",
+     "url": "https://www.dezeen.com/2026/12/28/heirloom-ardan-workplace-robot/",
+     "categories": [
+      "all",
+      "Products",
+      "Design",
+      "Robots",
+      "Artificial intelligence (AI)"
+     ]
+    },
+    {
+     "title": "Glass bricks filter daylight into London house extension by THISS Studio",
+     "url": "https://www.dezeen.com/2026/12/27/crooks-kitchen-thiss-studio/",
+     "categories": [
+      "all",
+      "Architecture",
+      "London",
+      "Residential architecture and interiors",
+      "UK",
+      "England",
+      "Extensions",
+      "London houses",
+      "London house extensions",
+      "Glass bricks",
+      "Douglas fir",
+      "THISS Studio"
+     ]
+    },
+    {
+     "title": "The top 10 Chinese buildings of 2026",
+     "url": "https://www.dezeen.com/2026/12/27/top-chinese-buildings-2026-review/",
+     "categories": [
+      "2026 review",
+      "all",
+      "Architecture",
+      "Yearly Reviews",
+      "Chinese architecture",
+      "China",
+      "Roundups"
+     ]
+    },
+    {
+     "title": "Weetap bank card clips together to make spending a shared experience",
+     "url": "https://www.dezeen.com/2026/12/27/weetap-bank-card-filament/",
+     "categories": [
+      "all",
+      "Products",
+      "Design",
+      "Product design",
+      "Money",
+      "Credit and debit cards",
+      "Filament"
+     ]
+    },
+    {
+     "title": "5 Sólidos creates \"dynamic experience\" for house high in the hills above Medellín",
+     "url": "https://www.dezeen.com/2026/12/26/casa-flecto-medellin-colombia-5-solidos/",
+     "categories": [
+      "all",
+      "Architecture",
+      "Exclusives",
+      "Residential architecture and interiors",
+      "Glass",
+      "Houses",
+      "Colombia",
+      "Concrete houses",
+      "Medellín",
+      "5 Sólidos"
+     ]
+    },
+    {
+     "title": "Edward McCann Architects transforms 1980s garage into light-filled artist's studio",
+     "url": "https://www.dezeen.com/2026/12/26/translucent-artists-studio-edward-mccann-architects/",
+     "categories": [
+      "all",
+      "Architecture",
+      "UK",
+      "England",
+      "Studios",
+      "Polycarbonate",
+      "Renovations"
+     ]
+    },
+    {
+     "title": "The best hotels of 2026",
+     "url": "https://www.dezeen.com/2026/12/26/best-hotels-2026-review/",
+     "categories": [
+      "2026 review",
+      "all",
+      "Architecture",
+      "Interiors",
+      "Yearly Reviews",
+      "Hotels",
+      "Roundups"
+     ]
+    },
+    {
+     "title": "Scott Brownrigg transforms Singapore cinema into \"library-plex\"",
+     "url": "https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/",
+     "categories": [
+      "all",
+      "Architecture",
+      "Interiors",
+      "Singapore",
+      "Libraries",
+      "Adaptive reuse",
+      "Scott Brownrigg"
+     ]
+    }
+   ],
+   "topCategories": [
+    [
+     "all",
+     44
+    ],
+    [
+     "Architecture",
+     33
+    ],
+    [
+     "Residential architecture and interiors",
+     16
+    ],
+    [
+     "Houses",
+     13
+    ],
+    [
+     "Design",
+     12
+    ],
+    [
+     "2026 review",
+     11
+    ],
+    [
+     "Roundups",
+     10
+    ],
+    [
+     "Interiors",
+     9
+    ],
+    [
+     "Yearly Reviews",
+     9
+    ],
+    [
+     "UK",
+     8
+    ],
+    [
+     "Exclusives",
+     8
+    ],
+    [
+     "Renovations",
+     7
+    ],
+    [
+     "Products",
+     6
+    ],
+    [
+     "England",
+     6
+    ],
+    [
+     "USA",
+     5
+    ]
+   ]
   },
   {
    "id": "dezeen-interiors",
    "ok": true,
    "items": 50,
    "newest": "2027-01-01T06:00:00.000Z",
-   "excludedCategoryHits": 0
+   "last7days": 3,
+   "keptAfterRules": 3,
+   "dropped": {},
+   "kept": [
+    {
+     "title": "Happy new year from Dezeen!",
+     "url": "https://www.dezeen.com/2027/01/01/happy-new-year-2027/",
+     "categories": [
+      "all",
+      "Architecture",
+      "Interiors",
+      "Design",
+      "News"
+     ]
+    },
+    {
+     "title": "The best hotels of 2026",
+     "url": "https://www.dezeen.com/2026/12/26/best-hotels-2026-review/",
+     "categories": [
+      "2026 review",
+      "all",
+      "Architecture",
+      "Interiors",
+      "Yearly Reviews",
+      "Hotels",
+      "Roundups"
+     ]
+    },
+    {
+     "title": "Scott Brownrigg transforms Singapore cinema into \"library-plex\"",
+     "url": "https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/",
+     "categories": [
+      "all",
+      "Architecture",
+      "Interiors",
+      "Singapore",
+      "Libraries",
+      "Adaptive reuse",
+      "Scott Brownrigg"
+     ]
+    }
+   ],
+   "topCategories": [
+    [
+     "Interiors",
+     50
+    ],
+    [
+     "all",
+     42
+    ],
+    [
+     "Exclusives",
+     13
+    ],
+    [
+     "Hotels",
+     8
+    ],
+    [
+     "Residential architecture and interiors",
+     8
+    ],
+    [
+     "Architecture",
+     7
+    ],
+    [
+     "Design",
+     7
+    ],
+    [
+     "USA",
+     7
+    ],
+    [
+     "Restaurants",
+     5
+    ],
+    [
+     "Renovations",
+     4
+    ],
+    [
+     "Canada",
+     4
+    ],
+    [
+     "2026 review",
+     3
+    ],
+    [
+     "Yearly Reviews",
+     3
+    ],
+    [
+     "Roundups",
+     3
+    ],
+    [
+     "Apartments",
+     3
+    ]
+   ]
   },
   {
    "id": "itsnicethat",
    "ok": true,
    "items": 20,
    "newest": "2026-12-14T15:00:00.000Z",
-   "excludedCategoryHits": 0
+   "last7days": 0,
+   "keptAfterRules": 0,
+   "dropped": {},
+   "kept": [],
+   "topCategories": [
+    [
+     "Work",
+     12
+    ],
+    [
+     "Features",
+     8
+    ]
+   ]
   },
   {
    "id": "casabrutus",
    "ok": true,
    "items": 10,
    "newest": "2027-01-02T02:25:29.000Z",
-   "excludedCategoryHits": 0
+   "last7days": 10,
+   "keptAfterRules": 9,
+   "dropped": {
+    "advertising or sponsored": 1
+   },
+   "kept": [
+    {
+     "title": "余白のあるフラワーショップ〈body〉が杉並・方南町にオープン。",
+     "url": "https://casabrutus.com/categories/design/497413",
+     "categories": []
+    },
+    {
+     "title": "日蓮上人と勝海舟が一休みした池【今日の名所江戸百景 by 村上隆】",
+     "url": "https://casabrutus.com/categories/art/497533",
+     "categories": []
+    },
+    {
+     "title": "フィリックス・コンランがデザインした、建築の面白さを手で感じる積み木ゲーム。",
+     "url": "https://casabrutus.com/categories/design/497649",
+     "categories": []
+    },
+    {
+     "title": "2027年、注目の展覧会10選。",
+     "url": "https://casabrutus.com/categories/art/498335",
+     "categories": []
+    },
+    {
+     "title": "〈スマイソン〉と〈バーバリー〉が初コラボした、大自然を刻むノート。",
+     "url": "https://casabrutus.com/categories/design/497729",
+     "categories": []
+    },
+    {
+     "title": "【長野・軽井沢】美しくよみがえった明治の洋館〈旧三笠ホテル〉へ。｜甲斐みのりの建築半日散歩",
+     "url": "https://casabrutus.com/categories/architecture/498589",
+     "categories": []
+    },
+    {
+     "title": "福井に本格フィンランドサウナが誕生！ サウナ建築の名手〈Studio Puisto〉が手がける宿とは？",
+     "url": "https://casabrutus.com/categories/architecture/498167",
+     "categories": []
+    },
+    {
+     "title": "清澄白河の〈ダンデライオン・チョコレート〉は、カカオが主役の“劇場型”工場です。",
+     "url": "https://casabrutus.com/categories/food/497395",
+     "categories": []
+    },
+    {
+     "title": "心を開くハートのモチーフが隠された〈ムート〉の限定チェア。",
+     "url": "https://casabrutus.com/categories/design/497731",
+     "categories": []
+    }
+   ],
+   "topCategories": []
   },
   {
    "id": "art4d",
    "ok": true,
    "items": 10,
    "newest": "2026-12-28T14:20:09.000Z",
-   "excludedCategoryHits": 0
+   "last7days": 2,
+   "keptAfterRules": 2,
+   "dropped": {},
+   "kept": [
+    {
+     "title": "GOLDEN PIN DESIGN AWARD 2026",
+     "url": "https://art4d.com/2026/12/golden-pin-design-award-2026",
+     "categories": [
+      "DESIGN",
+      "UPDATE",
+      "Special Award",
+      "Best Concept Design Award",
+      "Golden Pin Concept Design Award",
+      "Honorary Award",
+      "product design",
+      "communication design",
+      "Integration Design",
+      "spatial design",
+      "Golden Pin Design Award 2026",
+      "Best Design Award"
+     ]
+    },
+    {
+     "title": "CENTRAL NORTHVILLE",
+     "url": "https://art4d.com/2026/12/central-northville",
+     "categories": [
+      "UPDATE",
+      "DESIGN",
+      "plant",
+      "people",
+      "Nature",
+      "Central Northville",
+      "Plan Associates",
+      "Urban Green Landmark",
+      "PHTAA",
+      "shopping centers",
+      "everyday living",
+      "Community",
+      "leisure",
+      "Landscape Collaboration",
+      "experience",
+      "architecture",
+      "biophilic design",
+      "design"
+     ]
+    }
+   ],
+   "topCategories": [
+    [
+     "UPDATE",
+     9
+    ],
+    [
+     "DESIGN",
+     6
+    ],
+    [
+     "design",
+     6
+    ],
+    [
+     "architecture",
+     5
+    ],
+    [
+     "façade",
+     3
+    ],
+    [
+     "Contemporary",
+     3
+    ],
+    [
+     "material",
+     3
+    ],
+    [
+     "experience",
+     2
+    ],
+    [
+     "Thai",
+     2
+    ],
+    [
+     "traditional",
+     2
+    ],
+    [
+     "ART",
+     2
+    ],
+    [
+     "Relationship",
+     2
+    ],
+    [
+     "local",
+     2
+    ],
+    [
+     "Special Award",
+     1
+    ],
+    [
+     "Best Concept Design Award",
+     1
+    ]
+   ]
   },
   {
    "id": "baanlaesuan",
    "ok": true,
    "items": 10,
    "newest": "2026-12-31T01:00:00.000Z",
-   "excludedCategoryHits": 1
+   "last7days": 3,
+   "keptAfterRules": 3,
+   "dropped": {},
+   "kept": [
+    {
+     "title": "ฤกษ์ขึ้นบ้านใหม่ ปี 2570 ฤกษ์ดี มีพลัง มั่นคง มั่งคั่ง มั่งมี",
+     "url": "https://www.baanlaesuan.com/380375/houses/auspicious-housewarming-dates-2027/",
+     "categories": [
+      "Houses"
+     ]
+    },
+    {
+     "title": "10 บ้านสวยยอดนิยม ที่มียอดเข้าชมสูงสุด ประจำปี 2026",
+     "url": "https://www.baanlaesuan.com/380331/houses/houses-of-the-year-2026/",
+     "categories": [
+      "Houses",
+      "บ้านสวย"
+     ]
+    },
+    {
+     "title": "10 สวนสวยยอดฮิต ครองใจนักอ่านบ้านและสวน ประจำปี 2026",
+     "url": "https://www.baanlaesuan.com/380297/gardens/gardens-of-the-year-2026/",
+     "categories": [
+      "Gardens",
+      "สวนสวย"
+     ]
+    }
+   ],
+   "topCategories": [
+    [
+     "Houses",
+     4
+    ],
+    [
+     "Gardens",
+     2
+    ],
+    [
+     "News Update",
+     2
+    ],
+    [
+     "บ้านสวย",
+     1
+    ],
+    [
+     "สวนสวย",
+     1
+    ],
+    [
+     "ResearchStudioPanin",
+     1
+    ],
+    [
+     "บ้านกล่อง",
+     1
+    ],
+    [
+     "บ้านคอร์ต",
+     1
+    ],
+    [
+     "บ้านสไตล์โมเดิร์น",
+     1
+    ],
+    [
+     "บ้านและสวน",
+     1
+    ],
+    [
+     "Advertorial",
+     1
+    ],
+    [
+     "บ้านรีโนเวต",
+     1
+    ],
+    [
+     "ทาวน์เฮาส์",
+     1
+    ],
+    [
+     "ทาวน์เฮาส์รีโนเวต",
+     1
+    ],
+    [
+     "ทาวน์โฮม",
+     1
+    ]
+   ]
   },
   {
    "id": "readthecloud",
    "ok": true,
    "items": 100,
    "newest": "2026-12-31T07:13:41.000Z",
-   "excludedCategoryHits": 0
+   "last7days": 95,
+   "keptAfterRules": 3,
+   "dropped": {
+    "excluded category": 77,
+    "politics or war words": 1,
+    "not in wanted categories": 14
+   },
+   "kept": [
+    {
+     "title": "ดร.ยุวรัตน์ เหมะศิลปิน สถาปนิกอนุรักษ์กับอาคารเก่า 5 หลัง",
+     "url": "https://readthecloud.co/yuwarat-hemasilpin/",
+     "categories": [
+      "บุคคล People",
+      "งานอนุรักษ์อาคาร",
+      "ดร.ยุวรัตน์ เหมะศิลปิน",
+      "ดร.โก้ ยุวรัตน์",
+      "บ้านตากอากาศหัวหิน",
+      "บ้านโบราณ",
+      "สถาปัตยกรรมไทย"
+     ]
+    },
+    {
+     "title": "Foundisan งานคราฟต์อีสานทำอะไรบ้าง ใครก่อตั้ง ซื้อที่ไหน",
+     "url": "https://readthecloud.co/foundisan/",
+     "categories": [
+      "ไลฟ์สไตล์ Lifestyle",
+      "Foundisan",
+      "งานคราฟต์ไทย",
+      "งานจักสานพื้นบ้าน",
+      "ณัฐธิดา พละศักดิ์",
+      "ผ้าขิดอีสาน",
+      "อีสานโมเดิร์น"
+     ]
+    },
+    {
+     "title": "ออกแบบ ชุติมณฑน์ ผลงาน รางวัล Emmy และซีรีส์ไต้หวันเรื่องใหม่",
+     "url": "https://readthecloud.co/aokbab-chutimon/",
+     "categories": [
+      "บุคคล People",
+      "ฉลาดเกมส์โกง Bad Genius",
+      "ชุติมณฑน์ จึงเจริญสุขยิ่ง",
+      "นักแสดงไทย",
+      "ภาพยนตร์ไทย",
+      "วงการบันเทิงจีน",
+      "ออกแบบ ชุติมณฑน์ จึงเจริญสุขยิ่ง"
+     ]
+    }
+   ],
+   "topCategories": [
+    [
+     "ธุรกิจ Business",
+     18
+    ],
+    [
+     "ท่องเที่ยว Travel",
+     17
+    ],
+    [
+     "หวย สลากกินแบ่งรัฐบาล",
+     17
+    ],
+    [
+     "บุคคล People",
+     15
+    ],
+    [
+     "ข่าวมาแรง Trending News",
+     13
+    ],
+    [
+     "ไลฟ์สไตล์ Lifestyle",
+     10
+    ],
+    [
+     "หวย 2 มกราคม 2570",
+     9
+    ],
+    [
+     "ความรู้เกี่ยวกับหวย Lottery Guide",
+     9
+    ],
+    [
+     "สังคม Social",
+     8
+    ],
+    [
+     "เลขเด็ด 2 มกราคม 2570",
+     8
+    ],
+    [
+     "สถิติหวยหุ้น",
+     7
+    ],
+    [
+     "ดูดวง Horoscope",
+     5
+    ],
+    [
+     "บาสเกตบอล Basketball",
+     4
+    ],
+    [
+     "บันเทิง Entertainment",
+     3
+    ],
+    [
+     "เลขเด็ดงวดนี้",
+     3
+    ]
+   ]
   },
   {
    "id": "farda-culture",
    "ok": true,
    "items": 20,
    "newest": "2026-12-29T16:51:36.000Z",
-   "excludedCategoryHits": 0
+   "last7days": 3,
+   "keptAfterRules": 2,
+   "dropped": {
+    "politics or war words": 1
+   },
+   "kept": [
+    {
+     "title": "دو قسمت اول سریال «هری پاتر» رکورد تعداد بینندگان اچ‌بی‌او را شکست",
+     "url": "https://www.radiofarda.com/a/33930175.html",
+     "categories": [
+      "خبرهای کوتاه",
+      "جهان",
+      "فرهنگ و هنر",
+      "بایگانی"
+     ]
+    },
+    {
+     "title": "مسعود فردمنش، ترانه‌سرا و خواننده سرشناس، بر اثر بیماری درگذشت",
+     "url": "https://www.radiofarda.com/a/33928600.html",
+     "categories": [
+      "خبرهای کوتاه",
+      "ايران",
+      "فرهنگ و هنر",
+      "بایگانی"
+     ]
+    }
+   ],
+   "topCategories": [
+    [
+     "بایگانی",
+     20
+    ],
+    [
+     "خبرهای کوتاه",
+     11
+    ],
+    [
+     "فرهنگ و هنر",
+     11
+    ],
+    [
+     "فرهنگ و هنر ایران",
+     7
+    ],
+    [
+     "فراتر از خبر",
+     5
+    ],
+    [
+     "جهان",
+     4
+    ],
+    [
+     "گزارش‌های خبری",
+     4
+    ],
+    [
+     "ايران",
+     3
+    ],
+    [
+     "پاراگراف اول",
+     2
+    ],
+    [
+     "فرهنگ و هنر جهان",
+     2
+    ],
+    [
+     "اجتماعی",
+     1
+    ]
+   ]
   },
   {
    "id": "farda-culture-iran",
    "ok": true,
    "items": 7,
    "newest": "2026-12-29T07:54:32.000Z",
-   "excludedCategoryHits": 0
+   "last7days": 1,
+   "keptAfterRules": 0,
+   "dropped": {
+    "politics or war words": 1
+   },
+   "kept": [],
+   "topCategories": [
+    [
+     "فرهنگ و هنر ایران",
+     7
+    ],
+    [
+     "بایگانی",
+     7
+    ],
+    [
+     "فراتر از خبر",
+     5
+    ],
+    [
+     "پاراگراف اول",
+     2
+    ],
+    [
+     "گزارش‌های خبری",
+     2
+    ],
+    [
+     "اجتماعی",
+     1
+    ],
+    [
+     "ايران",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "etilaatroz",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "dw-fa",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "euronews-fa",
+   "ok": false,
+   "error": "fetch failed"
   },
   {
    "id": "apod",
@@ -120,16 +1091,6 @@
    "error": "fetch failed"
   },
   {
-   "id": "technews-space",
-   "ok": false,
-   "error": "fetch failed"
-  },
-  {
-   "id": "naoj",
-   "ok": false,
-   "error": "fetch failed"
-  },
-  {
    "id": "jaxa",
    "ok": false,
    "error": "fetch failed"
@@ -149,26 +1110,43 @@
   {
    "id": "met",
    "ok": true,
-   "looked": 9,
-   "sampled": 3,
-   "publicDomain": 3,
+   "looked": 8,
+   "sampled": 2,
+   "kept": 2,
+   "publicDomain": 2,
+   "withImage": 2,
+   "errors": 0,
    "notPublicDomain": []
   },
   {
    "id": "cleveland",
    "ok": true,
-   "looked": 3,
-   "sampled": 3,
-   "publicDomain": 3,
+   "looked": 2,
+   "sampled": 2,
+   "kept": 2,
+   "publicDomain": 2,
+   "withImage": 2,
+   "errors": 0,
    "notPublicDomain": []
   },
   {
    "id": "aic",
    "ok": true,
-   "looked": 3,
-   "sampled": 3,
-   "publicDomain": 3,
+   "looked": 2,
+   "sampled": 2,
+   "kept": 2,
+   "publicDomain": 2,
+   "withImage": 2,
+   "errors": 0,
    "notPublicDomain": []
+  }
+ ],
+ "candidates": [
+  {
+   "id": "fa-wikipedia",
+   "ok": false,
+   "items": 0,
+   "newest": null
   }
  ]
 }

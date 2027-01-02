@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { get, parseFeed, fetchKp } from './lib/feeds.mjs';
+import { dropReason } from './lib/rules.mjs';
 
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : dflt; };
 const date = arg('--date', new Date().toISOString().slice(0, 10));
@@ -30,22 +31,18 @@ export function normUrl(u) {
 }
 const key = u => createHash('sha256').update(normUrl(u)).digest('hex').slice(0, 20);
 
-const rx = s => (s ? new RegExp(s, 'i') : null);
 function applyRules(src, items) {
-  const inc = rx(src.includeCategories), exc = rx(src.excludeCategories), words = rx(src.excludeWords);
   const maxAge = (src.maxAgeDays ?? 4) * 864e5;
   const now = Date.parse(`${date}T23:59:59Z`);
   const dropped = {};
   const drop = r => { dropped[r] = (dropped[r] ?? 0) + 1; return false; };
   const kept = items.filter(it => {
-    const cats = it.categories ?? [];
     const ts = Date.parse(it.published);
     if (!it.title || !/^https:\/\//.test(normUrl(it.url || ''))) return drop('no title or link');
     if (!Number.isFinite(ts)) return drop('no date');
     if (now - ts > maxAge || ts - now > 864e5) return drop('too old');
-    if (exc && cats.some(c => exc.test(c))) return drop('excluded category');
-    if (inc && !cats.some(c => inc.test(c))) return drop('not in wanted categories');
-    if (words && words.test(`${it.title} ${it.text}`)) return drop('politics or war words');
+    const r = dropReason(src, it, cfg);
+    if (r) return drop(r);
     if (seen[key(it.url)] && seen[key(it.url)] !== date) return drop('already gathered earlier');
     return true;
   });

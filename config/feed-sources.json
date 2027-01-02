@@ -16,7 +16,8 @@
       "home": "https://www.dezeen.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner: ok (50 items, newest 2027-01-01T06:00:00.000Z)"
+      "tested": "2027-01-02 GitHub runner: ok (50 items, newest 2027-01-01T06:00:00.000Z)",
+      "filter": "adWords.en drops Showroom, partnership and sponsored posts"
     },
     {
       "id": "dezeen-interiors",
@@ -31,7 +32,8 @@
       "home": "https://www.dezeen.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner: ok (50 items, newest 2027-01-01T06:00:00.000Z)"
+      "tested": "2027-01-02 GitHub runner: ok (50 items, newest 2027-01-01T06:00:00.000Z)",
+      "filter": "adWords.en drops Showroom, partnership and sponsored posts"
     },
     {
       "id": "itsnicethat",
@@ -65,7 +67,9 @@
       "home": "https://casabrutus.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2027-01-02T02:25:29.000Z)"
+      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2027-01-02T02:25:29.000Z)",
+      "excludeWords": "ロレックス|ROLEX",
+      "filter": "adWords.ja drops PR posts"
     },
     {
       "id": "art4d",
@@ -106,8 +110,9 @@
         ]
       },
       "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2026-12-31T01:00:00.000Z, 1 excluded-category items)",
-      "excludeCategories": "advertorial|โฆษณา|PR",
-      "maxAgeDays": 7
+      "excludeCategories": "advertorial|News Update|โฆษณา|Promotion",
+      "maxAgeDays": 7,
+      "excludeWords": "TOA|SCG|ตราเพชร|SPC|สีแห่งปี|Color of the Year|แบรนด์"
     },
     {
       "id": "readthecloud",
@@ -125,10 +130,10 @@
       "home": "https://readthecloud.co/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "filter": "design, art, architecture and interior stories only",
+      "filter": "keep only items with a design, art, architecture or interior category (includeCategories); drop lottery, horoscope, football, travel and business",
       "tested": "2027-01-02 GitHub runner: ok (100 items, newest 2026-12-31T07:13:41.000Z)",
       "includeCategories": "ศิลป|ออกแบบ|สถาปัตย|ตกแต่ง|บ้านโบราณ|บ้านตากอากาศ|นักออกแบบ|จักสาน|Design|Architecture|Interior|Art\\b",
-      "excludeCategories": "หวย|เลขเด็ด|ดูดวง|การเป็นผู้นำ|Lottery|Horoscope|ฟุตบอล|FC\\b",
+      "excludeCategories": "หวย|เลขเด็ด|ดูดวง|การเป็นผู้นำ|Lottery|Horoscope|ฟุตบอล|FC\\b|ท่องเที่ยว|Travel|ธุรกิจ|Business|ข่าวมาแรง|Trending",
       "maxAgeDays": 7
     },
     {
@@ -145,10 +150,9 @@
       "home": "https://www.radiofarda.com/",
       "images": "none",
       "licence": "copyright RFE/RL; summary and link",
-      "filter": "culture feed still carries some political items; run the politics filter",
+      "filter": "culture categories only (includeCategories) and the Persian politics words (politicsWords.fa)",
       "tested": "2027-01-02 GitHub runner: ok (20 items, newest 2026-12-29T16:51:36.000Z)",
       "includeCategories": "فرهنگ و هنر",
-      "excludeWords": "جنگ|حمله|اعدام|زندان|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|اعتراض|مجلس|رهبر|خامنه|ترامپ|هسته‌ای|نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه",
       "maxAgeDays": 7
     },
     {
@@ -165,11 +169,62 @@
       "home": "https://www.radiofarda.com/",
       "images": "none",
       "licence": "copyright RFE/RL; summary and link",
-      "filter": "run the politics filter",
+      "filter": "culture categories only (includeCategories) and the Persian politics words (politicsWords.fa)",
       "tested": "2027-01-02 GitHub runner: ok (7 items, newest 2026-12-29T07:54:32.000Z)",
       "includeCategories": "فرهنگ و هنر",
-      "excludeWords": "جنگ|حمله|اعدام|زندان|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|اعتراض|مجلس|رهبر|خامنه|ترامپ|هسته‌ای|نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه",
       "maxAgeDays": 7
+    },
+    {
+      "id": "etilaatroz",
+      "name": "Etilaatroz (Afghanistan)",
+      "lang": "fa",
+      "topics": [
+        "art"
+      ],
+      "region": "afghanistan",
+      "type": "rss",
+      "url": "https://www.etilaatroz.com/feed/",
+      "home": "https://www.etilaatroz.com/",
+      "images": "none",
+      "licence": "copyright; summary and link",
+      "includeCategories": "فرهنگ|هنر|ادبیات|سینما|معماری|موسیقی|کتاب",
+      "maxAgeDays": 7,
+      "filter": "culture items only; politicsWords.fa"
+    },
+    {
+      "id": "dw-fa",
+      "name": "DW Persian",
+      "lang": "fa",
+      "topics": [
+        "art",
+        "film"
+      ],
+      "region": "per item",
+      "type": "rss",
+      "url": "https://rss.dw.com/rdf/rss-per-all",
+      "home": "https://www.dw.com/fa-ir/",
+      "images": "none",
+      "licence": "copyright; summary and link",
+      "includeCategories": "فرهنگ|هنر|Kultur|culture",
+      "maxAgeDays": 7,
+      "filter": "culture items only; politicsWords.fa"
+    },
+    {
+      "id": "euronews-fa",
+      "name": "Euronews Persian",
+      "lang": "fa",
+      "topics": [
+        "art",
+        "film"
+      ],
+      "region": "per item",
+      "type": "rss",
+      "url": "https://parsi.euronews.com/rss?level=vertical&name=culture",
+      "home": "https://parsi.euronews.com/",
+      "images": "none",
+      "licence": "copyright; summary and link",
+      "maxAgeDays": 7,
+      "filter": "culture items only; politicsWords.fa"
     }
   ],
   "museums": [
@@ -260,6 +315,10 @@
     {
       "name": "国立天文台",
       "why": "failed on GitHub's runner 2027-01-02 (fetch failed); other Japanese/Chinese astronomy sources cover it"
+    },
+    {
+      "name": "Radio Zamaneh",
+      "why": "feed had no item newer than 45 days on 2027-01-02 (GitHub runner)"
     }
   ],
   "sky": [
@@ -472,69 +531,12 @@
   "_rules": {
     "includeCategories": "regex; keep an item only if one of its RSS categories matches",
     "excludeCategories": "regex; drop an item if any category matches",
-    "excludeWords": "regex on title and summary; drop matches (first pass only: step 4 adds the full filter)",
-    "maxAgeDays": "only items published in the last N days (default 4)"
+    "excludeWords": "regex on title, summary and categories; drop matches (sponsored posts, product launches)",
+    "politicsWords / adWords": "per-language regex applied to every source in that language (first pass; step 4 adds a second, model-based check)",
+    "maxAgeDays": "only items published in the last N days (default 4)",
+    "rules code": "pipeline/lib/rules.mjs"
   },
   "candidates": [
-    {
-      "id": "zamaneh",
-      "name": "Radio Zamaneh",
-      "lang": "fa",
-      "topics": [
-        "art",
-        "film"
-      ],
-      "region": "per item",
-      "type": "rss",
-      "url": "https://www.radiozamaneh.com/feed/",
-      "home": "https://www.radiozamaneh.com/",
-      "images": "none",
-      "licence": "copyright; summary and link"
-    },
-    {
-      "id": "etilaatroz",
-      "name": "Etilaatroz (Afghanistan)",
-      "lang": "fa",
-      "topics": [
-        "art"
-      ],
-      "region": "afghanistan",
-      "type": "rss",
-      "url": "https://www.etilaatroz.com/feed/",
-      "home": "https://www.etilaatroz.com/",
-      "images": "none",
-      "licence": "copyright; summary and link"
-    },
-    {
-      "id": "dw-fa",
-      "name": "DW Persian",
-      "lang": "fa",
-      "topics": [
-        "art",
-        "film"
-      ],
-      "region": "per item",
-      "type": "rss",
-      "url": "https://rss.dw.com/rdf/rss-per-all",
-      "home": "https://www.dw.com/fa-ir/",
-      "images": "none",
-      "licence": "copyright; summary and link"
-    },
-    {
-      "id": "euronews-fa",
-      "name": "Euronews Persian",
-      "lang": "fa",
-      "topics": [
-        "art",
-        "film"
-      ],
-      "region": "per item",
-      "type": "rss",
-      "url": "https://parsi.euronews.com/rss?level=vertical&name=culture",
-      "home": "https://parsi.euronews.com/",
-      "images": "none",
-      "licence": "copyright; summary and link"
-    },
     {
       "id": "fa-wikipedia",
       "name": "Persian Wikipedia (architecture of Iran)",
@@ -548,7 +550,20 @@
       "url": "https://fa.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=%D8%B1%D8%AF%D9%87:%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86&cmlimit=50&format=json",
       "home": "https://fa.wikipedia.org/",
       "images": "none",
-      "licence": "cc-by-sa (text); evergreen material, not news"
+      "licence": "cc-by-sa (text); evergreen material, not news",
+      "note": "category query returned 0 items on 2027-01-02; category name to be fixed before use"
     }
-  ]
+  ],
+  "politicsWords": {
+    "fa": "جنگ|حمله|اعدام|زندان|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|اعتراض|مجلس|رهبر|خامنه|ترامپ|هسته‌ای|نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|تحریم|بهائی|بهایی|سیاسی|دولت|وزیر|حکومت|پناهجو|مهاجر",
+    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|พรรค|สงคราม|ทหาร|โจมตี|ขีปนาวุธ|ประท้วง|ศาล|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน",
+    "en": "\\bwar\\b|missile|airstrike|election|protest|sanction|military|\\bTrump\\b|Gaza|Ukraine|Israel|Iran regime|genocide",
+    "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権"
+  },
+  "adWords": {
+    "en": "Dezeen Showroom|in partnership with|sponsored|\\bpromotions?\\b|paid partnership|\\bcompetition\\b.*\\benter\\b|Dezeen Jobs|Dezeen Events Guide|from Dezeen!",
+    "ja": "\\[PR\\]|【PR】|PR\\b|提供：|タイアップ|Sponsored",
+    "th": "advertorial|PR News|ประชาสัมพันธ์|โปรโมชั่น|เปิดตัวผลิตภัณฑ์|สินค้าใหม่|ลดราคา|ส่วนลด",
+    "fa": "آگهی|تبلیغ|رپرتاژ"
+  }
 }
