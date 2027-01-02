@@ -2,17 +2,21 @@
 // gatherer and the source checker so the numbers in the report are the ones the site gets.
 // Returns null to keep an item, or the reason it is dropped.
 //
-// Word lists are matched as whole words: a match must not sit inside a longer word
-// (Persian جنگ does not match جنگل, English "protest" does not match "Protestant").
-// Thai is written without spaces, so Thai entries carry their own exceptions, e.g. ศาล(?!า|เจ้า).
+// English and Persian word lists are matched as whole words: a match must not sit inside
+// a longer word (Persian جنگ does not match جنگل, English "protest" does not match "Protestant").
+// Persian words may carry the usual endings (ها، های، ی، ان، ات، ای), so تحریم‌ها and جنگی still match.
+// Thai, Japanese and Chinese are written without spaces between words, so they are matched as
+// plain text; their lists carry their own exceptions, e.g. ศาล(?!า|เจ้า).
+const WHOLE_WORD = new Set(['en', 'fa']);
+const FA_ENDINGS = '(?:\\u200c?(?:هایی|های|ها|ای|ی|ان|ات))?';
 const cache = new Map();
 const MAX_PATTERN = 4000;
-function compile(src, whole) {
+function compile(src, whole, endings = '') {
   if (!src) return null;
-  const k = `${whole}:${src}`;
+  const k = `${whole}:${endings}:${src}`;
   if (!cache.has(k)) {
     if (src.length > MAX_PATTERN) throw new Error(`rule pattern longer than ${MAX_PATTERN} characters`);
-    cache.set(k, new RegExp(whole ? `(?<![\\p{L}\\p{M}])(?:${src})(?![\\p{L}\\p{M}\\u200c])` : src, 'iu'));
+    cache.set(k, new RegExp(whole ? `(?<![\\p{L}\\p{M}])(?:${src})${endings}(?![\\p{L}\\p{M}\\u200c])` : src, 'iu'));
   }
   return cache.get(k);
 }
@@ -24,12 +28,14 @@ const norm = s => String(s ?? '').replace(/ي/g, 'ی').replace(/ك/g, 'ک');
 export function checkRules(cfg) {
   const errors = [];
   const tryIt = (what, src, whole) => { try { compile(src, whole); } catch (e) { errors.push(`${what}: ${e.message}`); } };
-  for (const [lang, v] of Object.entries(cfg.politicsWords ?? {})) tryIt(`politicsWords.${lang}`, v, lang !== 'th');
+  for (const [lang, v] of Object.entries(cfg.politicsWords ?? {})) try { polRule(cfg, lang); } catch (e) { errors.push(`politicsWords.${lang}: ${e.message}`); }
   for (const [lang, v] of Object.entries(cfg.adWords ?? {})) tryIt(`adWords.${lang}`, v, false);
   tryIt('adPhrases', cfg.adPhrases, false);
   for (const s of [...(cfg.text ?? []), ...(cfg.sky ?? [])]) for (const k of ['includeCategories', 'excludeCategories', 'excludeWords']) tryIt(`${s.id}.${k}`, s[k], false);
   return errors;
 }
+
+const polRule = (cfg, lang) => compile(cfg.politicsWords?.[lang], WHOLE_WORD.has(lang), lang === 'fa' ? FA_ENDINGS : '');
 
 export function dropReason(src, item, cfg) {
   const cats = (item.categories ?? []).map(c => norm(c).slice(0, 200));
@@ -46,7 +52,7 @@ export function dropReason(src, item, cfg) {
   if (adText && adText.test(body)) return 'advertising or sponsored';
   // Politics: the source's own language and English (feeds in any language often carry English tags).
   for (const lang of new Set([src.lang, 'en'])) {
-    const pol = compile(cfg.politicsWords?.[lang], lang !== 'th');
+    const pol = polRule(cfg, lang);
     if (pol && pol.test(all)) return 'politics or war words';
   }
   return null;

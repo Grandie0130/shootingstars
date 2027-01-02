@@ -462,7 +462,7 @@
       "licence": "copyright; summary and link",
       "use": "background facts only (zh is not a learning language)",
       "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2027-01-01T00:00:00.000Z; last 7 days 5, kept 5)",
-      "includeCategories": "天文|太空|宇宙|星|行星|銀河|黑洞",
+      "includeCategories": "天文|太空|宇宙|行星|恆星|星空|銀河|黑洞|星系|彗星|流星",
       "filter": "whole-site feed: keep only astronomy categories"
     },
     {
@@ -512,17 +512,17 @@
     "includeCategories": "regex; keep an item only if one of its RSS categories matches",
     "excludeCategories": "regex; drop an item if any category matches",
     "excludeWords": "regex on title, summary and categories; drop matches (sponsored posts, product launches)",
-    "politicsWords / adWords": "per-language lists; politics words are matched as whole words in title, summary and categories, in the source's language and in English; ad words in title and categories; adPhrases anywhere (first pass; step 4 adds a second, model-based check)",
+    "politicsWords / adWords": "per-language lists, checked in title, summary and categories, in the source's language and in English. English and Persian are matched as whole words (Persian also with the endings ها، های، ی، ان، ات), so جنگ does not hit جنگل and protest does not hit Protestant. Thai, Japanese and Chinese have no spaces between words, so they are matched as plain text, with exceptions written into the list (e.g. ศาล(?!า|เจ้า)). Ad words in title and categories; adPhrases anywhere. First pass; step 4 adds a second, model-based check",
     "maxAgeDays": "only items published in the last N days (default 4)",
     "rules code": "pipeline/lib/rules.mjs",
     "tests": "node pipeline/test-rules.mjs (examples reviewers found, kept and dropped)"
   },
   "politicsWords": {
-    "fa": "جنگ|جنگ‌های|حمله|حملات|اعدام|زندان|زندانی|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|معترضان|اعتراض|اعتراض‌ها|مجلس|رهبر جمهوری اسلامی|رهبری|رهبر طالبان|خامنه‌ای|ترامپ|پوتین|زلنسکی|کاخ سفید|پارلمان|رئیس‌جمهور|رئیس جمهور|هسته‌ای|نیروهای نظامی|حمله نظامی|عملیات نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|ممنوعه|بهائیان|بهاییان|جامعه بهائی|سیاسی|دولت|وزیر|حکومت|پناهجو|پناهجویان|تهاجم",
-    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|ประธานาธิบดี|พรรคการเมือง|สงคราม|ทหาร|รัฐประหาร|เผด็จการ|นักโทษการเมือง|โจมตี|ขีปนาวุธ|ประท้วง|ศาล(?!า|เจ้า)|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน",
-    "en": "(?<!post-|pre-|inter-)wars?|warfare|missiles?|airstrikes?|elections?|protests?|protesters?|sanctions?|military (?:strikes?|operations?|junta|regime|forces|coup)|junta|dictatorship|political prisoners?|political|politics|invasion|invaded|Trump|Putin|Zelensky|president|parliament|White House|Gaza|Ukraine|Israel|genocide|regime",
-    "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権|大統領|侵攻",
-    "zh": "戰爭|战争|飛彈|選舉|抗議|制裁|軍事|總統|政黨"
+    "fa": "جنگ|جنگ‌های|حمله|حملات|اعدام|زندان|زندانی|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|معترضان|اعتراض|اعتراض‌ها|مجلس|رهبر جمهوری اسلامی|رهبری|رهبر طالبان|خامنه‌ای|ترامپ|پوتین|زلنسکی|کاخ سفید|پارلمان|رئیس‌جمهور|رئیس جمهور|هسته‌ای|نیروهای نظامی|حمله نظامی|عملیات نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|ممنوعه|بهائیان|بهاییان|جامعه بهائی|سیاسی|دولت|وزیر|حکومت|پناهجو|پناهجویان|تهاجم|اوکراین|روسیه|وزارت|کی‌یف",
+    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|ประธานาธิบดี|พรรคการเมือง|สงคราม|ทหาร|รัฐประหาร|เผด็จการ|นักโทษการเมือง|โจมตี|ขีปนาวุธ|ประท้วง|ศาล(?!า|เจ้า|พระภูมิ|หลักเมือง)|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน",
+    "en": "(?<!post-|pre-|inter-)wars?|warfare|missiles?|airstrikes?|elections?|protests?|protesters?|sanctions?|military (?:strikes?|operations?|junta|regime|forces|coup)|junta|dictatorship|political prisoners?|political|politics|invasion|invaded|Trump|Putin|Zelensky|US president|presidential|President (?:Trump|Putin|Biden|Zelensky|Macron|Xi)|Russia|Russian|Kyiv|parliament|White House|Gaza|Ukraine|Ukrainian|Israel|genocide|regime",
+    "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権|大統領|侵攻|総選挙|ウクライナ侵攻|軍事利用",
+    "zh": "戰爭|战争|飛彈|選舉|抗議|制裁|軍事|總統|政黨|战争|导弹|选举|军事|总统"
   },
   "adWords": {
     "en": "Dezeen Showroom|\\bsponsored\\b|\\bpromotions?\\b|Dezeen Jobs|from Dezeen!|Dezeen Awards \\d{4} (?:set to )?open",
