@@ -219,4 +219,5 @@ for (const l of ['en', 'ja', 'th', 'fa']) console.log(`  ${l}: ${count[l] ?? 0} 
 console.log(`Kp: ${kp ? kp.kp : 'unavailable'}`);
 for (const l of logs) console.log(`  ${l.ok ? 'ok  ' : 'FAIL'} ${l.id}${l.ok ? ` fetched ${l.fetched ?? '-'} kept ${l.kept ?? '-'} ${Object.entries(l.dropped ?? {}).map(([k, v]) => `${k}: ${v}`).join(', ')}` : ` ${safe(l.error)}`}`);
 if (failed.length) console.log(`::warning::${failed.length} source(s) failed: ${failed.map(l => l.id).join(', ')}`);
-process.exitCode = items.length + museums.length ? 0 : 1;
+// Nothing gathered is a failure, unless items were held back to retry next run (model not available).
+process.exitCode = items.length + museums.length || heldCount ? 0 : 1;

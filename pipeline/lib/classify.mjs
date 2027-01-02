@@ -55,7 +55,7 @@ export async function classify(items, filter, { apiKey = process.env.ANTHROPIC_A
     for (let attempt = 1; attempt <= 2; attempt++) try {
       const resp = await client.messages.parse({
         model: lim.model,
-        max_tokens: 4000,
+        max_tokens: 12000,   // 25 verdicts with region and reason; 4000 was cut off mid-answer (run 53270531320)
         output_config: { format: zodOutputFormat(verdictSchema(filter.policy.reasons, filter.policy.topics)) },
         system: system(filter.policy),
         messages: [{ role: 'user', content: JSON.stringify(batch.map(it => ({ id: it.id, lang: it.lang, title: String(it.title).slice(0, 300), summary: String(it.summary ?? it.text ?? '').slice(0, 600), categories: (it.categories ?? []).slice(0, 6) }))) }],
