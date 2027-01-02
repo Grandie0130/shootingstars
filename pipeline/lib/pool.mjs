@@ -7,10 +7,12 @@ import { museumTopic } from './museum-topic.mjs';
 
 export function buildPool(days, cfg, { includeUnchecked = false, log = () => {} } = {}) {
   const droppedOn = new Map();
+  // Museum drops count per language (an object can be out of area for Thai and fine for English).
+  const key = (url, sourceId, lang) => (String(sourceId ?? '').startsWith('museum/') || sourceId === 'museum' ? `${url}#${lang}` : url);
   for (const d of days) for (const x of d.filtered ?? []) {
     if (!x.url || String(x.reason).startsWith('held:')) continue;
-    const date = String(d.date ?? '');
-    if (date > (droppedOn.get(x.url) ?? '')) droppedOn.set(x.url, date);
+    const k = key(x.url, x.sourceId, x.lang), date = String(d.date ?? '');
+    if (date > (droppedOn.get(k) ?? '')) droppedOn.set(k, date);
   }
   const newerDrop = (url, date) => droppedOn.has(url) && droppedOn.get(url) >= String(date ?? '');
   const museumSrc = { id: 'museum', lang: 'en' };
@@ -20,7 +22,7 @@ export function buildPool(days, cfg, { includeUnchecked = false, log = () => {} 
     for (const x of dropped) log(`rechecked out: ${x.reason} "${x.match}" | ${String(x.title).slice(0, 70)}`);
     for (const it of kept) pool.push({ id: it.id, lang: it.lang, topic: it.topic ?? it.topics?.[0] ?? 'art', region: it.region ?? 'unknown', obituary: !!it.obituary, title: it.title });
     for (const m of d.museums ?? []) {
-      if (!(includeUnchecked || m.check) || newerDrop(m.source, d.date)) continue;
+      if (!(includeUnchecked || m.check) || newerDrop(`${m.source}#${m.lang}`, d.date)) continue;
       const r = dropReason(museumSrc, { title: m.title, summary: '', categories: [] }, cfg);
       if (r) { log(`rechecked out: ${r} | ${String(m.title).slice(0, 70)}`); continue; }
       pool.push({ museum: true, id: m.id, lang: m.lang, topic: museumTopic(m.title), region: m.region ?? 'unknown', title: m.title });

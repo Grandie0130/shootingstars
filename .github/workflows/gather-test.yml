@@ -33,7 +33,7 @@ jobs:
       - name: Recent gathered days (the app schedules from several days, not one)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         continue-on-error: true
-        with: { ref: feed-data, path: feed-data }
+        with: { ref: feed-data, path: feed-data, persist-credentials: false }
       - name: Diversity schedule, 30 rounds (step 5)
         run: node pipeline/test-schedule.mjs out/raw/*.json $(ls feed-data/raw/*.json 2>/dev/null | sort | tail -3)
       - name: Duplicate check across runs

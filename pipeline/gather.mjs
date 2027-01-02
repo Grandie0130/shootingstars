@@ -142,7 +142,7 @@ const inArea = (o) => { const want = cfg.filter.museumRegions?.[o.lang]; if (!wa
 const museumSrc = { id: 'museum', lang: 'en' };
 const museumChecks = [];
 for (const o of museums.splice(0)) {
-  if (!inArea(o)) { filtered.push({ sourceId: `museum/${o.museum}`, title: o.title, url: o.source, layer: 1, reason: `museum object not from a ${o.lang} area (${o.region ?? 'no place'})` }); continue; }
+  if (!inArea(o)) { filtered.push({ sourceId: `museum/${o.museum}`, lang: o.lang, title: o.title, url: o.source, layer: 1, reason: `museum object not from a ${o.lang} area (${o.region ?? 'no place'})` }); continue; }
   const detail = {};
   const r = dropReason(museumSrc, { title: o.title, summary: '', categories: [] }, cfg, detail);
   museumChecks.push({ o, check: { id: o.id, sourceId: 'museum', lang: 'en', title: o.title, summary: `Museum object. Maker: ${o.author ?? 'unknown'}. Date: ${o.era ?? 'unknown'}. Place: ${o.region ?? 'unknown'}.`, categories: [], layer1: r, match: detail.match } });
@@ -153,7 +153,7 @@ const toCheck = [...items, ...museumChecks.filter(m => !m.check.layer1 || FLAG_R
 const { verdicts, calls: modelCalls } = await classify(toCheck, cfg.filter);
 for (const { o, check } of museumChecks) {
   const d = decide(check, verdicts.get(o.id), cfg.filter);
-  if (!d.keep) { filtered.push({ sourceId: `museum/${o.museum}`, title: o.title, url: o.source, layer: d.layer, reason: d.reason }); if (d.held) held.add(o.source); continue; }
+  if (!d.keep) { filtered.push({ sourceId: `museum/${o.museum}`, lang: o.lang, title: o.title, url: o.source, layer: d.layer, reason: d.reason }); if (d.held) held.add(o.source); continue; }
   const v = verdicts.get(o.id) ?? {};
   o.check = d.check; o.placeRegion = o.region;
   if (v.region && v.region !== 'unknown') o.region = v.region;
@@ -198,10 +198,16 @@ if (existsSync(dayFile)) {
   try {
     const prev = JSON.parse(readFileSync(dayFile, 'utf8'));
     const add = (a, b, k) => { const have = new Set(a.map(k)); return [...a, ...b.filter(x => !have.has(k(x)))]; };
-    out.items = add(out.items, prev.items ?? [], x => x.url);   // this run's version first: it may carry newer fields (topic, region)
-    out.museums = add(prev.museums ?? [], out.museums, x => x.source);
-    const keptUrls = new Set(out.items.map(x => x.url));
-    out.filtered = add(prev.filtered ?? [], out.filtered, x => x.url).filter(x => !keptUrls.has(x.url));
+    // Same item in both runs: keep the model-checked version (a rerun without the key must not replace
+    // the model's topic, region and obituary flag); otherwise this run's version, which may carry newer fields.
+    const better = (cur, old) => (old?.check === 'model' && cur.check !== 'model' ? old : cur);
+    const merge = (now, before, k) => { const old = new Map(before.map(x => [k(x), x])); const have = new Set(now.map(k)); return [...now.map(x => better(x, old.get(k(x)))), ...before.filter(x => !have.has(k(x)))]; };
+    const mKey = x => `${x.source}#${x.lang}`;   // a museum object can be kept for one language and not another
+    out.items = merge(out.items, prev.items ?? [], x => x.url);
+    out.museums = merge(out.museums, prev.museums ?? [], mKey);
+    const kept = new Set([...out.items.map(x => x.url), ...out.museums.map(mKey)]);
+    const fKey = x => (x.lang && String(x.sourceId).startsWith('museum/') ? `${x.url}#${x.lang}` : x.url);
+    out.filtered = add(prev.filtered ?? [], out.filtered, fKey).filter(x => !kept.has(fKey(x)));
     out.runs = [...(prev.runs ?? [{ generatedAt: prev.generatedAt, counts: prev.counts }]), { generatedAt: out.generatedAt, counts: out.counts }];
     const byLang = list => list.reduce((m, x) => (m[x.lang] = (m[x.lang] ?? 0) + 1, m), {});
     out.counts = { ...out.counts, filteredOut: out.filtered.length, articles: byLang(out.items), museumObjects: byLang(out.museums), modelCalls: (prev.runs ?? [{ counts: prev.counts }]).reduce((n, r) => n + (r.counts?.modelCalls ?? 0), 0) + modelCalls };

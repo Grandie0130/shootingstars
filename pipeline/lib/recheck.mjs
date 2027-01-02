@@ -8,7 +8,7 @@ export function recheck(items, cfg) {
   const kept = [], dropped = [];
   for (const it of items) {
     const src = srcs.get(it.sourceId);
-    if (!src) { kept.push(it); continue; }
+    if (!src) { dropped.push({ title: it.title, reason: 'source no longer in the settings', match: it.sourceId }); continue; }   // removed sources do not come back unchecked
     const detail = {};
     const r = dropReason(src, it, cfg, detail);
     if (!r || (FLAG_REASONS.has(r) && it.flagged && detail.match && it.flagged.toLowerCase() === detail.match.toLowerCase())) kept.push(it);

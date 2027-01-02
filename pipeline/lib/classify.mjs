@@ -43,7 +43,7 @@ export async function classify(items, filter, { apiKey = process.env.ANTHROPIC_A
   const out = new Map();
   if (!apiKey) { for (const it of items) out.set(it.id, { keep: true, reason: 'unchecked', note: 'no API key' }); return { verdicts: out, calls: 0 }; }
   // One minute per call and no hidden SDK retries: the only retry is the counted one below.
-  const client = new Anthropic({ apiKey, timeout: 60_000, maxRetries: 0 });
+  const client = new Anthropic({ apiKey, timeout: 120_000, maxRetries: 0 });
   const todo = items.slice(0, lim.maxItemsPerDay);
   for (const it of items.slice(lim.maxItemsPerDay)) out.set(it.id, { keep: true, reason: 'unchecked', note: 'daily cap reached' });
   let calls = 0;

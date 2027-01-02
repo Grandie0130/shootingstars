@@ -69,6 +69,31 @@ for (const l of Object.keys(settings.langRatio)) {
   console.log(`${l} set to 0%: ${n} card(s) in 30 rounds`);
   if (n) fail(`${l} set to 0% still shows ${n} card(s)`);
 }
+// Synthetic cases that real data may not cover.
+{
+  const T = ['art', 'interior', 'graphic', 'photo', 'architecture', 'film', 'sky'];
+  const mk = (lang, n, off = 0) => Array.from({ length: n }, (_, k) => ({ id: `${lang}${off + k}`, lang, topic: T[k % 7], region: `r${k % 11}`, title: `${lang} ${off + k}` }));
+  // A 0% language never fills in for languages that run short.
+  const sparse = [...mk('en', 3), ...mk('ja', 3), ...mk('th', 50), ...mk('zh', 20)];
+  const s0 = { ...settings, langRatio: { en: 0.5, ja: 0.5, th: 0, fa: 0 } };
+  const h = { rounds: [] }; let bad = 0;
+  for (let i = 0; i < 10; i++) { const r = nextRound(sparse, s0, h, {}, 50 + i); h.rounds.push(r.map(c => c.id)); bad += r.filter(c => c.lang !== 'en' && c.lang !== 'ja').length; }
+  console.log(`sparse pool with Thai at 0%: ${bad} Thai or other cards in 10 rounds`);
+  if (bad) fail(`a 0% or unknown language filled in for a short language (${bad} cards)`);
+  const none = nextRound(sparse, { ...settings, langRatio: { en: 0, ja: 0, th: 0, fa: 0 } }, { rounds: [] }, {}, 7);
+  if (none.length) fail(`every language at 0% still gave ${none.length} cards`);
+  // No bias toward the end of the pool: first picks spread over the whole list.
+  const big = mk('en', 1000); const pos = [];
+  for (let i = 0; i < 200; i++) pos.push(Number(nextRound(big, { ...settings, langRatio: { en: 1 } }, { rounds: [] }, {}, 900 + i, 1)[0].id.slice(2)));
+  const firstHalf = pos.filter(x => x < 500).length;
+  console.log(`pick position: ${firstHalf} of 200 first picks from the first half of a 1000-card pool`);
+  if (firstHalf < 60 || firstHalf > 140) fail(`picks lean to one end of the pool (${firstHalf}/200 from the first half)`);
+  // Speed: a large pool (the app runs this in the browser).
+  const huge = ['en', 'ja', 'th', 'fa'].flatMap((l, i) => mk(l, 1250, i * 2000));
+  const t0 = Date.now(); nextRound(huge, settings, { rounds: [] }, { sky: 1 }, 3); const ms = Date.now() - t0;
+  console.log(`5000-card pool with a like: one round in ${ms} ms`);
+  if (ms > 1500) fail(`one round takes ${ms} ms with 5000 cards`);
+}
 // "Less of this" (taste -1) must lower a topic's share.
 for (const t of Object.keys(count(uniq, 'topic'))) {
   const share = rs => rs.flatMap(x => x.r).filter(c => c.topic === t).length / rs.flatMap(x => x.r).length;
