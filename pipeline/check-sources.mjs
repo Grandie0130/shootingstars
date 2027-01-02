@@ -14,8 +14,17 @@ const get = async (url, as = 'text') => {
 };
 
 const out = { checkedAt: new Date().toISOString(), text: [], museums: [] };
-for (const s of cfg.text) {
+for (const s of [...cfg.text, ...(cfg.sky ?? [])]) {
   try {
+    if (s.type === 'apod') { const h = await get('https://apod.nasa.gov/apod/astropix.html'); out.text.push({ id: s.id, ok: /<img /i.test(h), items: 1, newest: null }); continue; }
+    if (s.type === 'kp') {
+      const k = await get(s.url, 'json');
+      const rows = Array.isArray(k) ? k.filter(r => Array.isArray(r) || typeof r === 'object') : [];
+      const last = rows.at(-1);
+      const kp = Array.isArray(last) ? Number(last[1]) : Number(last?.Kp ?? last?.kp_index);
+      out.text.push({ id: s.id, ok: Number.isFinite(kp) && kp >= 0 && kp <= 9, items: rows.length, newest: String(Array.isArray(last) ? last[0] : last?.time_tag), kp });
+      continue;
+    }
     const x = await get(s.url);
     const items = (x.match(/<item[\s>]|<entry[\s>]/g) ?? []).length;
     const dates = [...x.matchAll(/<(?:pubDate|updated|published)>([^<]+)</g)].map(m => Date.parse(m[1])).filter(Boolean);
@@ -56,4 +65,4 @@ for (const m of cfg.museums) {
 
 mkdirSync(new URL('../data/', import.meta.url), { recursive: true });
 writeFileSync(new URL('../data/source-check.json', import.meta.url), JSON.stringify(out, null, 1));
-for (const r of [...out.text, ...out.museums]) console.log(r.ok ? 'ok  ' : 'FAIL', r.id, r.error ?? (r.items !== undefined ? `${r.items} items, newest ${r.newest}${r.excludedCategoryHits ? `, ${r.excludedCategoryHits} excluded-category items` : ''}` : `kept ${r.sampled} of ${r.looked} looked at; ${r.publicDomain}/${r.sampled} kept items public domain by their own record`));
+for (const r of [...out.text, ...out.museums]) console.log(r.ok ? 'ok  ' : 'FAIL', r.id, r.error ?? (r.items !== undefined ? `${r.items} items, newest ${r.newest}${r.kp !== undefined ? `, Kp ${r.kp}` : ''}${r.excludedCategoryHits ? `, ${r.excludedCategoryHits} excluded-category items` : ''}` : `kept ${r.sampled} of ${r.looked} looked at; ${r.publicDomain}/${r.sampled} kept items public domain by their own record`));

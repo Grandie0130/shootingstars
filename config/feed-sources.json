@@ -1,25 +1,437 @@
 {
   "_note": "Sources for the new feed (news tab and game cards). Astronomy sources stay in sources.json. images: 'show' only for openly licensed images (each item's licence is checked again when fetched); 'none' = summary and link only, never copy the picture. tested = last time Claude fetched it by hand; results in docs/plan/research-report.md.",
   "text": [
-    { "id": "dezeen", "name": "Dezeen", "lang": "en", "topics": ["architecture", "interior", "graphic"], "region": "world", "type": "rss", "url": "https://www.dezeen.com/feed/", "home": "https://www.dezeen.com/", "images": "none", "licence": "copyright; summary and link", "tested": "2027-01-02 ok" },
-    { "id": "dezeen-interiors", "name": "Dezeen Interiors", "lang": "en", "topics": ["interior"], "region": "world", "type": "rss", "url": "https://www.dezeen.com/interiors/feed/", "home": "https://www.dezeen.com/", "images": "none", "licence": "copyright; summary and link", "tested": "2027-01-01 ok" },
-    { "id": "itsnicethat", "name": "It's Nice That", "lang": "en", "topics": ["graphic", "photo", "art"], "region": "world", "type": "rss", "url": "https://www.itsnicethat.com/articles.rss", "home": "https://www.itsnicethat.com/", "images": "none", "licence": "copyright; summary and link", "tested": "2027-01-01 ok" },
-    { "id": "casabrutus", "name": "Casa BRUTUS", "lang": "ja", "topics": ["interior", "architecture", "art"], "region": "japan", "type": "rss", "url": "https://casabrutus.com/feed", "home": "https://casabrutus.com/", "images": "none", "licence": "copyright; summary and link", "tested": "2027-01-02 ok" },
-    { "id": "art4d", "name": "art4d", "lang": "th", "topics": ["architecture", "interior", "art", "graphic"], "region": "thailand", "type": "rss", "url": "https://art4d.com/feed", "home": "https://art4d.com/", "images": "none", "licence": "copyright; summary and link", "tested": "2027-01-01 ok" },
-    { "id": "baanlaesuan", "name": "บ้านและสวน", "lang": "th", "topics": ["interior", "architecture"], "region": "thailand", "type": "rss", "url": "https://www.baanlaesuan.com/feed", "home": "https://www.baanlaesuan.com/", "images": "none", "licence": "copyright; summary and link", "exclude": { "categories": ["advertorial"] }, "tested": "2027-01-01 ok; has advertorials" },
-    { "id": "readthecloud", "name": "The Cloud", "lang": "th", "topics": ["interior", "architecture", "art", "photo"], "region": "thailand", "type": "rss", "url": "https://readthecloud.co/feed/", "home": "https://readthecloud.co/", "images": "none", "licence": "copyright; summary and link", "filter": "design, art, architecture and interior stories only", "tested": "2027-01-01 ok; mixed topics" },
-    { "id": "farda-culture", "name": "رادیو فردا · فرهنگ و هنر", "lang": "fa", "topics": ["film", "art"], "region": "iran", "type": "rss", "url": "https://www.radiofarda.com/api/zyoq_l-vomx-tpetkiy", "home": "https://www.radiofarda.com/", "images": "none", "licence": "copyright RFE/RL; summary and link", "filter": "culture feed still carries some political items; run the politics filter", "tested": "2027-01-02 ok, 20 items" },
-    { "id": "farda-culture-iran", "name": "رادیو فردا · فرهنگ و هنر ایران", "lang": "fa", "topics": ["film", "art"], "region": "iran", "type": "rss", "url": "https://www.radiofarda.com/api/zmqprl-vomx-tpeyu_q", "home": "https://www.radiofarda.com/", "images": "none", "licence": "copyright RFE/RL; summary and link", "filter": "run the politics filter", "tested": "2027-01-02 ok, 7 items" }
+    {
+      "id": "dezeen",
+      "name": "Dezeen",
+      "lang": "en",
+      "topics": [
+        "architecture",
+        "interior",
+        "graphic"
+      ],
+      "region": "world",
+      "type": "rss",
+      "url": "https://www.dezeen.com/feed/",
+      "home": "https://www.dezeen.com/",
+      "images": "none",
+      "licence": "copyright; summary and link",
+      "tested": "2027-01-02 ok"
+    },
+    {
+      "id": "dezeen-interiors",
+      "name": "Dezeen Interiors",
+      "lang": "en",
+      "topics": [
+        "interior"
+      ],
+      "region": "world",
+      "type": "rss",
+      "url": "https://www.dezeen.com/interiors/feed/",
+      "home": "https://www.dezeen.com/",
+      "images": "none",
+      "licence": "copyright; summary and link",
+      "tested": "2027-01-01 ok"
+    },
+    {
+      "id": "itsnicethat",
+      "name": "It's Nice That",
+      "lang": "en",
+      "topics": [
+        "graphic",
+        "photo",
+        "art"
+      ],
+      "region": "world",
+      "type": "rss",
+      "url": "https://www.itsnicethat.com/articles.rss",
+      "home": "https://www.itsnicethat.com/",
+      "images": "none",
+      "licence": "copyright; summary and link",
+      "tested": "2027-01-01 ok"
+    },
+    {
+      "id": "casabrutus",
+      "name": "Casa BRUTUS",
+      "lang": "ja",
+      "topics": [
+        "interior",
+        "architecture",
+        "art"
+      ],
+      "region": "japan",
+      "type": "rss",
+      "url": "https://casabrutus.com/feed",
+      "home": "https://casabrutus.com/",
+      "images": "none",
+      "licence": "copyright; summary and link",
+      "tested": "2027-01-02 ok"
+    },
+    {
+      "id": "art4d",
+      "name": "art4d",
+      "lang": "th",
+      "topics": [
+        "architecture",
+        "interior",
+        "art",
+        "graphic"
+      ],
+      "region": "thailand",
+      "type": "rss",
+      "url": "https://art4d.com/feed",
+      "home": "https://art4d.com/",
+      "images": "none",
+      "licence": "copyright; summary and link",
+      "tested": "2027-01-01 ok"
+    },
+    {
+      "id": "baanlaesuan",
+      "name": "บ้านและสวน",
+      "lang": "th",
+      "topics": [
+        "interior",
+        "architecture"
+      ],
+      "region": "thailand",
+      "type": "rss",
+      "url": "https://www.baanlaesuan.com/feed",
+      "home": "https://www.baanlaesuan.com/",
+      "images": "none",
+      "licence": "copyright; summary and link",
+      "exclude": {
+        "categories": [
+          "advertorial"
+        ]
+      },
+      "tested": "2027-01-01 ok; has advertorials"
+    },
+    {
+      "id": "readthecloud",
+      "name": "The Cloud",
+      "lang": "th",
+      "topics": [
+        "interior",
+        "architecture",
+        "art",
+        "photo"
+      ],
+      "region": "thailand",
+      "type": "rss",
+      "url": "https://readthecloud.co/feed/",
+      "home": "https://readthecloud.co/",
+      "images": "none",
+      "licence": "copyright; summary and link",
+      "filter": "design, art, architecture and interior stories only",
+      "tested": "2027-01-01 ok; mixed topics"
+    },
+    {
+      "id": "farda-culture",
+      "name": "رادیو فردا · فرهنگ و هنر",
+      "lang": "fa",
+      "topics": [
+        "film",
+        "art"
+      ],
+      "region": "iran",
+      "type": "rss",
+      "url": "https://www.radiofarda.com/api/zyoq_l-vomx-tpetkiy",
+      "home": "https://www.radiofarda.com/",
+      "images": "none",
+      "licence": "copyright RFE/RL; summary and link",
+      "filter": "culture feed still carries some political items; run the politics filter",
+      "tested": "2027-01-02 ok, 20 items"
+    },
+    {
+      "id": "farda-culture-iran",
+      "name": "رادیو فردا · فرهنگ و هنر ایران",
+      "lang": "fa",
+      "topics": [
+        "film",
+        "art"
+      ],
+      "region": "iran",
+      "type": "rss",
+      "url": "https://www.radiofarda.com/api/zmqprl-vomx-tpeyu_q",
+      "home": "https://www.radiofarda.com/",
+      "images": "none",
+      "licence": "copyright RFE/RL; summary and link",
+      "filter": "run the politics filter",
+      "tested": "2027-01-02 ok, 7 items"
+    }
   ],
   "museums": [
-    { "id": "met", "name": "The Met", "type": "met", "search": "https://collectionapi.metmuseum.org/public/collection/v1.1/search", "object": "https://collectionapi.metmuseum.org/public/collection/v1/objects/", "home": "https://www.metmuseum.org/", "licence": "cc0", "check": "open every object and keep it only if isPublicDomain is true; search results include non-public-domain objects", "tested": "2027-01-02 ok" },
-    { "id": "cleveland", "name": "Cleveland Museum of Art", "type": "cleveland", "search": "https://openaccess-api.clevelandart.org/api/artworks/", "home": "https://www.clevelandart.org/", "licence": "cc0", "check": "keep only share_license_status == CC0", "tested": "2027-01-02 ok" },
-    { "id": "aic", "name": "Art Institute of Chicago", "type": "aic", "search": "https://api.artic.edu/api/v1/artworks/search", "home": "https://www.artic.edu/", "licence": "cc0", "check": "keep only is_public_domain == true", "tested": "2027-01-01 search ok" }
+    {
+      "id": "met",
+      "name": "The Met",
+      "type": "met",
+      "search": "https://collectionapi.metmuseum.org/public/collection/v1.1/search",
+      "object": "https://collectionapi.metmuseum.org/public/collection/v1/objects/",
+      "home": "https://www.metmuseum.org/",
+      "licence": "cc0",
+      "check": "open every object and keep it only if isPublicDomain is true; search results include non-public-domain objects",
+      "tested": "2027-01-02 ok"
+    },
+    {
+      "id": "cleveland",
+      "name": "Cleveland Museum of Art",
+      "type": "cleveland",
+      "search": "https://openaccess-api.clevelandart.org/api/artworks/",
+      "home": "https://www.clevelandart.org/",
+      "licence": "cc0",
+      "check": "keep only share_license_status == CC0",
+      "tested": "2027-01-02 ok"
+    },
+    {
+      "id": "aic",
+      "name": "Art Institute of Chicago",
+      "type": "aic",
+      "search": "https://api.artic.edu/api/v1/artworks/search",
+      "home": "https://www.artic.edu/",
+      "licence": "cc0",
+      "check": "keep only is_public_domain == true",
+      "tested": "2027-01-01 search ok"
+    }
   ],
   "notInUse": [
-    { "name": "Honaronline, ISNA, Mehr, TMoCA", "why": "servers in Iran reset connections from abroad" },
-    { "name": "BBC Persian", "why": "home feed is almost all war and politics news; no culture-only feed found" },
-    { "name": "IranWire, BACC", "why": "refuse automated reading (HTTP 403)" },
-    { "name": "8am.media", "why": "feed is empty" }
+    {
+      "name": "Honaronline, ISNA, Mehr, TMoCA",
+      "why": "servers in Iran reset connections from abroad"
+    },
+    {
+      "name": "BBC Persian",
+      "why": "home feed is almost all war and politics news; no culture-only feed found"
+    },
+    {
+      "name": "IranWire, BACC",
+      "why": "refuse automated reading (HTTP 403)"
+    },
+    {
+      "name": "8am.media",
+      "why": "feed is empty"
+    },
+    {
+      "name": "astronomer.rocks, HelloDD (Korean)",
+      "why": "Korean dropped on 2027-01-01 (decisions.md)"
+    }
+  ],
+  "sky": [
+    {
+      "id": "apod",
+      "name": "NASA APOD",
+      "lang": "en",
+      "type": "apod",
+      "home": "https://apod.nasa.gov/",
+      "images": "show",
+      "credit": "NASA APOD",
+      "topics": [
+        "sky"
+      ],
+      "licence": "per item (APOD marks each picture; show only ones marked public domain or CC)"
+    },
+    {
+      "id": "nasa-iotd",
+      "name": "NASA Image of the Day",
+      "lang": "en",
+      "type": "rss",
+      "url": "https://www.nasa.gov/feeds/iotd-feed/",
+      "home": "https://www.nasa.gov/",
+      "images": "show",
+      "credit": "NASA",
+      "topics": [
+        "sky"
+      ],
+      "licence": "public-domain"
+    },
+    {
+      "id": "nasa-science",
+      "name": "NASA Science",
+      "lang": "en",
+      "type": "rss",
+      "url": "https://science.nasa.gov/feed/",
+      "home": "https://science.nasa.gov/",
+      "images": "show",
+      "credit": "NASA",
+      "topics": [
+        "sky"
+      ],
+      "licence": "public-domain"
+    },
+    {
+      "id": "esa",
+      "name": "ESA",
+      "lang": "en",
+      "type": "rss",
+      "url": "https://www.esa.int/rssfeed/Our_Activities/Space_Science",
+      "home": "https://www.esa.int/",
+      "images": "show",
+      "credit": "ESA",
+      "topics": [
+        "sky"
+      ],
+      "licence": "cc-by-sa (ESA Standard Licence, IGO 3.0)"
+    },
+    {
+      "id": "esa-webb",
+      "name": "ESA/Webb",
+      "lang": "en",
+      "type": "rss",
+      "url": "https://esawebb.org/news/feed/",
+      "home": "https://esawebb.org/",
+      "images": "show",
+      "credit": "ESA/Webb",
+      "topics": [
+        "sky"
+      ],
+      "licence": "cc-by"
+    },
+    {
+      "id": "esa-hubble",
+      "name": "ESA/Hubble",
+      "lang": "en",
+      "type": "rss",
+      "url": "https://esahubble.org/news/feed/",
+      "home": "https://esahubble.org/",
+      "images": "show",
+      "credit": "ESA/Hubble",
+      "topics": [
+        "sky"
+      ],
+      "licence": "cc-by"
+    },
+    {
+      "id": "eso",
+      "name": "ESO",
+      "lang": "en",
+      "type": "rss",
+      "url": "https://www.eso.org/public/news/feed/",
+      "home": "https://www.eso.org/",
+      "images": "show",
+      "credit": "ESO",
+      "topics": [
+        "sky"
+      ],
+      "licence": "cc-by"
+    },
+    {
+      "id": "noirlab",
+      "name": "NOIRLab",
+      "lang": "en",
+      "type": "rss",
+      "url": "https://www.noirlab.edu/public/news/feed/",
+      "home": "https://www.noirlab.edu/",
+      "images": "show",
+      "credit": "NOIRLab/NSF/AURA",
+      "topics": [
+        "sky"
+      ],
+      "licence": "cc-by"
+    },
+    {
+      "id": "universetoday",
+      "name": "Universe Today",
+      "lang": "en",
+      "type": "rss",
+      "url": "https://www.universetoday.com/feed/",
+      "home": "https://www.universetoday.com/",
+      "images": "none",
+      "topics": [
+        "sky"
+      ],
+      "licence": "copyright; summary and link"
+    },
+    {
+      "id": "space-com",
+      "name": "Space.com",
+      "lang": "en",
+      "type": "rss",
+      "url": "https://www.space.com/feeds/all",
+      "home": "https://www.space.com/",
+      "images": "none",
+      "topics": [
+        "sky"
+      ],
+      "licence": "copyright; summary and link"
+    },
+    {
+      "id": "pansci",
+      "name": "泛科學",
+      "lang": "zh",
+      "type": "rss",
+      "url": "https://pansci.asia/feed",
+      "home": "https://pansci.asia/",
+      "images": "none",
+      "topics": [
+        "sky"
+      ],
+      "licence": "copyright; summary and link",
+      "use": "background facts only (zh is not a learning language)"
+    },
+    {
+      "id": "technews-space",
+      "name": "科技新報",
+      "lang": "zh",
+      "type": "rss",
+      "url": "https://technews.tw/category/science/space/feed/",
+      "home": "https://technews.tw/",
+      "images": "none",
+      "topics": [
+        "sky"
+      ],
+      "licence": "copyright; summary and link",
+      "use": "background facts only (zh is not a learning language)"
+    },
+    {
+      "id": "naoj",
+      "name": "国立天文台",
+      "lang": "ja",
+      "type": "rss",
+      "url": "https://www.nao.ac.jp/atom.xml",
+      "home": "https://www.nao.ac.jp/",
+      "images": "none",
+      "topics": [
+        "sky"
+      ],
+      "licence": "copyright; summary and link"
+    },
+    {
+      "id": "jaxa",
+      "name": "JAXA",
+      "lang": "ja",
+      "type": "rss",
+      "url": "https://www.jaxa.jp/rss/press_j.rdf",
+      "home": "https://www.jaxa.jp/",
+      "images": "none",
+      "topics": [
+        "sky"
+      ],
+      "licence": "copyright; summary and link"
+    },
+    {
+      "id": "sorae",
+      "name": "sorae",
+      "lang": "ja",
+      "type": "rss",
+      "url": "https://sorae.info/feed",
+      "home": "https://sorae.info/",
+      "images": "none",
+      "topics": [
+        "sky"
+      ],
+      "licence": "copyright; summary and link"
+    },
+    {
+      "id": "swpc",
+      "name": "NOAA SWPC",
+      "lang": "en",
+      "type": "kp",
+      "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+      "home": "https://www.swpc.noaa.gov/",
+      "images": "none",
+      "topics": [
+        "sky"
+      ],
+      "licence": "copyright; summary and link"
+    }
   ]
 }

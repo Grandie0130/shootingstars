@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-02T03:36:54.960Z",
+ "checkedAt": "2027-01-02T03:39:49.951Z",
  "text": [
   {
    "id": "dezeen",
@@ -63,34 +63,111 @@
    "items": 7,
    "newest": "2026-12-29T07:54:32.000Z",
    "excludedCategoryHits": 0
+  },
+  {
+   "id": "apod",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "nasa-iotd",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "nasa-science",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "esa",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "esa-webb",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "esa-hubble",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "eso",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "noirlab",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "universetoday",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "space-com",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "pansci",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "technews-space",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "naoj",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "jaxa",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "sorae",
+   "ok": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "swpc",
+   "ok": false,
+   "error": "fetch failed"
   }
  ],
  "museums": [
   {
    "id": "met",
    "ok": true,
-   "sampled": 5,
-   "publicDomain": 0,
-   "notPublicDomain": [
-    745854,
-    266739,
-    657479,
-    321221,
-    920383
-   ]
+   "looked": 9,
+   "sampled": 3,
+   "publicDomain": 3,
+   "notPublicDomain": []
   },
   {
    "id": "cleveland",
    "ok": true,
-   "sampled": 5,
-   "publicDomain": 5,
+   "looked": 3,
+   "sampled": 3,
+   "publicDomain": 3,
    "notPublicDomain": []
   },
   {
    "id": "aic",
    "ok": true,
-   "sampled": 5,
-   "publicDomain": 5,
+   "looked": 3,
+   "sampled": 3,
+   "publicDomain": 3,
    "notPublicDomain": []
   }
  ]
