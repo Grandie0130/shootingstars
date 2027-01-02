@@ -1,0 +1,147 @@
+// Daily gathering: fetches every source in config/feed-sources.json, applies each
+// source's category and word rules, drops anything already gathered on an earlier
+// day, and writes data/raw/<date>.json for the card builder.
+// A failing source never stops the run; its error is recorded in the output.
+// Usage: node pipeline/gather.mjs [--date YYYY-MM-DD] [--out DIR] [--broken-source-test] [--museums N]
+import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { get, parseFeed, fetchKp } from './lib/feeds.mjs';
+
+const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : dflt; };
+const date = arg('--date', new Date().toISOString().slice(0, 10));
+const OUT = arg('--out', new URL('../data/', import.meta.url).pathname);
+const MUSEUM_N = Number(arg('--museums', 12));
+const cfg = JSON.parse(readFileSync(new URL('../config/feed-sources.json', import.meta.url), 'utf8'));
+if (process.argv.includes('--broken-source-test')) cfg.text.push({ id: 'broken-test', name: 'Broken test source', lang: 'en', topics: ['art'], type: 'rss', url: 'https://broken.invalid/feed', home: 'https://broken.invalid/' });
+
+// ---- already-seen list, so the same article never appears twice ----
+const SEEN = `${OUT}/seen.json`;
+const KEEP_DAYS = 90;
+const seen = existsSync(SEEN) ? JSON.parse(readFileSync(SEEN, 'utf8')) : {};
+export function normUrl(u) {
+  try {
+    const x = new URL(u.trim());
+    x.hash = '';
+    for (const k of [...x.searchParams.keys()]) if (/^(utm_|fbclid|gclid|ref$|source$)/i.test(k)) x.searchParams.delete(k);
+    x.hostname = x.hostname.replace(/^www\./, '');
+    x.protocol = 'https:';
+    return x.href.replace(/\/$/, '');
+  } catch { return u.trim(); }
+}
+const key = u => createHash('sha256').update(normUrl(u)).digest('hex').slice(0, 20);
+
+const rx = s => (s ? new RegExp(s, 'i') : null);
+function applyRules(src, items) {
+  const inc = rx(src.includeCategories), exc = rx(src.excludeCategories), words = rx(src.excludeWords);
+  const maxAge = (src.maxAgeDays ?? 4) * 864e5;
+  const now = Date.parse(`${date}T23:59:59Z`);
+  const dropped = {};
+  const drop = r => { dropped[r] = (dropped[r] ?? 0) + 1; return false; };
+  const kept = items.filter(it => {
+    const cats = it.categories ?? [];
+    const ts = Date.parse(it.published);
+    if (!it.title || !/^https:\/\//.test(normUrl(it.url || ''))) return drop('no title or link');
+    if (!Number.isFinite(ts)) return drop('no date');
+    if (now - ts > maxAge || ts - now > 864e5) return drop('too old');
+    if (exc && cats.some(c => exc.test(c))) return drop('excluded category');
+    if (inc && !cats.some(c => inc.test(c))) return drop('not in wanted categories');
+    if (words && words.test(`${it.title} ${it.text}`)) return drop('politics or war words');
+    if (seen[key(it.url)] && seen[key(it.url)] !== date) return drop('already gathered earlier');
+    return true;
+  });
+  return { kept, dropped };
+}
+
+async function gatherFeed(src) {
+  const started = Date.now();
+  try {
+    const items = parseFeed(await get(src.url, { timeout: 25000 }));
+    const { kept, dropped } = applyRules(src, items);
+    return {
+      log: { id: src.id, ok: true, fetched: items.length, kept: kept.length, dropped, ms: Date.now() - started },
+      items: kept.map(it => ({
+        id: `${src.id}:${key(it.url)}`, sourceId: src.id, source: src.name, home: src.home, lang: src.lang, topics: src.topics, region: src.region,
+        title: it.title, url: normUrl(it.url), summary: (it.text || '').slice(0, 900), published: new Date(Date.parse(it.published)).toISOString(),
+        categories: it.categories ?? [],
+        image: src.images === 'show' ? it.image ?? null : null,
+      })),
+    };
+  } catch (e) {
+    return { log: { id: src.id, ok: false, error: String(e.message || e), ms: Date.now() - started }, items: [] };
+  }
+}
+
+// ---- museums: only objects whose own record says CC0 / public domain ----
+const MUSEUM_QUERIES = { fa: ['Iran', 'Persian', 'Afghanistan'], th: ['Thailand', 'Thai'], ja: ['Japan'], en: ['design', 'interior', 'poster'] };
+const pick = (list, n, salt) => [...list].sort((a, b) => key(`${salt}${a}`).localeCompare(key(`${salt}${b}`))).slice(0, n);
+async function museumObjects(m, lang, q, n) {
+  const out = [];
+  if (m.type === 'met') {
+    const s = await get(`${m.search}?isPublicDomain=true&hasImages=true&q=${encodeURIComponent(q)}`, { as: 'json' });
+    for (const id of pick(s.objectIDs ?? [], n * 3, date)) {
+      if (out.length >= n) break;
+      const o = await get(`${m.object}${id}`, { as: 'json' }).catch(() => null);
+      if (o?.isPublicDomain === true && o.primaryImageSmall) out.push({ title: o.title, author: o.artistDisplayName || `Unknown (${o.culture || o.country || 'unknown'})`, era: o.objectDate, region: o.country || o.culture, url: o.primaryImageSmall, source: o.objectURL, license: 'public-domain' });
+    }
+  } else if (m.type === 'cleveland') {
+    const s = await get(`${m.search}?cc0=1&has_image=1&q=${encodeURIComponent(q)}&limit=${n * 3}`, { as: 'json' });
+    for (const o of pick(s.data ?? [], n, date)) if (o.share_license_status === 'CC0' && o.images?.web?.url) out.push({ title: o.title, author: o.creators?.[0]?.description || `Unknown (${o.culture?.[0] || 'unknown'})`, era: o.creation_date, region: o.culture?.[0], url: o.images.web.url, source: o.url, license: 'cc0' });
+  } else if (m.type === 'aic') {
+    const s = await get(`${m.search}?q=${encodeURIComponent(q)}&query[term][is_public_domain]=true&fields=id,title,artist_display,date_display,place_of_origin,image_id,is_public_domain&limit=${n * 3}`, { as: 'json' });
+    const iiif = s.config?.iiif_url || 'https://www.artic.edu/iiif/2';
+    for (const o of pick(s.data ?? [], n, date)) if (o.is_public_domain === true && o.image_id) out.push({ title: o.title, author: o.artist_display || 'Unknown', era: o.date_display, region: o.place_of_origin, url: `${iiif}/${o.image_id}/full/843,/0/default.jpg`, source: `https://www.artic.edu/artworks/${o.id}`, license: 'cc0' });
+  }
+  return out.map(x => ({ ...x, museum: m.id, lang, query: q, id: `${m.id}:${key(x.source)}` }));
+}
+
+const started = Date.now();
+const logs = [];
+let items = [];
+const feedResults = await Promise.all([...cfg.text, ...(cfg.sky ?? []).filter(s => s.type === 'rss')].map(gatherFeed));
+for (const r of feedResults) { logs.push(r.log); items.push(...r.items); }
+
+const museums = [];
+for (const m of cfg.museums) {
+  for (const [lang, qs] of Object.entries(MUSEUM_QUERIES)) {
+    const q = pick(qs, 1, date + m.id)[0];
+    try {
+      const got = await museumObjects(m, lang, q, Math.ceil(MUSEUM_N / cfg.museums.length));
+      const fresh = got.filter(o => !(seen[key(o.source)] && seen[key(o.source)] !== date));
+      museums.push(...fresh);
+      logs.push({ id: `${m.id}/${lang}`, ok: true, fetched: got.length, kept: fresh.length, dropped: got.length - fresh.length ? { 'already gathered earlier': got.length - fresh.length } : {} });
+    } catch (e) { logs.push({ id: `${m.id}/${lang}`, ok: false, error: String(e.message || e) }); }
+  }
+}
+
+let kp = null;
+const kpSrc = (cfg.sky ?? []).find(s => s.type === 'kp');
+if (kpSrc) { try { kp = await fetchKp(kpSrc); logs.push({ id: kpSrc.id, ok: true }); } catch (e) { logs.push({ id: kpSrc.id, ok: false, error: String(e.message || e) }); } }
+
+// Same article listed by two feeds (e.g. Dezeen and Dezeen interiors): keep the first.
+const byUrl = new Map();
+for (const it of items) if (!byUrl.has(it.url)) byUrl.set(it.url, it);
+items = [...byUrl.values()].sort((a, b) => b.published.localeCompare(a.published));
+
+for (const it of items) seen[key(it.url)] ??= date;
+for (const o of museums) seen[key(o.source)] ??= date;
+const cutoff = new Date(Date.parse(date) - KEEP_DAYS * 864e5).toISOString().slice(0, 10);
+for (const [k, d] of Object.entries(seen)) if (d < cutoff) delete seen[k];
+
+const count = {};
+for (const it of items) count[it.lang] = (count[it.lang] ?? 0) + 1;
+const mcount = {};
+for (const o of museums) mcount[o.lang] = (mcount[o.lang] ?? 0) + 1;
+const out = { date, generatedAt: new Date().toISOString(), counts: { articles: count, museumObjects: mcount }, sources: logs, kp, items, museums };
+
+mkdirSync(`${OUT}/raw`, { recursive: true });
+const write = (f, data) => { writeFileSync(`${f}.tmp`, JSON.stringify(data, null, 1)); renameSync(`${f}.tmp`, f); };
+write(`${OUT}/raw/${date}.json`, out);
+write(SEEN, seen);
+
+const failed = logs.filter(l => !l.ok);
+console.log(`gathered ${items.length} articles and ${museums.length} museum objects in ${((Date.now() - started) / 1000).toFixed(0)}s`);
+for (const l of ['en', 'ja', 'th', 'fa']) console.log(`  ${l}: ${count[l] ?? 0} articles, ${mcount[l] ?? 0} museum objects`);
+console.log(`Kp: ${kp ? kp.kp : 'unavailable'}`);
+for (const l of logs) console.log(`  ${l.ok ? 'ok  ' : 'FAIL'} ${l.id}${l.ok ? ` fetched ${l.fetched ?? '-'} kept ${l.kept ?? '-'} ${Object.entries(l.dropped ?? {}).map(([k, v]) => `${k}: ${v}`).join(', ')}` : ` ${l.error}`}`);
+if (failed.length) console.log(`::warning::${failed.length} source(s) failed: ${failed.map(l => l.id).join(', ')}`);
+process.exitCode = items.length + museums.length ? 0 : 1;

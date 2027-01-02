@@ -59,6 +59,7 @@ export function parseFeed(xml) {
       text: stripHtml(text(it.description) || text(it['content:encoded'])),
       published: text(it.pubDate) || text(it['dc:date']),
       image: pickImage(it),
+      categories: arr(it.category).map((c) => text(c).trim()).filter(Boolean),
     }));
   }
   if (doc['rdf:RDF']) {
@@ -77,6 +78,7 @@ export function parseFeed(xml) {
       text: stripHtml(text(e.summary) || text(e.content)),
       published: text(e.published) || text(e.updated),
       image: pickImage(e),
+      categories: arr(e.category).map((c) => c['@term'] || text(c)).filter(Boolean),
     }));
   }
   return [];

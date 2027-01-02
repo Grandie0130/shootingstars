@@ -40,8 +40,8 @@ function numbers(text) {
     .replace(/(\d)[,٬，](?=\d{3}(?!\d))/g, '$1');
   return ascii.match(/\d+(?:\.\d+)?/g) ?? [];
 }
-// A space between two Thai letters, except around ๆ and Thai digits.
-const THAI_SPACE = /[\u0E01-\u0E45\u0E47-\u0E4E] +[\u0E01-\u0E45\u0E47-\u0E4E]/;
+// A space between two Thai letters, except after ๆ or ฯ and around Thai digits.
+const THAI_SPACE = /[\u0E01-\u0E2E\u0E30-\u0E45\u0E47-\u0E4E] +[\u0E01-\u0E45\u0E47-\u0E4E]/;
 const S = v => (typeof v === 'string' ? v : JSON.stringify(v) ?? String(v));
 
 export function validate(feed) {
@@ -61,7 +61,6 @@ export function validate(feed) {
     }
   }
 
-  const before = errs.length;
   if (feed.version !== 1) bad('feed', 'version must be 1');
   if (typeof feed.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(feed.date) || !realDate(...feed.date.split('-').map(Number))) bad('feed', 'date must be a real date, YYYY-MM-DD');
   if (!isoDateTime(feed.generatedAt)) bad('feed', 'generatedAt must be an ISO 8601 date-time with a time zone');
@@ -72,7 +71,6 @@ export function validate(feed) {
   if (!feed.words.length) bad('feed', 'words must not be empty');
   for (const k of ['words', 'news', 'cards']) feed[k].forEach((x, i) => { if (!isObj(x)) { bad(`${k}[${i}]`, 'must be an object'); fatal = true; } });
   if (fatal) return errs;
-  void before;
 
   const words = new Map();
   feed.words.forEach((w, i) => {

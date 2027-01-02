@@ -1,5 +1,5 @@
 {
-  "_note": "Sources for the new feed (news tab and game cards). Astronomy sources stay in sources.json. images: 'show' only for openly licensed images (each item's licence is checked again when fetched); 'none' = summary and link only, never copy the picture. tested = last time Claude fetched it by hand; results in docs/plan/research-report.md.",
+  "_note": "Sources for the new feed (news tab and game cards). Astronomy sources stay in sources.json. images: 'show' only for openly licensed images (each item's licence is checked again when fetched); 'none' = summary and link only, never copy the picture. tested = last time Claude fetched it by hand; results in docs/plan/sources-report.md.",
   "text": [
     {
       "id": "dezeen",
@@ -83,7 +83,8 @@
       "home": "https://art4d.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2026-12-28T14:20:09.000Z)"
+      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2026-12-28T14:20:09.000Z)",
+      "maxAgeDays": 7
     },
     {
       "id": "baanlaesuan",
@@ -104,7 +105,9 @@
           "advertorial"
         ]
       },
-      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2026-12-31T01:00:00.000Z, 1 excluded-category items)"
+      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2026-12-31T01:00:00.000Z, 1 excluded-category items)",
+      "excludeCategories": "advertorial|โฆษณา|PR",
+      "maxAgeDays": 7
     },
     {
       "id": "readthecloud",
@@ -123,7 +126,10 @@
       "images": "none",
       "licence": "copyright; summary and link",
       "filter": "design, art, architecture and interior stories only",
-      "tested": "2027-01-02 GitHub runner: ok (100 items, newest 2026-12-31T07:13:41.000Z)"
+      "tested": "2027-01-02 GitHub runner: ok (100 items, newest 2026-12-31T07:13:41.000Z)",
+      "includeCategories": "ศิลป|ออกแบบ|สถาปัตย|ตกแต่ง|บ้านโบราณ|บ้านตากอากาศ|นักออกแบบ|จักสาน|Design|Architecture|Interior|Art\\b",
+      "excludeCategories": "หวย|เลขเด็ด|ดูดวง|การเป็นผู้นำ|Lottery|Horoscope|ฟุตบอล|FC\\b",
+      "maxAgeDays": 7
     },
     {
       "id": "farda-culture",
@@ -140,7 +146,10 @@
       "images": "none",
       "licence": "copyright RFE/RL; summary and link",
       "filter": "culture feed still carries some political items; run the politics filter",
-      "tested": "2027-01-02 GitHub runner: ok (20 items, newest 2026-12-29T16:51:36.000Z)"
+      "tested": "2027-01-02 GitHub runner: ok (20 items, newest 2026-12-29T16:51:36.000Z)",
+      "includeCategories": "فرهنگ و هنر",
+      "excludeWords": "جنگ|حمله|اعدام|زندان|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|اعتراض|مجلس|رهبر|خامنه|ترامپ|هسته‌ای|نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه",
+      "maxAgeDays": 7
     },
     {
       "id": "farda-culture-iran",
@@ -157,7 +166,10 @@
       "images": "none",
       "licence": "copyright RFE/RL; summary and link",
       "filter": "run the politics filter",
-      "tested": "2027-01-02 GitHub runner: ok (7 items, newest 2026-12-29T07:54:32.000Z)"
+      "tested": "2027-01-02 GitHub runner: ok (7 items, newest 2026-12-29T07:54:32.000Z)",
+      "includeCategories": "فرهنگ و هنر",
+      "excludeWords": "جنگ|حمله|اعدام|زندان|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|اعتراض|مجلس|رهبر|خامنه|ترامپ|هسته‌ای|نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه",
+      "maxAgeDays": 7
     }
   ],
   "museums": [
@@ -170,7 +182,16 @@
       "home": "https://www.metmuseum.org/",
       "licence": "cc0",
       "check": "open every object and keep it only if isPublicDomain is true; search results include non-public-domain objects",
-      "tested": "2027-01-02 GitHub runner: ok (kept 30 of 37 looked at; 30/30 kept items public domain by their own record)"
+      "tested": "2027-01-02 GitHub runner: ok (kept 30 of 37 looked at; 30/30 kept items public domain by their own record)",
+      "lang": "en",
+      "topics": [
+        "art",
+        "graphic",
+        "interior"
+      ],
+      "region": "per object",
+      "images": "show",
+      "use": "pictures for every language; the card text is written in the learning language"
     },
     {
       "id": "cleveland",
@@ -180,7 +201,16 @@
       "home": "https://www.clevelandart.org/",
       "licence": "cc0",
       "check": "keep only share_license_status == CC0",
-      "tested": "2027-01-02 GitHub runner: ok (kept 30 of 30 looked at; 30/30 kept items public domain by their own record)"
+      "tested": "2027-01-02 GitHub runner: ok (kept 30 of 30 looked at; 30/30 kept items public domain by their own record)",
+      "lang": "en",
+      "topics": [
+        "art",
+        "graphic",
+        "interior"
+      ],
+      "region": "per object",
+      "images": "show",
+      "use": "pictures for every language; the card text is written in the learning language"
     },
     {
       "id": "aic",
@@ -190,7 +220,16 @@
       "home": "https://www.artic.edu/",
       "licence": "cc0",
       "check": "keep only is_public_domain == true",
-      "tested": "2027-01-02 GitHub runner: ok (kept 30 of 30 looked at; 30/30 kept items public domain by their own record)"
+      "tested": "2027-01-02 GitHub runner: ok (kept 30 of 30 looked at; 30/30 kept items public domain by their own record)",
+      "lang": "en",
+      "topics": [
+        "art",
+        "graphic",
+        "interior"
+      ],
+      "region": "per object",
+      "images": "show",
+      "use": "pictures for every language; the card text is written in the learning language"
     }
   ],
   "notInUse": [
@@ -235,8 +274,9 @@
       "topics": [
         "sky"
       ],
-      "licence": "per item (APOD marks each picture; show only ones marked public domain or CC)",
-      "tested": "2027-01-02 GitHub runner: ok (1 items, newest null)"
+      "licence": "per picture: show only when APOD gives no copyright line (NASA, public domain); pictures with a copyright line are link only",
+      "tested": "2027-01-02 GitHub runner: ok (1 items, newest null)",
+      "url": "https://api.nasa.gov/planetary/apod"
     },
     {
       "id": "nasa-iotd",
@@ -250,7 +290,7 @@
       "topics": [
         "sky"
       ],
-      "licence": "public-domain",
+      "licence": "public-domain for NASA-made images; third-party images inside NASA feeds are not, so check each credit line",
       "tested": "2027-01-02 GitHub runner: ok (60 items, newest 2026-12-31T15:38:00.000Z)"
     },
     {
@@ -265,7 +305,7 @@
       "topics": [
         "sky"
       ],
-      "licence": "public-domain",
+      "licence": "public-domain for NASA-made images; check each credit line",
       "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2027-01-01T21:34:20.000Z)"
     },
     {
@@ -280,7 +320,7 @@
       "topics": [
         "sky"
       ],
-      "licence": "cc-by-sa (ESA Standard Licence, IGO 3.0)",
+      "licence": "per image: many ESA images are CC BY-SA 3.0 IGO, some are not; check each image before showing",
       "tested": "2027-01-02 GitHub runner: ok (15 items, newest 2027-01-02T00:00:54.000Z)"
     },
     {
@@ -425,8 +465,90 @@
       "topics": [
         "sky"
       ],
-      "licence": "copyright; summary and link",
+      "licence": "US government data (public domain); observed values, not a forecast",
       "tested": "2027-01-02 GitHub runner: ok (57 items, newest 2027-01-02T00:00:00, Kp 3.33)"
+    }
+  ],
+  "_rules": {
+    "includeCategories": "regex; keep an item only if one of its RSS categories matches",
+    "excludeCategories": "regex; drop an item if any category matches",
+    "excludeWords": "regex on title and summary; drop matches (first pass only: step 4 adds the full filter)",
+    "maxAgeDays": "only items published in the last N days (default 4)"
+  },
+  "candidates": [
+    {
+      "id": "zamaneh",
+      "name": "Radio Zamaneh",
+      "lang": "fa",
+      "topics": [
+        "art",
+        "film"
+      ],
+      "region": "per item",
+      "type": "rss",
+      "url": "https://www.radiozamaneh.com/feed/",
+      "home": "https://www.radiozamaneh.com/",
+      "images": "none",
+      "licence": "copyright; summary and link"
+    },
+    {
+      "id": "etilaatroz",
+      "name": "Etilaatroz (Afghanistan)",
+      "lang": "fa",
+      "topics": [
+        "art"
+      ],
+      "region": "afghanistan",
+      "type": "rss",
+      "url": "https://www.etilaatroz.com/feed/",
+      "home": "https://www.etilaatroz.com/",
+      "images": "none",
+      "licence": "copyright; summary and link"
+    },
+    {
+      "id": "dw-fa",
+      "name": "DW Persian",
+      "lang": "fa",
+      "topics": [
+        "art",
+        "film"
+      ],
+      "region": "per item",
+      "type": "rss",
+      "url": "https://rss.dw.com/rdf/rss-per-all",
+      "home": "https://www.dw.com/fa-ir/",
+      "images": "none",
+      "licence": "copyright; summary and link"
+    },
+    {
+      "id": "euronews-fa",
+      "name": "Euronews Persian",
+      "lang": "fa",
+      "topics": [
+        "art",
+        "film"
+      ],
+      "region": "per item",
+      "type": "rss",
+      "url": "https://parsi.euronews.com/rss?level=vertical&name=culture",
+      "home": "https://parsi.euronews.com/",
+      "images": "none",
+      "licence": "copyright; summary and link"
+    },
+    {
+      "id": "fa-wikipedia",
+      "name": "Persian Wikipedia (architecture of Iran)",
+      "lang": "fa",
+      "topics": [
+        "architecture",
+        "art"
+      ],
+      "region": "per article",
+      "type": "rss",
+      "url": "https://fa.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=%D8%B1%D8%AF%D9%87:%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86&cmlimit=50&format=json",
+      "home": "https://fa.wikipedia.org/",
+      "images": "none",
+      "licence": "cc-by-sa (text); evergreen material, not news"
     }
   ]
 }

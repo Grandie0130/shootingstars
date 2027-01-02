@@ -24,7 +24,7 @@
 | `topic` | ✓ | `art`、`interior`、`graphic`、`photo`、`architecture`、`film`、`sky`。 |
 | `region` | ✓ | 作品或報導的地區，例如 `iran`、`thailand`、`japan`。多樣性排程和口味地圖用。 |
 | `era` | | 年代，口味地圖用。 |
-| `words` | ✓ | 用到的生字 `id`。生字的語言要和這則相同（遊戲卡例外）。 |
+| `words` | ✓ | 用到的生字 `id`。生字的語言要和這則相同，遊戲卡也一樣（遊戲卡的 `lang` 就是它考的語言）。 |
 | `source` | ✓ | `name`、`url`（原文）、`home`，都要是 `https://` 開頭的有效網址，不能帶帳號密碼。每張卡都看得到原文連結。 |
 | `text.kind` | ✓ | `summary-link`＝依原文改寫的摘要加連結（版權文字來源）；`original`＝自己寫的（單字卡、博物館作品卡）。不複製原文全文。 |
 | `image` | | 有圖才寫。`url`、`title`、`author`、`source`、`license` 五項都要有；`license` 只能是 `cc0`、`public-domain`、`cc-by`、`cc-by-sa`，其他的圖一律不顯示。 |
