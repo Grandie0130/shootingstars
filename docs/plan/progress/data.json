@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-02T11:40:14Z",
+ "updated": "2027-01-02T11:47:59Z",
  "state": "working",
  "stateText": "進行中",
- "doing": "Anthropic API 額度用完，寫卡（第 6～9 步）暫停，等你加值。舊網站每天的更新也要用它，明天起會停在今天的內容。等的期間先做不用模型的第 10 步（web app 骨架、加到主畫面）。",
+ "doing": "API 額度用完，寫卡（第 6～9 步）暫停，等你加值。先做第 10 步：web app 骨架已完成，31 項瀏覽器檢查都過（慢速 4G 約 0.5 秒看到第一則、深淺色對比 6.3:1 以上、舊連結都轉得到），報告 docs/plan/app-report.md。第 1 輪送審中：UI 設計師、目標使用者、程式碼審核員。",
  "scale": "中型（約 35 步）",
  "cost": {
   "usd": null,
@@ -148,7 +148,7 @@
   {
    "n": 10,
    "name": "web app 骨架、加到主畫面",
-   "status": "todo",
+   "status": "doing",
    "estMin": 60,
    "estTok": 350,
    "estRej": 1,
