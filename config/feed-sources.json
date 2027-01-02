@@ -1,5 +1,5 @@
 {
-  "_note": "Sources for the new feed (news tab and game cards). Astronomy sources stay in sources.json. images: 'show' only for openly licensed images (each item's licence is checked again when fetched); 'none' = summary and link only, never copy the picture. tested = last time Claude fetched it by hand; results in docs/plan/sources-report.md.",
+  "_note": "Sources for the new daily feed (format v1). The old site still reads config/sources.json until launch. Test report: docs/plan/sources-report.md. Keep/drop rules: _rules and pipeline/lib/rules.mjs.",
   "text": [
     {
       "id": "dezeen",
@@ -16,7 +16,7 @@
       "home": "https://www.dezeen.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner: ok (50 items, newest 2027-01-01T06:00:00.000Z)",
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (50 items, newest 2027-01-01T06:00:00.000Z; last 7 days 21, kept 20 (dropped: advertising or sponsored 1))",
       "filter": "adWords.en drops Showroom, partnership and sponsored posts"
     },
     {
@@ -32,7 +32,7 @@
       "home": "https://www.dezeen.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner: ok (50 items, newest 2027-01-01T06:00:00.000Z)",
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (50 items, newest 2027-01-01T06:00:00.000Z; last 7 days 3, kept 2 (dropped: advertising or sponsored 1))",
       "filter": "adWords.en drops Showroom, partnership and sponsored posts"
     },
     {
@@ -50,7 +50,7 @@
       "home": "https://www.itsnicethat.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner: ok (20 items, newest 2026-12-14T15:00:00.000Z)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (20 items, newest 2026-12-14T15:00:00.000Z; last 7 days 0, kept 0)"
     },
     {
       "id": "casabrutus",
@@ -67,7 +67,7 @@
       "home": "https://casabrutus.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2027-01-02T02:25:29.000Z)",
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2027-01-02T02:25:29.000Z; last 7 days 10, kept 9 (dropped: advertising or sponsored 1))",
       "excludeWords": "ロレックス|ROLEX",
       "filter": "adWords.ja drops PR posts"
     },
@@ -87,7 +87,7 @@
       "home": "https://art4d.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2026-12-28T14:20:09.000Z)",
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2026-12-28T14:20:09.000Z; last 7 days 2, kept 2)",
       "maxAgeDays": 7
     },
     {
@@ -109,7 +109,7 @@
           "advertorial"
         ]
       },
-      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2026-12-31T01:00:00.000Z, 1 excluded-category items)",
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2026-12-31T01:00:00.000Z; last 7 days 3, kept 3)",
       "excludeCategories": "advertorial|News Update|โฆษณา|Promotion",
       "maxAgeDays": 7,
       "excludeWords": "TOA|SCG|ตราเพชร|SPC|สีแห่งปี|Color of the Year|แบรนด์"
@@ -131,7 +131,7 @@
       "images": "none",
       "licence": "copyright; summary and link",
       "filter": "keep only items with a design, art, architecture or interior category (includeCategories); drop lottery, horoscope, football, travel and business",
-      "tested": "2027-01-02 GitHub runner: ok (100 items, newest 2026-12-31T07:13:41.000Z)",
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (100 items, newest 2026-12-31T07:13:41.000Z; last 7 days 95, kept 3 (dropped: excluded category 77, politics or war words 1, not in wanted categories 14))",
       "includeCategories": "ศิลป|ออกแบบ|สถาปัตย|ตกแต่ง|บ้านโบราณ|บ้านตากอากาศ|นักออกแบบ|จักสาน|Design|Architecture|Interior|Art\\b",
       "excludeCategories": "หวย|เลขเด็ด|ดูดวง|การเป็นผู้นำ|Lottery|Horoscope|ฟุตบอล|FC\\b|ท่องเที่ยว|Travel|ธุรกิจ|Business|ข่าวมาแรง|Trending",
       "maxAgeDays": 7
@@ -151,7 +151,7 @@
       "images": "none",
       "licence": "copyright RFE/RL; summary and link",
       "filter": "culture categories only (includeCategories) and the Persian politics words (politicsWords.fa)",
-      "tested": "2027-01-02 GitHub runner: ok (20 items, newest 2026-12-29T16:51:36.000Z)",
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (20 items, newest 2026-12-29T16:51:36.000Z; last 7 days 3, kept 2 (dropped: politics or war words 1))",
       "includeCategories": "فرهنگ و هنر",
       "maxAgeDays": 7
     },
@@ -170,51 +170,17 @@
       "images": "none",
       "licence": "copyright RFE/RL; summary and link",
       "filter": "culture categories only (includeCategories) and the Persian politics words (politicsWords.fa)",
-      "tested": "2027-01-02 GitHub runner: ok (7 items, newest 2026-12-29T07:54:32.000Z)",
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (7 items, newest 2026-12-29T07:54:32.000Z; last 7 days 1, kept 0 (dropped: politics or war words 1))",
       "includeCategories": "فرهنگ و هنر",
       "maxAgeDays": 7
     },
     {
-      "id": "etilaatroz",
-      "name": "Etilaatroz (Afghanistan)",
-      "lang": "fa",
-      "topics": [
-        "art"
-      ],
-      "region": "afghanistan",
-      "type": "rss",
-      "url": "https://www.etilaatroz.com/feed/",
-      "home": "https://www.etilaatroz.com/",
-      "images": "none",
-      "licence": "copyright; summary and link",
-      "includeCategories": "فرهنگ|هنر|ادبیات|سینما|معماری|موسیقی|کتاب",
-      "maxAgeDays": 7,
-      "filter": "culture items only; politicsWords.fa"
-    },
-    {
-      "id": "dw-fa",
-      "name": "DW Persian",
-      "lang": "fa",
-      "topics": [
-        "art",
-        "film"
-      ],
-      "region": "per item",
-      "type": "rss",
-      "url": "https://rss.dw.com/rdf/rss-per-all",
-      "home": "https://www.dw.com/fa-ir/",
-      "images": "none",
-      "licence": "copyright; summary and link",
-      "includeCategories": "فرهنگ|هنر|Kultur|culture",
-      "maxAgeDays": 7,
-      "filter": "culture items only; politicsWords.fa"
-    },
-    {
       "id": "euronews-fa",
-      "name": "Euronews Persian",
+      "name": "Euronews Persian (culture)",
       "lang": "fa",
       "topics": [
         "art",
+        "architecture",
         "film"
       ],
       "region": "per item",
@@ -224,7 +190,8 @@
       "images": "none",
       "licence": "copyright; summary and link",
       "maxAgeDays": 7,
-      "filter": "culture items only; politicsWords.fa"
+      "filter": "culture channel feed; politicsWords.fa",
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (50 items, newest 2027-01-01T12:24:34.000Z; last 7 days 25, kept 22 (dropped: politics or war words 3))"
     }
   ],
   "museums": [
@@ -237,7 +204,7 @@
       "home": "https://www.metmuseum.org/",
       "licence": "cc0",
       "check": "open every object and keep it only if isPublicDomain is true; search results include non-public-domain objects",
-      "tested": "2027-01-02 GitHub runner: ok (kept 30 of 37 looked at; 30/30 kept items public domain by their own record)",
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (looked at 37; 30 kept with image; 30/30 public domain by their own record)",
       "lang": "en",
       "topics": [
         "art",
@@ -256,7 +223,7 @@
       "home": "https://www.clevelandart.org/",
       "licence": "cc0",
       "check": "keep only share_license_status == CC0",
-      "tested": "2027-01-02 GitHub runner: ok (kept 30 of 30 looked at; 30/30 kept items public domain by their own record)",
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (looked at 30; 30 kept with image; 30/30 public domain by their own record)",
       "lang": "en",
       "topics": [
         "art",
@@ -275,7 +242,7 @@
       "home": "https://www.artic.edu/",
       "licence": "cc0",
       "check": "keep only is_public_domain == true",
-      "tested": "2027-01-02 GitHub runner: ok (kept 30 of 30 looked at; 30/30 kept items public domain by their own record)",
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (looked at 30; 30 kept with image; 30/30 public domain by their own record)",
       "lang": "en",
       "topics": [
         "art",
@@ -319,6 +286,14 @@
     {
       "name": "Radio Zamaneh",
       "why": "feed had no item newer than 45 days on 2027-01-02 (GitHub runner)"
+    },
+    {
+      "name": "Etilaatroz (Afghanistan)",
+      "why": "general news feed (Taliban, accidents); no culture category to select on (GitHub runner, 2027-01-02)"
+    },
+    {
+      "name": "DW Persian",
+      "why": "one feed for all news, no categories to select culture (GitHub runner, 2027-01-02)"
     }
   ],
   "sky": [
@@ -334,7 +309,7 @@
         "sky"
       ],
       "licence": "per picture: show only when APOD gives no copyright line (NASA, public domain); pictures with a copyright line are link only",
-      "tested": "2027-01-02 GitHub runner: ok (1 items, newest null)",
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (1 items, newest 2026-12-31T12:00:00.000Z)",
       "url": "https://api.nasa.gov/planetary/apod"
     },
     {
@@ -350,7 +325,7 @@
         "sky"
       ],
       "licence": "public-domain for NASA-made images; third-party images inside NASA feeds are not, so check each credit line",
-      "tested": "2027-01-02 GitHub runner: ok (60 items, newest 2026-12-31T15:38:00.000Z)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (60 items, newest 2026-12-31T15:38:00.000Z; last 7 days 4, kept 4)"
     },
     {
       "id": "nasa-science",
@@ -365,7 +340,7 @@
         "sky"
       ],
       "licence": "public-domain for NASA-made images; check each credit line",
-      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2027-01-01T21:34:20.000Z)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2027-01-01T21:34:20.000Z; last 7 days 10, kept 9 (dropped: politics or war words 1))"
     },
     {
       "id": "esa",
@@ -380,7 +355,7 @@
         "sky"
       ],
       "licence": "per image: many ESA images are CC BY-SA 3.0 IGO, some are not; check each image before showing",
-      "tested": "2027-01-02 GitHub runner: ok (15 items, newest 2027-01-02T00:00:54.000Z)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (15 items, newest 2027-01-02T00:00:54.000Z; last 7 days 0, kept 0)"
     },
     {
       "id": "esa-webb",
@@ -395,7 +370,7 @@
         "sky"
       ],
       "licence": "cc-by",
-      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2026-12-18T13:00:00.000Z)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2026-12-18T13:00:00.000Z; last 7 days 0, kept 0)"
     },
     {
       "id": "esa-hubble",
@@ -410,7 +385,7 @@
         "sky"
       ],
       "licence": "cc-by",
-      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2026-12-24T10:00:00.000Z)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2026-12-24T10:00:00.000Z; last 7 days 0, kept 0)"
     },
     {
       "id": "eso",
@@ -425,7 +400,7 @@
         "sky"
       ],
       "licence": "cc-by",
-      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2026-12-18T11:00:00.000Z)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2026-12-18T11:00:00.000Z; last 7 days 0, kept 0)"
     },
     {
       "id": "noirlab",
@@ -440,7 +415,7 @@
         "sky"
       ],
       "licence": "cc-by",
-      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2026-12-16T16:00:00.000Z)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2026-12-16T16:00:00.000Z; last 7 days 0, kept 0)"
     },
     {
       "id": "universetoday",
@@ -454,7 +429,7 @@
         "sky"
       ],
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner: ok (20 items, newest 2027-01-01T21:37:00.000Z)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (20 items, newest 2027-01-01T21:37:00.000Z; last 7 days 20, kept 20)"
     },
     {
       "id": "space-com",
@@ -468,7 +443,7 @@
         "sky"
       ],
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner: ok (50 items, newest 2027-01-01T16:33:36.000Z)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (50 items, newest 2027-01-01T16:33:36.000Z; last 7 days 33, kept 33)"
     },
     {
       "id": "pansci",
@@ -483,7 +458,7 @@
       ],
       "licence": "copyright; summary and link",
       "use": "background facts only (zh is not a learning language)",
-      "tested": "2027-01-02 GitHub runner: ok (10 items, newest 2027-01-01T00:00:00.000Z)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (10 items, newest 2027-01-01T00:00:00.000Z; last 7 days 5, kept 5)"
     },
     {
       "id": "jaxa",
@@ -497,7 +472,7 @@
         "sky"
       ],
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner: ok (20 items, newest null)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (20 items, newest 2026-12-25T05:59:27.000Z; last 7 days 0, kept 0)"
     },
     {
       "id": "sorae",
@@ -511,7 +486,7 @@
         "sky"
       ],
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner: ok (24 items, newest 2027-01-01T11:25:28.000Z)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (24 items, newest 2027-01-01T11:25:28.000Z; last 7 days 24, kept 24)"
     },
     {
       "id": "swpc",
@@ -525,7 +500,7 @@
         "sky"
       ],
       "licence": "US government data (public domain); observed values, not a forecast",
-      "tested": "2027-01-02 GitHub runner: ok (57 items, newest 2027-01-02T00:00:00, Kp 3.33)"
+      "tested": "2027-01-02 GitHub runner run 53243970265: ok (57 items, newest 2027-01-02T00:00:00, Kp 3.33)"
     }
   ],
   "_rules": {
