@@ -106,9 +106,9 @@
     for (const p of s.planets) if (p.alt > 0) {
       const [x, y] = pos(p.alt, p.az);
       const ly = place(x, y, p.name.length * 13, [y - 10, y + 24, y - 30, y + 44]);
-      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="var(--accent)"/><text x="${x.toFixed(1)}" y="${ly.toFixed(1)}" font-size="18" fill="currentColor" text-anchor="middle" font-family="Bodoni Moda, serif" letter-spacing="1">${p.name.toUpperCase()}</text>`;
+      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="var(--accent)"/><text x="${x.toFixed(1)}" y="${ly.toFixed(1)}" font-size="18" fill="currentColor" text-anchor="${x < 70 ? 'start' : x > 330 ? 'end' : 'middle'}" font-family="Bodoni Moda, serif" letter-spacing="1">${p.name.toUpperCase()}</text>`;
     }
-    if (s.moon.alt > 0) { const [x, y] = pos(s.moon.alt, s.moon.az); const ly = place(x, y, 56, [y + 24, y - 16, y + 44, y - 36]); out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="currentColor" opacity=".9"/><text x="${x.toFixed(1)}" y="${ly.toFixed(1)}" font-size="18" fill="currentColor" text-anchor="middle" font-family="Bodoni Moda, serif" letter-spacing="1">MOON</text>`; }
+    if (s.moon.alt > 0) { const [x, y] = pos(s.moon.alt, s.moon.az); const ly = place(x, y, 56, [y + 24, y - 16, y + 44, y - 36]); out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="currentColor" opacity=".9"/><text x="${x.toFixed(1)}" y="${ly.toFixed(1)}" font-size="18" fill="currentColor" text-anchor="${x < 40 ? 'start' : x > 360 ? 'end' : 'middle'}" font-family="Bodoni Moda, serif" letter-spacing="1">MOON</text>`; }
     return out + '</svg>';
   }
 

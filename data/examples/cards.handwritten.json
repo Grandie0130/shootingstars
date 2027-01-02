@@ -1,0 +1,690 @@
+{
+ "cards": [
+  {
+   "id": "c-en-universetoday-bcdba5b9fe8b016cac7a",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "sky",
+   "region": "space",
+   "body": {
+    "en": "Astronomers have caught a young, Neptune-sized planet losing its atmosphere in a way nobody had seen before. Radiation and stellar winds already strip away the air of planets that circle close to active young stars, but here the gas is also pulled off and funnelled towards the parent star. The researchers call it magnetic siphoning, a kind of magnetic star-planet interaction, and it is a first for exoplanet science. The image to keep in mind is not a planet slowly baking, but gas drawn off it and carried towards the star."
+   },
+   "words": [
+    "c-en-universetoday-bcdba5b9fe8b016cac7a-p1",
+    "c-en-universetoday-bcdba5b9fe8b016cac7a-p2"
+   ],
+   "phrases": [
+    {
+     "text": "strip away",
+     "note": "はがし取る、奪い去る。外側の層や保護を力ずくで取り除くニュアンス。",
+     "example": "Years of sanding would strip away the original varnish from the floorboards."
+    },
+    {
+     "text": "funnelled towards",
+     "note": "（流れを）一方向へ集めて導かれる。じょうごで注ぐように一点へ向かうイメージ。",
+     "example": "On opening night the crowd was funnelled towards a single narrow entrance."
+    }
+   ],
+   "source": {
+    "name": "Universe Today",
+    "url": "https://universetoday.com/articles/a-hot-active-star-is-sucking-the-gas-away-from-its-planet",
+    "home": "https://www.universetoday.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   },
+   "_source": {
+    "title": "A Hot Active Star is Sucking the Gas Away from its Planet",
+    "material": "A Hot Active Star is Sucking the Gas Away from its Planet\nLife can be tough for a newborn planet circling close to an active young star. Stellar winds can blow the planet's atmosphere into space, leaving behind a forlorn-looking surface. Radiation can bake the landscape, as well. Now, astronomers have spotted a young Neptune-sized planet that's having its atmosphere sucked away and funneled toward its parent star. That's in addition to radiation and stellar winds from the star. It's a first for exoplanet scientists: a never-before-seen example of magnetic siphoning, a type of phenomenon known as magnetic star-planet interaction."
+   }
+  },
+  {
+   "id": "c-en-dezeen-03d49cd491b51c7a9569",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "architecture",
+   "region": "azerbaijan",
+   "body": {
+    "en": "Dutch studio UNS has finished the Baku White City Pedestrian Bridge in Azerbaijan, and its main gesture is width. The deck is made broad enough to hold seating, so the bridge works as a place to stop as well as a way across; the studio says the aim is to support the city's \"social life\" by encouraging people to linger. It is a small shift in brief with a large effect on form: a crossing designed for lingering gets its character from its seating rather than its span."
+   },
+   "words": [
+    "c-en-dezeen-03d49cd491b51c7a9569-p1",
+    "c-en-dezeen-03d49cd491b51c7a9569-p2"
+   ],
+   "phrases": [
+    {
+     "text": "a place to stop",
+     "note": "立ち止まる場所。通過点ではなく滞在できる場所であることを強調する言い方。",
+     "example": "The widened pavement turned the corner into a place to stop rather than a place to hurry past."
+    },
+    {
+     "text": "shift in brief",
+     "note": "設計条件（ブリーフ）の変化。依頼内容の捉え方が変わること。",
+     "example": "A small shift in brief, from storage to display, changed the whole layout of the shop."
+    }
+   ],
+   "source": {
+    "name": "Dezeen",
+    "url": "https://dezeen.com/2026/12/31/uns-baku-white-city-bridge",
+    "home": "https://www.dezeen.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   },
+   "_source": {
+    "title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\"",
+    "material": "UNS designs Baku pedestrian bridge to bolster city's \"social life\"\nDutch architecture studio UNS has completed the Baku White City Pedestrian Bridge in Azerbaijan, creating a wide deck with seating to encourage passersby to linger."
+   }
+  },
+  {
+   "id": "c-en-universetoday-c7b143351bd30aed24b0",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "sky",
+   "region": "space",
+   "body": {
+    "en": "Haumea is one of the odd shapes at the edge of the solar system: a dwarf planet stretched into an egg that completes a turn in under four hours. Something gave it that shape, and some separate event in its history set it spinning on its 285.5-year orbit. Astronomers cannot look inside it, but Hubble has given them an indirect way in. The pleasure of the story is the contrast between a body we can only see from outside and the history its shape keeps hinting at."
+   },
+   "words": [
+    "c-en-universetoday-c7b143351bd30aed24b0-p1",
+    "c-en-universetoday-c7b143351bd30aed24b0-p2"
+   ],
+   "phrases": [
+    {
+     "text": "an indirect way in",
+     "note": "直接は見られない対象に迫るための間接的な手がかり・入り口。",
+     "example": "The architect's sketchbooks offer an indirect way in to buildings that were never finished."
+    },
+    {
+     "text": "keeps hinting at",
+     "note": "〜をずっとほのめかしている。はっきり言わずに何度も示唆する感じ。",
+     "example": "The half-open door in every frame keeps hinting at a room we never see."
+    }
+   ],
+   "source": {
+    "name": "Universe Today",
+    "url": "https://universetoday.com/articles/hubble-manages-to-take-an-indirect-peek-inside-haumea",
+    "home": "https://www.universetoday.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   },
+   "_source": {
+    "title": "Hubble Manages to take an Indirect Peek inside Haumea",
+    "material": "Hubble Manages to take an Indirect Peek inside Haumea\nThe dwarf planet population in our outer solar system contains some really oddball-looking worlds. Take Haumea, for instance. It's egg-shaped and rotates on its axis in less than four hours. Something sculpted it into that strange shape, and some event in its history sent it whirling through space on a 285.5-year-long orbit. Astronomers can't look inside it directly, but they have discovered a way to peek inside indirectly."
+   }
+  },
+  {
+   "id": "c-en-dezeen-534633b65d8b0a39b736",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "architecture",
+   "region": "uk",
+   "body": {
+    "en": "Architecture studio Wadhal and interior designer Max Radford have reworked The Stepwell House in Stoke Newington, London, for an art collector. The two moves that define it are a sculptural staircase outside and a private gallery within, and a steel-mesh detail that returns through the house. A repeated material like this is what holds a renovation together: the mesh reads as a surprise the first time, then as the house's own vocabulary, so the stair and the gallery feel like parts of one idea rather than two additions."
+   },
+   "words": [
+    "c-en-dezeen-534633b65d8b0a39b736-p1",
+    "c-en-dezeen-534633b65d8b0a39b736-p2"
+   ],
+   "phrases": [
+    {
+     "text": "holds together",
+     "note": "（全体を）一つにまとめている、崩れずに成り立たせる。",
+     "example": "A single shade of terracotta holds together the kitchen and the terrace."
+    },
+    {
+     "text": "reads as",
+     "note": "（見る人に）〜として受け取られる、〜に見える。デザイン批評でよく使う。",
+     "example": "From the street, the new wing reads as a continuation of the old brick wall."
+    }
+   ],
+   "source": {
+    "name": "Dezeen",
+    "url": "https://dezeen.com/2026/12/30/wadhal-max-radford-stepwell-house",
+    "home": "https://www.dezeen.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   },
+   "_source": {
+    "title": "Wadhal and Max Radford revamp London home with recurring steel-mesh details",
+    "material": "Wadhal and Max Radford revamp London home with recurring steel-mesh details\nArchitecture studio Wadhal and interior designer Max Radford have transformed The Stepwell House in Stoke Newington for an art collector, introducing a sculptural outdoor staircase and a private gallery."
+   }
+  },
+  {
+   "id": "c-en-universetoday-e35829b98c043fc6c661",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "sky",
+   "region": "space",
+   "body": {
+    "en": "The search for the universe's first stars keeps moving with new data from the James Webb Space Telescope. The evidence comes from an ancient galaxy called Hebe, seen as it was when the universe was only 440 million years old. Hebe seems to hold a very large number of stars that match what models say the earliest stars should look like. It is a reminder that in this field a single faint galaxy, read carefully, can stand in for an entire era."
+   },
+   "words": [
+    "c-en-universetoday-e35829b98c043fc6c661-p1"
+   ],
+   "phrases": [
+    {
+     "text": "stand in for",
+     "note": "〜の代わりを務める、〜を代表する。一つの例が全体を象徴するときにも使う。",
+     "example": "In the exhibition, one battered chair can stand in for a whole decade of postwar furniture."
+    }
+   ],
+   "source": {
+    "name": "Universe Today",
+    "url": "https://universetoday.com/articles/jwst-spies-more-of-the-earliest-stars-in-the-universe",
+    "home": "https://www.universetoday.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   },
+   "_source": {
+    "title": "JWST Spies More of the Earliest Stars in the Universe",
+    "material": "JWST Spies More of the Earliest Stars in the Universe\nThe hunt for the first stars to form in the Universe continues to heat up with new data from the James Webb Space Telescope (Webb/JWST). They show up in a study of an ancient galaxy named Hebe that appears as it looked when the Universe was a scant 440 million years old. It seems to have a huge number of stars that very much fit the appearance and models of what the earliest stars should look like."
+   }
+  }
+ ],
+ "words": [
+  {
+   "id": "c-en-dezeen-03d49cd491b51c7a9569-p1",
+   "lang": "en",
+   "text": "a place to stop",
+   "rom": "/ə pleɪs tə stɒp/",
+   "pos": "noun",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "立ち止まれる場所"
+   }
+  },
+  {
+   "id": "c-en-dezeen-03d49cd491b51c7a9569-p2",
+   "lang": "en",
+   "text": "shift in brief",
+   "rom": "/ʃɪft ɪn briːf/",
+   "pos": "noun",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "設計条件の変化"
+   }
+  },
+  {
+   "id": "c-en-dezeen-534633b65d8b0a39b736-p1",
+   "lang": "en",
+   "text": "holds together",
+   "rom": "/həʊldz təˈɡɛðə/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "一つにまとめる"
+   }
+  },
+  {
+   "id": "c-en-dezeen-534633b65d8b0a39b736-p2",
+   "lang": "en",
+   "text": "reads as",
+   "rom": "/riːdz æz/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "〜として見える"
+   }
+  },
+  {
+   "id": "c-en-universetoday-bcdba5b9fe8b016cac7a-p1",
+   "lang": "en",
+   "text": "strip away",
+   "rom": "/strɪp əˈweɪ/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "はがし取る、取り去る"
+   }
+  },
+  {
+   "id": "c-en-universetoday-bcdba5b9fe8b016cac7a-p2",
+   "lang": "en",
+   "text": "funnelled towards",
+   "rom": "/ˈfʌnəld təˈwɔːdz/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "〜へ集められて流れる"
+   }
+  },
+  {
+   "id": "c-en-universetoday-c7b143351bd30aed24b0-p1",
+   "lang": "en",
+   "text": "an indirect way in",
+   "rom": "/ən ˌɪndəˈrɛkt weɪ ɪn/",
+   "pos": "noun",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "間接的な手がかり"
+   }
+  },
+  {
+   "id": "c-en-universetoday-c7b143351bd30aed24b0-p2",
+   "lang": "en",
+   "text": "keeps hinting at",
+   "rom": "/kiːps ˈhɪntɪŋ æt/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "ほのめかし続ける"
+   }
+  },
+  {
+   "id": "c-en-universetoday-e35829b98c043fc6c661-p1",
+   "lang": "en",
+   "text": "stand in for",
+   "rom": "/stænd ɪn fɔː/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "〜の代わりになる、〜を代表する"
+   }
+  }
+ ],
+ "skipped": [
+  {
+   "id": "nasa-science:9ac45e5e2f28525dba27",
+   "title": "APOD: 2027 January 2 – Galaxies in Space",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "space-com:cc280a99ef89f9d09e6d",
+   "title": "Netflix unwraps a brutal battle for Earth in ‘3 Body Problem’ season 2 trailer (video)",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "space-com:fe71f384bf2c5e9c5019",
+   "title": "The 10 best sci-fi TV shows of 2026: Star Trek, Fallout, For All Mankind & more",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "nasa-science:fa19f49e3a2873041ffc",
+   "title": "Cosmic Origins at AAS 249, Jan 2026",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "nasa-science:ad6435f55d0af051fbc4",
+   "title": "AAS Meeting 249, Jan 2027",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "nasa-science:c9265de7104cec36aed1",
+   "title": "Get to Know Phytos",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "space-com:d7b1f800e196bc827bee",
+   "title": "Full Moon names for 2027 — When to see them and how they got their names",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "nasa-science:1982679080b8dfe505c3",
+   "title": "APOD – 2027 January 1: An Atlas of the Southern Summer Sky",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "nasa-science:cea1751e1e30aead65ea",
+   "title": "2027 and Still Counting",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "nasa-science:b5224941411d7a5c5ac9",
+   "title": "Antarctic Resilience and Knowledge",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "space-com:e4c05fe8b484e523a570",
+   "title": "Travel through cosmic time with the best astronomy images of 2026",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "nasa-iotd:6dd0ef4b7bd45b0e5ab1",
+   "title": "Dramatic, Colorful Scene in Orion A",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "space-com:55007ee756740b6e416d",
+   "title": "The top 10 astronomical discoveries of 2026",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "sorae:0407e13063305b8985b1",
+   "title": "最古の「月の写真」は火災で失われた？ 撮影の始まりと、現存する最古の一枚",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "sorae:7e22edf6472e6d9d3ce0",
+   "title": "星が生まれる場所を示す“金色”の輝き 超大型望遠鏡VLTが観測した棒渦巻銀河「NGC 4303」",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "sorae:1b902dd83a6ee3c62f1c",
+   "title": "流出した大気が恒星へ流れ込む？ ハッブル宇宙望遠鏡が140光年先の太陽系外惑星で観測",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "sorae:8a4f15cff4fc2e129e43",
+   "title": "NASAとCSAの宇宙飛行士がISSで船外活動を実施 故障した冷却用ポンプの交換作業を完了",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "sorae:8c2ef7ab97a6be999b41",
+   "title": "「宇宙×不動産」が拓く未来と、宇宙という“住まい”のリアル 元JAXA宇宙飛行士・古川聡氏インタビュー",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "sorae:843cd39a29532b742628",
+   "title": "中国、2026年のロケット打ち上げが過去最多の99回 商業打ち上げが3分の2",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "sorae:194284f0c04ee95f2935",
+   "title": "NASAが「アルテミスIII」用のSLSを射点に移動 液体水素漏洩対策を検証するテストを実施へ",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "sorae:14ea7f2c0cf559a74a88",
+   "title": "寿命を終えた星の欠片は次の星へと ESOの望遠鏡が捉えた輝線星雲「えび星雲」の一角",
+   "why": "source text too short to write 60 words without guessing"
+  },
+  {
+   "id": "sorae:5ed6bb8039cc609442ae",
+   "title": "NASAが無人月探査「ムーンフォール」ミッションのドローンを製造へ 3機で南極域の氷を探査",
+   "why": "source text too short to write 60 words without guessing"
+  }
+ ],
+ "failed": [
+  {
+   "id": "dezeen:b09277a9edcc8b40e150",
+   "title": "Melt restaurant is a blend of American diner and Parisian brasserie",
+   "problems": [
+    "model call failed: no hand-written answer yet (08e8ca5afd689267)"
+   ]
+  },
+  {
+   "id": "space-com:75b87fd64af17dc85c7f",
+   "title": "New Year's fireworks from space | Space photo of the day for Jan. 1, 2027",
+   "problems": [
+    "model call failed: no hand-written answer yet (3671b9c64df532b3)"
+   ]
+  },
+  {
+   "id": "dezeen:d656fbc5b526b1ce1d8b",
+   "title": "Berlin design student reinvents wine glass to curb excessive drinking",
+   "problems": [
+    "model call failed: no hand-written answer yet (1d7c379c0e4962c2)"
+   ]
+  },
+  {
+   "id": "universetoday:4dd3fdc036fe8d4bc37d",
+   "title": "5 Survival Strategies for Life on Mars",
+   "problems": [
+    "model call failed: no hand-written answer yet (b3630a621f0942e6)"
+   ]
+  },
+  {
+   "id": "space-com:ef2dcbf6b0554fd3d108",
+   "title": "On this day in space! Dec. 30, 1930: US Army balloonist snaps 1st photo of the curvature of the Earth",
+   "problems": [
+    "model call failed: no hand-written answer yet (cb1f92dc6f319908)"
+   ]
+  },
+  {
+   "id": "dezeen:8a0d1b2b43e7bd634c08",
+   "title": "Dezeen's top 10 architecture and design videos of 2026",
+   "problems": [
+    "model call failed: no hand-written answer yet (5120104bb32591d6)"
+   ]
+  },
+  {
+   "id": "nasa-iotd:786e65fae19849d5c5b1",
+   "title": "Snowy Chicago",
+   "problems": [
+    "model call failed: no hand-written answer yet (c4f4f3b1fd2f321d)"
+   ]
+  },
+  {
+   "id": "nasa-science:ee28c5959930a76af5b9",
+   "title": "Fornax Initiative at AAS 249, January 2027",
+   "problems": [
+    "model call failed: no hand-written answer yet (9d36a512cf1b915d)"
+   ]
+  },
+  {
+   "id": "space-com:22fb07f8158a5a78ded6",
+   "title": "Home of human spaceflight... from space | Space photo of the day for Dec. 30, 2026",
+   "problems": [
+    "model call failed: no hand-written answer yet (52504ca79e66bb91)"
+   ]
+  },
+  {
+   "id": "dezeen:848c4b8d2d4f017ca5c4",
+   "title": "The 10 most significant US buildings of 2026",
+   "problems": [
+    "model call failed: no hand-written answer yet (938b43d52debe57e)"
+   ]
+  },
+  {
+   "id": "space-com:46904b207afc56897975",
+   "title": "Best spaceflight photos of 2026: 12 unforgettable moments from Artemis II to Mars and beyond",
+   "problems": [
+    "model call failed: no hand-written answer yet (036dc68fa275ae93)"
+   ]
+  },
+  {
+   "id": "dezeen:107391850ff6a52aa059",
+   "title": "Will Gamble Architects adds glass extension to former Thames-side pub",
+   "problems": [
+    "model call failed: no hand-written answer yet (f06e24d098e26be4)"
+   ]
+  },
+  {
+   "id": "space-com:4ba83ef66d8f63298649",
+   "title": "Birds of a different feather | Space photo of the day for Dec. 29, 2026",
+   "problems": [
+    "model call failed: no hand-written answer yet (b46bc4fbf5221da3)"
+   ]
+  },
+  {
+   "id": "nasa-science:f1d7110e66003207d19c",
+   "title": "Fornax Initiative at AAS 249, Jan 2027",
+   "problems": [
+    "model call failed: no hand-written answer yet (017a99da9a42f413)"
+   ]
+  },
+  {
+   "id": "dezeen:2b6f25e06c4df5bcaa75",
+   "title": "Baird Architects creates \"uplifting work spaces\" at artist campus in Maine",
+   "problems": [
+    "model call failed: no hand-written answer yet (7f1f010449f5c475)"
+   ]
+  },
+  {
+   "id": "dezeen:0ecf53e59e4494acb91a",
+   "title": "Dusapin & Associés Architectes unites stone farmhouse with oak extension in French countryside",
+   "problems": [
+    "model call failed: no hand-written answer yet (9f986329a793112a)"
+   ]
+  },
+  {
+   "id": "space-com:e658f8bcf96c01cd0882",
+   "title": "On this day in space! Jan. 1, 1801: Sicilian astronomer Giuseppe Piazzi discovers dwarf planet Ceres, the largest asteroid in the asteroid belt",
+   "problems": [
+    "model call failed: no hand-written answer yet (615794388395abff)"
+   ]
+  },
+  {
+   "id": "space-com:2ccce7cd5ce0b3d13c3d",
+   "title": "Venus, Mars and Jupiter put on a show this January — here's when to see them",
+   "problems": [
+    "model call failed: no hand-written answer yet (b09811b7b1fd99b0)"
+   ]
+  },
+  {
+   "id": "space-com:c72b0d54c644c106438d",
+   "title": "Artemis III, Starship, Blue Moon and more: 12 space missions to watch in 2027",
+   "problems": [
+    "model call failed: no hand-written answer yet (f58f1e9a522a1ca9)"
+   ]
+  },
+  {
+   "id": "universetoday:2f20f2831dee4cbf8cbd",
+   "title": "Why We Still Can’t Agree If We’ve Found Alien Life—And How to Fix It",
+   "problems": [
+    "model call failed: no hand-written answer yet (35d9b1ed8598aec2)"
+   ]
+  },
+  {
+   "id": "universetoday:633375fadd571db28ea2",
+   "title": "Voyager 1 Sends Science Data Again After 33-Day Blackout",
+   "problems": [
+    "model call failed: no hand-written answer yet (2b16edbe22dddd50)"
+   ]
+  },
+  {
+   "id": "universetoday:055b2661e40af34b0d4e",
+   "title": "NASA's MAGGIE Mission Enters Phase II Development",
+   "problems": [
+    "model call failed: no hand-written answer yet (0676080417293a65)"
+   ]
+  },
+  {
+   "id": "universetoday:525472edc13dcaf9e7f2",
+   "title": "Curiosity Hits 5,112 Sols, Breaks Mars Surface Record",
+   "problems": [
+    "model call failed: no hand-written answer yet (fc458d6c508b8b89)"
+   ]
+  },
+  {
+   "id": "space-com:acdc9fb5a36a7b4ed4b5",
+   "title": "NASA's OSIRIS-APEX probe used Earth as a stand-in to practice hunting for habitable planets",
+   "problems": [
+    "model call failed: no hand-written answer yet (f20d85f9d9977dd6)"
+   ]
+  },
+  {
+   "id": "space-com:087bac4db4f51cc85e25",
+   "title": "Party at the Artemis launch pad | Space photo of the day for Dec. 31, 2026",
+   "problems": [
+    "model call failed: no hand-written answer yet (5743864ad916ecf0)"
+   ]
+  },
+  {
+   "id": "nasa-iotd:5d8a1ec898181659fbf6",
+   "title": "Artemis III SLS Short Stack Rolls Out",
+   "problems": [
+    "model call failed: no hand-written answer yet (ef97387100feeb3e)"
+   ]
+  },
+  {
+   "id": "space-com:7d51737d76a25e0c8081",
+   "title": "On this day in space! Dec. 31, 2004: NASA's Cassini spacecraft flies by Saturn's walnut moon Iapetus",
+   "problems": [
+    "model call failed: no hand-written answer yet (f3c8d3a653960a01)"
+   ]
+  },
+  {
+   "id": "universetoday:63d55da24589c2a500d7",
+   "title": "The Quadrantid Meteors, Earth at Perihelion and Venus at Dawn Kick Off the New Year",
+   "problems": [
+    "model call failed: no hand-written answer yet (d1df3658c7a08c63)"
+   ]
+  },
+  {
+   "id": "space-com:c35309a95b8e76221e9b",
+   "title": "15 must-see skywatching events in 2027, from supermoons to the 'eclipse of the century'",
+   "problems": [
+    "model call failed: no hand-written answer yet (14f3210362017029)"
+   ]
+  },
+  {
+   "id": "universetoday:a282bb027bd1826259a4",
+   "title": "NASA Just Funded a Self-Refilling Balloon That Could Float in Venus’s Skies Indefinitely",
+   "problems": [
+    "model call failed: no hand-written answer yet (60dec218198d19b8)"
+   ]
+  },
+  {
+   "id": "universetoday:ea72938554ea8a539d34",
+   "title": "A Puzzling Luminous Red Nova Remnant Is Dimming Once Again",
+   "problems": [
+    "model call failed: no hand-written answer yet (9f96e0e5690d4b50)"
+   ]
+  },
+  {
+   "id": "universetoday:7f98879141f2c8c2b047",
+   "title": "UV Light Turns Titan's Icy Clouds into Organic Factories",
+   "problems": [
+    "model call failed: no hand-written answer yet (9a46f36fabef06cb)"
+   ]
+  },
+  {
+   "id": "universetoday:3bba5659f3565e0d401e",
+   "title": "NASA Wants to Swap Out Astronauts’ Cellular Batteries to Survive Mars",
+   "problems": [
+    "model call failed: no hand-written answer yet (54858852a37a6acc)"
+   ]
+  },
+  {
+   "id": "space-com:7ba26b1dfb864d8509c4",
+   "title": "From Hubble to Roman to Webb, 2026 was the year of the space telescope",
+   "problems": [
+    "model call failed: no hand-written answer yet (0c1c2372f9f48a21)"
+   ]
+  },
+  {
+   "id": "universetoday:a176204ded392c55b46d",
+   "title": "Forming Planet WISPIT 2b Shows Moderately Eccentric Orbit",
+   "problems": [
+    "model call failed: no hand-written answer yet (3e6c39a674500faa)"
+   ]
+  },
+  {
+   "id": "universetoday:03d8c4fca1602b4d9696",
+   "title": "Gravity Shapes Seafloor Volcanoes on Ocean Worlds",
+   "problems": [
+    "model call failed: no hand-written answer yet (50d4f1ded38eb9be)"
+   ]
+  },
+  {
+   "id": "space-com:fba002e84df7b875dd24",
+   "title": "On this day in space! Dec. 29, 1777: Captain James Cook observes an annular solar eclipse while searching for the Northwest Passage",
+   "problems": [
+    "model call failed: no hand-written answer yet (f94dbf8d4fc2e7bf)"
+   ]
+  },
+  {
+   "id": "universetoday:dbed05cbfb5f1e63b259",
+   "title": "NASA’s New Fleet of Rocket Drones and Mars Helicopters Will Scout Ahead for Future Astronauts",
+   "problems": [
+    "model call failed: no hand-written answer yet (9aee073c22b98081)"
+   ]
+  },
+  {
+   "id": "space-com:1023a7898d3feadf3f8a",
+   "title": "Astronauts successfully finish cooling system fix on 3rd of 3 ISS spacewalks",
+   "problems": [
+    "model call failed: no hand-written answer yet (83f60667e0bad98e)"
+   ]
+  },
+  {
+   "id": "universetoday:0b82f4e3268cf7ed262c",
+   "title": "Why E.T. Might Use Galactic Stellar Beacons To Attract Attention",
+   "problems": [
+    "model call failed: no hand-written answer yet (eca6051ba9d97ec5)"
+   ]
+  }
+ ],
+ "repeated": [],
+ "calls": 50
+}

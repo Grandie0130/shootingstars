@@ -61,7 +61,7 @@ function cardHtml(c, i = 0) {
   if (!im) return `<article class="plate type" data-id="${esc(c.id)}"><div class="mat"${rtl}><span class="mark" aria-hidden="true">“</span>${body}</div>${head}${src}</article>`;
   return `<article class="plate" data-id="${esc(c.id)}"><div class="mat"><img src="${esc(safeUrl(im.url))}" alt="${esc(im.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
     ${head}${body}
-    <p class="credit clamp">${esc(LICENCE[im.license] ?? im.license)} · <span lang="en">${esc(im.author)}</span> · 圖：<span lang="en">${esc(im.title)}</span></p><div class="links"><button type="button" class="more" hidden><span>讀全文</span></button>${im.source === c.source?.url ? link(im.source, `原文與圖片來源：${esc(c.source?.name)}`) : link(im.source, `圖片來源 ${esc(host(im.source))}`) + link(c.source?.url, `原文：${esc(c.source?.name)}`)}</div></article>`;   // a museum card's page is both the text and the picture source: one link
+    <p class="credit">圖：<span lang="en">${esc(im.title)}</span> · <span lang="en">${esc(im.author)}</span> · ${esc(LICENCE[im.license] ?? im.license)}</p><div class="links"><button type="button" class="more" hidden><span>讀全文</span></button>${im.source === c.source?.url ? link(im.source, `來源：${esc(c.source?.name)}`) : link(im.source, `圖片來源 ${esc(host(im.source))}`) + link(c.source?.url, `原文：${esc(c.source?.name)}`)}</div></article>`;   // a museum card's page is both the text and the picture source: one link
 }
 
 // ---- 遊戲 tab (step 11): rounds picked by the diversity schedule, a stop card after each round ----
@@ -83,8 +83,8 @@ function daySeed(date, n) { let h = 2166136261; for (const ch of `${date}#${n}`)
 
 function newRound() {
   const pool = [...byId.values()].map(c => ({ id: c.id, lang: c.lang, topic: c.topic, region: c.region, obituary: !!c.obituary, museum: c.type === 'art', title: c.image?.title }));
-  let ids = nextRound(pool, settings, { rounds: play.rounds }, {}, daySeed(feed.date, play.rounds.length)).map(c => c.id);
-  if (!ids.length) { ids = nextRound(pool, settings, { rounds: [] }, {}, daySeed(feed.date, play.rounds.length)).map(c => c.id); }   // everything was seen lately: start over rather than show an empty round
+  let ids = nextRound(pool, settings, { rounds: play.rounds }, {}, daySeed(feed.date, (play.base ?? 0) + play.rounds.length)).map(c => c.id);
+  if (!ids.length) { ids = nextRound(pool, settings, { rounds: [] }, {}, daySeed(feed.date, (play.base ?? 0) + play.rounds.length)).map(c => c.id); }   // everything was seen lately: start over rather than show an empty round
   const pic = ids.findIndex(id => safeUrl(byId.get(id)?.image?.url));   // a round opens with a picture
   if (pic > 0) ids.unshift(...ids.splice(pic, 1));
   play.rounds.push(ids);
