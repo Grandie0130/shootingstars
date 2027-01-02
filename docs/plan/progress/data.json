@@ -1,37 +1,174 @@
 {
-  "updated": "2027-01-02T02:08:41Z",
-  "state": "waiting",
-  "stateText": "等你回覆",
-  "doing": "企劃書和甘特圖草稿寫好了，等你決定規模和 6 個問題才會繼續。",
-  "scale": "尚未決定（建議小型）",
-  "cost": { "usd": null, "note": "規劃階段的花費這個環境量不到精確數字；開工後每一步記一次。" },
-  "pending": [
-    "規模：小型（建議）、中型、大型",
-    "英文、日文、越南文、波斯語現在的程度",
-    "可不可以開另外的 agent 當審核員",
-    "圖片只用開放授權，還是也顯示來源文章縮圖",
-    "拿掉韓文來源、保留今晚星空，可以嗎",
-    "學習紀錄要不要手機和電腦同步"
-  ],
-  "docs": [
-    { "name": "企劃書", "url": "https://github.com/Grandie0130/shootingstars/blob/claude/plan-feed-redesign/docs/plan/proposal.md" },
-    { "name": "決定紀錄", "url": "https://github.com/Grandie0130/shootingstars/blob/claude/plan-feed-redesign/docs/plan/decisions.md" },
-    { "name": "研究紀錄", "url": "https://github.com/Grandie0130/shootingstars/blob/claude/plan-feed-redesign/docs/plan/research.md" }
-  ],
-  "steps": [
-    { "n": 0, "name": "開工前：查資料、企劃書、甘特圖", "status": "doing", "estMin": 90, "actMin": null, "estTok": 300, "actTok": null, "estRej": 0, "rej": 0, "note": "研究、企劃書、決定紀錄、進度頁已完成；品質保證等規模決定後再寫。" },
-    { "n": 1, "name": "來源與授權清單、卡片資料格式", "status": "todo", "estMin": 60, "estTok": 250, "estRej": 1, "rej": 0 },
-    { "n": 2, "name": "內容管線：抓素材、依程度寫外語短文、生字解釋", "status": "todo", "estMin": 120, "estTok": 500, "estRej": 2, "rej": 0 },
-    { "n": 3, "name": "小樣本 20 張卡片，給你試看", "status": "todo", "estMin": 60, "estTok": 300, "estRej": 1, "rej": 0, "user": true },
-    { "n": 4, "name": "web app 骨架和卡片流（每輪結束有停點）", "status": "todo", "estMin": 90, "estTok": 400, "estRej": 2, "rej": 0 },
-    { "n": 5, "name": "卡片版面：圖片為主、波斯語由右到左", "status": "todo", "estMin": 90, "estTok": 400, "estRej": 2, "rej": 0 },
-    { "n": 6, "name": "點字查詞、偷看中文、發音", "status": "todo", "estMin": 90, "estTok": 400, "estRej": 2, "rej": 0 },
-    { "n": 7, "name": "學習紀錄和間隔重複", "status": "todo", "estMin": 90, "estTok": 400, "estRej": 2, "rej": 0 },
-    { "n": 8, "name": "語言遊戲：看圖選字、聽音選字", "status": "todo", "estMin": 90, "estTok": 400, "estRej": 2, "rej": 0 },
-    { "n": 9, "name": "美感遊戲：慢看、風格辨識", "status": "todo", "estMin": 90, "estTok": 400, "estRej": 2, "rej": 0 },
-    { "n": 10, "name": "設定、收藏、把今晚星空移過來", "status": "todo", "estMin": 90, "estTok": 400, "estRej": 1, "rej": 0 },
-    { "n": 11, "name": "你的試用", "status": "todo", "estMin": 30, "estTok": 100, "estRej": 0, "rej": 0, "user": true },
-    { "n": 12, "name": "整體審查、上線、最後的報告", "status": "todo", "estMin": 90, "estTok": 500, "estRej": 1, "rej": 0 }
-  ],
-  "reviews": []
+ "updated": "2027-01-02T02:13:45Z",
+ "state": "waiting",
+ "stateText": "等你回覆",
+ "doing": "已把你的回覆寫進計畫：加上擁有者帳號和主題管理，四種語言依你的程度分別設計。等你選規模。",
+ "scale": "尚未決定（建議小型 14 步）",
+ "cost": {
+  "usd": null,
+  "note": "規劃階段的花費這個環境量不到精確數字；開工後每一步記一次。"
+ },
+ "pending": [
+  "規模：小型 14 步（建議）、中型 27 步、大型 50 步以上",
+  "圖片沿用天文照片的做法：只顯示開放授權圖，其他只放連結",
+  "拿掉韓文來源、保留今晚星空，可以嗎",
+  "越南文、波斯語由 AI 根據英文資料寫，可以接受嗎"
+ ],
+ "docs": [
+  {
+   "name": "企劃書",
+   "url": "https://github.com/Grandie0130/shootingstars/blob/claude/plan-feed-redesign/docs/plan/proposal.md"
+  },
+  {
+   "name": "決定紀錄",
+   "url": "https://github.com/Grandie0130/shootingstars/blob/claude/plan-feed-redesign/docs/plan/decisions.md"
+  },
+  {
+   "name": "研究紀錄",
+   "url": "https://github.com/Grandie0130/shootingstars/blob/claude/plan-feed-redesign/docs/plan/research.md"
+  }
+ ],
+ "steps": [
+  {
+   "n": 0,
+   "name": "開工前：查資料、企劃書、甘特圖",
+   "status": "doing",
+   "estMin": 90,
+   "actMin": null,
+   "estTok": 300,
+   "actTok": null,
+   "estRej": 0,
+   "rej": 0,
+   "note": "研究、企劃書、決定紀錄、進度頁已完成；已加入帳號和各語言程度。品質保證等規模決定後再寫。"
+  },
+  {
+   "n": 1,
+   "name": "來源與授權清單、卡片資料格式",
+   "status": "todo",
+   "estMin": 60,
+   "estTok": 250,
+   "estRej": 1,
+   "rej": 0
+  },
+  {
+   "n": 2,
+   "name": "內容管線：抓素材、依程度寫外語短文、生字解釋",
+   "status": "todo",
+   "estMin": 120,
+   "estTok": 500,
+   "estRej": 2,
+   "rej": 0
+  },
+  {
+   "n": 3,
+   "name": "小樣本 20 張卡片，給你試看",
+   "status": "todo",
+   "estMin": 60,
+   "estTok": 300,
+   "estRej": 1,
+   "rej": 0,
+   "user": true
+  },
+  {
+   "n": 4,
+   "name": "web app 骨架和卡片流（每輪結束有停點）",
+   "status": "todo",
+   "estMin": 90,
+   "estTok": 400,
+   "estRej": 2,
+   "rej": 0
+  },
+  {
+   "n": 5,
+   "name": "卡片版面：圖片為主、波斯語由右到左、越南文聲調",
+   "status": "todo",
+   "estMin": 90,
+   "estTok": 400,
+   "estRej": 2,
+   "rej": 0
+  },
+  {
+   "n": 6,
+   "name": "點字查詞（依語言程度）、偷看中文、發音",
+   "status": "todo",
+   "estMin": 90,
+   "estTok": 400,
+   "estRej": 2,
+   "rej": 0
+  },
+  {
+   "n": 7,
+   "name": "學習紀錄和間隔重複",
+   "status": "todo",
+   "estMin": 90,
+   "estTok": 400,
+   "estRej": 2,
+   "rej": 0
+  },
+  {
+   "n": 8,
+   "name": "語言遊戲：看圖選字、聽音選字",
+   "status": "todo",
+   "estMin": 90,
+   "estTok": 400,
+   "estRej": 2,
+   "rej": 0
+  },
+  {
+   "n": 9,
+   "name": "美感遊戲：慢看、風格辨識",
+   "status": "todo",
+   "estMin": 90,
+   "estTok": 400,
+   "estRej": 2,
+   "rej": 0
+  },
+  {
+   "n": 10,
+   "name": "設定、收藏、把今晚星空移過來",
+   "status": "todo",
+   "estMin": 90,
+   "estTok": 400,
+   "estRej": 1,
+   "rej": 0
+  },
+  {
+   "n": 11,
+   "name": "擁有者登入（Cloudflare，只有你能登入）",
+   "status": "todo",
+   "estMin": 90,
+   "estTok": 450,
+   "estRej": 2,
+   "rej": 0
+  },
+  {
+   "n": 12,
+   "name": "主題管理：新增或修改主題，AI 自動找來源",
+   "status": "todo",
+   "estMin": 90,
+   "estTok": 450,
+   "estRej": 2,
+   "rej": 0
+  },
+  {
+   "n": 13,
+   "name": "你的試用",
+   "status": "todo",
+   "estMin": 30,
+   "estTok": 100,
+   "estRej": 0,
+   "rej": 0,
+   "user": true
+  },
+  {
+   "n": 14,
+   "name": "整體審查、上線、最後的報告",
+   "status": "todo",
+   "estMin": 90,
+   "estTok": 500,
+   "estRej": 1,
+   "rej": 0
+  }
+ ],
+ "reviews": []
 }
