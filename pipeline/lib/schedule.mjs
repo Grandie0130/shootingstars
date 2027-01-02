@@ -1,0 +1,73 @@
+// Diversity schedule (step 5): picks the next round of cards from a pool.
+// No Node imports, so the web app can use the same file (step 11).
+//
+// pool item: { id, lang, topic, region, obituary? }
+// settings:  config/schedule.json, possibly changed by the owner (read on every call,
+//            so a change takes effect in the next round)
+// history:   { rounds: [[id, ...], ...] }  earlier rounds, newest last
+// taste:     { topic: weight }  from "more / less" taps; weight 0..1
+// seed:      number, for repeatable tests
+
+export function normRegion(raw) {
+  const r = String(raw ?? '').toLowerCase().split(/[,(;/]/)[0].trim();
+  const alias = { thai: 'thailand', siam: 'thailand', persian: 'iran', persia: 'iran', qajar: 'iran', safavid: 'iran', 'united states': 'usa', 'united states of america': 'usa', us: 'usa', american: 'usa', japanese: 'japan', french: 'france', 'united kingdom': 'uk', england: 'uk', british: 'uk', afghan: 'afghanistan' };
+  return alias[r] ?? (r || 'unknown');
+}
+
+function rng(seed) { let s = (seed >>> 0) || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32); }
+
+// Cards per language: largest remainder on the owner's ratio; languages with too few cards give their share to the others.
+export function langQuota(settings, available) {
+  const n = settings.roundSize;
+  const ratio = { ...settings.langRatio };
+  const total = Object.values(ratio).reduce((a, b) => a + b, 0) || 1;
+  const raw = Object.entries(ratio).map(([l, r]) => [l, (r / total) * n]);
+  const q = Object.fromEntries(raw.map(([l, x]) => [l, Math.floor(x)]));
+  let left = n - Object.values(q).reduce((a, b) => a + b, 0);
+  for (const [l] of raw.sort((a, b) => (b[1] % 1) - (a[1] % 1))) { if (left <= 0) break; q[l]++; left--; }
+  const have = l => available.filter(c => c.lang === l).length;
+  let spare = 0;
+  for (const l of Object.keys(q)) if (q[l] > have(l)) { spare += q[l] - have(l); q[l] = have(l); }
+  while (spare > 0) {
+    const l = Object.keys(q).filter(k => have(k) > q[k]).sort((a, b) => (ratio[b] ?? 0) - (ratio[a] ?? 0))[0];
+    if (!l) break;
+    q[l]++; spare--;
+  }
+  return q;
+}
+
+export function nextRound(pool, settings, history = { rounds: [] }, taste = {}, seed = 1) {
+  const rand = rng(seed);
+  const recent = new Set(history.rounds.slice(-settings.avoidRepeatRounds).flat());
+  const available = pool.filter(c => !recent.has(c.id)).map(c => ({ ...c, region: normRegion(c.region) }));
+  const quota = langQuota(settings, available);
+  const topics = [...new Set(available.map(c => c.topic))];
+  // No topic may exceed its even share by more than boostCapPoints, however much it is liked.
+  const cap = Math.max(1, Math.floor(settings.roundSize * (1 / Math.max(topics.length, 1) + settings.boostCapPoints)));
+  const recentRegions = new Set(history.rounds.slice(-4).flat().map(id => pool.find(c => c.id === id)?.region).filter(Boolean).map(normRegion));
+  const home = new Set(settings.homeRegions), none = new Set(settings.noRegion);
+  const round = [], count = {}, used = new Set();
+  let obits = 0;
+  for (let i = 0; i < settings.roundSize; i++) {
+    const last2 = round.slice(-settings.maxRun).map(c => c.topic);
+    const blocked = last2.length === settings.maxRun && last2.every(t => t === last2[0]) ? last2[0] : null;
+    const ok = c => !used.has(c.id) && (quota[c.lang] ?? 0) > 0 && (count[c.topic] ?? 0) < cap && c.topic !== blocked && !(c.obituary && obits >= settings.obituaryMax);
+    let cands = available.filter(ok);
+    if (!cands.length) cands = available.filter(c => !used.has(c.id) && c.topic !== blocked && (count[c.topic] ?? 0) < cap);  // language quota cannot be met: keep topic rules
+    if (!cands.length) break;
+    const roundRegions = new Set(round.map(c => c.region));
+    const score = c => {
+      let s = -1.5 * (count[c.topic] ?? 0);                       // spread topics
+      s += 1.2 * Math.min(1, Math.max(0, taste[c.topic] ?? 0));   // liked topics come a little earlier
+      if (!none.has(c.region) && !home.has(c.region) && !recentRegions.has(c.region) && !roundRegions.has(c.region)) s += 2;  // a region not seen lately
+      else if (!none.has(c.region) && !roundRegions.has(c.region)) s += 0.5;
+      return s + rand();
+    };
+    const pick = cands.reduce((a, b) => (score(b) > score(a) ? b : a));
+    round.push(pick); used.add(pick.id);
+    count[pick.topic] = (count[pick.topic] ?? 0) + 1;
+    quota[pick.lang] = (quota[pick.lang] ?? 0) - 1;
+    if (pick.obituary) obits++;
+  }
+  return round;
+}

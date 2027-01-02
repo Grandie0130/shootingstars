@@ -38,7 +38,7 @@ summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var
 .sn{font-weight:600}
 .meta{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:2px}
 .tag{font-size:14px;font-weight:600;padding:1px 8px;border-radius:4px;border:1px solid currentColor}
-.tag.doing{color:var(--red)}.tag.done{color:var(--ok)}.tag.todo{color:var(--mute)}.tag.wait{color:var(--warn)}
+.tag.doing{color:var(--red)}.tag.done{color:var(--ok)}.tag.todo{color:var(--mute)}.tag.wait{color:var(--warn)}.tag.removed{color:var(--mute);text-decoration:line-through}
 .bar{height:8px;background:var(--bg);border-radius:4px;margin-top:8px;position:relative;overflow:hidden}
 .bar i{position:absolute;top:0;bottom:0;background:var(--mute);border-radius:4px}
 .step.doing .bar i{background:var(--red)}.step.done .bar i{background:var(--ok)}
@@ -88,7 +88,7 @@ summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ST={todo:'還沒開始',doing:'進行中',done:'通過',wait:'等你',held:'暫時擱置'};
+const ST={todo:'還沒開始',doing:'進行中',done:'通過',wait:'等你',held:'暫時擱置',removed:'已刪除'};
 let data=null,filter='all',open=new Set();
 try{open=new Set(JSON.parse(localStorage.getItem('sid-open')||'[]'))}catch(e){}
 const saveOpen=()=>{try{localStorage.setItem('sid-open',JSON.stringify([...open]))}catch(e){}};
@@ -105,7 +105,7 @@ function renderHead(){
 function render(){
   const d=data;renderHead();
   $('doing').textContent=d.doing;
-  const work=d.steps.filter(s=>s.n>0),done=work.filter(s=>s.status==='done').length;
+  const work=d.steps.filter(s=>s.n>0&&s.status!=='removed'),done=work.filter(s=>s.status==='done').length;
   const tok=d.steps.reduce((a,s)=>a+(s.estTok||0),0);
   $('kpis').innerHTML=[
     [`${done} / ${work.length}`,'通過的步驟'],

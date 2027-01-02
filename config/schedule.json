@@ -1,0 +1,12 @@
+{
+  "_note": "Diversity schedule (step 5). The owner can change langRatio in the app's settings; the next round uses the new values. topicBoost comes from 'more / less' taps (step 25) and can only raise a topic's share by boostCapPoints.",
+  "roundSize": 15,
+  "langRatio": { "en": 0.3, "ja": 0.3, "th": 0.2, "fa": 0.2 },
+  "minTopics": 3,
+  "maxRun": 2,
+  "boostCapPoints": 0.2,
+  "obituaryMax": 1,
+  "homeRegions": ["iran", "thailand", "japan"],
+  "noRegion": ["unknown", "world", "space", "global", "international"],
+  "avoidRepeatRounds": 8
+}

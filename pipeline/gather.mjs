@@ -173,7 +173,7 @@ if (existsSync(dayFile)) {
   try {
     const prev = JSON.parse(readFileSync(dayFile, 'utf8'));
     const add = (a, b, k) => { const have = new Set(a.map(k)); return [...a, ...b.filter(x => !have.has(k(x)))]; };
-    out.items = add(prev.items ?? [], out.items, x => x.url);
+    out.items = add(out.items, prev.items ?? [], x => x.url);   // this run's version first: it may carry newer fields (topic, region)
     out.museums = add(prev.museums ?? [], out.museums, x => x.source);
     const keptUrls = new Set(out.items.map(x => x.url));
     out.filtered = add(prev.filtered ?? [], out.filtered, x => x.url).filter(x => !keptUrls.has(x.url));
