@@ -1,0 +1,278 @@
+{
+ "version": 1,
+ "date": "2027-01-02",
+ "generatedAt": "2027-01-02T13:44:34.900Z",
+ "words": [
+  {
+   "id": "c-en-dezeen-03d49cd491b51c7a9569-p1",
+   "lang": "en",
+   "text": "a place to stop",
+   "rom": "/ə pleɪs tə stɒp/",
+   "pos": "noun",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "立ち止まれる場所"
+   }
+  },
+  {
+   "id": "c-en-dezeen-03d49cd491b51c7a9569-p2",
+   "lang": "en",
+   "text": "shift in brief",
+   "rom": "/ʃɪft ɪn briːf/",
+   "pos": "noun",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "設計条件の変化"
+   }
+  },
+  {
+   "id": "c-en-dezeen-534633b65d8b0a39b736-p1",
+   "lang": "en",
+   "text": "holds together",
+   "rom": "/həʊldz təˈɡɛðə/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "一つにまとめる"
+   }
+  },
+  {
+   "id": "c-en-dezeen-534633b65d8b0a39b736-p2",
+   "lang": "en",
+   "text": "reads as",
+   "rom": "/riːdz æz/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "〜として見える"
+   }
+  },
+  {
+   "id": "c-en-universetoday-bcdba5b9fe8b016cac7a-p1",
+   "lang": "en",
+   "text": "strip away",
+   "rom": "/strɪp əˈweɪ/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "はがし取る、取り去る"
+   }
+  },
+  {
+   "id": "c-en-universetoday-bcdba5b9fe8b016cac7a-p2",
+   "lang": "en",
+   "text": "funnelled towards",
+   "rom": "/ˈfʌnəld təˈwɔːdz/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "〜へ集められて流れる"
+   }
+  },
+  {
+   "id": "c-en-universetoday-c7b143351bd30aed24b0-p1",
+   "lang": "en",
+   "text": "an indirect way in",
+   "rom": "/ən ˌɪndəˈrɛkt weɪ ɪn/",
+   "pos": "noun",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "間接的な手がかり"
+   }
+  },
+  {
+   "id": "c-en-universetoday-c7b143351bd30aed24b0-p2",
+   "lang": "en",
+   "text": "keeps hinting at",
+   "rom": "/kiːps ˈhɪntɪŋ æt/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "ほのめかし続ける"
+   }
+  },
+  {
+   "id": "c-en-universetoday-e35829b98c043fc6c661-p1",
+   "lang": "en",
+   "text": "stand in for",
+   "rom": "/stænd ɪn fɔː/",
+   "pos": "verb",
+   "tts": "en-US",
+   "gloss": {
+    "ja": "〜の代わりになる、〜を代表する"
+   }
+  }
+ ],
+ "news": [],
+ "cards": [
+  {
+   "id": "c-en-universetoday-bcdba5b9fe8b016cac7a",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "sky",
+   "region": "space",
+   "body": {
+    "en": "Astronomers have caught a young, Neptune-sized planet losing its atmosphere in a way nobody had seen before. Radiation and stellar winds already strip away the air of planets that circle close to active young stars, but here the gas is also pulled off and funnelled towards the parent star. The researchers call it magnetic siphoning, a kind of magnetic star-planet interaction, and it is a first for exoplanet science. The image to keep in mind is not a planet slowly baking, but gas drawn off it and carried towards the star."
+   },
+   "words": [
+    "c-en-universetoday-bcdba5b9fe8b016cac7a-p1",
+    "c-en-universetoday-bcdba5b9fe8b016cac7a-p2"
+   ],
+   "phrases": [
+    {
+     "text": "strip away",
+     "note": "はがし取る、奪い去る。外側の層や保護を力ずくで取り除くニュアンス。",
+     "example": "Years of sanding would strip away the original varnish from the floorboards."
+    },
+    {
+     "text": "funnelled towards",
+     "note": "（流れを）一方向へ集めて導かれる。じょうごで注ぐように一点へ向かうイメージ。",
+     "example": "On opening night the crowd was funnelled towards a single narrow entrance."
+    }
+   ],
+   "source": {
+    "name": "Universe Today",
+    "url": "https://universetoday.com/articles/a-hot-active-star-is-sucking-the-gas-away-from-its-planet",
+    "home": "https://www.universetoday.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   }
+  },
+  {
+   "id": "c-en-dezeen-03d49cd491b51c7a9569",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "architecture",
+   "region": "azerbaijan",
+   "body": {
+    "en": "Dutch studio UNS has finished the Baku White City Pedestrian Bridge in Azerbaijan, and its main gesture is width. The deck is made broad enough to hold seating, so the bridge works as a place to stop as well as a way across; the studio says the aim is to support the city's \"social life\" by encouraging people to linger. It is a small shift in brief with a large effect on form: a crossing designed for lingering gets its character from its seating rather than its span."
+   },
+   "words": [
+    "c-en-dezeen-03d49cd491b51c7a9569-p1",
+    "c-en-dezeen-03d49cd491b51c7a9569-p2"
+   ],
+   "phrases": [
+    {
+     "text": "a place to stop",
+     "note": "立ち止まる場所。通過点ではなく滞在できる場所であることを強調する言い方。",
+     "example": "The widened pavement turned the corner into a place to stop rather than a place to hurry past."
+    },
+    {
+     "text": "shift in brief",
+     "note": "設計条件（ブリーフ）の変化。依頼内容の捉え方が変わること。",
+     "example": "A small shift in brief, from storage to display, changed the whole layout of the shop."
+    }
+   ],
+   "source": {
+    "name": "Dezeen",
+    "url": "https://dezeen.com/2026/12/31/uns-baku-white-city-bridge",
+    "home": "https://www.dezeen.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   }
+  },
+  {
+   "id": "c-en-universetoday-c7b143351bd30aed24b0",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "sky",
+   "region": "space",
+   "body": {
+    "en": "Haumea is one of the odd shapes at the edge of the solar system: a dwarf planet stretched into an egg that completes a turn in under four hours. Something gave it that shape, and some separate event in its history set it spinning on its 285.5-year orbit. Astronomers cannot look inside it, but Hubble has given them an indirect way in. The pleasure of the story is the contrast between a body we can only see from outside and the history its shape keeps hinting at."
+   },
+   "words": [
+    "c-en-universetoday-c7b143351bd30aed24b0-p1",
+    "c-en-universetoday-c7b143351bd30aed24b0-p2"
+   ],
+   "phrases": [
+    {
+     "text": "an indirect way in",
+     "note": "直接は見られない対象に迫るための間接的な手がかり・入り口。",
+     "example": "The architect's sketchbooks offer an indirect way in to buildings that were never finished."
+    },
+    {
+     "text": "keeps hinting at",
+     "note": "〜をずっとほのめかしている。はっきり言わずに何度も示唆する感じ。",
+     "example": "The half-open door in every frame keeps hinting at a room we never see."
+    }
+   ],
+   "source": {
+    "name": "Universe Today",
+    "url": "https://universetoday.com/articles/hubble-manages-to-take-an-indirect-peek-inside-haumea",
+    "home": "https://www.universetoday.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   }
+  },
+  {
+   "id": "c-en-dezeen-534633b65d8b0a39b736",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "architecture",
+   "region": "uk",
+   "body": {
+    "en": "Architecture studio Wadhal and interior designer Max Radford have reworked The Stepwell House in Stoke Newington, London, for an art collector. The two moves that define it are a sculptural staircase outside and a private gallery within, and a steel-mesh detail that returns through the house. A repeated material like this is what holds a renovation together: the mesh reads as a surprise the first time, then as the house's own vocabulary, so the stair and the gallery feel like parts of one idea rather than two additions."
+   },
+   "words": [
+    "c-en-dezeen-534633b65d8b0a39b736-p1",
+    "c-en-dezeen-534633b65d8b0a39b736-p2"
+   ],
+   "phrases": [
+    {
+     "text": "holds together",
+     "note": "（全体を）一つにまとめている、崩れずに成り立たせる。",
+     "example": "A single shade of terracotta holds together the kitchen and the terrace."
+    },
+    {
+     "text": "reads as",
+     "note": "（見る人に）〜として受け取られる、〜に見える。デザイン批評でよく使う。",
+     "example": "From the street, the new wing reads as a continuation of the old brick wall."
+    }
+   ],
+   "source": {
+    "name": "Dezeen",
+    "url": "https://dezeen.com/2026/12/30/wadhal-max-radford-stepwell-house",
+    "home": "https://www.dezeen.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   }
+  },
+  {
+   "id": "c-en-universetoday-e35829b98c043fc6c661",
+   "type": "read",
+   "lang": "en",
+   "level": "c1",
+   "topic": "sky",
+   "region": "space",
+   "body": {
+    "en": "The search for the universe's first stars keeps moving with new data from the James Webb Space Telescope. The evidence comes from an ancient galaxy called Hebe, seen as it was when the universe was only 440 million years old. Hebe seems to hold a very large number of stars that match what models say the earliest stars should look like. It is a reminder that in this field a single faint galaxy, read carefully, can stand in for an entire era."
+   },
+   "words": [
+    "c-en-universetoday-e35829b98c043fc6c661-p1"
+   ],
+   "phrases": [
+    {
+     "text": "stand in for",
+     "note": "〜の代わりを務める、〜を代表する。一つの例が全体を象徴するときにも使う。",
+     "example": "In the exhibition, one battered chair can stand in for a whole decade of postwar furniture."
+    }
+   ],
+   "source": {
+    "name": "Universe Today",
+    "url": "https://universetoday.com/articles/jwst-spies-more-of-the-earliest-stars-in-the-universe",
+    "home": "https://www.universetoday.com/"
+   },
+   "text": {
+    "kind": "summary-link"
+   }
+  }
+ ]
+}
