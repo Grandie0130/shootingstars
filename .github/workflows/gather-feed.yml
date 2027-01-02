@@ -1,0 +1,51 @@
+# New SIDEREAL feed, step 3: gather raw material once a day.
+# Data only: writes to the feed-data branch (created on the first run) and never
+# touches main or the live site. The code comes from the planning branch until launch.
+name: Gather feed (new version, data only)
+
+on:
+  schedule:
+    - cron: '23 22 * * *'   # 06:23 Taiwan time
+  workflow_dispatch:
+
+permissions:
+  contents: write           # only to push the feed-data branch
+
+concurrency:
+  group: gather-feed
+  cancel-in-progress: false
+
+jobs:
+  gather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Code (planning branch, read only)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with: { ref: claude/plan-feed-redesign, path: code, persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - name: Install and test the rules
+        working-directory: code
+        run: |
+          npm ci --ignore-scripts
+          node pipeline/test-rules.mjs
+      - name: Data branch
+        run: |
+          mkdir data && cd data
+          git init -q
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads origin feed-data >/dev/null; then
+            git fetch -q --depth 1 origin feed-data && git checkout -q feed-data
+          else
+            git checkout -q --orphan feed-data
+            printf '# feed-data\n\nDaily raw material for the new SIDEREAL feed, written by .github/workflows/gather-feed.yml on main. Not used by the live site yet.\n' > README.md
+          fi
+      - name: Gather
+        run: node code/pipeline/gather.mjs --out "$GITHUB_WORKSPACE/data"
+      - name: Save
+        working-directory: data
+        run: |
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Gathered $(date -u +%F)" || exit 0
+          git push -q origin feed-data
