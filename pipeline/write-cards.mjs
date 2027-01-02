@@ -43,7 +43,7 @@ for (const f of files) {
   for (const m of d.museums ?? []) if (m.check && (m.lang === 'en' || m.lang === 'ja')) pool.push({ kind: 'museum', ...m, museumName: { met: 'The Metropolitan Museum of Art', aic: 'Art Institute of Chicago', cleveland: 'Cleveland Museum of Art' }[m.museum] ?? m.museum });
 }
 const seenUrl = new Set();
-const uniq = pool.filter(p => { const k = p.kind === 'museum' ? p.source : p.url; if (seenUrl.has(k)) return false; seenUrl.add(k); return true; });
+const uniq = pool.filter(p => { const k = p.kind === 'museum' ? p.source : p.url, t = `${p.lang}:${String(p.title).toLowerCase().trim()}`; if (seenUrl.has(k) || seenUrl.has(t)) return false; seenUrl.add(k); seenUrl.add(t); return true; });   // one card per title (a pair of screens is one work)
 
 const client = makeClient();
 const cards = [], words = [], skipped = [], failed = [];
@@ -60,10 +60,14 @@ for (const lang of ['en', 'ja']) {
     if (src.kind === 'article') {
       const body = await articleText(src.url);
       console.log(`  material ${safe(src.title).slice(0, 60)}: page text ${body.length} chars`);
-      src.summary = [src.summary, body].filter(Boolean).join('\n');
+      src.summary = [src.summary, src.body, body].filter(Boolean).join('\n').slice(0, 6000);
       material = `${src.title}\n${src.summary}`;
       if (material.length < 200) { skipped.push({ id: src.id, title: src.title, why: 'source text too short to write 60 words without guessing' }); continue; }
-    } else material = `${src.title} ${src.author ?? ''} ${src.era ?? ''} ${src.region ?? ''} ${src.museumName} ${src.license}`;
+    } else {
+      // A reading card needs something true to say: only objects with the museum's own description.
+      if (!src.about || src.about.length < 150) { skipped.push({ id: src.id, title: src.title, why: 'museum record has no description (kept for image games in step 8)' }); continue; }
+      material = `${src.title} ${src.author ?? ''} ${src.era ?? ''} ${src.region ?? ''} ${src.museumName} ${src.license}\n${src.about}`;
+    }
     let card = null, problems = [], extra = '';
     for (let attempt = 1; attempt <= 2; attempt++) {
       calls++; langCalls++;
@@ -93,6 +97,10 @@ for (const lang of ['en', 'ja']) {
 const rep = repeatedSentences(cards);
 mkdirSync(dirname(out), { recursive: true });
 // Same cards in the daily feed format, so validate-feed.mjs can check them.
+// Deliver order: no topic three times in a row (the real order comes from the step 5 schedule).
+const ordered = []; const rest = [...cards];
+while (rest.length) { const l2 = ordered.slice(-2).map(c => c.topic); const i = rest.findIndex(c => !(l2.length === 2 && l2[0] === l2[1] && l2[0] === c.topic)); ordered.push(rest.splice(i < 0 ? 0 : i, 1)[0]); }
+cards.splice(0, cards.length, ...ordered);
 const feed = { version: 1, date: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' }), generatedAt: new Date().toISOString(), words, news: [], cards: cards.map(({ _source, ...c }) => c) };
 writeFileSync(out.replace(/\.json$/, '') + '.feed.json', JSON.stringify(feed, null, 1));
 writeFileSync(out, JSON.stringify({ cards, words, skipped, failed, repeated: rep, calls }, null, 1));

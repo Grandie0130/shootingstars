@@ -64,6 +64,7 @@ export function parseFeed(xml) {
       title: stripHtml(text(it.title)),
       url: text(it.link) || text(it.guid),
       text: stripHtml(text(it.description) || text(it['content:encoded'])),
+      full: stripHtml(text(it['content:encoded']) || ''),
       published: text(it.pubDate) || text(it['dc:date']),
       image: pickImage(it),
       categories: arr(it.category).map((c) => text(c).trim()).filter(Boolean),

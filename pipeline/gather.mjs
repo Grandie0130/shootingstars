@@ -73,7 +73,7 @@ async function gatherFeed(src) {
       items: [...kept, ...flagged].map(it => ({
         layer1: it.layer1 ?? null, match: it.match ?? null,
         id: `${src.id}:${key(it.url)}`, sourceId: src.id, source: src.name, home: src.home, lang: src.lang, topics: src.topics, region: src.region,
-        title: it.title, url: normUrl(it.url), summary: (it.text || '').slice(0, 900), published: new Date(Date.parse(it.published)).toISOString(),
+        title: it.title, url: normUrl(it.url), summary: (it.text || '').slice(0, 900), ...(it.full && it.full.length > (it.text || '').length + 200 ? { body: it.full.slice(0, 5000) } : {}), published: new Date(Date.parse(it.published)).toISOString(),
         categories: it.categories ?? [],
         image: src.images === 'show' ? it.image ?? null : null,
       })),
@@ -86,6 +86,8 @@ async function gatherFeed(src) {
 // ---- museums: only objects whose own record says CC0 / public domain ----
 const MUSEUM_QUERIES = { fa: ['Iran', 'Persian', 'Afghanistan'], th: ['Thailand', 'Thai'], ja: ['Japan'], en: ['design', 'interior', 'poster'] };
 const pick = (list, n, salt) => [...list].sort((a, b) => key(`${salt}${a}`).localeCompare(key(`${salt}${b}`))).slice(0, n);
+// Museum's own description (Cleveland, Chicago); the Met's API has none.
+const stripTags = s => String(s ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#\d+;|&\w+;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 2500);
 async function museumObjects(m, lang, q, n) {
   const out = [];
   if (m.type === 'met') {
@@ -97,11 +99,11 @@ async function museumObjects(m, lang, q, n) {
     }
   } else if (m.type === 'cleveland') {
     const s = await get(`${m.search}?cc0=1&has_image=1&q=${encodeURIComponent(q)}&limit=${n * 3}`, { as: 'json' });
-    for (const o of pick(s.data ?? [], n, date)) if (o.share_license_status === 'CC0' && o.images?.web?.url) out.push({ title: o.title, author: o.creators?.[0]?.description || `Unknown (${o.culture?.[0] || 'unknown'})`, era: o.creation_date, region: o.culture?.[0], url: o.images.web.url, source: o.url, license: 'cc0' });
+    for (const o of pick(s.data ?? [], n, date)) if (o.share_license_status === 'CC0' && o.images?.web?.url) out.push({ about: stripTags([o.wall_description, o.description, o.did_you_know].filter(Boolean).join(' ')), title: o.title, author: o.creators?.[0]?.description || `Unknown (${o.culture?.[0] || 'unknown'})`, era: o.creation_date, region: o.culture?.[0], url: o.images.web.url, source: o.url, license: 'cc0' });
   } else if (m.type === 'aic') {
-    const s = await get(`${m.search}?q=${encodeURIComponent(q)}&query[term][is_public_domain]=true&fields=id,title,artist_display,date_display,place_of_origin,image_id,is_public_domain&limit=${n * 3}`, { as: 'json' });
+    const s = await get(`${m.search}?q=${encodeURIComponent(q)}&query[term][is_public_domain]=true&fields=id,title,artist_display,date_display,place_of_origin,image_id,is_public_domain,description,short_description&limit=${n * 3}`, { as: 'json' });
     const iiif = s.config?.iiif_url || 'https://www.artic.edu/iiif/2';
-    for (const o of pick(s.data ?? [], n, date)) if (o.is_public_domain === true && o.image_id) out.push({ title: o.title, author: o.artist_display || 'Unknown', era: o.date_display, region: o.place_of_origin, url: `${iiif}/${o.image_id}/full/843,/0/default.jpg`, source: `https://www.artic.edu/artworks/${o.id}`, license: 'cc0' });
+    for (const o of pick(s.data ?? [], n, date)) if (o.is_public_domain === true && o.image_id) out.push({ about: stripTags([o.short_description, o.description].filter(Boolean).join(' ')), title: o.title, author: o.artist_display || 'Unknown', era: o.date_display, region: o.place_of_origin, url: `${iiif}/${o.image_id}/full/843,/0/default.jpg`, source: `https://www.artic.edu/artworks/${o.id}`, license: 'cc0' });
   }
   return out.map(x => ({ ...x, museum: m.id, lang, query: q, topic: museumTopic(x.title), id: `${m.id}:${key(x.source)}` }));
 }

@@ -34,7 +34,7 @@ export function makeClient(apiKey = process.env.ANTHROPIC_API_KEY) {
 // source: { kind: 'article'|'museum', title, summary?, source, museum?, author?, era?, region? }
 export async function writeCard(client, w, lang, source, extra = '') {
   const material = source.kind === 'museum'
-    ? `Museum record: ${JSON.stringify({ title: source.title, maker: source.author, date: source.era, place: source.region, museum: source.museumName, licence: source.license })}`
+    ? `Museum record: ${JSON.stringify({ title: source.title, maker: source.author, date: source.era, place: source.region, museum: source.museumName, licence: source.license })}\nMuseum's description: ${String(source.about ?? '').slice(0, 2500)}`
     : `Article from ${source.sourceName}:\nTitle: ${String(source.title).slice(0, 300)}\nSummary: ${String(source.summary ?? '').slice(0, 1200)}`;
   const resp = await client.messages.create({
     model: w.model,

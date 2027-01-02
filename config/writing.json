@@ -37,7 +37,7 @@
     "zh = a faithful translation of your text into Traditional Chinese as used in Taiwan, sentence by sentence, with the same numbers. Nothing added.",
     "Set skip to true (and say why in skipReason) if the source is not really about the work (a shopping list, an event schedule), is too thin to say anything true, or a museum record has no title or author."
   ],
-  "museum": "For a museum object you only have its record (title, maker, date, place, museum). Write about what such an object is and what to look at, using only the record. Do not describe colours, figures or details you cannot know from the record. Mention the museum and that the image is public domain or CC0.",
+  "museum": "For a museum object you have its record and the museum's own description. Write about what to look at, using only those. Do not describe colours, figures or details that are not in them, and never write about what the record does not say (no 'the record only tells us'). Mention the museum and that the image is public domain or CC0.",
   "bannedSentences": [
     "let's learn",
     "let us learn",
