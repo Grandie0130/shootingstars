@@ -46,3 +46,12 @@ main:focus { outline: none; }
 
 .credit { font-size: 0.875rem; color: var(--muted); margin: 0 0 8px; overflow-wrap: anywhere; }
 .credit a { color: var(--link); }
+
+/* Stop card after each round (step 11) */
+.stop { border: 1px solid var(--line); border-radius: 12px; padding: 20px 16px; margin: 0 0 24px; text-align: center; }
+.stop h2 { font: 600 1.125rem/1.5 var(--serif); margin: 0 0 8px; }
+.stop p { margin: 0 0 16px; color: var(--fg); }
+.stop-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn { min-height: 3rem; min-width: 2.75rem; padding: 0 20px; border-radius: 999px; border: 1px solid var(--link); background: var(--link); color: var(--bg); font: 600 1rem/1 var(--sans); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--link); }
+.btn:active { transform: scale(.97); }

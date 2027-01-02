@@ -135,7 +135,7 @@ try {
     await p.goto(BASE + 'journal/#/'); await p.waitForTimeout(1500);
     await p.goto(BASE); await p.waitForSelector('.news li');
     const keys = await p.evaluate(async () => { const out = []; for (const n of await caches.keys()) for (const r of await (await caches.open(n)).keys()) out.push(new URL(r.url).pathname); return out; });
-    ok(keys.length > 0 && keys.length <= 8 && !keys.some(k => k.includes('/journal/') || k.includes('/data/issues/')), `cache holds ${keys.length} fixed entries, no journal pages: ${keys.join(' ')}`);
+    ok(keys.length > 0 && keys.length <= 10 && !keys.some(k => k.includes('/journal/') || k.includes('/data/issues/')), `cache holds ${keys.length} fixed entries, no journal pages: ${keys.join(' ')}`);
     await ctx.close();
   }
 

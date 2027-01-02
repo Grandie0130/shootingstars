@@ -1,6 +1,6 @@
 // Service worker (step 10): network first, the last copy when offline. Step 29 adds real offline reading.
-const CACHE = 'sidereal-shell-v2';
-const SHELL = ['./', 'index.html', 'app/main.js', 'app/app.css', 'manifest.webmanifest', 'icons/icon-192.png'];
+const CACHE = 'sidereal-shell-v3';
+const SHELL = ['./', 'index.html', 'app/main.js', 'app/lib/schedule.mjs', 'app/app.css', 'app/schedule.json', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

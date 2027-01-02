@@ -3,7 +3,7 @@ name: app-test
 on:
   push:
     branches: [claude/plan-feed-redesign]
-    paths: [site/**, pipeline/test-app.mjs, pipeline/serve.mjs, data/examples/feed.sample.json, .github/workflows/app-test.yml]
+    paths: [site/**, pipeline/test-app.mjs, pipeline/test-play.mjs, pipeline/serve.mjs, data/examples/feed.sample.json, .github/workflows/app-test.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +21,8 @@ jobs:
         run: npm install --no-save --ignore-scripts playwright@1 && npx playwright install --with-deps chromium
       - name: Browser checks
         run: node pipeline/test-app.mjs --shots shots
+      - name: 遊戲 tab checks (step 11)
+        run: node pipeline/test-play.mjs --shots shots
       - name: The site is served over HTTPS only (plain HTTP redirects)
         run: |
           code=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://grandie0130.github.io/shootingstars/)
