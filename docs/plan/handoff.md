@@ -37,3 +37,10 @@
 
 ## 工作規則（使用者要求，最優先）
 - 35 步做完前不結束回合；只有方向、合格條件、花費超出預估才問。詳見 mistakes.md 的檢討。
+
+## 2027-01-02 第 5、6 步進行中
+- 第 5 步（排程）：第 1 輪語言通過、使用者退件；第 2 輪兩位都通過（部分重審）。下一步：最後一輪完整審（語言、使用者），再給程式碼審核員（a038300b21d2a5571）。報告 docs/plan/schedule-report.md。
+- 送審中的故意放錯先記在 scratchpad 的 planted-pending.md，整輪審完才併進 docs/plan/planted-errors.md（審核員看得到 repo）。
+- 第 6 步（英日寫卡）：`config/writing.json`（規則）、`pipeline/lib/write.mjs`（模型）、`pipeline/lib/check-card.mjs`（字數、說法、例句語言、數字、抄寫長度、重複句）、`pipeline/write-cards.mjs`、`.github/workflows/write-test.yml`（先重新抓一次再寫 10 英 10 日，再跑 validate-feed）。
+  - Dezeen、sorae 網頁擋 GitHub（403），所以材料用 RSS 全文（`body` 欄）和博物館說明（`about` 欄，Met 沒有）；沒有說明的藏品不寫閱讀卡，留給第 8 步看圖題。
+  - 舊資料用 `pipeline/lib/recheck.mjs` 以目前規則再篩一次。
