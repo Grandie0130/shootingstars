@@ -1,16 +1,14 @@
 {
- "updated": "2027-01-02T03:12:28Z",
- "state": "waiting",
- "stateText": "等你回覆",
- "doing": "加入收藏板、口味地圖、策展系列、分享圖卡，甘特圖改成 35 步，品質保證也補上了。等你確認後開始第 1 步。",
+ "updated": "2027-01-02T03:15:25Z",
+ "state": "working",
+ "stateText": "進行中",
+ "doing": "第 1 步：設計卡片、生字、最新消息的資料格式，寫 20 張範例和自動檢查程式。",
  "scale": "中型（約 35 步）",
  "cost": {
   "usd": null,
   "note": "預估 US$ 252～394（35 步）。規劃階段的實際花費還沒計入。"
  },
- "pending": [
-  "確認品質保證（qa.md）和審核員（reviewers.md），就開始第 1 步"
- ],
+ "pending": [],
  "docs": [
   {
    "name": "調查報告",
@@ -49,7 +47,7 @@
   {
    "n": 0,
    "name": "開工前：事前調查、企劃書、甘特圖",
-   "status": "doing",
+   "status": "done",
    "estMin": 90,
    "actMin": null,
    "estTok": 300,
@@ -61,7 +59,7 @@
   {
    "n": 1,
    "name": "資料格式：卡片、生字、語言程度、授權欄位",
-   "status": "todo",
+   "status": "doing",
    "estMin": 60,
    "estTok": 300,
    "estRej": 1,
@@ -358,22 +356,22 @@
   },
   {
    "n": 34,
-   "name": "你的試用",
+   "name": "整體審查、上線",
+   "status": "todo",
+   "estMin": 120,
+   "estTok": 700,
+   "estRej": 1,
+   "rej": 0
+  },
+  {
+   "n": 35,
+   "name": "你的試用和最後的報告",
    "status": "todo",
    "estMin": 30,
    "estTok": 100,
    "estRej": 0,
    "rej": 0,
    "user": true
-  },
-  {
-   "n": 35,
-   "name": "整體審查、上線、最後的報告",
-   "status": "todo",
-   "estMin": 120,
-   "estTok": 700,
-   "estRej": 1,
-   "rej": 0
   }
  ],
  "reviews": []
