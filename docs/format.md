@@ -39,7 +39,7 @@
 ## 卡片（`cards`）
 | 類型 | 說明 | 額外欄位 |
 | --- | --- | --- |
-| `word` | 起點卡：一個字加圖加發音（任何語言都要有圖） | `body`（外語和 `zh`）、`image` |
+| `word` | 起點卡：一個字加圖加發音（任何語言都要有圖） | `body`（只有外語）、`image`；泰語、波斯語卡可以有 `meaning`（en、ja）和 `bodyRom` |
 | `read` | 閱讀卡：短語、句子或英日的道地短文 | `body`；`phrases`：`[{text, note, example}]`，值得學的說法、說明（卡片的語言）和例句。英日閱讀卡必須有 1～3 個，每個都要有例句 |
 | `art` | 作品卡：一定要有開放授權圖 | `body`、`image` |
 | `quiz` | 遊戲卡 | `quiz.kind`：`pick-image`（看圖選字，要有圖）、`listen`（聽音選字）、`cloze`（挖空）、`look`（美感題，看的任務）；`quiz.prompt`（`en`、`ja`）；`quiz.options` 剛好 3 個、不能重複、不能是空的；`quiz.answer` 是 0～2；`quiz.after` 是答完才顯示的說明，美感題（`look`）一定要有，含 `en` 和 `ja`。看圖和聽音的選項是生字 `id`，也要列在 `words` 裡。 |
