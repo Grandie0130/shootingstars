@@ -76,6 +76,13 @@ for (const t of Object.keys(count(uniq, 'topic'))) {
   if (liked - base > settings.boostCapPoints + 1e-9) fail(`liking ${t} raised its share by ${((liked - base) * 100).toFixed(0)} points`);
   if (over.length) fail(`liking ${t}: ${over.length} round(s) went over the cap because of the like`);
 }
+// A language set to 0% never appears.
+for (const l of Object.keys(settings.langRatio)) {
+  const zero = { ...settings, langRatio: { ...settings.langRatio, [l]: 0 } };
+  const n = run(30, zero).flatMap(x => x.r).filter(c => c.lang === l).length;
+  console.log(`${l} set to 0%: ${n} card(s) in 30 rounds`);
+  if (n) fail(`${l} set to 0% still shows ${n} card(s)`);
+}
 // "Less of this" (taste -1) must lower a topic's share.
 for (const t of Object.keys(count(uniq, 'topic'))) {
   const share = rs => rs.flatMap(x => x.r).filter(c => c.topic === t).length / rs.flatMap(x => x.r).length;

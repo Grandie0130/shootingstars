@@ -44,7 +44,7 @@ export function langQuota(settings, available, turn = 0) {
   return q;
 }
 
-function buildRound(pool, settings, history, taste, seed) {
+function buildRound(pool, settings, history, taste, seed, allowShift = false) {
   const rand = rng(seed);
   // How many rounds ago each card was shown (Infinity = never). Cards from the last 2 rounds never come back;
   // cards seen within avoidRepeatRounds may come back, oldest first, when fresh cards cannot keep the
@@ -55,10 +55,12 @@ function buildRound(pool, settings, history, taste, seed) {
   let quota = langQuota(settings, all, history.rounds.length);
   // Half of the tries move one card between languages (still inside the ±10% the owner allows),
   // so a language with few topics does not force a topic over its cap.
-  if (rand() < 0.5) {
-    const ls = Object.keys(quota).filter(l => quota[l] > 0), to = Object.keys(quota);
+  let shifted = 0;
+  if (allowShift && rand() < 0.5) {
+    // Never into a language the owner set to 0%.
+    const ls = Object.keys(quota).filter(l => quota[l] > 0), to = Object.keys(quota).filter(l => (settings.langRatio[l] ?? 0) > 0);
     const from = ls[Math.floor(rand() * ls.length)], dest = to[Math.floor(rand() * to.length)];
-    if (from && dest && from !== dest) { quota[from]--; quota[dest]++; }
+    if (from && dest && from !== dest) { quota[from]--; quota[dest]++; shifted = 1; }
   }
   const available = all.filter(c => c.ago > 2);
   // Topic cap from every topic in the pool (not only the fresh ones), so it does not loosen as cards are used up.
@@ -87,7 +89,7 @@ function buildRound(pool, settings, history, taste, seed) {
     // When the rules cannot all be met, give way in this order: the topic cap (keeping the no-run rule), then the language quota.
     if (!cands.length) cands = available.filter(c => !used.has(c.id) && (quota[c.lang] ?? 0) > 0 && c.topic !== blocked && !(c.obituary && obits >= settings.obituaryMax) && !(c.museum && museumsIn >= (settings.museumMax ?? Infinity)) && !sameTitle(c));
     // Fallbacks never break the obituary or museum limits or repeat a title: a shorter round is better.
-    const hard = c => !(c.obituary && obits >= settings.obituaryMax) && !(c.museum && museumsIn >= (settings.museumMax ?? Infinity)) && !sameTitle(c);
+    const hard = c => (settings.langRatio[c.lang] ?? 0) > 0 && !(c.obituary && obits >= settings.obituaryMax) && !(c.museum && museumsIn >= (settings.museumMax ?? Infinity)) && !sameTitle(c);
     if (!cands.length) cands = available.filter(c => !used.has(c.id) && c.topic !== blocked && (count[c.topic] ?? 0) < capOf(c.topic) && hard(c));
     if (!cands.length) cands = all.filter(c => !used.has(c.id) && c.topic !== blocked && hard(c));
     if (!cands.length) break;
@@ -109,7 +111,7 @@ function buildRound(pool, settings, history, taste, seed) {
     if (pick.museum) museumsIn++;
     if (pick.title) titles.add(String(pick.title).toLowerCase());
   }
-  return { round, cap, all, prevTail, capOf };
+  return { round, cap, all, prevTail, capOf, shifted };
 }
 
 // Rule breaks in a round (0 = all rules met). Used to choose the best of several tries.
@@ -139,8 +141,10 @@ export function nextRound(pool, settings, history = { rounds: [] }, taste = {}, 
   const pickBest = (tasteNow, extra = () => 0) => {
     let best = null;
     for (let t = 0; t < tries; t++) {
-      const { round, cap, prevTail, capOf } = buildRound(pool, settings, history, tasteNow, seed * 7919 + t);
-      const p = roundProblems(round, settings, cap, prevTail, capOf) + extra(round, cap);
+      // The first try keeps the owner's ratio exactly; later tries may move one card (a small cost), so a move
+      // is only chosen when the exact ratio cannot avoid breaking a rule.
+      const { round, cap, prevTail, capOf, shifted } = buildRound(pool, settings, history, tasteNow, seed * 7919 + t, t > 0);
+      const p = roundProblems(round, settings, cap, prevTail, capOf) + extra(round, cap) + shifted;
       if (!best || p < best.p) best = { round, p };
       if (p === 0) break;
     }
