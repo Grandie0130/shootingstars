@@ -3,6 +3,7 @@ const FEED = 'data/feed/latest.json';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const safeUrl = u => (/^https:\/\//.test(String(u ?? '')) ? String(u) : '');
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const LANG_NAME = { en: 'English', ja: '日本語', th: 'ไทย', fa: 'فارسی' };
 
 const LICENCE = { cc0: 'CC0', 'public-domain': '公有領域', 'cc-by': 'CC BY', 'cc-by-sa': 'CC BY-SA' };
@@ -38,7 +39,7 @@ function cardHtml(c) {
   const img = c.image && safeUrl(c.image.url) ? `<img src="${esc(safeUrl(c.image.url))}" alt="${esc(c.image.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '';
   return `<article class="card" lang="${esc(c.lang)}">${img}<div class="in">
     <p class="text"${c.dir === 'rtl' ? ' dir="rtl"' : ''}>${esc(text)}</p>
-    ${img ? `<p class="credit" lang="en">圖：${esc(c.image.title)} · ${esc(c.image.author)} · ${safeUrl(c.image.source) ? `<a href="${esc(safeUrl(c.image.source))}" target="_blank" rel="noopener noreferrer">${esc(LICENCE[c.image.license] ?? c.image.license)}</a>` : esc(LICENCE[c.image.license] ?? c.image.license)}</p>` : ''}
+    ${img ? `<p class="credit">圖：<span lang="en">${esc(c.image.title)}</span> · <span lang="en">${esc(c.image.author)}</span> · ${safeUrl(c.image.source) ? `<a href="${esc(safeUrl(c.image.source))}" target="_blank" rel="noopener noreferrer">來源 ${esc(host(c.image.source))}</a> · ` : ''}${esc(LICENCE[c.image.license] ?? c.image.license)}</p>` : ''}
     <div class="meta"><span>${esc(LANG_NAME[c.lang] ?? '')}</span>${safeUrl(c.source?.url) ? `<a href="${esc(safeUrl(c.source.url))}" target="_blank" rel="noopener noreferrer">${esc(c.source.name)}</a>` : ''}</div>
   </div></article>`;
 }
