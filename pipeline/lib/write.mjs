@@ -36,12 +36,14 @@ export async function writeCard(client, w, lang, source, extra = '') {
   const material = source.kind === 'museum'
     ? `Museum record: ${JSON.stringify({ title: source.title, maker: source.author, date: source.era, place: source.region, museum: source.museumName, licence: source.license })}`
     : `Article from ${source.sourceName}:\nTitle: ${String(source.title).slice(0, 300)}\nSummary: ${String(source.summary ?? '').slice(0, 1200)}`;
-  const resp = await client.messages.parse({
+  const resp = await client.messages.create({
     model: w.model,
-    max_tokens: 3000,
+    max_tokens: 8000,
     output_config: { format: zodOutputFormat(Card) },
     system: systemPrompt(w, lang),
     messages: [{ role: 'user', content: material + (extra ? `\n\n${extra}` : '') }],
   });
-  return resp.parsed_output;
+  const text = resp.content.filter(b => b.type === 'text').map(b => b.text).join('');
+  try { return Card.parse(JSON.parse(text)); }
+  catch (e) { throw new Error(`answer not usable (stop_reason ${resp.stop_reason}, ${resp.usage?.output_tokens} output tokens, ${text.length} chars): ${String(e.message).slice(0, 120)}`); }
 }

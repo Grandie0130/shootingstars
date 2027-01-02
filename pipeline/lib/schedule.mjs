@@ -66,6 +66,9 @@ function buildRound(pool, settings, history, taste, seed) {
   let museumsIn = 0;
   // Disliked topics (taste < 0) get a lower cap: at -1 only one card per round.
   const capOf = t => (taste[t] ?? 0) < 0 ? Math.max(1, Math.floor(cap * (1 + taste[t]))) : cap;
+  // Cards a topic will get anyway: a language whose other cards cannot fill its quota must use this topic.
+  const reserved = {};
+  for (const t of new Set(available.map(c => c.topic))) reserved[t] = Object.entries(quota).reduce((n, [l, q]) => n + Math.max(0, q - available.filter(c => c.lang === l && c.topic !== t).length), 0);
   const round = [], count = {}, used = new Set();
   let obits = 0;
   for (let i = 0; i < settings.roundSize; i++) {
@@ -85,7 +88,7 @@ function buildRound(pool, settings, history, taste, seed) {
     const score = c => {
       let s = -1.5 * (count[c.topic] ?? 0);                       // spread topics
       const tv = Math.min(1, Math.max(-1, taste[c.topic] ?? 0));
-      if (tv < 0 || (count[c.topic] ?? 0) < cap) s += 2 * tv;     // liked topics earlier (only up to the cap), disliked later
+      if (tv < 0 || (count[c.topic] ?? 0) + (reserved[c.topic] ?? 0) < cap) s += 2 * tv;     // liked topics earlier (only up to the cap), disliked later
       if (!none.has(c.region) && !home.has(c.region) && !recentRegions.has(c.region) && !roundRegions.has(c.region)) s += 2;  // a region not seen lately
       else if (!none.has(c.region) && !roundRegions.has(c.region)) s += 0.5;
       if (c.ago !== Infinity) s -= 8 - 4 * Math.min(1, c.ago / settings.avoidRepeatRounds);  // cards never shown first; repeats oldest first
