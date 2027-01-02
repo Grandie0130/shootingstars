@@ -52,7 +52,14 @@ function buildRound(pool, settings, history, taste, seed) {
   const ago = new Map();
   history.rounds.forEach((r, i) => r.forEach(id => ago.set(id, history.rounds.length - i)));
   const all = pool.map(c => ({ ...c, region: normRegion(c.region), ago: ago.get(c.id) ?? Infinity }));
-  const quota = langQuota(settings, all, history.rounds.length);
+  let quota = langQuota(settings, all, history.rounds.length);
+  // Half of the tries move one card between languages (still inside the ±10% the owner allows),
+  // so a language with few topics does not force a topic over its cap.
+  if (rand() < 0.5) {
+    const ls = Object.keys(quota).filter(l => quota[l] > 0), to = Object.keys(quota);
+    const from = ls[Math.floor(rand() * ls.length)], dest = to[Math.floor(rand() * to.length)];
+    if (from && dest && from !== dest) { quota[from]--; quota[dest]++; }
+  }
   const available = all.filter(c => c.ago > 2);
   // Topic cap from every topic in the pool (not only the fresh ones), so it does not loosen as cards are used up.
   const topics = [...new Set(all.map(c => c.topic))];
