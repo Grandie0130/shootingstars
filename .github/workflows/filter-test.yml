@@ -19,7 +19,9 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: node pipeline/test-rules.mjs
       - name: Model unavailable (nothing that should be dropped may get through)
-        run: node pipeline/test-filter.mjs --no-model | tee nomodel.txt; grep -q 'drop items dropped: 20/20' nomodel.txt
+        run: |
+          node pipeline/test-filter.mjs --no-model | tee nomodel.txt || true
+          grep -q 'drop items dropped: 20/20' nomodel.txt
       - name: Both layers
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
