@@ -60,7 +60,7 @@ function cardHtml(c, i = 0) {
   if (!im) return `<article class="plate type" data-id="${esc(c.id)}"><div class="mat"${rtl}><span class="mark" aria-hidden="true">“</span>${body}</div>${head}${src}</article>`;
   return `<article class="plate" data-id="${esc(c.id)}"><div class="mat"><img src="${esc(safeUrl(im.url))}" alt="${esc(im.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
     ${head}${body}
-    <p class="credit">圖：<span lang="en">${esc(im.title)}</span> · <span lang="en">${esc(im.author)}</span> · ${link(im.source, `來源 ${esc(host(im.source))}`)} · ${esc(LICENCE[im.license] ?? im.license)}</p>${src}</article>`;
+    <p class="credit">圖：<span lang="en">${esc(im.title)}</span> · <span lang="en">${esc(im.author)}</span> · ${link(im.source, `來源 ${esc(host(im.source))}`)} · ${esc(LICENCE[im.license] ?? im.license)}${c.source?.url ? `<br>${link(c.source.url, `原文：${esc(c.source.name)}`)}` : ''}</p></article>`;
 }
 
 // ---- 遊戲 tab (step 11): rounds picked by the diversity schedule, a stop card after each round ----
@@ -171,6 +171,12 @@ async function start() {
   route();
 }
 start();
+
+// Landscape pictures run edge to edge, so they stay large on a narrow phone.
+document.addEventListener('load', e => {
+  const img = e.target;
+  if (img.tagName === 'IMG' && img.parentElement?.classList.contains('mat') && img.naturalWidth > img.naturalHeight * 1.15) img.parentElement.classList.add('wide');
+}, true);
 
 // ---- Palette picker: five palettes, each with a night and a day version that follows the phone's setting ----
 const PALETTES = [

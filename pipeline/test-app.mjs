@@ -109,6 +109,49 @@ try {
     }
   }
 
+  // 3a. Step 10B: pictures first, and the palette picker.
+  {
+    const [ctx, p] = await page({ colorScheme: 'dark' });
+    await p.goto(BASE);
+    await p.waitForSelector('.news li');
+    const news = await p.evaluate(() => ({ cover: !!document.querySelector('.cover > img'), coverH: document.querySelector('.cover')?.getBoundingClientRect().height ?? 0, thumbs: document.querySelectorAll('.news .thumb').length, withImg: 0 }));
+    const sampleNews = JSON.parse(sample).news.filter(n => n.image);
+    ok(news.cover && news.coverH >= 740 * 0.6 && news.thumbs === sampleNews.length - 1, `最新消息 opens with a full-width cover picture (${Math.round(news.coverH)} px tall) and ${news.thumbs} thumbnails for the other news with pictures`);
+    await p.click('#tab-play'); await p.waitForSelector('.plate');
+    await p.evaluate(async () => { for (const i of document.querySelectorAll('.plate img')) { i.loading = 'eager'; if (!i.complete) await new Promise(r => { i.onload = i.onerror = r; }); } });
+    const plates = await p.evaluate(() => [...document.querySelectorAll('.plate')].map(a => { const img = a.querySelector('.mat img'); const r = a.getBoundingClientRect(); return { img: !!img, share: img ? img.getBoundingClientRect().height / r.height : 0, wide: img ? img.getBoundingClientRect().width / a.querySelector('.mat').getBoundingClientRect().width : 0 }; }));
+    ok(plates[0]?.img, 'a round opens with a picture card');
+    const low = plates.filter(x => x.img && (x.share < 0.5 || x.wide < 0.9));
+    ok(plates.some(x => x.img) && !low.length, `on every picture card the picture is at least half the card's height and fills its width (lowest ${Math.min(...plates.filter(x => x.img).map(x => x.share)).toFixed(2)})`);
+    // Palette: change at once, kept on reload.
+    await p.click('#pal-btn'); await p.waitForSelector('.pal-opt');
+    ok(await p.locator('.pal-opt').count() === 5 && await p.locator('.pal-opt[aria-pressed="true"] .tick').evaluate(e => getComputedStyle(e, '::after').content.includes('使用中')), 'the picker lists 5 palettes and marks the current one with the word 使用中');
+    const ms = await p.evaluate(() => new Promise(res => { const b = document.querySelector('[data-pal="indigo"]'), t0 = performance.now(); b.click(); requestAnimationFrame(() => res({ t: performance.now() - t0, bg: getComputedStyle(document.body).backgroundColor })); }));
+    ok(ms.t < 100 && ms.bg === 'rgb(8, 19, 48)', `choosing 深靛與杏黃 repaints the page in ${Math.round(ms.t)} ms (${ms.bg})`);
+    await p.reload(); await p.waitForSelector('.plate');
+    ok(await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(8, 19, 48)', 'the chosen palette is still there after reopening');
+    await ctx.close();
+  }
+  {
+    // No flash: the palette is on the page before the first paint (set by the inline script in <head>).
+    const [ctx, p] = await page({ palette: 'ink' });
+    await p.addInitScript(() => document.addEventListener('readystatechange', () => { if (!window.__first) window.__first = document.documentElement.dataset.palette || 'none'; }, { once: true }));
+    await p.goto(BASE); await p.waitForSelector('.news li');
+    ok(await p.evaluate(() => window.__first) === 'ink', `palette is set before the page first draws (${await p.evaluate(() => window.__first)})`);
+    await ctx.close();
+  }
+  {
+    // Offline, the home-screen address (start_url ./#/) and #/play still open from the saved copy.
+    const [ctx, p] = await page();
+    await p.goto(BASE); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForSelector('.news li');
+    await ctx.setOffline(true);
+    for (const h of ['#/', '#/play']) {
+      const opened = await p.goto(BASE + h).then(() => p.waitForSelector('#tab-news', { timeout: 5000 }).then(() => true, () => false), () => false);
+      ok(opened, `offline: ${BASE}${h} opens from the saved copy`);
+    }
+    await ctx.close();
+  }
+
   // 3b. Phone text size at 125 %: still no sideways scrolling, and the text really got bigger.
   for (const hash of ['#/', '#/play']) {
     const [ctx, p] = await page();

@@ -102,6 +102,15 @@
 4. 深色、淺色模式都能讀，對比符合共2。
 5. 原本的天文網址還能打開，舊連結不會壞掉。
 
+## 10B　視覺設計：照原網頁排版、以圖為主、5 組配色（2027-01-02 使用者要求）
+> 使用者原話：「好醜喔，排版還是參考原本的網頁，以圖片為主啊。還有你的配色也不夠講究」「配色先上網找，提供5組配色讓使用者自己選，要都能對應。我剛剛給的意見都要有步驟和品質保證，也要審核」
+1. **照原網頁、以圖為主**：最新消息頂端是滿版大圖的封面故事（標題疊在圖上），其他每則有圖就附直式縮圖；遊戲分頁每一輪第一張是圖卡，有圖的卡圖片佔滿內容寬度、圖的高度至少是整張卡的一半；沒圖的卡用色塊和大字排版，不留空框。版面元素沿用原網頁：金色細線、外框錯位、小型大寫的標籤、斜體大標（Dispatches、Fin.）。驗證：Playwright 量圖高／卡高，拍 360 px 截圖和原網頁並排比。（無專家依據，以原網頁為準）
+2. **5 組配色，每組日夜兩版，都能對應**：共 10 種版本，每一種的所有文字對比至少 4.5:1（大字 3:1），分頁底線、按鈕外框這些有意義的圖形至少 3:1。驗證：test-app.mjs 逐一套用 10 種版本，量兩個分頁和配色表裡每一段文字；palettes.json 另用程式量圖形對比。[W-contrast][W-nontext]
+3. **自己選、馬上換、會記得**：右上角按鈕打開配色表，每組同時看到夜間、白天色樣和名稱；點了 0.1 秒內整頁換色，重新打開還是同一組，打開時不會先閃別的配色。目前使用的那組用「使用中」文字加粗框標示，不只靠顏色。白天或夜間跟著手機設定，不強迫深色。驗證：Playwright 點選、量時間、重新載入檢查；看初次繪製前是否已套用。[W-color][NNG-dark]
+4. **配色有出處、講究**：色值取自原網頁和和田三造《配色事典》的色票資料集，每組寫出出處；每組只用「底、字、一個強調色」加一個卡片底色，強調色在日夜兩版看得出是同一組的個性（色相相同或是同一組和田配色裡的顏色）；5 組的白天版彼此一眼分得出來。驗證：看 palettes.json 和 10 張截圖並排。[WADA][NNG-dark]
+5. **字體講究但不拖慢**：標題用 Bodoni Moda、英文 EB Garamond、中日文 Noto Serif 系列；字體還沒下載好時先用系統字（font-display: swap），慢速 4G 下 3 秒內仍看得到第一則。驗證：test-app.mjs 在 CI 載入真的字體和博物館圖片量時間。
+6. **第 10、11 步已通過的條件不退步**：44 px 點擊範圍、125% 字級不左右滑、停點卡、離線打開（含帶 # 的網址）都照舊通過。驗證：test-app.mjs、test-play.mjs 全部跑過。
+
 ## 11　「遊戲」分頁：卡片流和每輪停點
 1. 往上滑就出下一張，一輪 10～15 張後出現停點卡，寫這輪看了什麼；要按「再來一輪」才繼續。[NNG-scroll]
 2. 停點卡之後，頁尾（設定、關於）點得到，不會被無限內容擋住。[NNG-scroll]
@@ -286,6 +295,10 @@
 | --- | --- | --- | --- | --- |
 | W-target | W3C WAI | 網頁無障礙標準 | 可點的目標至少 24×24 CSS px（或間距夠） | https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html |
 | W-contrast | W3C WAI | 同上 | 文字對比至少 4.5:1，大字 3:1 | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html |
+| W-nontext | W3C WAI | 網頁無障礙標準 | 有意義的圖形（按鈕外框、狀態標示）對背景至少 3:1 | https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html |
+| W-color | W3C WAI | 同上 | 不能只靠顏色傳達資訊，要加文字或形狀 | https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html |
+| NNG-dark | Raluca Budiu，Nielsen Norman Group | 使用性研究 | 視力正常者用淺色模式表現較好，不建議預設深色，但強烈建議讓使用者自己切換 | https://www.nngroup.com/articles/dark-mode/ |
+| WADA | 和田三造《配色事典》（Seigensha），mattdesl 整理的色票資料集（MIT） | 配色 | 348 組經典配色、159 色；資料集說明換算成螢幕色和印刷色票仍有些差異 | https://github.com/mattdesl/dictionary-of-colour-combinations |
 | W-reflow | W3C WAI | 同上 | 320 CSS px 寬時內容不需要兩個方向捲動 | https://www.w3.org/WAI/WCAG22/Understanding/reflow.html |
 | W-alreq | W3C 國際化工作組 | 阿拉伯字母（含波斯文）排版需求 | 每段的基本方向要明確設定，雙向文字依 bidi 演算法 | https://www.w3.org/TR/alreq/ |
 | W-thai | W3C 國際化工作組 | 泰文排版需求 | 泰文字間不空格，斷行、選字需要特別處理 | https://www.w3.org/TR/thai-lreq/ |

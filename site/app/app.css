@@ -73,6 +73,7 @@ main:focus { outline: none; }
 .cover .tag { color: #D7D3CA; } .cover .tag b { color: var(--on-img-gold); border-color: var(--on-img-gold); }
 .src, .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 4px; font-size: 0.875rem; color: var(--muted); }
 .src a, .meta a, .credit a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--fg); text-decoration: none; }
+.credit a { margin: -0.625rem 0; }   /* 44 px to tap, without making the caption lines tall */
 .src a span, .meta a span, .credit a span { border-bottom: .5px solid var(--gold); line-height: 1.3; }
 .end-news { text-align: center; padding: 44px var(--pad) 8px; }
 .end-news .en { font: italic 2.25rem/1 var(--display); }
@@ -86,8 +87,9 @@ main:focus { outline: none; }
 .plate .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; }
 .plate .text { margin: 10px 0 0; font-size: 1.125rem; line-height: 1.85; overflow-wrap: anywhere; }
 .plate .text[dir="rtl"] { text-align: right; font-size: 1.25rem; line-height: 2.05; }
-.plate .credit { margin: 8px 0 0; font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; }
+.plate .credit { margin: 8px 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; }
 .plate:nth-child(3n+2) .mat:has(img) { padding: 0; border: none; outline: .5px solid var(--gold); outline-offset: 8px; margin: 8px; }
+.plate .mat.wide, .plate:nth-child(3n+2) .mat.wide:has(img) { margin: 0 calc(-1 * var(--pad)); padding: 10px 0; border: none; outline: none; border-block: .5px solid var(--gold); }
 /* A card without a picture is set as type on a coloured block, not an empty frame. */
 .plate.type .mat { padding: 34px 22px 26px; background: var(--card); }
 .plate.type .text { margin: 0; font-size: 1.375rem; line-height: 1.7; }
