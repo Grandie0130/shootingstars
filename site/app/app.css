@@ -54,15 +54,16 @@ main:focus { outline: none; }
 .section-head .en { font: italic 2.5rem/1 var(--display); }
 .section-head .date { font: 0.875rem/1 var(--display); letter-spacing: .22em; color: var(--gold); }
 .cover { position: relative; overflow: hidden; color: var(--on-img); background: #05070f; padding: 28px var(--pad) 24px; }
-.cover .bd { position: absolute; top: -120px; left: -120px; width: calc(100% + 240px); height: calc(100% + 240px); object-fit: cover; filter: blur(30px) saturate(1.15) brightness(.55); }   /* only the backdrop is blurred; the work itself is shown as it is */
-.cover .scrim { position: absolute; inset: 0; background: rgba(4, 6, 16, .62); }
+.cover .bd { max-width: none; position: absolute; top: -120px; left: -120px; width: calc(100% + 240px); height: calc(100% + 240px); object-fit: cover; filter: blur(30px) saturate(1.15) brightness(.55); }   /* only the backdrop is blurred; the work itself is shown as it is */
+.cover .scrim { position: absolute; inset: 0; background: rgba(4, 6, 16, .72); }
 .cover .work { position: relative; margin: 0; display: flex; justify-content: center; }
-.cover .work img { display: block; max-width: 100%; max-height: 56vh; width: auto; height: auto; object-fit: contain; outline: .5px solid var(--img-accent); outline-offset: 6px; }
+.cover .work img { display: block; max-width: 100%; max-height: 50vh; width: auto; height: auto; object-fit: contain; outline: .5px solid var(--img-accent); outline-offset: 6px; }
 .cover .txt { position: relative; padding-top: 22px; }
 .cover h2 { margin: 12px 0 0; font: 600 1.75rem/1.32 var(--serif); }
 .cover p { margin: 12px 0 0; }
 .cover .kicker { color: var(--img-accent); }
 .cover .links a { color: var(--on-img); }
+.cover .links a span { border-bottom-color: var(--img-accent); }
 .cover .credit { color: #D7D3CA; }
 .news { list-style: none; margin: 0; padding: 0 var(--pad); }
 .news li { display: flex; gap: 18px; padding: 24px 0; border-bottom: .5px solid var(--line); }
@@ -72,7 +73,7 @@ main:focus { outline: none; }
 .news .thumb { flex: none; width: 104px; height: 136px; object-fit: contain; background: var(--card); align-self: flex-start; margin-top: 6px; }
 .tag { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 0.875rem; letter-spacing: .1em; color: var(--muted); }
 .tag b { font: 400 0.875rem/1 var(--display); letter-spacing: .14em; border: .5px solid var(--gold); color: var(--gold); padding: 5px 8px; }
-.cover .tag { color: #D7D3CA; } .cover .tag b { color: var(--img-accent); border-color: var(--img-accent); }
+.cover .tag { color: #D7D3CA; } .cover .tag b { color: var(--on-img); border-color: var(--img-accent); }   /* text in the light ink, the frame in the palette's accent */
 .src, .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 4px; font-size: 0.875rem; color: var(--muted); }
 .src a, .meta a, .credit a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--fg); text-decoration: none; }
 .src a span, .meta a span, .credit a span { border-bottom: .5px solid var(--gold); line-height: 1.3; }
@@ -121,11 +122,12 @@ main:focus { outline: none; }
 .pal-opt[aria-pressed="true"] { border-width: 3px; padding: 6px 8px; }
 .pal-opt[aria-pressed="true"] .tick::after { content: '使用中'; font-size: 0.875rem; color: var(--gold); }
 .pal-opt .sw { display: flex; gap: 4px; }
-.pal-opt .sw span { display: grid; place-items: center; width: 44px; height: 30px; font: 0.875rem/1 var(--display); border: 1px solid; }
+.pal-opt .sw span { display: flex; gap: 4px; align-items: center; justify-content: center; width: 52px; min-height: 44px; font: 0.875rem/1 var(--display); border: 1px solid; }
 .pal-opt small { display: block; font-size: 0.875rem; color: var(--muted); }
 
 /* Under a picture the text shows its first lines; 讀全文 opens the rest, so the picture stays the main thing. */
-.plate .text.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.plate .text.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.plate:has(.mat.wide) .text.clamp { -webkit-line-clamp: 2; line-clamp: 2; }   /* a wide picture is shorter, so less text before 讀全文 */
 .more { min-height: 2.75rem; padding: 0; background: none; border: none; color: var(--fg); font: 0.9375rem/1 var(--serif); cursor: pointer; }
 .more span { border-bottom: .5px solid var(--gold); }
 .news .credit { margin: 4px 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; }
@@ -137,3 +139,4 @@ main:focus { outline: none; }
 .plate .text.word { font-size: 1.5rem; line-height: 1.45; }
 .pal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
 .pal-head .btn { min-height: 2.75rem; padding: 0 16px; }
+#panel-news { overflow-anchor: none; }   /* the app puts the story back itself; the browser's own anchoring would fight it */

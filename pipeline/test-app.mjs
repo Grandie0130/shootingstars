@@ -134,6 +134,7 @@ try {
     const long = JSON.parse(sample); const pc = long.cards.find(c => c.image && c.type !== 'quiz');
     pc.body[pc.lang] = 'A long museum text. '.repeat(22);
     await ctx.route('**/data/feed/latest.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(long) }));
+    await ctx.route(u => !u.hostname.includes('localhost'), (r, req) => req.resourceType() === 'image' ? r.fulfill({ status: 200, contentType: 'image/jpeg', body: readFileSync('pipeline/fixtures/wide.jpg') }) : r.abort());   // wide pictures with long text: the hardest case
     await p.goto(BASE);
     await p.waitForSelector('.news li');
     await p.evaluate(async () => { for (const i of document.querySelectorAll('.cover img, .thumb')) if (!i.complete) await new Promise(r => { i.onload = i.onerror = r; }); });
@@ -145,7 +146,7 @@ try {
     await p.evaluate(async () => { for (const i of document.querySelectorAll('.plate img')) { i.loading = 'eager'; if (!i.complete) await new Promise(r => { i.onload = i.onerror = r; }); } });
     const plates = await p.evaluate(() => [...document.querySelectorAll('.plate')].map(a => { const img = a.querySelector('.mat img'); const r = a.getBoundingClientRect(); return { img: !!img, share: img ? img.getBoundingClientRect().height / r.height : 0, wide: img ? img.getBoundingClientRect().width / a.querySelector('.mat').getBoundingClientRect().width : 0 }; }));
     ok(plates[0]?.img, 'a round opens with a picture card');
-    const more = await p.evaluate(() => { const t = [...document.querySelectorAll('.plate .text.clamp')].find(x => !x.nextElementSibling.hidden); if (!t) return null; const h = t.clientHeight; t.nextElementSibling.click(); return { h, after: t.clientHeight }; });
+    const more = await p.evaluate(() => { const a = [...document.querySelectorAll('.plate')].find(x => x.querySelector('.more:not([hidden])')); if (!a) return null; const t = a.querySelector('.text.clamp'), h = t.clientHeight; a.querySelector('.more').click(); return { h, after: t.clientHeight }; });
     const low = plates.filter(x => x.img && (x.share < 0.5 || x.wide < 0.9));
     ok(plates.some(x => x.img) && !low.length, `on every picture card the picture is at least half the card's height and fills its width (lowest ${Math.min(...plates.filter(x => x.img).map(x => x.share)).toFixed(2)})`);
     const rounds = [];
@@ -172,8 +173,9 @@ try {
     await ctx.close();
   }
   {
-    // The cover's text stays readable over a white photo: measure real pixels behind each line.
-    const [ctx, p] = await page({ colorScheme: 'dark' });
+    // The cover's text stays readable over a white photo, in every palette: measure real pixels behind each line.
+    for (const palette of PALETTES) {
+    const [ctx, p] = await page({ colorScheme: 'dark', palette });
     await ctx.route(u => !u.hostname.includes('localhost'), (r, req) => req.resourceType() === 'image' ? r.fulfill({ status: 200, contentType: 'image/png', body: readFileSync('pipeline/fixtures/white.png') }) : r.abort());
     await p.goto(BASE); await p.waitForSelector('.cover img'); await p.waitForTimeout(400);
     const boxes = await p.evaluate(() => [...document.querySelectorAll('.cover .txt *')].filter(e => e.childNodes.length && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).map(e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, w: r.width, h: r.height, color: getComputedStyle(e).color, t: e.textContent.trim().slice(0, 12) }; }));
@@ -187,8 +189,9 @@ try {
       for (const b of boxes) { if (b.w < 1) continue; const d = g.getImageData(b.x, b.y, b.w, b.h).data; let L = 0; for (let i = 0; i < d.length; i += 4) L = Math.max(L, lum([d[i], d[i + 1], d[i + 2]])); const fg = lum(b.color.match(/[\d.]+/g).map(Number)); const r = (Math.max(fg, L) + 0.05) / (Math.min(fg, L) + 0.05); if (r < min) { min = r; at = b.t; } }
       return { min: Math.round(min * 100) / 100, at };
     }, { shot, boxes });
-    ok(worst.min >= 4.5, `cover text over a white photo: lowest contrast ${worst.min} (${worst.at})`);
+    ok(worst.min >= 4.5, `${palette}: cover text over a white photo: lowest contrast ${worst.min} (${worst.at})`);
     await ctx.close();
+    }
   }
   {
     // 最新消息 also reopens where you were reading.
@@ -269,6 +272,7 @@ try {
     const evil = '<img src=x onerror="window.__pwned=1">';
     const f = JSON.parse(sample);
     f.news[0].title.zh = evil; f.news[0].source.name = evil; f.news[1].summary.zh = evil; f.news.push(null);
+    for (const n of f.news) if (n?.image) { n.image.title = evil; n.image.author = evil; n.image.license = evil; }
     f.cards[0].body[f.cards[0].lang] = evil; f.cards[0].source.name = evil; if (f.cards[0].image) { f.cards[0].image.title = evil; f.cards[0].image.author = evil; }
     f.cards[1].source.url = 'javascript:alert(1)';
     const [ctx, p] = await page();

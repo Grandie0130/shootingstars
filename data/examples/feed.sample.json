@@ -253,6 +253,39 @@
       }
     },
     {
+      "id": "n-example-met-tile",
+      "type": "news",
+      "lang": "en",
+      "level": "c1",
+      "topic": "art",
+      "region": "iran",
+      "published": "2027-01-02T03:50:00Z",
+      "title": {
+        "en": "A star-shaped tile from Iran, in The Met's open-access collection",
+        "zh": "大都會博物館開放館藏裡的伊朗星形磁磚"
+      },
+      "summary": {
+        "en": "The Met shares its picture of a thirteenth- to fourteenth-century star-shaped tile from Iran under CC0, free for anyone to use.",
+        "zh": "大都會博物館以 CC0 提供一件 13～14 世紀伊朗星形磁磚的照片，任何人都能自由使用。"
+      },
+      "words": [],
+      "source": {
+        "name": "The Met",
+        "url": "https://www.metmuseum.org/art/collection/search/450436",
+        "home": "https://www.metmuseum.org/"
+      },
+      "text": {
+        "kind": "summary-link"
+      },
+      "image": {
+        "url": "https://images.metmuseum.org/CRDImages/is/web-large/wb-41.165.20.JPG",
+        "title": "Star-Shaped Tile",
+        "author": "Unknown (Iran, 13th–14th century)",
+        "source": "https://www.metmuseum.org/art/collection/search/450436",
+        "license": "cc0"
+      }
+    },
+    {
       "id": "n-casabrutus-body",
       "type": "news",
       "lang": "ja",

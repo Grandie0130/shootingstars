@@ -92,7 +92,7 @@
       <circle cx="200" cy="200" r="196" stroke-width="1.2" stroke-dasharray="1 5"/><circle cx="200" cy="200" r="${R}" stroke-width=".8"/>
       <circle cx="200" cy="200" r="${R * 2 / 3}" stroke-width=".4" stroke-dasharray="2 4"/><circle cx="200" cy="200" r="${R / 3}" stroke-width=".4" stroke-dasharray="2 4"/>
       <path d="M200 14V386M14 200H386" stroke-width=".3"/></g>
-      <g font-family="Bodoni Moda, serif" font-size="13" fill="currentColor" text-anchor="middle"><text x="200" y="10">N</text><text x="6" y="205">E</text><text x="200" y="400">S</text><text x="394" y="205">W</text></g>`;
+      <g font-family="Bodoni Moda, serif" font-size="18" fill="currentColor" text-anchor="middle"><text x="200" y="16">N</text><text x="10" y="206">E</text><text x="200" y="400">S</text><text x="390" y="206">W</text></g>`;
     out += '<g stroke="currentColor" stroke-width=".6" opacity=".7">';
     for (const [a, b] of LINES) {
       const p = starMap[a], q = starMap[b];
@@ -103,9 +103,9 @@
     out += '</g>';
     for (const p of s.planets) if (p.alt > 0) {
       const [x, y] = pos(p.alt, p.az);
-      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="var(--accent)"/><text x="${x.toFixed(1)}" y="${(y - 10).toFixed(1)}" font-size="11" fill="currentColor" text-anchor="middle" font-family="Bodoni Moda, serif" letter-spacing="1">${p.name.toUpperCase()}</text>`;
+      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="var(--accent)"/><text x="${x.toFixed(1)}" y="${(y - 10).toFixed(1)}" font-size="18" fill="currentColor" text-anchor="middle" font-family="Bodoni Moda, serif" letter-spacing="1">${p.name.toUpperCase()}</text>`;
     }
-    if (s.moon.alt > 0) { const [x, y] = pos(s.moon.alt, s.moon.az); out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="currentColor" opacity=".9"/><text x="${x.toFixed(1)}" y="${(y + 24).toFixed(1)}" font-size="11" fill="currentColor" text-anchor="middle" font-family="Bodoni Moda, serif" letter-spacing="1">MOON</text>`; }
+    if (s.moon.alt > 0) { const [x, y] = pos(s.moon.alt, s.moon.az); out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="currentColor" opacity=".9"/><text x="${x.toFixed(1)}" y="${(y + 24).toFixed(1)}" font-size="18" fill="currentColor" text-anchor="middle" font-family="Bodoni Moda, serif" letter-spacing="1">MOON</text>`; }
     return out + '</svg>';
   }
 

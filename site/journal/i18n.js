@@ -40,6 +40,8 @@ window.UI = {
   nextWhen: T('明天上午出刊', 'Out tomorrow morning', '明日の午前に発行', '내일 오전 발행'),
   newIssue: T('新的一期出刊了，點這裡看', 'A new issue is out. Tap to read', '新しい号が出ました。タップして読む', '새 호가 나왔어요. 눌러서 보기'),
   loading: T('載入中…', 'Loading…', '読み込み中…', '불러오는 중…'),
+  issueMissing: T('找不到這一期，可能還沒出刊，或日期打錯了。', 'This issue is not here: it may not be out yet, or the date is wrong.', 'この号は見つかりません。まだ発行されていないか、日付が違うようです。', '이 호를 찾을 수 없어요. 아직 나오지 않았거나 날짜가 틀렸어요.'),
+  backToLatest: T('看最新一期', 'Latest issue', '最新号を見る', '최신호 보기'),
   noIssue: T('還沒有任何一期。每天上午會自動出刊。', 'No issue yet. A new one is built every morning.', 'まだ号がありません。毎日午前中に自動で発行されます。', '아직 발행된 호가 없어요. 매일 오전에 자동으로 나옵니다.'),
   auroraAlert: T('地磁活動偏強（Kp {kp}），高緯度地區今晚有機會看到極光', 'Geomagnetic activity is up (Kp {kp}): aurora possible at high latitudes tonight', '地磁気活動がやや強め（Kp {kp}）。高緯度では今夜オーロラのチャンス', '지자기 활동이 강한 편(Kp {kp}). 고위도 지역은 오늘 밤 오로라 가능성'),
   seeTonight: T('今晚可以看什麼？', 'What’s up tonight?', '今夜は何が見える？', '오늘 밤 무엇을 볼 수 있을까?'),

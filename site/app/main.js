@@ -60,8 +60,8 @@ function cardHtml(c, i = 0) {
   const src = `<div class="links">${link(c.source?.url, `原文：${esc(c.source?.name)}`)}</div>`;
   if (!im) return `<article class="plate type" data-id="${esc(c.id)}"><div class="mat"${rtl}><span class="mark" aria-hidden="true">“</span>${body}</div>${head}${src}</article>`;
   return `<article class="plate" data-id="${esc(c.id)}"><div class="mat"><img src="${esc(safeUrl(im.url))}" alt="${esc(im.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
-    ${head}${body}<button type="button" class="more" hidden><span>讀全文</span></button>
-    <p class="credit">圖：<span lang="en">${esc(im.title)}</span> · <span lang="en">${esc(im.author)}</span> · ${esc(LICENCE[im.license] ?? im.license)}</p><div class="links">${im.source === c.source?.url ? link(im.source, `原文與圖片來源：${esc(c.source?.name)}`) : link(im.source, `圖片來源 ${esc(host(im.source))}`) + link(c.source?.url, `原文：${esc(c.source?.name)}`)}</div></article>`;   // a museum card's page is both the text and the picture source: one link
+    ${head}${body}
+    <p class="credit">圖：<span lang="en">${esc(im.title)}</span> · <span lang="en">${esc(im.author)}</span> · ${esc(LICENCE[im.license] ?? im.license)}</p><div class="links"><button type="button" class="more" hidden><span>讀全文</span></button>${im.source === c.source?.url ? link(im.source, `原文與圖片來源：${esc(c.source?.name)}`) : link(im.source, `圖片來源 ${esc(host(im.source))}`) + link(c.source?.url, `原文：${esc(c.source?.name)}`)}</div></article>`;   // a museum card's page is both the text and the picture source: one link
 }
 
 // ---- 遊戲 tab (step 11): rounds picked by the diversity schedule, a stop card after each round ----
@@ -157,7 +157,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // t
 let savedNews = null; try { savedNews = JSON.parse(localStorage.getItem(NEWS_AT)); } catch { /* none */ }
 const scrollAt = { news: 0, play: null };
 let saveTimer = 0, newsShown = false;
-addEventListener('scroll', () => { if (!$('panel-news').hidden && feed) { clearTimeout(saveTimer); saveTimer = setTimeout(() => { const top = [...$('panel-news').querySelectorAll('[data-id]')].find(e => e.getBoundingClientRect().bottom > 60); try { localStorage.setItem(NEWS_AT, JSON.stringify({ date: feed.date, id: top?.dataset.id, off: top ? Math.round(top.getBoundingClientRect().top) : 0 })); } catch { /* private mode */ } }, 200); } }, { passive: true });
+addEventListener('scroll', () => { if (!$('panel-news').hidden && feed) { clearTimeout(saveTimer); saveTimer = setTimeout(() => { if ($('panel-news').hidden) return; const top = [...$('panel-news').querySelectorAll('[data-id]')].find(e => e.getBoundingClientRect().bottom > 60); try { localStorage.setItem(NEWS_AT, JSON.stringify({ date: feed.date, id: top?.dataset.id, off: top ? Math.round(top.getBoundingClientRect().top) : 0 })); } catch { /* private mode */ } }, 200); } }, { passive: true });
 function route() {
   if (location.hash && !location.hash.startsWith('#/')) return;   // 跳到內容 (#main) is not a tab change
   if (!$('pal-sheet').hidden) { $('pal-sheet').hidden = true; $('pal-btn').setAttribute('aria-expanded', 'false'); }
@@ -172,7 +172,13 @@ function route() {
     const firstNews = feed && !newsShown; renderNews(); if (feed) newsShown = true;
     // Reopening: go back to the story that was at the top (by story, not by pixels, so pictures loading later do not move it).
     const back = firstNews && savedNews?.date === feed.date && savedNews.id && $('panel-news').querySelector(`[data-id="${CSS.escape(savedNews.id)}"]`);
-    if (back) { const go = () => scrollTo(0, back.getBoundingClientRect().top + scrollY - savedNews.off); go(); $('panel-news').querySelectorAll('img').forEach(i => i.complete || i.addEventListener('load', go, { once: true })); }
+    if (back) {
+      let live = true; const stop = () => { live = false; };
+      ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, stop, { once: true, passive: true })); setTimeout(stop, 3000);
+      const go = () => { if (live) scrollTo(0, back.getBoundingClientRect().top + scrollY - savedNews.off); };
+      go();
+      $('panel-news').querySelectorAll('img').forEach(i => { if (!i.complete && (i.compareDocumentPosition(back) & (Node.DOCUMENT_POSITION_FOLLOWING | Node.DOCUMENT_POSITION_CONTAINS))) i.addEventListener('load', go, { once: true }); });   // only pictures above the story, or in it, move it
+    }
     else window.scrollTo(0, scrollAt.news);
   }
 }
@@ -195,10 +201,13 @@ document.addEventListener('load', e => {
 
 
 // 讀全文: shown only when the text is really cut off.
-function markLong(root) { root.querySelectorAll('.text.clamp').forEach(t => { const b = t.nextElementSibling; if (b?.classList.contains('more')) b.hidden = t.scrollHeight <= t.clientHeight + 2; }); }
+function markLong(root = $('panel-play')) { root.querySelectorAll('.plate').forEach(a => { const t = a.querySelector('.text.clamp'), b = a.querySelector('.more'); if (t && b) b.hidden = t.scrollHeight <= t.clientHeight + 2; }); }
+// Web fonts arrive later and the phone can turn: measure again then.
+document.fonts?.ready.then(() => markLong()); document.fonts?.addEventListener?.('loadingdone', () => markLong());
+let resizeTimer = 0; addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => markLong(), 150); });
 document.addEventListener('click', e => {
   const b = e.target.closest('.more'); if (!b) return;
-  const t = b.previousElementSibling; t.classList.remove('clamp'); b.remove();
+  b.closest('.plate').querySelector('.text.clamp')?.classList.remove('clamp'); b.remove();
 });
 
 // ---- Palette picker: five palettes, each with a night and a day version that follows the phone's setting ----

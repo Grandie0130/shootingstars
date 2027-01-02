@@ -339,7 +339,7 @@
       renderIssue(issue, m && m[2]);
       maybeIntro(issue);
     } catch (err) {
-      main.innerHTML = `<div class="wrap page"><p class="empty">${esc(String(err.message || err))}</p></div>`;
+      main.innerHTML = `<div class="wrap page"><p class="empty">${esc(u('issueMissing'))}</p><p><a class="btn" href="#/">${esc(u('backToLatest'))}</a></p></div>`;   // never show a raw file error
     }
   }
   window.addEventListener('hashchange', () => { toggleSettings(false); route(); });
