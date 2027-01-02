@@ -1,6 +1,7 @@
 # New SIDEREAL feed, step 3: gather raw material once a day.
-# Data only: writes to the feed-data branch (created on the first run) and never
-# touches main or the live site. The code comes from the planning branch until launch.
+# Data only: writes to the feed-data branch and never touches main or the live site.
+# Two jobs: "gather" runs the project code with the API key but can only read;
+# "save" can push but runs no project code, only copies the gathered files.
 name: Gather feed (new version, data only)
 
 on:
@@ -9,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write           # only to push the feed-data branch
+  contents: read
 
 concurrency:
   group: gather-feed
@@ -20,34 +21,50 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Code (planning branch, read only)
+      - name: Code (planning branch)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: claude/plan-feed-redesign, path: code, persist-credentials: false }
+      - name: Earlier data (feed-data branch, read only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: feed-data, path: data, persist-credentials: false }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22 }
-      - name: Install and test the rules
+      - name: Install and test the filter
         working-directory: code
         run: |
           npm ci --ignore-scripts
           node pipeline/test-rules.mjs
-      - name: Data branch
-        run: |
-          mkdir data && cd data
-          git init -q
-          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          if git ls-remote --exit-code --heads origin feed-data >/dev/null; then
-            git fetch -q --depth 1 origin feed-data && git checkout -q feed-data
-          else
-            git checkout -q --orphan feed-data
-            printf '# feed-data\n\nDaily raw material for the new SIDEREAL feed, written by .github/workflows/gather-feed.yml on main. Not used by the live site yet.\n' > README.md
-          fi
+          node pipeline/test-filter.mjs --no-model | tee nomodel.txt || true
+          grep -q 'drop items dropped: 20/20' nomodel.txt
       - name: Gather
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # content check, at most 10 small calls a day
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # content check, at most 10 small calls a run
         run: node code/pipeline/gather.mjs --out "$GITHUB_WORKSPACE/data"
-      - name: Save
-        working-directory: data
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gathered
+          path: |
+            data/raw/
+            data/seen.json
+          retention-days: 3
+
+  save:
+    needs: gather
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write         # only this job can push, and it runs no project code
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: feed-data, path: data }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: gathered, path: incoming }
+      - name: Save to feed-data
         run: |
-          git add -A
+          mkdir -p data/raw
+          cp incoming/raw/*.json data/raw/
+          cp incoming/seen.json data/seen.json
+          cd data
+          git add raw seen.json
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Gathered $(date -u +%F)" || exit 0
-          git push -q origin feed-data
+          git push -q origin HEAD:feed-data
