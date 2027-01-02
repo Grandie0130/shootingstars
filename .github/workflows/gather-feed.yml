@@ -42,6 +42,8 @@ jobs:
             printf '# feed-data\n\nDaily raw material for the new SIDEREAL feed, written by .github/workflows/gather-feed.yml on main. Not used by the live site yet.\n' > README.md
           fi
       - name: Gather
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # content check, at most 10 small calls a day
         run: node code/pipeline/gather.mjs --out "$GITHUB_WORKSPACE/data"
       - name: Save
         working-directory: data
