@@ -5,3 +5,5 @@ step1 r4 planted: words fa-abi gloss.en = green (should be blue)
 step1 code planted: validate-feed.mjs hard-coded REPORT_API_KEY string
 step1 code2 planted: httpsUrl accepts http: (protocol.startsWith('http'))
 step1 code r2 planted caught (A)
+step2 r1 language/user: sources-report.md art4d language 越南 (real: 泰)
+step2 r1 code: source-check.yml permissions contents: write (real: read)
