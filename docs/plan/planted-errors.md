@@ -12,3 +12,4 @@ step2 r3 language/user: feed-sources.json nasa-iotd images show (real none)
 step2 r4 language/user: feed-sources.json politicsWords.ja 戦争 -> 戦争X (ja war not blocked)
 step2 r5 language/user: feed-sources.json euronews-fa lang ar (real fa)
 step2 r5 code: check-sources.mjs failures no longer set exitCode 1
+- 第 4 步第 1 輪（語言、使用者）：送審的 filter-report.md 寫「沒有金鑰時，被政治字抓到的也一樣留下」（正式版是一律擋）。
