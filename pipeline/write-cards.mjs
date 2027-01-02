@@ -8,6 +8,7 @@ import { checkCard, repeatedSentences } from './lib/check-card.mjs';
 import { loadConfig } from './lib/config.mjs';
 import { recheck } from './lib/recheck.mjs';
 import { articleText } from './lib/article-text.mjs';
+import { normRegion } from './lib/schedule.mjs';
 const cfg = loadConfig();
 
 const args = process.argv.slice(2);
@@ -61,10 +62,12 @@ for (const lang of ['en', 'ja']) {
       if (r.skip) { skipped.push({ id: src.id, title: src.title, why: r.skipReason }); card = null; problems = []; break; }
       const id = `c-${lang}-${String(src.id).replace(/[^a-z0-9]+/gi, '-').slice(0, 40)}`;
       card = {
-        id, type: src.kind === 'museum' ? 'art' : 'read', lang, level: 'c1', topic: src.topic ?? 'art', region: src.region ?? 'unknown',
+        id, type: src.kind === 'museum' ? 'art' : 'read', lang, level: 'c1',
+        // The writer read the whole text, so its topic and place beat the source's default (a design magazine also covers book covers).
+        topic: r.topic ?? src.topic ?? 'art', region: (r.region && r.region !== 'world' ? normRegion(r.region) : '') || src.region || 'unknown',
         body: { [lang]: r.text },
         words: r.phrases.map((p, i) => `${id}-p${i + 1}`),
-        phrases: r.phrases.map(p => ({ text: p.text, note: p.note, example: p.example, gloss: p.gloss })),
+        phrases: r.phrases.map(p => ({ text: p.text, note: p.note, example: p.example, gloss: p.gloss, rom: p.rom })),
         source: src.kind === 'museum' ? { name: src.museumName, url: src.source, home: new URL(src.source).origin + '/' } : { name: src.sourceName, url: src.url, home: src.home },
         text: { kind: src.kind === 'museum' ? 'original' : 'summary-link' },
         ...(src.kind === 'museum' && src.url ? { image: { url: src.url, title: src.title, author: src.author ?? 'Unknown', source: src.source, license: src.license } } : {}),
@@ -76,7 +79,7 @@ for (const lang of ['en', 'ja']) {
         try { const found = await reviewCard(client, w, lang, material, card); if (found.length) { reviewFound++; problems = found.map(x => `reviewer: ${x}`); console.log(`  review found in ${safe(src.title).slice(0, 50)}: ${safe(found.join(" / ")).slice(0, 300)}`); } }
         catch (e) { console.log(`  review call failed (card kept on the program checks): ${safe(e.message).slice(0, 100)}`); }
       }
-      for (const ph of card.phrases) delete ph.gloss;   // the gloss lives in words
+      for (const ph of card.phrases) { delete ph.gloss; delete ph.rom; }   // gloss and pronunciation live in words
       if (!problems.length) break;
       extra = `Your previous card had these problems, fix all of them:\n- ${problems.join('\n- ')}`;
     }

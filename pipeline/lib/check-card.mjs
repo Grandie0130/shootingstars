@@ -47,6 +47,15 @@ export function checkCard(card, source, w) {
     if (p.example && !phraseInText(p.text, p.example, lang)) out.push(`phrase "${p.text}": the example does not use the phrase`);
     if (!p.example || norm(p.example) === norm(text) || norm(text).includes(norm(p.example))) out.push(`phrase "${p.text}" needs its own example sentence`);
     if (!p.note) out.push(`phrase "${p.text}" has no note`);
+    // Pronunciation: romaji is Latin letters only; IPA is one complete /.../ with about as many parts as the phrase has words.
+    if (p.rom !== undefined) {
+      if (lang === 'ja' && !/^[a-zA-Zāīūēôōâ'’ \-]+$/.test(p.rom)) out.push(`phrase "${p.text}": romaji must be Latin letters only`);
+      if (lang === 'en') {
+        const ipa = String(p.rom).trim(), parts = ipa.replace(/^\/|\/$/g, '').trim().split(/\s+/).length, words = String(p.text).trim().split(/\s+/).length;
+        if (!/^\/[^/]+\/$/.test(ipa)) out.push(`phrase "${p.text}": IPA must be one complete /.../`);
+        else if (parts < words) out.push(`phrase "${p.text}": IPA covers ${parts} of ${words} words`);
+      }
+    }
     // The example is in the card's language (not Chinese), and the phrase is short enough to reuse.
     if (lang === 'en' && (/[\u3040-\u30ff\u4e00-\u9fff]/.test(p.example ?? '') || !/[a-z]{3}/i.test(p.example ?? ''))) out.push(`phrase "${p.text}": example must be in English`);
     if (lang === 'ja' && !/[\u3040-\u30ff]/.test(p.example ?? '')) out.push(`phrase "${p.text}": example must be in Japanese (with kana)`);
