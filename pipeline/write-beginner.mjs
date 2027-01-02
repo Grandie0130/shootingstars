@@ -91,7 +91,8 @@ const wordKey = (lang, text) => `${lang}:${norm(text, lang)}`;
 const byKey = new Map(words.map(w => [wordKey(w.lang, w.text), w]));
 const slug = s => [...String(s)].map(ch => ch.codePointAt(0).toString(36)).join('').slice(0, 24);
 
-for (const lang of ['th', 'fa']) {
+// Thai and Persian do not depend on each other: both are written at the same time.
+const oneLang = async lang => {
   // Spread over sources so one busy site does not fill the lessons.
   const bySrc = new Map();
   for (const p of uniq.filter(p => p.lang === lang)) bySrc.set(p.sourceId, [...(bySrc.get(p.sourceId) ?? []), p]);
@@ -169,7 +170,8 @@ for (const lang of ['th', 'fa']) {
     report.push({ lang, title: src.title, url: src.url, cards: ordered.length, dropped: why });
     console.log(`lesson ${lang}: ${safe(src.title).slice(0, 60)} → ${ordered.length} cards${why.length ? `; dropped: ${safe(why.join(' | ')).slice(0, 400)}` : ''}`);
   }
-}
+};
+await Promise.all(['th', 'fa'].map(oneLang));
 
 // Criterion 3: each content word on at least 3 cards.
 const wordsById = new Map(words.map(w => [w.id, w]));
