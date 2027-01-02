@@ -84,7 +84,8 @@ function buildRound(pool, settings, history, taste, seed) {
     const roundRegions = new Set(round.map(c => c.region));
     const score = c => {
       let s = -1.5 * (count[c.topic] ?? 0);                       // spread topics
-      s += 2 * Math.min(1, Math.max(-1, taste[c.topic] ?? 0));     // liked topics earlier, disliked later
+      const tv = Math.min(1, Math.max(-1, taste[c.topic] ?? 0));
+      if (tv < 0 || (count[c.topic] ?? 0) < cap) s += 2 * tv;     // liked topics earlier (only up to the cap), disliked later
       if (!none.has(c.region) && !home.has(c.region) && !recentRegions.has(c.region) && !roundRegions.has(c.region)) s += 2;  // a region not seen lately
       else if (!none.has(c.region) && !roundRegions.has(c.region)) s += 0.5;
       if (c.ago !== Infinity) s -= 8 - 4 * Math.min(1, c.ago / settings.avoidRepeatRounds);  // cards never shown first; repeats oldest first

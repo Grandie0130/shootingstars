@@ -54,9 +54,11 @@ for (const t of Object.keys(count(uniq, 'topic'))) {
   const base = share(rounds), liked = share(run(30, settings, { [t]: 1 }));
   const perRoundMax = Math.max(...run(30, settings, { [t]: 1 }).map(x => x.r.filter(c => c.topic === t).length / x.r.length));
   const even = 1 / Object.keys(count(uniq, 'topic')).length;
-  console.log(`like ${t}: share ${(base * 100).toFixed(0)}% → ${(liked * 100).toFixed(0)}%; most in one round ${(perRoundMax * 100).toFixed(0)}% (even share ${(even * 100).toFixed(0)}%)`);
+  // When the pool itself forces a topic above the cap (one language has only sky cards), a like must not add to that.
+  const baseRoundMax = Math.max(...rounds.map(x => x.r.filter(c => c.topic === t).length / x.r.length));
+  console.log(`like ${t}: share ${(base * 100).toFixed(0)}% → ${(liked * 100).toFixed(0)}%; most in one round ${(baseRoundMax * 100).toFixed(0)}% → ${(perRoundMax * 100).toFixed(0)}% (even share ${(even * 100).toFixed(0)}%)`);
   if (liked - base > settings.boostCapPoints + 1e-9) fail(`liking ${t} raised its share by ${((liked - base) * 100).toFixed(0)} points`);
-  if (perRoundMax > even + settings.boostCapPoints + 1e-9) fail(`liking ${t}: one round has ${(perRoundMax * 100).toFixed(0)}%`);
+  if (perRoundMax > Math.max(even + settings.boostCapPoints, baseRoundMax) + 1e-9) fail(`liking ${t}: one round has ${(perRoundMax * 100).toFixed(0)}%`);
 }
 // "Less of this" (taste -1) must lower a topic's share.
 for (const t of Object.keys(count(uniq, 'topic'))) {

@@ -57,6 +57,7 @@ for (const lang of ['en', 'ja']) {
       calls++;
       let r;
       try { r = await writeCard(client, w, lang, src, extra); } catch (e) { problems = [`model call failed: ${e.message}`]; break; }
+      if (!r) { problems = ['the model gave no usable answer']; extra = ''; continue; }
       if (r.skip) { skipped.push({ id: src.id, title: src.title, why: r.skipReason }); card = null; problems = []; break; }
       const id = `c-${lang}-${String(src.id).replace(/[^a-z0-9]+/gi, '-').slice(0, 40)}`;
       card = {
