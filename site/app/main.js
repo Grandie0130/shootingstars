@@ -84,7 +84,7 @@ function daySeed(date, n) { let h = 2166136261; for (const ch of `${date}#${n}`)
 function newRound() {
   const pool = [...byId.values()].map(c => ({ id: c.id, lang: c.lang, topic: c.topic, region: c.region, obituary: !!c.obituary, museum: c.type === 'art', title: c.image?.title }));
   let ids = nextRound(pool, settings, { rounds: play.rounds }, {}, daySeed(feed.date, play.rounds.length)).map(c => c.id);
-  if (!ids.length) ids = nextRound(pool, settings, { rounds: [] }, {}, daySeed(feed.date, play.rounds.length)).map(c => c.id);   // everything was seen lately: start over rather than show an empty round
+  if (!ids.length) { ids = nextRound(pool, settings, { rounds: [] }, {}, daySeed(feed.date, play.rounds.length)).map(c => c.id); }   // everything was seen lately: start over rather than show an empty round
   const pic = ids.findIndex(id => safeUrl(byId.get(id)?.image?.url));   // a round opens with a picture
   if (pic > 0) ids.unshift(...ids.splice(pic, 1));
   play.rounds.push(ids);
@@ -93,19 +93,21 @@ function newRound() {
   return ids;
 }
 
-function stopHtml(ids, last) {
+function stopHtml(ids, last, n) {
+  const seen = new Set(play.rounds.slice(0, n).flat()), again = n > 0 && ids.every(id => seen.has(id));   // the day's cards ran out, so this round repeats them
   const cards = ids.map(id => byId.get(id)).filter(Boolean);
   const count = (key, names) => { const m = cards.reduce((m, c) => (m[c[key]] = (m[c[key]] ?? 0) + 1, m), {}); const order = Object.keys(names); return Object.entries(m).sort(([a, x], [b, y]) => y - x || order.indexOf(a) - order.indexOf(b)).map(([k, n]) => `<bdi>${esc(names[k] ?? k)}</bdi> ${n}`).join('、'); };   // bdi: Persian names keep their own direction
   return `<section class="fin stop" aria-label="這一輪看完了">
     <div class="en">Fin.</div>
     <h2>這一輪看完了</h2>
     <p>${cards.length} 張卡。語言：${count('lang', LANG_NAME)}。題材：${count('topic', TOPIC_NAME)}。</p>
+    ${again ? '<p>這一輪的卡今天都看過了，新的卡明天會來。</p>' : ''}
     ${last ? '<div class="stop-actions"><button type="button" class="btn gold" id="again">再來一輪</button><a class="btn" href="#/">看最新消息</a></div>' : ''}
   </section>`;
 }
 
 function roundHtml(ids, n, last) {
-  return `<div class="round" data-round="${n}"><div class="plates">${each(ids.map(id => byId.get(id)).filter(Boolean).map((c, i) => ({ c, i })), x => cardHtml(x.c, x.i))}</div>${stopHtml(ids, last)}</div>`;
+  return `<div class="round" data-round="${n}"><div class="plates">${each(ids.map(id => byId.get(id)).filter(Boolean).map((c, i) => ({ c, i })), x => cardHtml(x.c, x.i))}</div>${stopHtml(ids, last, n)}</div>`;
 }
 
 function renderPlay() {
@@ -123,7 +125,7 @@ function renderPlay() {
   el.innerHTML = shown.map((ids, i) => roundHtml(ids, play.rounds.length - shown.length + i, i === shown.length - 1)).join('');
   rendered = true;
   watchPosition(); markLong(el);
-  const at = play.at && el.querySelector(`[data-id="${CSS.escape(play.at)}"]`);
+  const at = play.at && (el.querySelector(`.round[data-round="${Number(play.atRound)}"] [data-id="${CSS.escape(play.at)}"]`) || el.querySelector(`[data-id="${CSS.escape(play.at)}"]`));
   if (at) requestAnimationFrame(() => at.scrollIntoView({ block: 'start' }));
 }
 
@@ -132,8 +134,8 @@ let observer = null;
 function watchPosition() {
   observer?.disconnect();
   observer = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting && e.target.dataset.id) { play.at = e.target.dataset.id; store.set(play); }
-  }, { rootMargin: '-30% 0px -60% 0px' });
+    for (const e of entries) if (e.isIntersecting && e.target.dataset.id) { play.at = e.target.dataset.id; play.atRound = Number(e.target.closest('.round')?.dataset.round); store.set(play); }
+  }, { rootMargin: '-64px 0px -80% 0px' });   // the card at the top of the screen, just under the header
   $('panel-play').querySelectorAll('article[data-id]').forEach(a => observer.observe(a));
 }
 

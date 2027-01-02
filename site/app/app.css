@@ -140,3 +140,4 @@ main:focus { outline: none; }
 .pal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
 .pal-head .btn { min-height: 2.75rem; padding: 0 16px; }
 #panel-news { overflow-anchor: none; }   /* the app puts the story back itself; the browser's own anchoring would fight it */
+.plate { scroll-margin-top: 64px; }

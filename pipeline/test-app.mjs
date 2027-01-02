@@ -152,6 +152,14 @@ try {
     const rounds = [];
     for (let i = 0; i < 4; i++) { await p.locator('#again').scrollIntoViewIfNeeded(); await p.click('#again'); await p.waitForTimeout(150); rounds.push(await p.locator('.round').last().locator('article').count()); }
     ok(rounds.every(n => n > 0), `再來一輪 never gives an empty round, even when the day's cards run out (${rounds.join(', ')})`);
+    ok(/今天都看過了/.test(await p.locator('.round').last().locator('.stop').innerText()), 'a round that repeats today\'s cards says so');
+    // Reopening lands in the same round, even when the same card is in two rounds.
+    const target = p.locator('.round').last().locator('article').nth(3);
+    await target.scrollIntoViewIfNeeded(); await target.evaluate(a => a.scrollIntoView({ block: 'start' })); await p.waitForTimeout(500);
+    const want = await target.evaluate(a => [a.closest('.round').dataset.round, a.dataset.id]);
+    await p.reload(); await p.waitForSelector('.plate'); await p.waitForTimeout(600);
+    const got = await p.evaluate(() => { const a = [...document.querySelectorAll('.plate')].find(x => { const r = x.getBoundingClientRect(); return r.bottom > 70; }); return [a.closest('.round').dataset.round, a.dataset.id]; });
+    ok(got.join() === want.join(), `reopening 遊戲 after several rounds lands on the same round and card (${want} → ${got})`);
     ok(more && more.after > more.h * 1.5, `long text under a picture shows its first lines and 讀全文 opens the rest (${more ? more.h + ' → ' + more.after + ' px' : 'no long card'})`);
     // Every link is really tappable over 44 px: scan it with elementFromPoint, so a neighbour drawn on top counts against it.
     for (const tab of ['#/', '#/play']) {
