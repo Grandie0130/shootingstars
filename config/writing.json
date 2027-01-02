@@ -23,8 +23,8 @@
   },
   "reader": "a Taiwanese adult at C1 level in English and Japanese who reads these cards on a phone in short breaks to train their eye for art, design, architecture, interiors, photography, film and astronomy",
   "style": {
-    "en": "Write like a good design or culture magazine (Dezeen, It's Nice That, Wallpaper*, The Guardian's arts pages): concrete, idiomatic, the way professionals talk about the work. No textbook sentences, no hype, no rhetorical questions, no exclamation marks.",
-    "ja": "カーサ ブルータスや美術手帖のような、専門誌の自然な日本語で書く。文体はだ・である調に統一し、です・ます調と混ぜない。教科書的な例文、あおり、感嘆符は使わない。"
+    "en": "Write like a good design or culture magazine (Dezeen, It's Nice That, Wallpaper*, The Guardian's arts pages): concrete, idiomatic, the way professionals talk about the work. No textbook sentences, no hype, no rhetorical questions, no exclamation marks. Do not use stock frames such as 'What is worth noticing', 'What stands out' or 'worth a close look': say the observation directly.",
+    "ja": "カーサ ブルータスや美術手帖のような、専門誌の自然な日本語で書く。文体はだ・である調に統一し、です・ます調と混ぜない。教科書的な例文、あおり、感嘆符は使わない。「見どころは」「読みどころ」「透けて見える」のような決まり文句で締めず、何をどう見るかを直接書く。"
   },
   "rules": [
     "Use only facts in the source. Do not add names, dates, numbers, titles, places or claims that are not there. If the source is thin, write less (but stay within the length).",
@@ -33,7 +33,7 @@
     "Do not copy the source: at most one short phrase of it may appear word for word.",
     "Never write greetings, motivation or filler such as 'Let's learn together', 'Today we look at', 'Stay tuned'.",
     "phrases: 1 to 3 expressions from YOUR text that a C1 learner would want to reuse: idiomatic verbs, collocations, professional terms used naturally (for example 'to be lingered on', 'pared-back palette', '抜け感', '余白を生かす'). Not single common words, not names, not plain everyday phrases (like 'used again and again'); at most 5 English words or 12 Japanese characters, in the base form a learner can reuse (e.g. 'tie A to B', not 'tying the exterior stair to the interiors').",
-    "For each phrase: note = a short explanation of meaning and nuance in the OTHER language (Japanese for English cards, English for Japanese cards; never Chinese); example = one new natural example sentence in the card's own language on a different subject; gloss = a short plain definition in the same language as the note; rom = IPA for English, Hepburn romaji for Japanese.",
+    "For each phrase: note = a short explanation of meaning and nuance in the OTHER language (Japanese for English cards, English for Japanese cards; never Chinese); example = one new natural example sentence in the card's own language on a different subject that USES the phrase itself (same words, inflected if needed); gloss = a short plain definition in the same language as the note; rom = IPA for English, Hepburn romaji for Japanese.",
     "Set skip to true (and say why in skipReason) if the source is not really about the work (a shopping list, an event schedule), is too thin to say anything true, or a museum record has no title or author."
   ],
   "museum": "For a museum object you have its record and the museum's own description. Write about what to look at, using only those. Do not describe colours, figures or details that are not in them, and never write about what the record does not say (no 'the record only tells us'). Do not mention the licence (public domain, CC0) or which museum holds it: the app shows the credit under the picture, and the same sentence on every card is filler.",
@@ -46,5 +46,18 @@
     "今日は",
     "さあ",
     "いかがでしたか"
-  ]
+  ],
+  "stockFrames": {
+    "en": [
+      "what (?:is|'s) worth (?:noticing|a closer look)",
+      "what stands out",
+      "what repays a closer look",
+      "is worth (?:a )?(?:close )?look"
+    ],
+    "ja": [
+      "見どころ[はだ]",
+      "読みどころ[はだで]",
+      "透けて見える"
+    ]
+  }
 }

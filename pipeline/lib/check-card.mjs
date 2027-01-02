@@ -30,7 +30,7 @@ export function phraseInText(phrase, text, lang) {
   const tw = t.split(/[^a-z0-9’'-]+/).filter(Boolean), pw = ph.split(/[^a-z0-9’'-]+/).filter(w => w && !['a', 'b', 'sth', 'someone', 'something'].includes(w));
   for (let i = 0; i < tw.length; i++) {
     let k = 0;
-    for (let j = i; j < tw.length && k < pw.length && j < i + pw.length + 2; j++) if (tw[j].slice(0, 4) === pw[k].slice(0, 4)) k++;
+    for (let j = i; j < tw.length && k < pw.length && j < i + pw.length + 2; j++) if (tw[j].slice(0, 3) === pw[k].slice(0, 3)) k++;   // 3 letters: keep/kept, take/taken
     if (k === pw.length) return true;
   }
   return false;
@@ -44,6 +44,7 @@ export function checkCard(card, source, w) {
   if (ph.length < w.phrases.min || ph.length > w.phrases.max) out.push(`${ph.length} phrases, must be ${w.phrases.min}-${w.phrases.max}`);
   for (const p of ph) {
     if (!phraseInText(p.text, text, lang)) out.push(`phrase "${p.text}" is not in the text`);
+    if (p.example && !phraseInText(p.text, p.example, lang)) out.push(`phrase "${p.text}": the example does not use the phrase`);
     if (!p.example || norm(p.example) === norm(text) || norm(text).includes(norm(p.example))) out.push(`phrase "${p.text}" needs its own example sentence`);
     if (!p.note) out.push(`phrase "${p.text}" has no note`);
     // The example is in the card's language (not Chinese), and the phrase is short enough to reuse.
@@ -57,6 +58,8 @@ export function checkCard(card, source, w) {
     if (size > maxSize) out.push(`phrase "${p.text}" is too long to reuse (${size} ${lang === 'en' ? 'words' : 'characters'}, at most ${maxSize})`);
   }
   for (const b of w.bannedSentences) if (norm(text).includes(norm(b))) out.push(`filler "${b}"`);
+  // Stock frames that turn every card into the same shape (see writing.json stockFrames).
+  for (const f of w.stockFrames?.[lang] ?? []) if (new RegExp(f, 'i').test(text)) out.push(`stock frame "${f}"`);
   // The licence and holding museum are shown under the picture; repeating them in the text is filler.
   if (/\bCC0\b|public domain|パブリックドメイン|(?:museum|美術館|博物館)[^.。]{0,20}(?:holds|所蔵)/i.test(text)) out.push('licence or holding museum in the text (the credit is shown under the picture)');
   if (/[!！]/.test(text)) out.push('exclamation mark');
