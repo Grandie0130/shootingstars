@@ -78,15 +78,16 @@ for (const lang of ['en', 'ja']) {
       const id = `c-${lang}-${String(src.id).replace(/[^a-z0-9]+/gi, '-').slice(0, 40)}`;
       card = {
         id, type: src.kind === 'museum' ? 'art' : 'read', lang, level: 'c1', topic: src.topic ?? 'art', region: src.region ?? 'unknown',
-        body: { [lang]: r.text, zh: r.zh },
+        body: { [lang]: r.text },
         words: r.phrases.map((p, i) => `${id}-p${i + 1}`),
-        phrases: r.phrases.map(p => ({ text: p.text, note: p.note, example: p.example })),
+        phrases: r.phrases.map(p => ({ text: p.text, note: p.note, example: p.example, gloss: p.gloss })),
         source: src.kind === 'museum' ? { name: src.museumName, url: src.source, home: new URL(src.source).origin + '/' } : { name: src.sourceName, url: src.url, home: src.home },
         text: { kind: src.kind === 'museum' ? 'original' : 'summary-link' },
         ...(src.kind === 'museum' && src.url ? { image: { url: src.url, title: src.title, author: src.author ?? 'Unknown', source: src.source, license: src.license } } : {}),
-        _words: r.phrases.map((p, i) => ({ id: `${id}-p${i + 1}`, lang, text: p.text, rom: p.rom, pos: p.pos, tts: lang === 'en' ? 'en-US' : 'ja-JP', gloss: p.gloss })),
+        _words: r.phrases.map((p, i) => ({ id: `${id}-p${i + 1}`, lang, text: p.text, rom: p.rom, pos: p.pos, tts: lang === 'en' ? 'en-US' : 'ja-JP', gloss: { [lang]: p.gloss } })),
       };
       problems = checkCard(card, material, w);
+      for (const ph of card.phrases) delete ph.gloss;   // the gloss lives in words
       if (!problems.length) break;
       extra = `Your previous card had these problems, fix all of them:\n- ${problems.join('\n- ')}`;
     }
@@ -115,6 +116,6 @@ writeFileSync(out, JSON.stringify({ cards, words, skipped, failed, repeated: rep
 console.log(`wrote ${cards.length} cards (${cards.filter(c => c.lang === 'en').length} en, ${cards.filter(c => c.lang === 'ja').length} ja), ${words.length} phrases; skipped ${skipped.length}; failed checks ${failed.length}; model calls ${calls}; repeated sentences ${rep.length}`);
 for (const s of skipped) console.log(`  skipped ${safe(s.title).slice(0, 80)}: ${safe(s.why)}`);
 for (const f of failed) console.log(`  FAILED ${safe(f.title).slice(0, 80)}: ${safe(f.problems.join('; '))}`);
-for (const c of cards) console.log(`\n[${c.id}] ${c.topic} | ${c.source.url}\n${safe(c.body[c.lang])}\n  zh: ${safe(c.body.zh)}\n  phrases: ${c.phrases.map(p => `${safe(p.text)} — ${safe(p.note)} | e.g. ${safe(p.example)}`).join(' / ')}`);
+for (const c of cards) console.log(`\n[${c.id}] ${c.topic} | ${c.source.url}\n${safe(c.body[c.lang])}\n  phrases: ${c.phrases.map(p => `${safe(p.text)} — ${safe(p.note)} | e.g. ${safe(p.example)}`).join(' / ')}`);
 if (rep.length) { console.log('::error::the same sentence appears on more than one card'); process.exitCode = 1; }
 if (cards.length < perLang) console.log(`::warning::only ${cards.length} cards written`);

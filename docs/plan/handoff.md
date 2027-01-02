@@ -44,3 +44,4 @@
 - 第 6 步（英日寫卡）：`config/writing.json`（規則）、`pipeline/lib/write.mjs`（模型）、`pipeline/lib/check-card.mjs`（字數、說法、例句語言、數字、抄寫長度、重複句）、`pipeline/write-cards.mjs`、`.github/workflows/write-test.yml`（先重新抓一次再寫 10 英 10 日，再跑 validate-feed）。
   - Dezeen、sorae 網頁擋 GitHub（403），所以材料用 RSS 全文（`body` 欄）和博物館說明（`about` 欄，Met 沒有）；沒有說明的藏品不寫閱讀卡，留給第 8 步看圖題。
   - 舊資料用 `pipeline/lib/recheck.mjs` 以目前規則再篩一次。
+- 2027-01-02 使用者要求：卡片不放中文（英英、日日；泰、波斯英日並列），中文只在最新消息和分享圖卡；取消點數換中文。已改 qa.md（第 8、16 步）、format.md、validate-feed.mjs（62 項自我測試）、範例檔、寫卡程式。見 decisions.md。

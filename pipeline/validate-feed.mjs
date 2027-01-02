@@ -12,6 +12,7 @@ const QUIZ_KINDS = ['pick-image', 'listen', 'cloze', 'look'];
 const IMAGE_LICENSES = ['cc0', 'public-domain', 'cc-by', 'cc-by-sa'];
 const TEXT_KINDS = ['original', 'summary-link'];
 const TTS = { en: 'en-US', ja: 'ja-JP', th: 'th-TH', fa: 'fa-IR' };
+const GLOSS_LANGS = l => l === 'en' ? ['en'] : l === 'ja' ? ['ja'] : ['en', 'ja'];
 const POS = ['noun', 'verb', 'adjective', 'adverb', 'number', 'classifier', 'particle', 'pronoun', 'preposition', 'conjunction', 'phrase'];
 const SECRET_KEY = /pass(word)?|secret|token|api[-_ ]?key/i;
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -84,7 +85,9 @@ export function validate(feed) {
     if (!str(w.rom)) bad(at, 'rom (romanization, or IPA for English) missing');
     if (['th', 'fa'].includes(w.lang) && !POS.includes(w.pos)) bad(at, `pos is required for Thai and Persian and must be one of ${POS}`);
     else if (w.pos !== undefined && !POS.includes(w.pos)) bad(at, `pos must be one of ${POS}`);
-    for (const g of ['en', 'ja', 'zh']) if (!str(w.gloss?.[g])) bad(at, `gloss.${g} missing`);
+    // English words get an English gloss, Japanese words a Japanese one, Thai and Persian both side by side; no Chinese (2027-01-02).
+    for (const g of w.lang === 'en' ? ['en'] : w.lang === 'ja' ? ['ja'] : ['en', 'ja']) if (!str(w.gloss?.[g])) bad(at, `gloss.${g} missing`);
+    if (w.gloss?.zh !== undefined) bad(at, 'gloss.zh: no Chinese glosses (English and Japanese only)');
   });
 
   const ids = new Set();
@@ -132,7 +135,10 @@ export function validate(feed) {
         if (!IMAGE_LICENSES.includes(im.license)) bad(at, `image.license must be one of ${IMAGE_LICENSES}; other images are never shown`);
       }
     }
-    if (c.about !== undefined && !str(c.about?.zh)) bad(at, 'about needs zh');
+    if (c.about !== undefined) {
+      if (c.type === 'news') { if (!str(c.about?.zh)) bad(at, 'about needs zh'); }
+      else for (const g of GLOSS_LANGS(c.lang)) if (!str(c.about?.[g])) bad(at, `about.${g} missing (cards use the card's language)`);
+    }
     for (const k of ['bodyRom', 'titleRom', 'summaryRom']) if (c[k] !== undefined && !str(c[k])) bad(at, `${k} must be text`);
     if (c.phrases !== undefined && (!Array.isArray(c.phrases) || !c.phrases.every(p => isObj(p) && str(p.text) && str(p.note) && (p.example === undefined || str(p.example))))) bad(at, 'phrases must be a list of {text, note, example?}');
     // English and Japanese reading cards teach 1 to 3 idiomatic phrases, each with an example sentence (step 6).
@@ -142,7 +148,7 @@ export function validate(feed) {
       if (!isObj(s) || !str(s.id) || !Number.isInteger(s.ep) || !Number.isInteger(s.of) || s.ep < 1 || s.ep > s.of || s.of < 3 || s.of > 7) bad(at, 'series needs id, ep and of (3 to 7 episodes)');
     }
     for (const k of ['body', 'title', 'summary']) {
-      const fx = c[k]?.[c.lang], zh = c[k]?.zh;
+      const fx = c[k]?.[c.lang], zh = c.type === 'news' ? c[k]?.zh : undefined;
       if (c.lang === 'th' && c.level !== 'short' && typeof fx === 'string' && THAI_SPACE.test(fx)) bad(at, `${k}.th: Thai text does not put spaces between words (spaces next to numbers are fine)`);
       if (!str(fx) || !str(zh)) continue;
       const zhNums = numbers(zh);
@@ -177,7 +183,7 @@ export function validate(feed) {
       const q = c.quiz;
       if (!isObj(q)) { bad(at, 'quiz missing'); return; }
       if (!QUIZ_KINDS.includes(q.kind)) bad(at, `quiz.kind must be one of ${QUIZ_KINDS}`);
-      if (!str(q.prompt?.zh) || !str(q.prompt?.en)) bad(at, 'quiz.prompt needs en and zh');
+      if (!str(q.prompt?.en) || !str(q.prompt?.ja)) bad(at, 'quiz.prompt needs en and ja');
       if (!Array.isArray(q.options) || q.options.length !== 3 || !q.options.every(str)) bad(at, 'quiz needs exactly 3 non-empty options');
       else {
         if (new Set(q.options).size !== 3) bad(at, 'quiz options must all differ');
@@ -188,16 +194,18 @@ export function validate(feed) {
         }
       }
       if (q.kind === 'pick-image' && !c.image) bad(at, 'pick-image quiz needs an image');
-      for (const k of ['prompt', 'after']) {
-        const en = q[k]?.[c.lang] ?? q[k]?.en, zh = q[k]?.zh;
-        if (str(en) && str(zh)) for (const n of numbers(en)) if (!numbers(zh).includes(n)) bad(at, `quiz.${k}: number ${n} is in the foreign text but not in the Chinese`);
-      }
-      if (q.kind === 'look' && !str(q.after?.zh)) bad(at, 'look quiz needs quiz.after (shown after answering) with zh');
+      if (q.kind === 'look' && (!str(q.after?.en) || !str(q.after?.ja))) bad(at, 'look quiz needs quiz.after (shown after answering) with en and ja');
     } else {
-      if (!str(c.body?.zh)) bad(at, 'body.zh missing (viewers read Chinese)');
       if (!str(c.body?.[c.lang])) bad(at, `body.${c.lang} missing`);
     }
     if (c.type === 'art' && !c.image) bad(at, 'art cards need an open-licence image');
+    // Cards carry no Chinese: only the news tab and share cards do (owner's request, 2027-01-02).
+    for (const k of ['body', 'title', 'summary', 'about']) if (c[k]?.zh !== undefined) bad(at, `${k}.zh: cards carry no Chinese`);
+    if (c.quiz && (c.quiz.prompt?.zh !== undefined || c.quiz.after?.zh !== undefined)) bad(at, 'quiz: cards carry no Chinese');
+    if (Array.isArray(c.phrases)) for (const ph of c.phrases) {
+      if (c.lang === 'en' && /[\u3040-\u30ff\u4e00-\u9fff]/.test(`${ph?.note ?? ''}${ph?.example ?? ''}`)) bad(at, `phrase "${ph?.text}": English cards explain in English`);
+      if (c.lang === 'ja' && !/[\u3040-\u30ff]/.test(ph?.note ?? '')) bad(at, `phrase "${ph?.text}": Japanese cards explain in Japanese`);
+    }
     if (c.type === 'sky' && !(Number.isFinite(c.sky?.kp) && c.sky.kp >= 0 && c.sky.kp <= 9)) bad(at, 'sky cards need sky.kp between 0 and 9');
     if (c.type === 'sky' && c.sky?.kpSource !== undefined && !httpsUrl(c.sky.kpSource)) bad(at, 'sky.kpSource must be a valid https link');
     // Thai and Persian cards introduce at most one new word each; quizzes only use words already shown.
@@ -228,6 +236,12 @@ function selftest(feed) {
   for (const k of ['id', 'type', 'lang', 'level', 'topic', 'region', 'source', 'text', 'words', 'published', 'title', 'summary']) need(`news without ${k}`, 'news', all, n => { delete n[k]; }, E[k]);
   for (const k of ['id', 'type', 'lang', 'level', 'topic', 'region', 'source', 'text', 'words']) need(`card without ${k}`, 'cards', c => c.type !== 'quiz', c => { delete c[k]; }, E[k]);
   need('Persian without dir', 'cards', c => c.lang === 'fa', c => { delete c.dir; }, 'dir');
+  need('card with Chinese body', 'cards', c => c.body, c => { c.body.zh = '中文'; }, 'cards carry no Chinese');
+  need('word with Chinese gloss', 'words', w => w.lang === 'th', w => { w.gloss.zh = '中文'; }, 'no Chinese glosses');
+  need('Thai word without Japanese gloss', 'words', w => w.lang === 'th', w => { delete w.gloss.ja; }, 'gloss.ja missing');
+  need('English phrase explained in Chinese', 'cards', c => c.lang === 'en' && c.phrases?.length, c => { c.phrases[0].note = '中文說明'; }, 'explain in English');
+  need('Japanese phrase explained in Chinese only', 'cards', c => c.lang === 'ja' && c.phrases?.length, c => { c.phrases[0].note = '中文說明'; }, 'explain in Japanese');
+  need('look quiz without Japanese note', 'cards', c => c.quiz?.kind === 'look', c => { delete c.quiz.after.ja; }, 'with en and ja');
   need('English reading card phrase without example', 'cards', c => c.type === 'read' && c.lang === 'en' && c.phrases?.length, c => { delete c.phrases[0].example; }, 'each with an example');
   need('Japanese reading card without phrases', 'cards', c => c.type === 'read' && c.lang === 'ja', c => { delete c.phrases; }, 'each with an example');
   need('image without licence', 'cards', c => c.image, c => { delete c.image.license; }, 'image.license');

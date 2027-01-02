@@ -12,8 +12,7 @@
    "tts": "th-TH",
    "gloss": {
     "en": "house, home",
-    "ja": "家",
-    "zh": "房子、家"
+    "ja": "家"
    }
   },
   {
@@ -25,8 +24,7 @@
    "tts": "th-TH",
    "gloss": {
     "en": "box",
-    "ja": "箱",
-    "zh": "盒子"
+    "ja": "箱"
    }
   },
   {
@@ -38,8 +36,7 @@
    "tts": "th-TH",
    "gloss": {
     "en": "three",
-    "ja": "三",
-    "zh": "三"
+    "ja": "三"
    }
   },
   {
@@ -51,8 +48,7 @@
    "tts": "th-TH",
    "gloss": {
     "en": "classifier for houses",
-    "ja": "家を数える語",
-    "zh": "房子的量詞，棟"
+    "ja": "家を数える語"
    }
   },
   {
@@ -64,8 +60,7 @@
    "tts": "th-TH",
    "gloss": {
     "en": "stone",
-    "ja": "石",
-    "zh": "石頭"
+    "ja": "石"
    }
   },
   {
@@ -77,8 +72,7 @@
    "tts": "fa-IR",
    "gloss": {
     "en": "tile",
-    "ja": "タイル",
-    "zh": "磁磚"
+    "ja": "タイル"
    }
   },
   {
@@ -90,8 +84,7 @@
    "tts": "fa-IR",
    "gloss": {
     "en": "star",
-    "ja": "星",
-    "zh": "星星"
+    "ja": "星"
    }
   },
   {
@@ -103,8 +96,7 @@
    "tts": "fa-IR",
    "gloss": {
     "en": "blue",
-    "ja": "青い",
-    "zh": "藍色的"
+    "ja": "青い"
    }
   },
   {
@@ -116,8 +108,7 @@
    "tts": "fa-IR",
    "gloss": {
     "en": "cinema",
-    "ja": "映画館、映画",
-    "zh": "電影院、電影"
+    "ja": "映画館、映画"
    }
   },
   {
@@ -129,8 +120,7 @@
    "tts": "fa-IR",
    "gloss": {
     "en": "bridge",
-    "ja": "橋",
-    "zh": "橋"
+    "ja": "橋"
    }
   },
   {
@@ -140,9 +130,7 @@
    "pos": "verb",
    "tts": "en-US",
    "gloss": {
-    "en": "to stay somewhere longer than needed, usually because you enjoy it",
-    "ja": "名残惜しくとどまる",
-    "zh": "逗留"
+    "en": "to stay somewhere longer than needed, usually because you enjoy it"
    },
    "rom": "/ˈlɪŋɡər/"
   },
@@ -154,9 +142,7 @@
    "pos": "noun",
    "tts": "ja-JP",
    "gloss": {
-    "en": "blank space left on purpose",
-    "ja": "何も描かれていない部分。意図して残す空間",
-    "zh": "留白"
+    "ja": "何も描かれていない部分。意図して残す空間"
    }
   },
   {
@@ -168,8 +154,7 @@
    "tts": "th-TH",
    "gloss": {
     "en": "shape, form",
-    "ja": "形",
-    "zh": "形狀"
+    "ja": "形"
    }
   },
   {
@@ -181,8 +166,7 @@
    "tts": "th-TH",
    "gloss": {
     "en": "wide",
-    "ja": "幅が広い",
-    "zh": "寬"
+    "ja": "幅が広い"
    }
   },
   {
@@ -194,8 +178,7 @@
    "tts": "th-TH",
    "gloss": {
     "en": "metre",
-    "ja": "メートル",
-    "zh": "公尺"
+    "ja": "メートル"
    }
   },
   {
@@ -207,8 +190,7 @@
    "tts": "fa-IR",
    "gloss": {
     "en": "passed away",
-    "ja": "亡くなった",
-    "zh": "過世了"
+    "ja": "亡くなった"
    }
   },
   {
@@ -220,8 +202,7 @@
    "tts": "fa-IR",
    "gloss": {
     "en": "actor",
-    "ja": "俳優",
-    "zh": "演員"
+    "ja": "俳優"
    }
   },
   {
@@ -233,8 +214,7 @@
    "tts": "fa-IR",
    "gloss": {
     "en": "film director",
-    "ja": "映画監督",
-    "zh": "導演"
+    "ja": "映画監督"
    }
   }
  ],
@@ -378,8 +358,7 @@
    "topic": "interior",
    "region": "iran",
    "body": {
-    "th": "บ้าน",
-    "zh": "房子"
+    "th": "บ้าน"
    },
    "words": [
     "th-baan"
@@ -409,8 +388,7 @@
    "topic": "art",
    "region": "iran",
    "body": {
-    "fa": "کاشی",
-    "zh": "磁磚"
+    "fa": "کاشی"
    },
    "words": [
     "fa-kashi"
@@ -439,8 +417,7 @@
    "topic": "architecture",
    "region": "azerbaijan",
    "body": {
-    "en": "Most bridges are built to be crossed. UNS designed the Baku White City Pedestrian Bridge to be lingered on: the deck is unusually wide and has seating, so passersby can stop and sit instead of just hurrying across.",
-    "zh": "大多數的橋是為了讓人走過。UNS 設計的巴庫白城行人橋卻是讓人停留的：橋面特別寬，還設有座位，路人可以停下來坐坐，不必匆匆走過。"
+    "en": "Most bridges are built to be crossed. UNS designed the Baku White City Pedestrian Bridge to be lingered on: the deck is unusually wide and has seating, so passersby can stop and sit instead of just hurrying across."
    },
    "words": [
     "en-linger"
@@ -448,7 +425,7 @@
    "phrases": [
     {
      "text": "to be lingered on",
-     "note": "被動式的 linger on，強調讓人停留",
+     "note": "Passive of 'linger on': the design invites people to stay, not just pass through.",
      "example": "The gallery was designed to be lingered in, with benches facing every window."
     }
    ],
@@ -469,8 +446,7 @@
    "topic": "interior",
    "region": "china",
    "body": {
-    "th": "กล่อง",
-    "zh": "盒子"
+    "th": "กล่อง"
    },
    "words": [
     "th-glawng"
@@ -500,8 +476,7 @@
    "topic": "art",
    "region": "iran",
    "body": {
-    "fa": "ستاره",
-    "zh": "星星"
+    "fa": "ستاره"
    },
    "words": [
     "fa-setare"
@@ -530,8 +505,7 @@
    "topic": "interior",
    "region": "japan",
    "body": {
-    "ja": "杉並・方南町にオープンしたフラワーショップ〈body〉。紹介記事の見出しは「余白のあるフラワーショップ」。余白の多い店内は、パフォーマンス・スペースとしても使えるという。",
-    "zh": "在杉並方南町開幕的花店〈body〉。介紹文章的標題是「有留白的花店」。店內留白很多，據說也可以當表演空間使用。"
+    "ja": "杉並・方南町にオープンしたフラワーショップ〈body〉。紹介記事の見出しは「余白のあるフラワーショップ」。余白の多い店内は、パフォーマンス・スペースとしても使えるという。"
    },
    "words": [
     "ja-yohaku"
@@ -539,7 +513,7 @@
    "phrases": [
     {
      "text": "〜としても使える",
-     "note": "也可以當作～來用",
+     "note": "本来の用途とは別の使い方もできる、という意味。「も」で用途が一つ増える感じを出す。",
      "example": "このテーブルは、来客の多い日には作業台としても使える。"
     }
    ],
@@ -560,8 +534,7 @@
    "topic": "interior",
    "region": "thailand",
    "body": {
-    "th": "บ้านกล่อง",
-    "zh": "盒子屋"
+    "th": "บ้านกล่อง"
    },
    "words": [
     "th-baan",
@@ -585,8 +558,7 @@
    "topic": "art",
    "region": "iran",
    "body": {
-    "fa": "کاشی آبی",
-    "zh": "藍色磁磚"
+    "fa": "کاشی آبی"
    },
    "words": [
     "fa-kashi",
@@ -610,8 +582,7 @@
    "topic": "sky",
    "region": "taiwan",
    "body": {
-    "en": "Geomagnetic activity tonight is unsettled (Kp 3.3), but an aurora is unlikely at Taiwan's latitude.",
-    "zh": "今晚地磁略有擾動（Kp 3.3），但在台灣的緯度不太可能看到極光。"
+    "en": "Geomagnetic activity tonight is unsettled (Kp 3.3), but an aurora is unlikely at Taiwan's latitude."
    },
    "sky": {
     "kp": 3.33,
@@ -636,8 +607,7 @@
    "region": "thailand",
    "era": "600-650",
    "body": {
-    "th": "หิน",
-    "zh": "石頭"
+    "th": "หิน"
    },
    "words": [
     "th-hin"
@@ -658,7 +628,8 @@
     "kind": "original"
    },
    "about": {
-    "zh": "這件砂岩頭像約作於西元 600～650 年，出自泰國中部碧差汶府，館方認為可能是神祇艾亞納（Aiyanar）。"
+    "en": "A sandstone head from about 600–650, from Phetchabun in central Thailand; the museum suggests it may be the deity Aiyanar.",
+    "ja": "600～650年ごろの砂岩の頭部像。タイ中部ペッチャブーン県出土で、館は神アイヤナールの可能性を示している。"
    }
   },
   {
@@ -670,8 +641,7 @@
    "topic": "architecture",
    "region": "japan",
    "body": {
-    "fa": "پل",
-    "zh": "橋"
+    "fa": "پل"
    },
    "words": [
     "fa-pol"
@@ -703,7 +673,7 @@
     "kind": "listen",
     "prompt": {
      "en": "Listen. Which word did you hear?",
-     "zh": "聽聽看，是哪個字？"
+     "ja": "聞いてみよう。どの単語が聞こえた？"
     },
     "options": [
      "th-baan",
@@ -736,8 +706,7 @@
    "region": "iran",
    "era": "13th-14th century",
    "body": {
-    "fa": "کاشی ستاره‌ای",
-    "zh": "星形磁磚"
+    "fa": "کاشی ستاره‌ای"
    },
    "words": [
     "fa-kashi",
@@ -760,7 +729,8 @@
    },
    "bodyRom": "kāshi-ye setāre-i",
    "about": {
-    "zh": "13～14 世紀的伊朗磁磚，白色不透明釉上用藍色、青綠色和金屬光澤彩繪。"
+    "en": "An Iranian tile from the 13th–14th century, painted in blue, turquoise and luster over an opaque white glaze.",
+    "ja": "13～14世紀のイランのタイル。不透明な白釉の上に、青、ターコイズ、ラスター彩で描かれている。"
    }
   },
   {
@@ -771,8 +741,7 @@
    "topic": "interior",
    "region": "thailand",
    "body": {
-    "th": "บ้านทรงกล่อง",
-    "zh": "盒子形的房子"
+    "th": "บ้านทรงกล่อง"
    },
    "words": [
     "th-baan",
@@ -801,7 +770,7 @@
     "kind": "pick-image",
     "prompt": {
      "en": "Which word matches the picture?",
-     "zh": "哪個字和圖片相符？"
+     "ja": "絵に合う単語はどれ？"
     },
     "options": [
      "fa-kashi",
@@ -842,7 +811,7 @@
     "kind": "look",
     "prompt": {
      "en": "Look closely: which painted finish makes parts of this tile shimmer?",
-     "zh": "仔細看：哪一種彩繪讓這塊磁磚的部分地方閃閃發亮？"
+     "ja": "よく見てみよう。このタイルの一部をきらめかせている彩色はどれ？"
     },
     "options": [
      "Luster",
@@ -852,7 +821,7 @@
     "answer": 0,
     "after": {
      "en": "Luster painting leaves a thin metallic film that catches the light.",
-     "zh": "金屬光澤彩繪會留下一層薄薄的金屬膜，會反光。"
+     "ja": "ラスター彩は薄い金属の膜を残し、それが光を反射する。"
     }
    },
    "words": [],

@@ -7,11 +7,10 @@ const Card = z.object({
   skip: z.boolean(),
   skipReason: z.string(),
   text: z.string(),
-  zh: z.string(),
   phrases: z.array(z.object({
     text: z.string(), note: z.string(), example: z.string(), rom: z.string(),
     pos: z.enum(['phrase', 'verb', 'noun', 'adjective', 'adverb']),
-    gloss: z.object({ en: z.string(), ja: z.string(), zh: z.string() }),
+    gloss: z.string(),
   })),
 });
 

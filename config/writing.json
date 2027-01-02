@@ -1,5 +1,5 @@
 {
-  "_note": "Rules for writing cards (steps 6 and 7), all in one place. pipeline/lib/write.mjs builds the prompt only from this file; pipeline/check-cards.mjs checks the results with the limits below.",
+  "_note": "Rules for writing cards (steps 6 and 7), all in one place. pipeline/lib/write.mjs builds the prompt only from this file; pipeline/check-cards.mjs checks the results with the limits below. Cards carry no Chinese (owner's request 2027-01-02): English is explained in English, Japanese in Japanese.",
   "model": "claude-haiku-5-5",
   "maxCardsPerRun": {
     "en": 20,
@@ -33,8 +33,7 @@
     "Do not copy the source: at most one short phrase of it may appear word for word.",
     "Never write greetings, motivation or filler such as 'Let's learn together', 'Today we look at', 'Stay tuned'.",
     "phrases: 1 to 3 expressions from YOUR text that a C1 learner would want to reuse: idiomatic verbs, collocations, professional terms used naturally (for example 'to be lingered on', 'pared-back palette', '抜け感', '余白を生かす'). Not single common words, not names, not plain everyday phrases (like 'used again and again'); at most 5 English words or 12 Japanese characters, in the base form a learner can reuse (e.g. 'tie A to B', not 'tying the exterior stair to the interiors').",
-    "For each phrase: note = a short explanation in Traditional Chinese as used in Taiwan (繁體中文，台灣用語) of meaning and nuance; example = one new natural example sentence IN THE CARD'S LANGUAGE (English or Japanese, never Chinese) on a different subject; gloss.en and gloss.ja = short plain definitions; gloss.zh = a short Traditional Chinese gloss; rom = IPA for English, Hepburn romaji for Japanese.",
-    "zh = a faithful translation of your text into Traditional Chinese as used in Taiwan, sentence by sentence, with the same numbers. Nothing added.",
+    "For each phrase: note = a short explanation of meaning and nuance IN THE CARD'S LANGUAGE (English for English cards, Japanese for Japanese cards; never Chinese); example = one new natural example sentence in the card's language on a different subject; gloss = a short plain monolingual definition (English for English, Japanese for Japanese); rom = IPA for English, Hepburn romaji for Japanese.",
     "Set skip to true (and say why in skipReason) if the source is not really about the work (a shopping list, an event schedule), is too thin to say anything true, or a museum record has no title or author."
   ],
   "museum": "For a museum object you have its record and the museum's own description. Write about what to look at, using only those. Do not describe colours, figures or details that are not in them, and never write about what the record does not say (no 'the record only tells us'). Mention the museum and that the image is public domain or CC0.",
