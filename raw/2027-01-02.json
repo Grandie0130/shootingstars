@@ -1,19 +1,21 @@
 {
  "date": "2027-01-02",
- "generatedAt": "2027-01-02T06:52:49.203Z",
+ "generatedAt": "2027-01-02T07:20:53.039Z",
  "counts": {
   "articles": {
    "en": 47,
    "ja": 19,
    "fa": 21,
-   "th": 7
+   "th": 26
   },
   "museumObjects": {
    "fa": 12,
    "th": 12,
    "ja": 12,
    "en": 8
-  }
+  },
+  "filteredOut": 76,
+  "modelCalls": 6
  },
  "sources": [
   {
@@ -25,7 +27,7 @@
     "advertising or sponsored": 1,
     "too old": 42
    },
-   "ms": 355
+   "ms": 299
   },
   {
    "id": "dezeen-interiors",
@@ -36,7 +38,7 @@
     "advertising or sponsored": 1,
     "too old": 49
    },
-   "ms": 259
+   "ms": 256
   },
   {
    "id": "itsnicethat",
@@ -46,7 +48,7 @@
    "dropped": {
     "too old": 20
    },
-   "ms": 315
+   "ms": 159
   },
   {
    "id": "casabrutus",
@@ -56,7 +58,7 @@
    "dropped": {
     "advertising or sponsored": 1
    },
-   "ms": 267
+   "ms": 78
   },
   {
    "id": "art4d",
@@ -66,7 +68,7 @@
    "dropped": {
     "too old": 8
    },
-   "ms": 1262
+   "ms": 1204
   },
   {
    "id": "baanlaesuan",
@@ -77,20 +79,19 @@
     "advertising or sponsored": 1,
     "too old": 7
    },
-   "ms": 2872
+   "ms": 2388
   },
   {
    "id": "readthecloud",
    "ok": true,
    "fetched": 100,
-   "kept": 3,
+   "kept": 44,
    "dropped": {
-    "excluded category": 67,
+    "excluded category": 40,
     "politics or war words": 1,
-    "not in wanted categories": 14,
     "too old": 15
    },
-   "ms": 625
+   "ms": 231
   },
   {
    "id": "farda-culture",
@@ -101,7 +102,7 @@
     "politics or war words": 1,
     "too old": 17
    },
-   "ms": 689
+   "ms": 111
   },
   {
    "id": "farda-culture-iran",
@@ -112,7 +113,7 @@
     "politics or war words": 1,
     "too old": 6
    },
-   "ms": 585
+   "ms": 151
   },
   {
    "id": "euronews-fa",
@@ -123,7 +124,7 @@
     "politics or war words": 3,
     "too old": 28
    },
-   "ms": 627
+   "ms": 179
   },
   {
    "id": "nasa-iotd",
@@ -133,7 +134,7 @@
    "dropped": {
     "too old": 58
    },
-   "ms": 374
+   "ms": 134
   },
   {
    "id": "nasa-science",
@@ -143,7 +144,7 @@
    "dropped": {
     "politics or war words": 1
    },
-   "ms": 392
+   "ms": 157
   },
   {
    "id": "esa",
@@ -153,7 +154,7 @@
    "dropped": {
     "too old": 15
    },
-   "ms": 1168
+   "ms": 161
   },
   {
    "id": "esa-webb",
@@ -163,7 +164,7 @@
    "dropped": {
     "too old": 10
    },
-   "ms": 556
+   "ms": 170
   },
   {
    "id": "esa-hubble",
@@ -173,7 +174,7 @@
    "dropped": {
     "too old": 10
    },
-   "ms": 626
+   "ms": 230
   },
   {
    "id": "eso",
@@ -183,7 +184,7 @@
    "dropped": {
     "too old": 10
    },
-   "ms": 1329
+   "ms": 648
   },
   {
    "id": "noirlab",
@@ -193,7 +194,7 @@
    "dropped": {
     "too old": 10
    },
-   "ms": 1428
+   "ms": 558
   },
   {
    "id": "universetoday",
@@ -203,7 +204,7 @@
    "dropped": {
     "too old": 7
    },
-   "ms": 1176
+   "ms": 195
   },
   {
    "id": "space-com",
@@ -213,7 +214,7 @@
    "dropped": {
     "too old": 34
    },
-   "ms": 1218
+   "ms": 208
   },
   {
    "id": "pansci",
@@ -224,7 +225,7 @@
     "not in wanted categories": 4,
     "too old": 6
    },
-   "ms": 2069
+   "ms": 540
   },
   {
    "id": "jaxa",
@@ -234,17 +235,13 @@
    "dropped": {
     "too old": 20
    },
-   "ms": 2027
+   "ms": 227
   },
   {
    "id": "sorae",
-   "ok": true,
-   "fetched": 24,
-   "kept": 10,
-   "dropped": {
-    "too old": 14
-   },
-   "ms": 1338
+   "ok": false,
+   "error": "HTTP 403",
+   "ms": 179
   },
   {
    "id": "met/fa",
@@ -2223,6 +2220,563 @@
    "published": "2026-12-27T07:17:56.000Z",
    "categories": [],
    "image": null
+  },
+  {
+   "id": "readthecloud:679326482f440e9c780b",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "ประทีป สุธาทองไทย ศิลปินวาดปกหนังสือเก่า มีผลงานอะไรบ้าง",
+   "url": "https://readthecloud.co/prateep-suthathongthai",
+   "summary": "ประทีป สุธาทองไทย เป็นศิลปินที่วาดปกหนังสือเก่าด้วยสีน้ … บทความ ประทีป สุธาทองไทย ศิลปินวาดปกหนังสือเก่า มีผลงานอะไรบ้าง เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-30T03:06:46.000Z",
+   "categories": [
+    "บุคคล People",
+    "ไลฟ์สไตล์ Lifestyle",
+    "จิตรกรรมสีน้ำมัน",
+    "ประทีป สุธาทองไทย",
+    "ประวัติศาสตร์การเมืองไทย",
+    "ภาพวาดเหมือนจริง",
+    "ศิลปะร่วมสมัย",
+    "ศิลปินไทย"
+   ],
+   "image": null,
+   "check": "model kept it after the word list flagged \"การเมือง\""
+  },
+  {
+   "id": "readthecloud:ec6a2a63325c9a558df9",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "Fabergé Museum มีไข่ฟาแบร์เช 9 ฟอง ค่าเข้าเท่าไร เปิดกี่โมง",
+   "url": "https://readthecloud.co/travelogue-31",
+   "summary": "Fabergé Museum ในเซนต์ปีเตอร์สเบิร์ก ประเทศรัสเซีย มีไข … บทความ Fabergé Museum มีไข่ฟาแบร์เช 9 ฟอง ค่าเข้าเท่าไร เปิดกี่โมง เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-30T02:47:54.000Z",
+   "categories": [
+    "ท่องเที่ยว Travel",
+    "Fabergé Museum",
+    "งานศิลปะชั้นสูง",
+    "พิพิธภัณฑ์รัสเซีย",
+    "ศิลปะรัสเซีย",
+    "เซนต์ปีเตอร์สเบิร์ก",
+    "เที่ยวรัสเซีย"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:06a870344b5a8746a55c",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "Slowstitch Studio ผ้าย้อมมือเชียงใหม่ ทำอย่างไร ซื้อที่ไหน",
+   "url": "https://readthecloud.co/slow-stitch-studio",
+   "summary": "Slowstitch Studio คือสตูดิโอผ้าย้อมมือจากเชียงใหม่ที่ใช … บทความ Slowstitch Studio ผ้าย้อมมือเชียงใหม่ ทำอย่างไร ซื้อที่ไหน เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-30T02:39:26.000Z",
+   "categories": [
+    "ธุรกิจ Business",
+    "Sergey Tishkin",
+    "Shibori",
+    "Slowstitch Studio",
+    "กรรณชลี งามดำรงค์",
+    "ผ้าชิโบริญี่ปุ่น",
+    "สีครามธรรมชาติ"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:70fcb50ad28ac2f78a76",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "ร้านตัดผมเก่ากรุงเทพ 5 ร้าน ที่อยู่ เบอร์โทร และราคาที่เคยแจ้ง",
+   "url": "https://readthecloud.co/take-me-out-barber",
+   "summary": "ร้านตัดผมเก่าในกรุงเทพฯ 5 ร้านนี้อยู่ในเขตพระนคร บางรัก … บทความ ร้านตัดผมเก่ากรุงเทพ 5 ร้าน ที่อยู่ เบอร์โทร และราคาที่เคยแจ้ง เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-30T02:18:26.000Z",
+   "categories": [
+    "ธุรกิจ Business",
+    "ดุสิตบาร์เบอร์",
+    "บัวทองบาร์เบอร์",
+    "ร้านตัดผมกรุงเทพฯ",
+    "ร้านบาร์เบอร์",
+    "สัมพันธ์เกศา",
+    "ห้องแต่งผมพงศ์เทพ"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:a934b70faeb4fe07f1c6",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "Crafts Bangkok งานคราฟต์ไทยจัดที่ไหน และ 7 แบรนด์จากปี 2020",
+   "url": "https://readthecloud.co/craft-bangkok-2020",
+   "summary": "Crafts Bangkok เป็นงานขายงานฝีมือไทยที่จัดทุกปี ครั้งล่ … บทความ Crafts Bangkok งานคราฟต์ไทยจัดที่ไหน และ 7 แบรนด์จากปี 2020 เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-30T02:00:35.000Z",
+   "categories": [
+    "ธุรกิจ Business",
+    "Craft Bangkok 2020",
+    "Prann.Studio",
+    "SACICT",
+    "Wunderkammer",
+    "งานคราฟต์จากวัสดุเหลือใช้",
+    "สินค้าทำมือจากชุมชน"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:e0f79ee8cc7680184804",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "โอเล่ ชิษณุชา สุขสร้อย ผ้าไหมพิมพ์ลายด้วยข้าว ทำอย่างไร",
+   "url": "https://readthecloud.co/khor",
+   "summary": "โอเล่ ชิษณุชา สุขสร้อย ใช้แป้งข้าวกันสีบนผ้าไหม ส่วนที่ … บทความ โอเล่ ชิษณุชา สุขสร้อย ผ้าไหมพิมพ์ลายด้วยข้าว ทำอย่างไร เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-29T02:55:37.000Z",
+   "categories": [
+    "บุคคล People",
+    "ขอ Khor",
+    "ผ้าย้อมคราม",
+    "ผ้าไหมทอมือสกลนคร",
+    "ผ้าไหมสกลนคร",
+    "สีธรรมชาติ",
+    "โอเล่ ชิษณุชา สุขสร้อย"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:9fa700fd3c7410b68913",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "Miyashita Park ชิบูย่า สวนดาดฟ้าเข้าฟรี มีอะไรบ้าง กี่โมงเปิด",
+   "url": "https://readthecloud.co/miyashita-park",
+   "summary": "Miyashita Park คือสวนสาธารณะบนดาดฟ้าศูนย์การค้าในชิบูย่ … บทความ Miyashita Park ชิบูย่า สวนดาดฟ้าเข้าฟรี มีอะไรบ้าง กี่โมงเปิด เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-29T02:37:46.000Z",
+   "categories": [
+    "ท่องเที่ยว Travel",
+    "ไลฟ์สไตล์ Lifestyle",
+    "Miyashita Park",
+    "NIKKEN SEKKEI",
+    "ชิบูย่า",
+    "พื้นที่สีเขียวกรุงเทพฯ",
+    "สถาปัตยกรรมญี่ปุ่น",
+    "โตเกียว"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:774e8c240e30e4fecd29",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "จีจินเกาะ คลองสาน เปิดกี่โมง ไปอย่างไร เจดีย์จีนและเต็กก่าคืออะไร",
+   "url": "https://readthecloud.co/cheechinkhor",
+   "summary": "จีจินเกาะ เป็นสถานที่ไหว้เจ้าและที่ทำการของสมาคมเต็กก่า … บทความ จีจินเกาะ คลองสาน เปิดกี่โมง ไปอย่างไร เจดีย์จีนและเต็กก่าคืออะไร เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-29T02:18:26.000Z",
+   "categories": [
+    "ไลฟ์สไตล์ Lifestyle",
+    "ท่องเที่ยว Travel",
+    "ความเชื่อจีน",
+    "จีจินเกาะ",
+    "พุทธมหายาน",
+    "ลัทธิขงจื๊อ",
+    "ลัทธิเต๋า",
+    "สมาคมเผยแผ่คุณธรรม",
+    "เต็กก่า"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:9199d3664d77d447550d",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "บอส ฉัตรเฉลิม แชมป์โลกชิมกาแฟคนแรกของไทย ซ้อมอย่างไรจนชนะ",
+   "url": "https://readthecloud.co/boss-chatchalerm-lertanekwattana",
+   "summary": "บอส ฉัตรเฉลิม เลิศเอนกวัฒนา เป็นแชมป์โลกชิมกาแฟปี 2025 … บทความ บอส ฉัตรเฉลิม แชมป์โลกชิมกาแฟคนแรกของไทย ซ้อมอย่างไรจนชนะ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-28T03:36:32.000Z",
+   "categories": [
+    "บุคคล People",
+    "specialty coffee",
+    "World Coffee Championships",
+    "World Cup Tasters",
+    "บอส ฉัตรเฉลิม เลิศเอนกวัฒนา",
+    "บาริสต้าไทย",
+    "วงการกาแฟไทย"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:af961f4eac47186e930a",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "Shinzaburo Hanpu กระเป๋าผ้าใบเกียวโต ซ่อมได้ ซื้อที่ไหน",
+   "url": "https://readthecloud.co/makoto-ichizawa-shinzaburo-hanpu",
+   "summary": "Ichizawa Shinzaburo Hanpu คือร้านกระเป๋าผ้าใบจากเกียวโต … บทความ Shinzaburo Hanpu กระเป๋าผ้าใบเกียวโต ซ่อมได้ ซื้อที่ไหน เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-28T03:15:48.000Z",
+   "categories": [
+    "ธุรกิจ Business",
+    "Shinzaburo Hanpu Kaban",
+    "กระเป๋าญี่ปุ่น",
+    "กระเป๋าผ้าเกียวโต",
+    "กระเป๋าแฮนด์เมด",
+    "งานฝีมือญี่ปุ่น",
+    "แบรนด์ญี่ปุ่น"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:27e1ecccd79683e28a65",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "The Bear ซีรีส์ครัวเดือดจากร้านแซนด์วิชจริง มีกี่ซีซัน ดูที่ไหน",
+   "url": "https://readthecloud.co/the-bear",
+   "summary": "The Bear คือซีรีส์เกี่ยวกับเชฟหนุ่มที่กลับมารับช่วงร้าน … บทความ The Bear ซีรีส์ครัวเดือดจากร้านแซนด์วิชจริง มีกี่ซีซัน ดูที่ไหน เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-28T02:58:08.000Z",
+   "categories": [
+    "บันเทิง Entertainment",
+    "disney",
+    "The Bear",
+    "ซีรีส์ FX",
+    "ซีรีส์ฝรั่ง",
+    "วงการร้านอาหาร",
+    "เชฟมืออาชีพ"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:c82e3aa5f6f3fea49d59",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "Jaga แม่ออน เชียงใหม่ บ้านพักริมลำธาร พักได้กี่คน ใกล้อะไรบ้าง",
+   "url": "https://readthecloud.co/jaga-chiang-mai",
+   "summary": "Jaga (จาก้า) คือบ้านพักสองชั้นริมลำธารในอำเภอแม่ออน จัง … บทความ Jaga แม่ออน เชียงใหม่ บ้านพักริมลำธาร พักได้กี่คน ใกล้อะไรบ้าง เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-28T02:15:03.000Z",
+   "categories": [
+    "ธุรกิจ Business",
+    "ท่องเที่ยว Travel",
+    "Jaga",
+    "Jaga Chiang Mai",
+    "จาก้า เชียงใหม่",
+    "ที่พักเชียงใหม่",
+    "ที่พักแม่ออน",
+    "แม่กำปอง"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:a15ebb41ad68e3ed25ff",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "12 ดอกไม้โบราณปลูกง่าย ชอบแดด มีอะไรบ้าง ต้นไหนมีพิษ",
+   "url": "https://readthecloud.co/vintage-flower",
+   "summary": "ดอกไม้โบราณที่ปลูกง่ายและชอบแดด 12 ชนิดมีดังนี้ สีม่วงแ … บทความ 12 ดอกไม้โบราณปลูกง่าย ชอบแดด มีอะไรบ้าง ต้นไหนมีพิษ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-27T03:34:18.000Z",
+   "categories": [
+    "ไลฟ์สไตล์ Lifestyle",
+    "12 vintage flower",
+    "จัดสวน",
+    "ดอกไม้ปลูกง่าย",
+    "ดอกไม้ย้อนยุค",
+    "ดอกไม้ไทย",
+    "ไม้ดอกไม้ประดับ"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:5ccbccfb3935712993d8",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "The Memory at On On Hotel ภูเก็ต ราคาห้องและประวัติ",
+   "url": "https://readthecloud.co/stay-5",
+   "summary": "The Memory at On On Hotel คือโรงแรมออนออนเดิม ตั้งอยู่ท … บทความ The Memory at On On Hotel ภูเก็ต ราคาห้องและประวัติ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-27T03:27:35.000Z",
+   "categories": [
+    "ท่องเที่ยว Travel",
+    "The Memory at On On Hotel",
+    "ชิโนโปรตุกีส",
+    "ที่พักภูเก็ต",
+    "ภูเก็ต",
+    "สถาปัตยกรรมเก่า",
+    "โรงแรมออน ออน"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:edb6fdf7599e939d5fb6",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "Thailand Biennale 2023 เชียงราย ผลงานถาวร 3 แห่งหลังงานจบ",
+   "url": "https://readthecloud.co/thailandbiennale-chiangrai-2023",
+   "summary": "Thailand Biennale เชียงราย จบลงเมื่อวันที่ 30 เมษายน 25 … บทความ Thailand Biennale 2023 เชียงราย ผลงานถาวร 3 แห่งหลังงานจบ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-27T03:06:28.000Z",
+   "categories": [
+    "ท่องเที่ยว Travel",
+    "Thailand Biennale 2023",
+    "งานศิลปะร่วมสมัย",
+    "ศิลปินนานาชาติ",
+    "ศิลปินไทย",
+    "เชียงราย",
+    "เทศกาลศิลปะ"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:183eda3542b9760ec7ca",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "6 ร้านเก่าเยาวราชที่ยังเปิดอยู่ เวลาเปิด วันหยุด และราคา",
+   "url": "https://readthecloud.co/chinatown-shophouses",
+   "summary": "ร้านเก่าเยาวราชหกร้านนี้เปิดไม่พร้อมกัน เอ็กเต็งผู่กี่ช … บทความ 6 ร้านเก่าเยาวราชที่ยังเปิดอยู่ เวลาเปิด วันหยุด และราคา เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-27T02:55:44.000Z",
+   "categories": [
+    "ท่องเที่ยว Travel",
+    "7 ร้านเก่าเยาวราช",
+    "ซอยวานิช 1",
+    "ประวัติศาสตร์การค้า",
+    "สำเพ็ง",
+    "เยาวราช",
+    "ไชนาทาวน์กรุงเทพฯ"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:fc5a9deb40d6835bda8f",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "พิพิธภัณฑ์อุดรธานี อาคารเรียนสตรีเก่าที่กลายเป็นแหล่งเรียนรู้",
+   "url": "https://readthecloud.co/udonthani-museum",
+   "summary": "พิพิธภัณฑ์อุดรธานี เล่าประวัติของเมืองไว้ในอาคารสองชั้น … บทความ พิพิธภัณฑ์อุดรธานี อาคารเรียนสตรีเก่าที่กลายเป็นแหล่งเรียนรู้ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-27T02:45:58.000Z",
+   "categories": [
+    "ท่องเที่ยว Travel",
+    "บ้านเชียง",
+    "ประวัติศาสตร์ไทย",
+    "พิพิธภัณฑ์",
+    "สถาปัตยกรรมตะวันตก",
+    "อุดรธานี",
+    "โรงเรียนสตรี"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:b34af27311b6edf0cce1",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "วิภาวดี พัฒนพงศ์พิบูล ออกแบบโรงแรมไหนบ้าง รวมผลงาน P49",
+   "url": "https://readthecloud.co/designer-9",
+   "summary": "วิภาวดี พัฒนพงศ์พิบูล คือนักออกแบบภายในผู้ก่อตั้งบริษัท … บทความ วิภาวดี พัฒนพงศ์พิบูล ออกแบบโรงแรมไหนบ้าง รวมผลงาน P49 เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-27T02:32:23.000Z",
+   "categories": [
+    "ธุรกิจ Business",
+    "บุคคล People",
+    "P49DEESIGN AND ASSOCIATES",
+    "นักออกแบบไทย",
+    "มัณฑนากร",
+    "วิภาวดี พัฒนพงศ์พิบูล",
+    "ออกแบบภายใน",
+    "ออกแบบโรงแรม"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:44b860027286755979ef",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "เจี๊ยบ วรรธนา วีรยวรรธน กับเพลงและบทละครในนามเนปาลี",
+   "url": "https://readthecloud.co/wattana-weerayawattana",
+   "summary": "เจี๊ยบ วรรธนา วีรยวรรธน เป็นนักแต่งเพลงเจ้าของผลงานอย่า … บทความ เจี๊ยบ วรรธนา วีรยวรรธน กับเพลงและบทละครในนามเนปาลี เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-27T02:00:58.000Z",
+   "categories": [
+    "บุคคล People",
+    "การเตรียมตัวเกษียณ",
+    "ชีวิตวัย 50",
+    "นักเขียนบทละคร",
+    "นักแต่งเพลง",
+    "วรรธนา วีรยวรรธน",
+    "เจี๊ยบ วรรธนา วีรยวรรธน"
+   ],
+   "image": null,
+   "check": "model"
   }
  ],
  "museums": [
@@ -2797,6 +3351,578 @@
    "lang": "en",
    "query": "interior",
    "id": "aic:3c17106ba1ed6781afef"
+  }
+ ],
+ "filtered": [
+  {
+   "sourceId": "casabrutus",
+   "title": "〈ロレックス〉深みのあるグリーンオンブレダイヤルが美しく際立つ。【百年後時計】",
+   "url": "https://casabrutus.com/categories/design/497209",
+   "layer": 1,
+   "reason": "advertising or sponsored \"ロレックス\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ภัยคุกคามจากขีปนาวุธ ความรู้ที่ประชาชนควรเข้าใจ",
+   "url": "https://readthecloud.co/dubai",
+   "layer": 1,
+   "reason": "excluded category \"ข่าวมาแรง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "วันส่งท้ายปีเก่า 2570 หยุดกี่วัน ตรงกับวันไหน ลาวันไหนดี",
+   "url": "https://readthecloud.co/%e0%b8%a7%e0%b8%b1%e0%b8%99%e0%b8%aa%e0%b9%88%e0%b8%87%e0%b8%97%e0%b9%89%e0%b8%b2%e0%b8%a2%e0%b8%9b%e0%b8%b5%e0%b9%80%e0%b8%81%e0%b9%88%e0%b8%b2",
+   "layer": 1,
+   "reason": "excluded category \"ข่าวมาแรง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "PM2.5 วันนี้ เช็กค่าฝุ่นกรุงเทพฯ ที่ไหน และระดับสีบอกอะไร",
+   "url": "https://readthecloud.co/pm2-5-%e0%b8%a7%e0%b8%b1%e0%b8%99%e0%b8%99%e0%b8%b5%e0%b9%89",
+   "layer": 1,
+   "reason": "excluded category \"ข่าวมาแรง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ณัฐพงศ์ คุณากรวงศ์ ซีอีโอ SC บริหารงานและพลังงานอย่างไร",
+   "url": "https://readthecloud.co/nattapong-kunakornwong",
+   "layer": 1,
+   "reason": "excluded category \"การเป็นผู้นำ\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ยืนยันตัวตนบัตรคนจน บัตรสวัสดิการแห่งรัฐ 2569 สำเร็จแล้ว ต้องทำอะไรต่อ?",
+   "url": "https://readthecloud.co/%e0%b8%a2%e0%b8%b7%e0%b8%99%e0%b8%a2%e0%b8%b1%e0%b8%99%e0%b8%95%e0%b8%b1%e0%b8%a7%e0%b8%95%e0%b8%99%e0%b8%9a%e0%b8%b1%e0%b8%95%e0%b8%a3%e0%b8%84%e0%b8%99%e0%b8%88%e0%b8%99",
+   "layer": 1,
+   "reason": "excluded category \"ข่าวมาแรง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "นิโคล เทริโอ เปิดตัวพัตเตอร์ ฉลองคริสต์มาสในโรงพยาบาล",
+   "url": "https://readthecloud.co/%e0%b8%99%e0%b8%b4%e0%b9%82%e0%b8%84%e0%b8%a5-%e0%b9%80%e0%b8%97%e0%b8%a3%e0%b8%b4%e0%b9%82%e0%b8%ad",
+   "layer": 1,
+   "reason": "excluded category \"ข่าวมาแรง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ซิดนีย์ เอฟซี พบ Macarthur เอลีกนัดที่ 10 วันนี้ ที่ Allianz",
+   "url": "https://readthecloud.co/%e0%b8%8b%e0%b8%b4%e0%b8%94%e0%b8%99%e0%b8%b5%e0%b8%a2%e0%b9%8c-%e0%b9%80%e0%b8%ad%e0%b8%9f%e0%b8%8b%e0%b8%b5-%e0%b8%9e%e0%b8%9a-macarthur",
+   "layer": 1,
+   "reason": "excluded category \"ฟุตบอล\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "คิวบาถูกสหรัฐโจมตี สรุปเหตุการณ์ ความเสียหาย และท่าทีล่าสุด",
+   "url": "https://readthecloud.co/cuba",
+   "layer": 1,
+   "reason": "excluded category \"ข่าวมาแรง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "เงินตรา 28 ธ.ค. 2569 ดอลลาร์ละ 33.968 บาท",
+   "url": "https://readthecloud.co/%e0%b9%80%e0%b8%87%e0%b8%b4%e0%b8%99%e0%b8%95%e0%b8%a3%e0%b8%b2",
+   "layer": 1,
+   "reason": "excluded category \"ข่าวมาแรง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "เซเว่น อีเลฟเว่น ปิดในกัมพูชา แบรนด์เกาหลีเข้ามาแทน",
+   "url": "https://readthecloud.co/%e0%b9%80%e0%b8%8b%e0%b9%80%e0%b8%a7%e0%b9%88%e0%b8%99-%e0%b8%ad%e0%b8%b5%e0%b9%80%e0%b8%a5%e0%b8%9f%e0%b9%80%e0%b8%a7%e0%b9%88%e0%b8%99",
+   "layer": 1,
+   "reason": "excluded category \"ข่าวมาแรง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "งวดแรกปี 70 ต้องจับตา ทักษาโหรรานี เปิดตาราง 3 แถว 6 ตัว",
+   "url": "https://readthecloud.co/%e0%b8%87%e0%b8%a7%e0%b8%94%e0%b9%81%e0%b8%a3%e0%b8%81%e0%b8%9b%e0%b8%b5-70-%e0%b8%95%e0%b9%89%e0%b8%ad%e0%b8%87%e0%b8%88%e0%b8%b1%e0%b8%9a%e0%b8%95%e0%b8%b2",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "เลขมงคล อนุทิน บินมูวัดแชกงมิวฮ่องกง เปิดเลขป้ายไม้ 0032",
+   "url": "https://readthecloud.co/%e0%b9%80%e0%b8%a5%e0%b8%82%e0%b8%a1%e0%b8%87%e0%b8%84%e0%b8%a5-%e0%b8%ad%e0%b8%99%e0%b8%b8%e0%b8%97%e0%b8%b4%e0%b8%99",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "บวงสรวงใหญ่ ไอ้ไข่ วัดสันมะเกี๋ยง เลขอ่างน้ำมนต์ชนเลขธูปงวด 2 ม.ค. 70",
+   "url": "https://readthecloud.co/%e0%b8%9a%e0%b8%a7%e0%b8%87%e0%b8%aa%e0%b8%a3%e0%b8%a7%e0%b8%87%e0%b9%83%e0%b8%ab%e0%b8%8d%e0%b9%88-%e0%b9%84%e0%b8%ad%e0%b9%89%e0%b9%84%e0%b8%82%e0%b9%88",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "สถิติหวยฮานอย 28 ธ.ค. 2569 รวมผลย้อนหลังครบ 4 รอบ",
+   "url": "https://readthecloud.co/%e0%b8%aa%e0%b8%96%e0%b8%b4%e0%b8%95%e0%b8%b4%e0%b8%ab%e0%b8%a7%e0%b8%a2%e0%b8%ae%e0%b8%b2%e0%b8%99%e0%b8%ad%e0%b8%a2-28-%e0%b8%98-%e0%b8%84",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "สถิติหวยลาวออกวันจันทร์ 28 ธ.ค. 69 ตรวจหวยย้อนหลังทั้งปี 2569",
+   "url": "https://readthecloud.co/%e0%b8%aa%e0%b8%96%e0%b8%b4%e0%b8%95%e0%b8%b4%e0%b8%ab%e0%b8%a7%e0%b8%a2%e0%b8%a5%e0%b8%b2%e0%b8%a7%e0%b8%ad%e0%b8%ad%e0%b8%81%e0%b8%a7%e0%b8%b1%e0%b8%99%e0%b8%88%e0%b8%b1%e0%b8%99%e0%b8%97%e0%b8%a3",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "แก้บน ท้าวเวสสุวรรณ วัดดอนใหญ่ คลอง 8 เปิดเลขเด็ดงวด 2 ม.ค. 70",
+   "url": "https://readthecloud.co/%e0%b9%81%e0%b8%81%e0%b9%89%e0%b8%9a%e0%b8%99-%e0%b8%97%e0%b9%89%e0%b8%b2%e0%b8%a7%e0%b9%80%e0%b8%a7%e0%b8%aa%e0%b8%aa%e0%b8%b8%e0%b8%a7%e0%b8%a3%e0%b8%a3%e0%b8%93",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ขอโชค องค์ท้าวเวสสุวรรณ สวนป่ายักษ์ใหญ่ พิษณุโลก งวด 2 ม.ค. 70",
+   "url": "https://readthecloud.co/%e0%b8%82%e0%b8%ad%e0%b9%82%e0%b8%8a%e0%b8%84-%e0%b8%ad%e0%b8%87%e0%b8%84%e0%b9%8c%e0%b8%97%e0%b9%89%e0%b8%b2%e0%b8%a7%e0%b9%80%e0%b8%a7%e0%b8%aa%e0%b8%aa%e0%b8%b8%e0%b8%a7%e0%b8%a3%e0%b8%a3%e0%b8%93",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "เจ้าแม่ตะเคียนทอง-ทิพย์ วัดภูตะเภาทอง เปิดเลขธูป 856 งวด 2 ม.ค. 70",
+   "url": "https://readthecloud.co/%e0%b9%80%e0%b8%88%e0%b9%89%e0%b8%b2%e0%b9%81%e0%b8%a1%e0%b9%88%e0%b8%95%e0%b8%b0%e0%b9%80%e0%b8%84%e0%b8%b5%e0%b8%a2%e0%b8%99%e0%b8%97%e0%b8%ad%e0%b8%87-%e0%b8%97%e0%b8%b4%e0%b8%9e%e0%b8%a2%e0%b9%8c",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "เลขเด็ดงวดนี้ลุ้นโชค เช็กผลงวด 17 ธ.ค. 69 ก่อนซื้อ 2 ม.ค. 70",
+   "url": "https://readthecloud.co/%e0%b9%80%e0%b8%a5%e0%b8%82%e0%b9%80%e0%b8%94%e0%b9%87%e0%b8%94%e0%b8%87%e0%b8%a7%e0%b8%94%e0%b8%99%e0%b8%b5%e0%b9%89%e0%b8%a5%e0%b8%b8%e0%b9%89%e0%b8%99%e0%b9%82%e0%b8%8a%e0%b8%84",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "วันหยุดปีใหม่ 2570 หยุดกี่วัน พร้อมวันหยุดยาวทั้งปี",
+   "url": "https://readthecloud.co/%e0%b8%a7%e0%b8%b1%e0%b8%99%e0%b8%ab%e0%b8%a2%e0%b8%b8%e0%b8%94%e0%b8%9b%e0%b8%b5%e0%b9%83%e0%b8%ab%e0%b8%a1%e0%b9%88",
+   "layer": 1,
+   "reason": "excluded category \"ข่าวมาแรง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "บาเยิร์นสนใจคว้าตัวแรชฟอร์ด หลังเคนเจ็บข้อเท้า",
+   "url": "https://readthecloud.co/%e0%b8%9a%e0%b8%b2%e0%b9%80%e0%b8%a2%e0%b8%b4%e0%b8%a3%e0%b9%8c%e0%b8%99%e0%b8%aa%e0%b8%99%e0%b9%83%e0%b8%88%e0%b8%84%e0%b8%a7%e0%b9%89%e0%b8%b2%e0%b8%95%e0%b8%b1%e0%b8%a7%e0%b9%81%e0%b8%a3%e0%b8%8a",
+   "layer": 1,
+   "reason": "excluded category \"ฟุตบอล\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "วันพระ ปฏิทินวันพระเดือนนี้ วันโกน และวันพระทั้งปี",
+   "url": "https://readthecloud.co/%e0%b8%a7%e0%b8%b1%e0%b8%99%e0%b8%9e%e0%b8%a3%e0%b8%b0",
+   "layer": 1,
+   "reason": "excluded category \"ดูดวง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ข้อเสนอรีดภาษีคนโสด และไม่มีลูกของ สว.เดชา นุตาลัย ยกในที่ประชุมครั้งที่ 31",
+   "url": "https://readthecloud.co/%e0%b8%82%e0%b9%89%e0%b8%ad%e0%b9%80%e0%b8%aa%e0%b8%99%e0%b8%ad%e0%b8%a3%e0%b8%b5%e0%b8%94%e0%b8%a0%e0%b8%b2%e0%b8%a9%e0%b8%b5%e0%b8%84%e0%b8%99%e0%b9%82%e0%b8%aa%e0%b8%94",
+   "layer": 1,
+   "reason": "excluded category \"ข่าวมาแรง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ดูดวงเดือนมกราคม 2570 3 ปีนักษัตรเงินโดดเด่น คำทำนายเงินและงานจากเวียดนาม",
+   "url": "https://readthecloud.co/%e0%b8%94%e0%b8%b9%e0%b8%94%e0%b8%a7%e0%b8%87%e0%b9%80%e0%b8%94%e0%b8%b7%e0%b8%ad%e0%b8%99%e0%b8%a1%e0%b8%81%e0%b8%a3%e0%b8%b2%e0%b8%84%e0%b8%a1",
+   "layer": 1,
+   "reason": "excluded category \"ดูดวง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "หมอลิลลี่ ได้รับข่าวร้ายซ้ำสอง มะเร็งครอบครัว หลังคุณพ่อป่วยตาม",
+   "url": "https://readthecloud.co/%e0%b8%ab%e0%b8%a1%e0%b8%ad%e0%b8%a5%e0%b8%b4%e0%b8%a5%e0%b8%a5%e0%b8%b5%e0%b9%88",
+   "layer": 1,
+   "reason": "excluded category \"ข่าวมาแรง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ดูดวงรายวัน 27 ธันวาคม 2569 ตามวันเกิด หมอไก่ชี้งานและเงิน",
+   "url": "https://readthecloud.co/%e0%b8%94%e0%b8%b9%e0%b8%94%e0%b8%a7%e0%b8%87%e0%b8%a3%e0%b8%b2%e0%b8%a2%e0%b8%a7%e0%b8%b1%e0%b8%99-27-%e0%b8%98%e0%b8%b1%e0%b8%99%e0%b8%a7%e0%b8%b2%e0%b8%84%e0%b8%a1-2569",
+   "layer": 1,
+   "reason": "excluded category \"ดูดวง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ทนายเดชาแฉเบส คำสิงห์ไม่ยอมไลฟ์หลังรับเงิน 7 แสน โพสต์ระบุค่าเสียหายหลายล้านยังไม่ชดใช้",
+   "url": "https://readthecloud.co/%e0%b8%97%e0%b8%99%e0%b8%b2%e0%b8%a2%e0%b9%80%e0%b8%94%e0%b8%8a%e0%b8%b2%e0%b9%81%e0%b8%89%e0%b9%80%e0%b8%9a%e0%b8%aa",
+   "layer": 1,
+   "reason": "excluded category \"ข่าวมาแรง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "หวยหุ้นเปิดบ่าย กับอิทธิพลตลาดหุ้นเอเชียและยุโรป",
+   "url": "https://readthecloud.co/%e0%b8%ab%e0%b8%a7%e0%b8%a2%e0%b8%ab%e0%b8%b8%e0%b9%89%e0%b8%99%e0%b9%80%e0%b8%9b%e0%b8%b4%e0%b8%94%e0%b8%9a%e0%b9%88%e0%b8%b2%e0%b8%a2",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "หวยหุ้นปิดเที่ยง กับการประเมินทิศทางครึ่งวันแรก",
+   "url": "https://readthecloud.co/%e0%b8%ab%e0%b8%a7%e0%b8%a2%e0%b8%ab%e0%b8%b8%e0%b9%89%e0%b8%99%e0%b8%9b%e0%b8%b4%e0%b8%94%e0%b9%80%e0%b8%97%e0%b8%b5%e0%b9%88%e0%b8%a2%e0%b8%87",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "หวยหุ้นเปิดเช้า กับวิธีอ่านแรงส่งจากตลาดหุ้นต่างประเทศ",
+   "url": "https://readthecloud.co/%e0%b8%ab%e0%b8%a7%e0%b8%a2%e0%b8%ab%e0%b8%b8%e0%b9%89%e0%b8%99%e0%b9%80%e0%b8%9b%e0%b8%b4%e0%b8%94%e0%b9%80%e0%b8%8a%e0%b9%89%e0%b8%b2",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "หวยหุ้นไทยเย็น กับกลไกช่วงปิดตลาดและราคาปิดสุทธิ",
+   "url": "https://readthecloud.co/%e0%b8%ab%e0%b8%a7%e0%b8%a2%e0%b8%ab%e0%b8%b8%e0%b9%89%e0%b8%99%e0%b9%84%e0%b8%97%e0%b8%a2%e0%b9%80%e0%b8%a2%e0%b9%87%e0%b8%99",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "เปิด 10 เลขเด็ด เลขดัง งวด 2 มกราคม 2570 พ่วงเลขชนสำนักพิมพ์",
+   "url": "https://readthecloud.co/%e0%b9%80%e0%b8%9b%e0%b8%b4%e0%b8%94-10-%e0%b9%80%e0%b8%a5%e0%b8%82%e0%b9%80%e0%b8%94%e0%b9%87%e0%b8%94-%e0%b9%80%e0%b8%a5%e0%b8%82%e0%b8%94%e0%b8%b1%e0%b8%87",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "หวย AI ส่องเลขเด็ด งวด 2 ม.ค. 70 คำนวณสถิติย้อนหลัง 10 ปี",
+   "url": "https://readthecloud.co/%e0%b8%ab%e0%b8%a7%e0%b8%a2-ai-%e0%b8%aa%e0%b9%88%e0%b8%ad%e0%b8%87%e0%b9%80%e0%b8%a5%e0%b8%82%e0%b9%80%e0%b8%94%e0%b9%87%e0%b8%94-2",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "แห่ขอพรท้าวเวสสุวรรณทรงราหู วัดเขาช่องลม ส่องเลขธูป 349",
+   "url": "https://readthecloud.co/%e0%b9%81%e0%b8%ab%e0%b9%88%e0%b8%82%e0%b8%ad%e0%b8%9e%e0%b8%a3%e0%b8%97%e0%b9%89%e0%b8%b2%e0%b8%a7%e0%b9%80%e0%b8%a7%e0%b8%aa%e0%b8%aa%e0%b8%b8%e0%b8%a7%e0%b8%a3%e0%b8%a3%e0%b8%93%e0%b8%97%e0%b8%a3",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "หลวงปู่ศิลาบอกเลขรับปีใหม่ งวด 2 มกราคม 2570 ส่องเลขเด่น 9 และ 092",
+   "url": "https://readthecloud.co/%e0%b8%ab%e0%b8%a5%e0%b8%a7%e0%b8%87%e0%b8%9b%e0%b8%b9%e0%b9%88%e0%b8%a8%e0%b8%b4%e0%b8%a5%e0%b8%b2%e0%b8%9a%e0%b8%ad%e0%b8%81%e0%b9%80%e0%b8%a5%e0%b8%82%e0%b8%a3%e0%b8%b1%e0%b8%9a%e0%b8%9b%e0%b8%b5",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "เลขเด็ดเสี่ยงทายพญาบึ้ง อ่างทอง เปิดเลข 2 ตัวรับงวด 2 ม.ค. 70",
+   "url": "https://readthecloud.co/%e0%b9%80%e0%b8%a5%e0%b8%82%e0%b9%80%e0%b8%94%e0%b9%87%e0%b8%94%e0%b9%80%e0%b8%aa%e0%b8%b5%e0%b9%88%e0%b8%a2%e0%b8%87%e0%b8%97%e0%b8%b2%e0%b8%a2%e0%b8%9e%e0%b8%8d%e0%b8%b2%e0%b8%9a%e0%b8%b6%e0%b9%89",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ศรัทธาพ่อปู่-แม่ย่าพญานาค วัดสันป่าตึงวนาราม ส่องเลข 2 ม.ค. 70",
+   "url": "https://readthecloud.co/%e0%b8%a8%e0%b8%a3%e0%b8%b1%e0%b8%97%e0%b8%98%e0%b8%b2%e0%b8%9e%e0%b9%88%e0%b8%ad%e0%b8%9b%e0%b8%b9%e0%b9%88-%e0%b9%81%e0%b8%a1%e0%b9%88%e0%b8%a2%e0%b9%88%e0%b8%b2%e0%b8%9e%e0%b8%8d%e0%b8%b2%e0%b8%99",
+   "layer": 1,
+   "reason": "excluded category \"หวย\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "Brentford ส่ง Ellery Balcombe เฝ้าเสาพรีเมียร์ลีกนัดแรก บุกเสมอ Ipswich Town 0-0",
+   "url": "https://readthecloud.co/%e0%b8%97%e0%b8%b5%e0%b8%a1%e0%b8%82%e0%b9%88%e0%b8%b2%e0%b8%a7",
+   "layer": 1,
+   "reason": "excluded category \"ฟุตบอล\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ไหว้เจ้าแม่กวนอิมหยกขาว วิหารกวนอิม อี่ ทง เทียน ไท้ รับปีมะแม 2570 ที่กบินทร์บุรี",
+   "url": "https://readthecloud.co/%e0%b9%84%e0%b8%ab%e0%b8%a7%e0%b9%89%e0%b9%80%e0%b8%88%e0%b9%89%e0%b8%b2%e0%b9%81%e0%b8%a1%e0%b9%88%e0%b8%81%e0%b8%a7%e0%b8%99%e0%b8%ad%e0%b8%b4%e0%b8%a1%e0%b8%ab%e0%b8%a2%e0%b8%81%e0%b8%82%e0%b8%b2",
+   "layer": 1,
+   "reason": "excluded category \"ดูดวง\""
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "เลือกสีเฟื่องฟ้าตามฮวงจุ้ย สรุป 5 สีให้เข้ากับธาตุเจ้าของบ้าน",
+   "url": "https://readthecloud.co/%e0%b9%80%e0%b8%a5%e0%b8%b7%e0%b8%ad%e0%b8%81%e0%b8%aa%e0%b8%b5%e0%b9%80%e0%b8%9f%e0%b8%b7%e0%b9%88%e0%b8%ad%e0%b8%87%e0%b8%9f%e0%b9%89%e0%b8%b2%e0%b8%95%e0%b8%b2%e0%b8%a1%e0%b8%ae%e0%b8%a7%e0%b8%87",
+   "layer": 1,
+   "reason": "excluded category \"ดูดวง\""
+  },
+  {
+   "sourceId": "dezeen-interiors",
+   "title": "Happy new year from Dezeen!",
+   "url": "https://dezeen.com/2027/01/01/happy-new-year-2027",
+   "layer": 1,
+   "reason": "advertising or sponsored \"from Dezeen!\""
+  },
+  {
+   "sourceId": "dezeen",
+   "title": "Happy new year from Dezeen!",
+   "url": "https://dezeen.com/2027/01/01/happy-new-year-2027",
+   "layer": 1,
+   "reason": "advertising or sponsored \"from Dezeen!\""
+  },
+  {
+   "sourceId": "pansci",
+   "title": "四分之三RSV住院寶寶原本都健康！出現4大危險徵兆快就醫，醫解析疫苗與單株抗體怎麼選",
+   "url": "https://pansci.asia/archives/383039",
+   "layer": 1,
+   "reason": "not in wanted categories"
+  },
+  {
+   "sourceId": "pansci",
+   "title": "24場次橫跨全臺、培力逾1,300人次！NCC推動「115年媒體素養公民培力計畫」 多元創新教學深化民眾媒體識讀核心素養",
+   "url": "https://pansci.asia/archives/383117",
+   "layer": 1,
+   "reason": "not in wanted categories"
+  },
+  {
+   "sourceId": "pansci",
+   "title": "115年廣電媒體專業素養培訓圓滿完成 鼓勵業者共創優質傳播環境",
+   "url": "https://pansci.asia/archives/383105",
+   "layer": 1,
+   "reason": "not in wanted categories"
+  },
+  {
+   "sourceId": "pansci",
+   "title": "下午喝咖啡恐干擾生理節律？4萬人研究揭曉：中午前喝才有助降低心血管死亡率",
+   "url": "https://pansci.asia/archives/383008",
+   "layer": 1,
+   "reason": "not in wanted categories"
+  },
+  {
+   "sourceId": "baanlaesuan",
+   "title": "ฤกษ์ขึ้นบ้านใหม่ ปี 2570 ฤกษ์ดี มีพลัง มั่นคง มั่งคั่ง มั่งมี",
+   "url": "https://baanlaesuan.com/380375/houses/auspicious-housewarming-dates-2027",
+   "layer": 1,
+   "reason": "advertising or sponsored \"ฤกษ์\""
+  },
+  {
+   "sourceId": "nasa-science",
+   "title": "NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act",
+   "url": "https://nasa.gov/news-release/nasa",
+   "layer": "1+2",
+   "reason": "politics: Government legislation signing; main subject is politics and policy."
+  },
+  {
+   "sourceId": "euronews-fa",
+   "title": "۶۹ پیام برتر واتس‌اپ برای تبریک و شادباش سال نو ۲۰۲۷",
+   "url": "https://parsi.euronews.com/2026/12/30/the-69-best-whatsapp-messages-to-wish-a-happy-new-year-2027",
+   "layer": "1+2",
+   "reason": "off-topic: A list of New Year greeting messages; not about art or design."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "The Rejected Casts โฆษณาเซ็ปเป้ บิวติ เล่าอะไร ใครกำกับ",
+   "url": "https://readthecloud.co/sour-sappe-the-rejected-casts",
+   "layer": 2,
+   "reason": "advertising: Covers a beauty brand's marketing campaign film, a promotional item."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "Växjö สวีเดน เมืองริมทะเลสาบที่ลดคาร์บอนได้กว่า 60% เที่ยวอะไรดี",
+   "url": "https://readthecloud.co/travelogue-vaxjo",
+   "layer": 2,
+   "reason": "off-topic: Travel guide to a Swedish lakeside city; not an aesthetics subject."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "บึงละหาน ชัยภูมิ ดูนก 105 ชนิดและทุ่งบัวแดง ไปเดือนไหนดี",
+   "url": "https://readthecloud.co/bueng-lahan-chaiyaphum",
+   "layer": 2,
+   "reason": "off-topic: Birdwatching travel guide; not an aesthetics subject."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "Generation Fruit จันทบุรี อยู่ที่ไหน เช็กเวลาเปิด ราคา และเมนู",
+   "url": "https://readthecloud.co/generation-fruit",
+   "layer": 2,
+   "reason": "advertising: Shopping-style guide to a juice shop, centred on hours, prices and menu."
+  },
+  {
+   "sourceId": "euronews-fa",
+   "title": "دولت فرانسه از سریال «امیلی در پاریس» برای ۳۶ میلیون یورو هزینه تولید تشکر کرد",
+   "url": "https://parsi.euronews.com/2026/12/29/emily-in-paris-the-french-government-thanks-the-production-for-the-benefits-of-the-filming",
+   "layer": "1+2",
+   "reason": "politics: Main subject is the French government's production-cost accounting and ministry statement."
+  },
+  {
+   "sourceId": "farda-culture",
+   "title": "چرا سینمای ایران از رونق افتاده و تماشاگر خود را از دست داده است؟",
+   "url": "https://radiofarda.com/a/iranian-cinema-in-decline/33929795.html",
+   "layer": "1+2",
+   "reason": "politics: Main subject is the crisis of Iranian cinema under economic strain and censorship."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "Class Cafe ร้านกาแฟจากโคราช โตอย่างไร และรอดโควิดด้วยอะไร",
+   "url": "https://readthecloud.co/class-cafe",
+   "layer": 2,
+   "reason": "off-topic: Coffee shop business growth story, business news."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ซันส์ พบ วอร์ริเออส์ อัปเดตสถานการณ์สด พร้อมบทวิเคราะห์ NBA",
+   "url": "https://readthecloud.co/%e0%b8%8b%e0%b8%b1%e0%b8%99%e0%b8%aa%e0%b9%8c-%e0%b8%9e%e0%b8%9a-%e0%b8%a7%e0%b8%ad%e0%b8%a3%e0%b9%8c%e0%b8%a3%e0%b8%b4%e0%b9%80%e0%b8%ad%e0%b8%ad%e0%b8%aa%e0%b9%8c",
+   "layer": 2,
+   "reason": "off-topic: NBA sport live update."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ของกินหัวลำโพง 7 ร้านเดินถึงจาก MRT พร้อมราคาและเวลาเปิด",
+   "url": "https://readthecloud.co/street-food-around-hua-lamphong-station",
+   "layer": 2,
+   "reason": "off-topic: Food guide with prices and opening hours, not aesthetics."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "iTAX แอปคำนวณภาษี ใช้ฟรีไหม ใครก่อตั้ง ต้องเตรียมเอกสารอะไร",
+   "url": "https://readthecloud.co/itax",
+   "layer": 2,
+   "reason": "off-topic: Tax calculator app and finance news."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "เที่ยวมุมไบ 1 วัน เดินเมืองเก่า ไปไหนบ้าง ค่าเข้า วีซ่าคนไทย",
+   "url": "https://readthecloud.co/one-day-trip-mumbai",
+   "layer": 2,
+   "reason": "off-topic: Travel itinerary with fees and visa information."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "Lakers vs Grizzlies Reaves ซัด 40 แต้ม ชนะ 110-98",
+   "url": "https://readthecloud.co/lakers-vs-grizzlies-reaves-%e0%b8%8b%e0%b8%b1%e0%b8%94-40-%e0%b9%81%e0%b8%95%e0%b9%89%e0%b8%a1-%e0%b8%8a%e0%b8%99%e0%b8%b0-110-98",
+   "layer": 2,
+   "reason": "off-topic: NBA game result, sport."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "Warriors vs Timberwolves Lendeborg พลิกชนะ 105-104",
+   "url": "https://readthecloud.co/warriors-vs-timberwolves",
+   "layer": 2,
+   "reason": "off-topic: Basketball game result, sport."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ดร.ดนันท์ สุภัทรพันธุ์ พาไปรษณีย์ไทยกลับมามีกำไรอย่างไร",
+   "url": "https://readthecloud.co/dhanant-subhadrabandhu",
+   "layer": 2,
+   "reason": "off-topic: Business and finance story about Thai Post profitability."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "พระเอกวีร์ มหาญาโณ อดีตนักร้องวง Moon บวชที่ไหน สอนเรื่องอะไร",
+   "url": "https://readthecloud.co/phra-mahayano-aun",
+   "layer": 2,
+   "reason": "off-topic: Celebrity/personal gossip about a former singer becoming a monk; not aesthetics subject."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "The Racquet Club สุขุมวิท 49 ค่าเข้าเท่าไร มีกีฬาอะไร ไปอย่างไร",
+   "url": "https://readthecloud.co/the-racquet-club",
+   "layer": 2,
+   "reason": "advertising: Shopping/club guide on fees and how to get there; service listing rather than design or architecture focus."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "หมอโบว์ หมอเตี้ย สัตวแพทย์รักษาช้าง เป็นใคร ทำงานที่ไหน",
+   "url": "https://readthecloud.co/bowy-doctor-elephant",
+   "layer": 2,
+   "reason": "off-topic: Veterinarian profile on elephant care; not aesthetics subject."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ร้านอาหารอยุธยา 9 ร้านที่คนท้องถิ่นกิน เปิดกี่โมง หยุดวันไหน",
+   "url": "https://readthecloud.co/ayutthaya-restaurants",
+   "layer": 2,
+   "reason": "advertising: Restaurant listing guide with opening hours; food guide, off-topic for the feed."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "โอมากาเสะ คืออะไร ต่างจากเชฟเทเบิลอย่างไร ราคาและมารยาท",
+   "url": "https://readthecloud.co/culinary-terms",
+   "layer": 2,
+   "reason": "off-topic: Dining guide on omakase; food, not aesthetics."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ข้าว สุษิร คว้าแชมป์ The Voice Thailand 2026 รับ 500,000 บาทและรถ GWM",
+   "url": "https://readthecloud.co/%e0%b8%82%e0%b9%89%e0%b8%b2%e0%b8%a7-%e0%b8%aa%e0%b8%b8%e0%b8%a9%e0%b8%b4%e0%b8%a3",
+   "layer": 2,
+   "reason": "off-topic: TV singing competition result with prize money; entertainment competition, not art criticism."
+  },
+  {
+   "sourceId": "euronews-fa",
+   "title": "ازدحام جمعیت پیش از کنسرت خواننده رپ فرانسوی در کامرون ۲۱ کشته بر جای گذاشت",
+   "url": "https://parsi.euronews.com/2026/12/27/at-least-nine-people-were-killed-in-a-crowd-crush-outside-a-stadium-ahead-of-a-concert-in",
+   "layer": "1+2",
+   "reason": "off-topic: Crowd crush disaster at a concert; news incident, not art subject."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "เดสมอนด์ เบน ชี้ปัญหา turnovers แมจิก หลังชนะ 94-84",
+   "url": "https://readthecloud.co/%e0%b9%80%e0%b8%94%e0%b8%aa%e0%b8%a1%e0%b8%ad%e0%b8%99%e0%b8%94%e0%b9%8c-%e0%b9%80%e0%b8%9a%e0%b8%99",
+   "layer": 2,
+   "reason": "off-topic: Basketball match commentary."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ราอูล เฟร์นันเดซ เซ็นสัญญากับ Ducati แทน Marc Marquez ในทีมโรงงานปี 2027",
+   "url": "https://readthecloud.co/%e0%b8%a3%e0%b8%b2%e0%b8%ad%e0%b8%b9%e0%b8%a5-%e0%b9%80%e0%b8%9f%e0%b8%a3%e0%b9%8c%e0%b8%99%e0%b8%b1%e0%b8%99%e0%b9%80%e0%b8%94%e0%b8%8b",
+   "layer": 2,
+   "reason": "off-topic: Motorsport contract news."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "เจดีไทยชา ชาอัสสัมเชียงราย เทียบส่วนผสมและราคาแต่ละซอง",
+   "url": "https://readthecloud.co/chedithaicha",
+   "layer": 2,
+   "reason": "advertising: Product comparison and price guide for tea brand."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "พีท ประณิธาน พรประภา ทายาทรุ่นสามสยามกลการ ผู้สร้าง Wonderfruit",
+   "url": "https://readthecloud.co/pranitan-pete-phornprapha",
+   "layer": 2,
+   "reason": "off-topic: Business profile of a corporate heir and founder of a festival, focused on family business lineage rather than art."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "ชาตุรกี คืออะไร วิธีชงด้วยกาสองชั้น และมารยาทเมื่อรับชา",
+   "url": "https://readthecloud.co/turkish-tea-culture",
+   "layer": 2,
+   "reason": "off-topic: How to brew and serve Turkish tea and etiquette; food and lifestyle, not aesthetics."
+  }
+ ],
+ "runs": [
+  {
+   "generatedAt": "2027-01-02T06:52:49.203Z",
+   "counts": {
+    "articles": {
+     "en": 47,
+     "ja": 19,
+     "fa": 21,
+     "th": 7
+    },
+    "museumObjects": {
+     "fa": 12,
+     "th": 12,
+     "ja": 12,
+     "en": 8
+    }
+   }
+  },
+  {
+   "generatedAt": "2027-01-02T07:20:53.039Z",
+   "counts": {
+    "articles": {
+     "en": 44,
+     "ja": 9,
+     "fa": 18,
+     "th": 25
+    },
+    "museumObjects": {
+     "fa": 12,
+     "th": 12,
+     "ja": 12,
+     "en": 8
+    },
+    "filteredOut": 83,
+    "modelCalls": 6
+   }
   }
  ]
 }
