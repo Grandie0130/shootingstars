@@ -72,6 +72,13 @@ const cases = [
   ['euronews-fa', 'وزارت ارشاد مجوز کنسرت را لغو کرد', 'politics'],
   ['euronews-fa', 'پناهندگان در مرز', 'politics'],
   ['casabrutus', 'シリア内戦の記憶と建築', 'politics'],
+  ['dezeen', 'A white house in Portugal', KEEP],
+  ['dezeen', 'Star Wars concept art exhibition', KEEP],
+  ['dezeen', 'Scottish Parliament building restored', KEEP],
+  ['baanlaesuan', 'บ้านริมคลองในสมุทรสงคราม', KEEP],
+  ['baanlaesuan', 'บ้านสวนใต้ต้นราชพฤกษ์', KEEP],
+  ['farda-culture', 'باغ دولت آباد یزد', KEEP],
+  ['farda-culture', 'جنبش ضدجنگ و هنر', 'politics'],
   ['pansci', '咖啡的化學', 'not in wanted', '', ['生活']],
   ['pansci', '黑洞合併的新觀測', KEEP, '', ['天文']],
 ];

@@ -2,7 +2,7 @@
 import { XMLParser } from 'fast-xml-parser';
 
 const UA = 'SiderealFeed/1.0 (+https://grandie0130.github.io/shootingstars/)';
-const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@', textNodeName: '#text', cdataPropName: false, processEntities: true, htmlEntities: true });
+const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@', textNodeName: '#text', cdataPropName: false, processEntities: { enabled: true, maxTotalExpansions: 20000 }, htmlEntities: true });
 
 const MAX_BYTES = 10 * 1024 * 1024;
 
@@ -30,7 +30,7 @@ const text = (x) => {
   return text(x['#text'] ?? '');
 };
 export function stripHtml(html) {
-  return String(html || '').slice(0, 100000)
+  return String(html || '').slice(0, 20000)
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
@@ -58,8 +58,9 @@ function atomLink(entry) {
 
 export function parseFeed(xml) {
   const doc = parser.parse(xml);
+  const cap = (list) => list.slice(0, 100);
   if (doc.rss) {
-    return arr(doc.rss.channel?.item).map((it) => ({
+    return cap(arr(doc.rss.channel?.item)).map((it) => ({
       title: stripHtml(text(it.title)),
       url: text(it.link) || text(it.guid),
       text: stripHtml(text(it.description) || text(it['content:encoded'])),
@@ -69,7 +70,7 @@ export function parseFeed(xml) {
     }));
   }
   if (doc['rdf:RDF']) {
-    return arr(doc['rdf:RDF'].item).map((it) => ({
+    return cap(arr(doc['rdf:RDF'].item)).map((it) => ({
       title: stripHtml(text(it.title)),
       url: text(it.link) || it['@rdf:about'],
       text: stripHtml(text(it.description)),
@@ -79,7 +80,7 @@ export function parseFeed(xml) {
     }));
   }
   if (doc.feed) {
-    return arr(doc.feed.entry).map((e) => ({
+    return cap(arr(doc.feed.entry)).map((e) => ({
       title: stripHtml(text(e.title)),
       url: atomLink(e),
       text: stripHtml(text(e.summary) || text(e.content)),
@@ -111,7 +112,9 @@ async function fetchApod(source) {
 export async function fetchKp(source) {
   const rows = await get(source.url, { as: 'json' });
   const last = rows[rows.length - 1];
-  const kp = Number(Array.isArray(last) ? last[1] : last.Kp);
+  const raw = Array.isArray(last) ? last[1] : last?.Kp;
+  const kp = raw === null || raw === undefined || raw === '' ? NaN : Number(raw);
+  if (!Number.isFinite(kp) || kp < 0 || kp > 9) throw new Error('Kp value missing or out of range');
   return { kp, time: Array.isArray(last) ? last[0] : last.time_tag, source: source.home };
 }
 
@@ -123,8 +126,8 @@ export async function fetchSource(source, { maxAgeDays = 4, perSource = 8 } = {}
     else items = parseFeed(await get(source.url));
     const cutoff = Date.now() - maxAgeDays * 864e5;
     items = items
-      .filter((it) => it.title && /^https?:\/\//.test(it.url || ''))
-      .map((it) => ({ ...it, ts: Date.parse(it.published) || Date.now() }))
+      .filter((it) => it.title && /^https:\/\//.test(it.url || '') && Number.isFinite(Date.parse(it.published)))
+      .map((it) => ({ ...it, ts: Date.parse(it.published) }))
       .filter((it) => it.ts >= cutoff)
       .sort((a, b) => b.ts - a.ts)
       .slice(0, perSource)
@@ -137,6 +140,7 @@ export async function fetchSource(source, { maxAgeDays = 4, perSource = 8 } = {}
         url: it.url.trim(),
         text: (it.text || '').slice(0, 900),
         published: new Date(it.ts).toISOString(),
+        categories: it.categories ?? [],
         image: source.images === 'show' && it.imageAllowed !== false ? it.image || null : null,
         imageCredit: source.images === 'show' ? it.credit || source.credit || source.name : null,
         mayShowImage: source.images === 'show' && it.imageAllowed !== false,

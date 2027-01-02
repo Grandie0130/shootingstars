@@ -30,6 +30,7 @@ export function checkRules(cfg) {
   const tryIt = (what, src, whole) => { try { compile(src, whole); } catch (e) { errors.push(`${what}: ${e.message}`); } };
   for (const [lang, v] of Object.entries(cfg.politicsWords ?? {})) try { polRule(cfg, lang); } catch (e) { errors.push(`politicsWords.${lang}: ${e.message}`); }
   for (const [lang, v] of Object.entries(cfg.adWords ?? {})) tryIt(`adWords.${lang}`, v, false);
+  for (const s of cfg.text ?? []) tryIt(`${s.id}.adWords+excludeWords`, [cfg.adWords?.[s.lang], s.excludeWords].filter(Boolean).join('|'), false);
   tryIt('adPhrases', cfg.adPhrases, false);
   for (const s of [...(cfg.text ?? []), ...(cfg.sky ?? [])]) for (const k of ['includeCategories', 'excludeCategories', 'excludeWords']) tryIt(`${s.id}.${k}`, s[k], false);
   return errors;

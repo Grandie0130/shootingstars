@@ -43,7 +43,7 @@ async function checkFeed(s) {
         const fresh = Date.now() - Date.parse(`${d?.date}T12:00:00Z`) < 3 * 864e5;
         return { id: s.id, ok: ok && fresh, items: ok ? 1 : 0, newest: clean(d?.date), via: 'api' };
       } catch {
-        const h = await get('https://apod.nasa.gov/apod/astropix.html');
+        const h = (await get('https://apod.nasa.gov/apod/astropix.html')).slice(0, 50000);
         const m = h.match(/(\d{4}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})/);
         const when = m ? Date.parse(`${m[2]} ${m[3]}, ${m[1]} 12:00 UTC`) : NaN;
         const ok = (/<img [^>]*src="image\//i.test(h) || /<iframe/i.test(h)) && Date.now() - when < 3 * 864e5;
@@ -67,11 +67,12 @@ async function checkFeed(s) {
     const stale = !(Date.now() - newestMs < STALE_DAYS * 864e5);
     // Apply the same rules and the same age window the daily gatherer uses.
     const days = s.maxAgeDays ?? 4;
-    const parsed = parseFeed(x).filter(it => Date.now() - Date.parse(it.published) < days * 864e5);
+    const all = parseFeed(x);
+    const parsed = all.filter(it => Date.now() - Date.parse(it.published) < days * 864e5);
     const dropped = {}; const kept = [];
     for (const it of parsed) { const r = dropReason(s, it, cfg); if (r) dropped[r] = (dropped[r] ?? 0) + 1; else kept.push({ title: clean(it.title), url: it.url, categories: it.categories }); }
     const catCount = {};
-    for (const it of parseFeed(x)) for (const c of it.categories ?? []) catCount[c] = (catCount[c] ?? 0) + 1;
+    for (const it of all) for (const c of it.categories ?? []) catCount[c] = (catCount[c] ?? 0) + 1;
     const topCategories = Object.entries(catCount).sort((a, b) => b[1] - a[1]).slice(0, 15);
     return { id: s.id, ok: items > 0 && !stale, items, newest: Number.isFinite(newestMs) ? new Date(newestMs).toISOString() : null, ...(stale ? { error: `newest item older than ${STALE_DAYS} days or undated` } : {}), window: days, inWindow: parsed.length, keptAfterRules: kept.length, dropped, kept, topCategories };
   } catch (e) { return { id: s.id, ok: false, error: clean(e.message) }; }

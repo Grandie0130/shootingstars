@@ -107,7 +107,7 @@
       "tested": "2027-01-02 GitHub runner run 53245375769: ok (10 items, newest 2026-12-31T01:00:00.000Z; last 7 days 3, kept 2 (dropped: advertising or sponsored 1))",
       "excludeCategories": "advertorial|News Update|โฆษณา|Promotion",
       "maxAgeDays": 7,
-      "excludeWords": "\\bTOA\\b|\\bSCG\\b|ตราเพชร|\\bSPC\\b|สีแห่งปี|Color of the Year|ฤกษ์|ดูดวง|โชคลาภ|เสริมดวง"
+      "excludeWords": "\\bTOA\\b|\\bSCG\\b|ตราเพชร|\\bSPC\\b|สีแห่งปี|Color of the Year|(?<!พ|ดาว)ฤกษ์|ดูดวง|โชคลาภ|เสริมดวง"
     },
     {
       "id": "readthecloud",
@@ -511,16 +511,16 @@
   "_rules": {
     "includeCategories": "regex; keep an item only if one of its RSS categories matches",
     "excludeCategories": "regex; drop an item if any category matches",
-    "excludeWords": "regex on title, summary and categories; drop matches (sponsored posts, product launches)",
+    "excludeWords": "regex on title and categories (not the body); drop matches (sponsored posts, product launches)",
     "politicsWords / adWords": "per-language lists, checked in title, summary and categories, in the source's language and in English. English and Persian are matched as whole words (Persian also with the endings ها، های، ی، ان، ات), so جنگ does not hit جنگل and protest does not hit Protestant. Thai, Japanese and Chinese have no spaces between words, so they are matched as plain text, with exceptions written into the list (e.g. ศาล(?!า|เจ้า)). Ad words in title and categories; adPhrases anywhere. First pass; step 4 adds a second, model-based check",
     "maxAgeDays": "only items published in the last N days (default 4)",
     "rules code": "pipeline/lib/rules.mjs",
     "tests": "node pipeline/test-rules.mjs (examples reviewers found, kept and dropped)"
   },
   "politicsWords": {
-    "fa": "جنگ|جنگ‌های|حمله|حملات|اعدام|زندان|زندانی|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|معترضان|اعتراض|اعتراض‌ها|مجلس|رهبر جمهوری اسلامی|رهبری|رهبر طالبان|خامنه‌ای|ترامپ|پوتین|زلنسکی|کاخ سفید|پارلمان|رئیس‌جمهور|رئیس جمهور|هسته‌ای|نیروهای نظامی|حمله نظامی|عملیات نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|ممنوعه|بهائیان|بهاییان|جامعه بهائی|سیاسی|دولت|حکومت|پناهجو|پناهجویان|تهاجم|اوکراین|کی‌یف|وزیر امور خارجه|وزیر کشور|وزیر دفاع|وزیران|وزرای|نخست‌وزیر|وزارت خارجه|وزارت کشور|وزارت دفاع|حمله روسیه|روسیه و اوکراین|سیاستمدار|دولتمردان|جنگ‌زده|بازداشتی|حوثی|پناهنده|پناهندگان|وزیر فرهنگ و ارشاد|وزارت ارشاد|لغو مجوز|مجوز .{0,20}لغو",
-    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|ประธานาธิบดี|พรรคการเมือง|สงคราม|ทหาร|รัฐประหาร|เผด็จการ|นักโทษการเมือง|โจมตี|ขีปนาวุธ|ประท้วง|ศาลฎีกา|ศาลอาญา|ศาลแพ่ง|ศาลปกครอง|ศาลรัฐธรรมนูญ|ศาลทหาร|คำสั่งศาล|คำพิพากษา|ขึ้นศาล|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน|ศาลสั่ง|ศาลตัดสิน|จำคุก|รัฐสภา",
-    "en": "(?<!post-|pre-|inter-)wars?|warfare|missiles?|airstrikes?|elections?|protests?|protesters?|sanctions?|military (?:strikes?|operations?|junta|regime|forces|coup)|junta|dictatorship|political prisoners?|political|politics|invasion|invaded|Trump|Putin|Zelensky|US president|presidential|President (?:Trump|Putin|Biden|Zelensky|Macron|Xi)|Russian (?:invasion|attacks?|army|forces|strikes?|troops|missiles?)|Russia's war|Kyiv|parliament|White House|Gaza|Ukraine|Ukrainian|Israel|genocide|regime",
+    "fa": "جنگ|جنگ‌های|حمله|حملات|اعدام|زندان|زندانی|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|معترضان|اعتراض|اعتراض‌ها|مجلس|رهبر جمهوری اسلامی|رهبری|رهبر طالبان|خامنه‌ای|ترامپ|پوتین|زلنسکی|کاخ سفید|پارلمان|رئیس‌جمهور|رئیس جمهور|هسته‌ای|نیروهای نظامی|حمله نظامی|عملیات نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|ممنوعه|بهائیان|بهاییان|جامعه بهائی|سیاسی|دولت(?! ?\\u200c?آباد)|حکومت|پناهجو|پناهجویان|تهاجم|اوکراین|کی‌یف|وزیر امور خارجه|وزیر کشور|وزیر دفاع|وزیران|وزرای|نخست‌وزیر|وزارت خارجه|وزارت کشور|وزارت دفاع|حمله روسیه|روسیه و اوکراین|سیاستمدار|دولتمردان|جنگ‌زده|بازداشتی|حوثی|پناهنده|پناهندگان|وزیر فرهنگ و ارشاد|وزارت ارشاد|لغو مجوز|مجوز .{0,20}لغو|ضدجنگ|جنگ‌طلب\\S*|بازداشت‌شد\\S*",
+    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|ประธานาธิบดี|พรรคการเมือง|(?<!สมุทร)สงคราม|ทหาร|รัฐประหาร|เผด็จการ|นักโทษการเมือง|โจมตี|ขีปนาวุธ|ประท้วง|ศาลฎีกา|ศาลอาญา|ศาลแพ่ง|ศาลปกครอง|ศาลรัฐธรรมนูญ|ศาลทหาร|คำสั่งศาล|คำพิพากษา|ขึ้นศาล|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน|ศาลสั่ง|ศาลตัดสิน|จำคุก|รัฐสภา",
+    "en": "(?<!post-|pre-|inter-|Star )wars?|warfare|missiles?|airstrikes?|elections?|protests?|protesters?|sanctions?|military (?:strikes?|operations?|junta|regime|forces|coup)|junta|dictatorship|political prisoners?|political|politics|invasion|invaded|Trump|Putin|Zelensky|US president|presidential|President (?:Trump|Putin|Biden|Zelensky|Macron|Xi)|Russian (?:invasion|attacks?|army|forces|strikes?|troops|missiles?)|Russia's war|Kyiv|parliamentary elections?|parliament (?:votes?|passed|approved|dissolved)|White House (?:said|says|officials?|press|spokes\\w+)|Gaza|Ukraine|Ukrainian|Israel|genocide|regime",
     "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権|大統領|侵攻|内戦|内戰|反戦",
     "zh": "戰爭|战争|飛彈|選舉|抗議|制裁|軍事|總統|政黨|战争|导弹|选举|军事|总统"
   },

@@ -1,26 +1,18 @@
 {
- "checkedAt": "2027-01-02T03:45:50.746Z",
+ "checkedAt": "2027-01-02T04:05:02.813Z",
  "text": [
   {
    "id": "dezeen",
    "ok": true,
    "items": 50,
    "newest": "2027-01-01T06:00:00.000Z",
-   "last7days": 21,
-   "keptAfterRules": 21,
-   "dropped": {},
+   "window": 4,
+   "inWindow": 10,
+   "keptAfterRules": 9,
+   "dropped": {
+    "advertising or sponsored": 1
+   },
    "kept": [
-    {
-     "title": "Happy new year from Dezeen!",
-     "url": "https://www.dezeen.com/2027/01/01/happy-new-year-2027/",
-     "categories": [
-      "all",
-      "Architecture",
-      "Interiors",
-      "Design",
-      "News"
-     ]
-    },
     {
      "title": "UNS designs Baku pedestrian bridge to bolster city's \"social life\"",
      "url": "https://www.dezeen.com/2026/12/31/uns-baku-white-city-bridge/",
@@ -162,162 +154,6 @@
       "Collectible design",
       "Biomaterials"
      ]
-    },
-    {
-     "title": "Pavillon models metal Quebec chalet on memory of destroyed 1970s cottage",
-     "url": "https://www.dezeen.com/2026/12/28/pavillon-models-metal-quebec-chalet-on-memory-of-destroyed-1970s-cottage/",
-     "categories": [
-      "all",
-      "Architecture",
-      "Metal",
-      "Houses",
-      "Corrugated metal",
-      "Canada",
-      "Québec",
-      "Winter retreats",
-      "Waterfront properties",
-      "Architects' and designers' houses",
-      "Lake houses"
-     ]
-    },
-    {
-     "title": "Folding timber shutters front Cotswolds coach house revamped by Stamp",
-     "url": "https://www.dezeen.com/2026/12/28/cotswold-coach-house-stamp/",
-     "categories": [
-      "all",
-      "Architecture",
-      "Exclusives",
-      "Residential architecture and interiors",
-      "UK",
-      "England",
-      "Houses",
-      "Renovations",
-      "Shutters",
-      "British houses",
-      "Cotswolds"
-     ]
-    },
-    {
-     "title": "The top 10 UK architecture projects of 2026",
-     "url": "https://www.dezeen.com/2026/12/28/top-uk-architecture-projects-2026-review/",
-     "categories": [
-      "2026 review",
-      "all",
-      "Architecture",
-      "Yearly Reviews",
-      "Roundups",
-      "UK"
-     ]
-    },
-    {
-     "title": "Heirloom designs Ardan as a workplace robot \"you’ll want to hug\"",
-     "url": "https://www.dezeen.com/2026/12/28/heirloom-ardan-workplace-robot/",
-     "categories": [
-      "all",
-      "Products",
-      "Design",
-      "Robots",
-      "Artificial intelligence (AI)"
-     ]
-    },
-    {
-     "title": "Glass bricks filter daylight into London house extension by THISS Studio",
-     "url": "https://www.dezeen.com/2026/12/27/crooks-kitchen-thiss-studio/",
-     "categories": [
-      "all",
-      "Architecture",
-      "London",
-      "Residential architecture and interiors",
-      "UK",
-      "England",
-      "Extensions",
-      "London houses",
-      "London house extensions",
-      "Glass bricks",
-      "Douglas fir",
-      "THISS Studio"
-     ]
-    },
-    {
-     "title": "The top 10 Chinese buildings of 2026",
-     "url": "https://www.dezeen.com/2026/12/27/top-chinese-buildings-2026-review/",
-     "categories": [
-      "2026 review",
-      "all",
-      "Architecture",
-      "Yearly Reviews",
-      "Chinese architecture",
-      "China",
-      "Roundups"
-     ]
-    },
-    {
-     "title": "Weetap bank card clips together to make spending a shared experience",
-     "url": "https://www.dezeen.com/2026/12/27/weetap-bank-card-filament/",
-     "categories": [
-      "all",
-      "Products",
-      "Design",
-      "Product design",
-      "Money",
-      "Credit and debit cards",
-      "Filament"
-     ]
-    },
-    {
-     "title": "5 Sólidos creates \"dynamic experience\" for house high in the hills above Medellín",
-     "url": "https://www.dezeen.com/2026/12/26/casa-flecto-medellin-colombia-5-solidos/",
-     "categories": [
-      "all",
-      "Architecture",
-      "Exclusives",
-      "Residential architecture and interiors",
-      "Glass",
-      "Houses",
-      "Colombia",
-      "Concrete houses",
-      "Medellín",
-      "5 Sólidos"
-     ]
-    },
-    {
-     "title": "Edward McCann Architects transforms 1980s garage into light-filled artist's studio",
-     "url": "https://www.dezeen.com/2026/12/26/translucent-artists-studio-edward-mccann-architects/",
-     "categories": [
-      "all",
-      "Architecture",
-      "UK",
-      "England",
-      "Studios",
-      "Polycarbonate",
-      "Renovations"
-     ]
-    },
-    {
-     "title": "The best hotels of 2026",
-     "url": "https://www.dezeen.com/2026/12/26/best-hotels-2026-review/",
-     "categories": [
-      "2026 review",
-      "all",
-      "Architecture",
-      "Interiors",
-      "Yearly Reviews",
-      "Hotels",
-      "Roundups"
-     ]
-    },
-    {
-     "title": "Scott Brownrigg transforms Singapore cinema into \"library-plex\"",
-     "url": "https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/",
-     "categories": [
-      "all",
-      "Architecture",
-      "Interiors",
-      "Singapore",
-      "Libraries",
-      "Adaptive reuse",
-      "Scott Brownrigg"
-     ]
     }
    ],
    "topCategories": [
@@ -388,48 +224,13 @@
    "ok": true,
    "items": 50,
    "newest": "2027-01-01T06:00:00.000Z",
-   "last7days": 3,
-   "keptAfterRules": 3,
-   "dropped": {},
-   "kept": [
-    {
-     "title": "Happy new year from Dezeen!",
-     "url": "https://www.dezeen.com/2027/01/01/happy-new-year-2027/",
-     "categories": [
-      "all",
-      "Architecture",
-      "Interiors",
-      "Design",
-      "News"
-     ]
-    },
-    {
-     "title": "The best hotels of 2026",
-     "url": "https://www.dezeen.com/2026/12/26/best-hotels-2026-review/",
-     "categories": [
-      "2026 review",
-      "all",
-      "Architecture",
-      "Interiors",
-      "Yearly Reviews",
-      "Hotels",
-      "Roundups"
-     ]
-    },
-    {
-     "title": "Scott Brownrigg transforms Singapore cinema into \"library-plex\"",
-     "url": "https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/",
-     "categories": [
-      "all",
-      "Architecture",
-      "Interiors",
-      "Singapore",
-      "Libraries",
-      "Adaptive reuse",
-      "Scott Brownrigg"
-     ]
-    }
-   ],
+   "window": 4,
+   "inWindow": 1,
+   "keptAfterRules": 0,
+   "dropped": {
+    "advertising or sponsored": 1
+   },
+   "kept": [],
    "topCategories": [
     [
      "Interiors",
@@ -498,7 +299,8 @@
    "ok": true,
    "items": 20,
    "newest": "2026-12-14T15:00:00.000Z",
-   "last7days": 0,
+   "window": 4,
+   "inWindow": 0,
    "keptAfterRules": 0,
    "dropped": {},
    "kept": [],
@@ -518,7 +320,8 @@
    "ok": true,
    "items": 10,
    "newest": "2027-01-02T02:25:29.000Z",
-   "last7days": 10,
+   "window": 4,
+   "inWindow": 10,
    "keptAfterRules": 9,
    "dropped": {
     "advertising or sponsored": 1
@@ -577,7 +380,8 @@
    "ok": true,
    "items": 10,
    "newest": "2026-12-28T14:20:09.000Z",
-   "last7days": 2,
+   "window": 7,
+   "inWindow": 2,
    "keptAfterRules": 2,
    "dropped": {},
    "kept": [
@@ -692,17 +496,13 @@
    "ok": true,
    "items": 10,
    "newest": "2026-12-31T01:00:00.000Z",
-   "last7days": 3,
-   "keptAfterRules": 3,
-   "dropped": {},
+   "window": 7,
+   "inWindow": 3,
+   "keptAfterRules": 2,
+   "dropped": {
+    "advertising or sponsored": 1
+   },
    "kept": [
-    {
-     "title": "ฤกษ์ขึ้นบ้านใหม่ ปี 2570 ฤกษ์ดี มีพลัง มั่นคง มั่งคั่ง มั่งมี",
-     "url": "https://www.baanlaesuan.com/380375/houses/auspicious-housewarming-dates-2027/",
-     "categories": [
-      "Houses"
-     ]
-    },
     {
      "title": "10 บ้านสวยยอดนิยม ที่มียอดเข้าชมสูงสุด ประจำปี 2026",
      "url": "https://www.baanlaesuan.com/380331/houses/houses-of-the-year-2026/",
@@ -788,7 +588,8 @@
    "ok": true,
    "items": 100,
    "newest": "2026-12-31T07:13:41.000Z",
-   "last7days": 95,
+   "window": 7,
+   "inWindow": 95,
    "keptAfterRules": 3,
    "dropped": {
     "excluded category": 77,
@@ -904,7 +705,8 @@
    "ok": true,
    "items": 20,
    "newest": "2026-12-29T16:51:36.000Z",
-   "last7days": 3,
+   "window": 7,
+   "inWindow": 3,
    "keptAfterRules": 2,
    "dropped": {
     "politics or war words": 1
@@ -983,7 +785,8 @@
    "ok": true,
    "items": 7,
    "newest": "2026-12-29T07:54:32.000Z",
-   "last7days": 1,
+   "window": 7,
+   "inWindow": 1,
    "keptAfterRules": 0,
    "dropped": {
     "politics or war words": 1
@@ -1019,16 +822,6 @@
      1
     ]
    ]
-  },
-  {
-   "id": "etilaatroz",
-   "ok": false,
-   "error": "fetch failed"
-  },
-  {
-   "id": "dw-fa",
-   "ok": false,
-   "error": "fetch failed"
   },
   {
    "id": "euronews-fa",
@@ -1141,12 +934,5 @@
    "notPublicDomain": []
   }
  ],
- "candidates": [
-  {
-   "id": "fa-wikipedia",
-   "ok": false,
-   "items": 0,
-   "newest": null
-  }
- ]
+ "candidates": []
 }
