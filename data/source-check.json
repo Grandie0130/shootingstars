@@ -1,0 +1,97 @@
+{
+ "checkedAt": "2027-01-02T03:36:54.960Z",
+ "text": [
+  {
+   "id": "dezeen",
+   "ok": true,
+   "items": 50,
+   "newest": "2027-01-01T06:00:00.000Z",
+   "excludedCategoryHits": 0
+  },
+  {
+   "id": "dezeen-interiors",
+   "ok": true,
+   "items": 50,
+   "newest": "2027-01-01T06:00:00.000Z",
+   "excludedCategoryHits": 0
+  },
+  {
+   "id": "itsnicethat",
+   "ok": true,
+   "items": 20,
+   "newest": "2026-12-14T15:00:00.000Z",
+   "excludedCategoryHits": 0
+  },
+  {
+   "id": "casabrutus",
+   "ok": true,
+   "items": 10,
+   "newest": "2027-01-02T02:25:29.000Z",
+   "excludedCategoryHits": 0
+  },
+  {
+   "id": "art4d",
+   "ok": true,
+   "items": 10,
+   "newest": "2026-12-28T14:20:09.000Z",
+   "excludedCategoryHits": 0
+  },
+  {
+   "id": "baanlaesuan",
+   "ok": true,
+   "items": 10,
+   "newest": "2026-12-31T01:00:00.000Z",
+   "excludedCategoryHits": 1
+  },
+  {
+   "id": "readthecloud",
+   "ok": true,
+   "items": 100,
+   "newest": "2026-12-31T07:13:41.000Z",
+   "excludedCategoryHits": 0
+  },
+  {
+   "id": "farda-culture",
+   "ok": true,
+   "items": 20,
+   "newest": "2026-12-29T16:51:36.000Z",
+   "excludedCategoryHits": 0
+  },
+  {
+   "id": "farda-culture-iran",
+   "ok": true,
+   "items": 7,
+   "newest": "2026-12-29T07:54:32.000Z",
+   "excludedCategoryHits": 0
+  }
+ ],
+ "museums": [
+  {
+   "id": "met",
+   "ok": true,
+   "sampled": 5,
+   "publicDomain": 0,
+   "notPublicDomain": [
+    745854,
+    266739,
+    657479,
+    321221,
+    920383
+   ]
+  },
+  {
+   "id": "cleveland",
+   "ok": true,
+   "sampled": 5,
+   "publicDomain": 5,
+   "notPublicDomain": []
+  },
+  {
+   "id": "aic",
+   "ok": true,
+   "sampled": 5,
+   "publicDomain": 5,
+   "notPublicDomain": []
+  }
+ ]
+}

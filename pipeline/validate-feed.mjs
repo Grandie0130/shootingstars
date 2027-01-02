@@ -21,8 +21,8 @@ const ISO_DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const str = v => typeof v === 'string' && v.trim() !== '';
 function httpsUrl(v) {
-  if (!str(v) || /[\s"'<>`]/.test(v)) return false;
-  try { const u = new URL(v); return u.protocol === 'https:' && u.hostname.includes('.'); } catch { return false; }
+  if (!str(v) || !v.startsWith('https://') || /[\s"'<>`]/.test(v)) return false;
+  try { const u = new URL(v); return u.protocol === 'https:' && u.hostname.includes('.') && !u.username && !u.password; } catch { return false; }
 }
 function realDate(y, m, d) { const t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d; }
 function isoDateTime(v) {
@@ -37,10 +37,12 @@ function numbers(text) {
     .replace(/[๐-๙]/g, c => String(c.charCodeAt(0) - 0x0E50))
     .replace(/[０-９]/g, c => String(c.charCodeAt(0) - 0xFF10))
     .replace(/[٫．]/g, '.')
-    .replace(/(\d)[,٬，](?=\d{3}\b)/g, '$1');
+    .replace(/(\d)[,٬，](?=\d{3}(?!\d))/g, '$1');
   return ascii.match(/\d+(?:\.\d+)?/g) ?? [];
 }
-const THAI_SPACE = /[\u0E00-\u0E7F] +[\u0E00-\u0E7F]/;
+// A space between two Thai letters, except around ๆ and Thai digits.
+const THAI_SPACE = /[\u0E01-\u0E45\u0E47-\u0E4E] +[\u0E01-\u0E45\u0E47-\u0E4E]/;
+const S = v => (typeof v === 'string' ? v : JSON.stringify(v) ?? String(v));
 
 export function validate(feed) {
   const errs = [];
@@ -59,25 +61,28 @@ export function validate(feed) {
     }
   }
 
+  const before = errs.length;
   if (feed.version !== 1) bad('feed', 'version must be 1');
   if (typeof feed.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(feed.date) || !realDate(...feed.date.split('-').map(Number))) bad('feed', 'date must be a real date, YYYY-MM-DD');
   if (!isoDateTime(feed.generatedAt)) bad('feed', 'generatedAt must be an ISO 8601 date-time with a time zone');
-  for (const k of ['words', 'news', 'cards']) if (!Array.isArray(feed[k])) bad('feed', `${k} must be a list`);
-  if (errs.length) return errs;
+  let fatal = false;
+  for (const k of ['words', 'news', 'cards']) if (!Array.isArray(feed[k])) { bad('feed', `${k} must be a list`); fatal = true; }
+  if (fatal) return errs;
   if (!feed.cards.length) bad('feed', 'cards must not be empty');
   if (!feed.words.length) bad('feed', 'words must not be empty');
-  for (const k of ['words', 'news', 'cards']) feed[k].forEach((x, i) => { if (!isObj(x)) bad(`${k}[${i}]`, 'must be an object'); });
-  if (errs.length) return errs;
+  for (const k of ['words', 'news', 'cards']) feed[k].forEach((x, i) => { if (!isObj(x)) { bad(`${k}[${i}]`, 'must be an object'); fatal = true; } });
+  if (fatal) return errs;
+  void before;
 
   const words = new Map();
   feed.words.forEach((w, i) => {
-    const at = `words[${i}] ${w.id ?? ''}`;
+    const at = `words[${i}] ${str(w.id) ? w.id : ''}`;
     if (!str(w.id)) bad(at, 'id missing');
     else if (words.has(w.id)) bad(at, 'duplicate id');
     else words.set(w.id, w);
     if (!LANGS.includes(w.lang)) bad(at, `lang must be one of ${LANGS}`);
     if (!str(w.text)) bad(at, 'text missing');
-    if (w.tts !== TTS[w.lang]) bad(at, `tts must be ${TTS[w.lang]}`);
+    if (LANGS.includes(w.lang) && w.tts !== TTS[w.lang]) bad(at, `tts must be ${TTS[w.lang]}`);
     if (!str(w.rom)) bad(at, 'rom (romanization, or IPA for English) missing');
     if (['th', 'fa'].includes(w.lang) && !POS.includes(w.pos)) bad(at, `pos is required for Thai and Persian and must be one of ${POS}`);
     else if (w.pos !== undefined && !POS.includes(w.pos)) bad(at, `pos must be one of ${POS}`);
@@ -103,7 +108,7 @@ export function validate(feed) {
       for (const id of c.words) {
         const w = words.get(id);
         if (!w) bad(at, `word ${id} is not in the word list`);
-        else if (c.type !== 'quiz' && w.lang !== c.lang) bad(at, `word ${id} is ${w.lang}, item is ${c.lang}`);
+        else if (w.lang !== c.lang) bad(at, `word ${id} is ${S(w.lang)}, item is ${S(c.lang)}`);
       }
       // Levels for Thai and Persian, counted from the word list (numbers do not count).
       if (['th', 'fa'].includes(c.lang) && c.type !== 'quiz') {
@@ -118,7 +123,7 @@ export function validate(feed) {
       }
     }
     if (c.type === 'word' && Array.isArray(c.words) && c.words.length !== 1) bad(at, 'word cards teach exactly 1 word');
-    if (c.level === 'start' && c.type !== 'quiz' && !c.image) bad(at, 'start level cards need an open-licence image');
+    if ((c.level === 'start' || c.type === 'word') && c.type !== 'quiz' && !c.image) bad(at, 'start level and word cards need an open-licence image');
     if (c.image !== undefined) {
       const im = c.image;
       if (!isObj(im)) bad(at, 'image must be an object');
@@ -138,7 +143,7 @@ export function validate(feed) {
     }
     for (const k of ['body', 'title', 'summary']) {
       const fx = c[k]?.[c.lang], zh = c[k]?.zh;
-      if (c.lang === 'th' && typeof fx === 'string' && THAI_SPACE.test(fx)) bad(at, `${k}.th: Thai text does not put spaces between words (spaces next to numbers are fine)`);
+      if (c.lang === 'th' && c.level !== 'short' && typeof fx === 'string' && THAI_SPACE.test(fx)) bad(at, `${k}.th: Thai text does not put spaces between words (spaces next to numbers are fine)`);
       if (!str(fx) || !str(zh)) continue;
       const zhNums = numbers(zh);
       for (const n of numbers(fx)) if (!zhNums.includes(n)) bad(at, `${k}: number ${n} is in the ${c.lang} text but not in the Chinese`);
@@ -146,7 +151,7 @@ export function validate(feed) {
   };
 
   feed.news.forEach((n, i) => {
-    const at = `news[${i}] ${n.id ?? ''}`;
+    const at = `news[${i}] ${str(n.id) ? n.id : ''}`;
     common(n, at, ['news']);
     if (!isoDateTime(n.published)) bad(at, 'published must be an ISO 8601 date-time with a time zone');
     for (const k of ['title', 'summary']) {
@@ -156,17 +161,17 @@ export function validate(feed) {
   });
   for (let i = 1; i < feed.news.length; i++) {
     const a = Date.parse(feed.news[i - 1].published), b = Date.parse(feed.news[i].published);
-    if (b > a) bad(`news[${i}] ${feed.news[i].id}`, 'news must be sorted newest first');
+    if (b > a) bad(`news[${i}]`, 'news must be sorted newest first');
   }
 
   for (let i = 2; i < feed.cards.length; i++) {
     const t = feed.cards[i].topic;
-    if (t && t === feed.cards[i - 1].topic && t === feed.cards[i - 2].topic) bad(`cards[${i}] ${feed.cards[i].id}`, `three ${t} cards in a row`);
+    if (t && t === feed.cards[i - 1].topic && t === feed.cards[i - 2].topic) bad(`cards[${i}]`, `three ${S(t)} cards in a row`);
   }
 
   const seen = new Set();
   feed.cards.forEach((c, i) => {
-    const at = `cards[${i}] ${c.id ?? ''}`;
+    const at = `cards[${i}] ${str(c.id) ? c.id : ''}`;
     common(c, at, CARD_TYPES);
     if (c.type === 'quiz') {
       const q = c.quiz;
@@ -183,6 +188,10 @@ export function validate(feed) {
         }
       }
       if (q.kind === 'pick-image' && !c.image) bad(at, 'pick-image quiz needs an image');
+      for (const k of ['prompt', 'after']) {
+        const en = q[k]?.[c.lang] ?? q[k]?.en, zh = q[k]?.zh;
+        if (str(en) && str(zh)) for (const n of numbers(en)) if (!numbers(zh).includes(n)) bad(at, `quiz.${k}: number ${n} is in the foreign text but not in the Chinese`);
+      }
       if (q.kind === 'look' && !str(q.after?.zh)) bad(at, 'look quiz needs quiz.after (shown after answering) with zh');
     } else {
       if (!str(c.body?.zh)) bad(at, 'body.zh missing (viewers read Chinese)');
@@ -208,14 +217,16 @@ function selftest(feed) {
   if (validate(feed).length) { console.log('selftest skipped: the file itself has problems, so broken copies prove nothing'); return 1; }
   const cases = [];
   const need = (name, list, pred, mut, expect) => {
-    const i = feed[list].findIndex(pred);
+    let i = -1;
+    try { i = feed[list].findIndex(pred); } catch { i = -1; }
     if (i < 0) { console.log(`selftest: no sample for "${name}", skipped`); return; }
     cases.push([name, f => mut(f[list][i], f), expect]);
   };
   const all = () => true;
-  for (const k of ['id', 'lang', 'text', 'tts', 'gloss', 'rom']) need(`word without ${k}`, 'words', all, w => { delete w[k]; }, k === 'gloss' ? 'gloss.' : k === 'text' ? 'text missing' : k);
-  for (const k of ['id', 'type', 'lang', 'level', 'topic', 'region', 'source', 'text', 'words', 'published', 'title', 'summary']) need(`news without ${k}`, 'news', all, n => { delete n[k]; }, k);
-  for (const k of ['id', 'type', 'lang', 'level', 'topic', 'region', 'source', 'text', 'words']) need(`card without ${k}`, 'cards', c => c.type !== 'quiz', c => { delete c[k]; }, k);
+  for (const [k, e] of [['id', 'id missing'], ['lang', 'lang must be'], ['text', 'text missing'], ['tts', 'tts must be'], ['gloss', 'gloss.en missing'], ['rom', 'rom (']]) need(`word without ${k}`, 'words', all, w => { delete w[k]; }, e);
+  const E = { id: 'id missing', type: 'type must be', lang: 'lang must be', level: 'level for', topic: 'topic must be', region: 'region missing', source: 'source needs', text: 'text.kind', words: 'words must be', published: 'published must be', title: 'title.zh missing', summary: 'summary.zh missing' };
+  for (const k of ['id', 'type', 'lang', 'level', 'topic', 'region', 'source', 'text', 'words', 'published', 'title', 'summary']) need(`news without ${k}`, 'news', all, n => { delete n[k]; }, E[k]);
+  for (const k of ['id', 'type', 'lang', 'level', 'topic', 'region', 'source', 'text', 'words']) need(`card without ${k}`, 'cards', c => c.type !== 'quiz', c => { delete c[k]; }, E[k]);
   need('Persian without dir', 'cards', c => c.lang === 'fa', c => { delete c.dir; }, 'dir');
   need('image without licence', 'cards', c => c.image, c => { delete c.image.license; }, 'image.license');
   need('image with unknown licence', 'cards', c => c.image, c => { c.image.license = 'all-rights-reserved'; }, 'image.license');
@@ -226,21 +237,25 @@ function selftest(feed) {
   need('quiz with 2 options', 'cards', c => c.type === 'quiz', c => { c.quiz.options.pop(); }, 'exactly 3');
   need('quiz with repeated options', 'cards', c => c.quiz?.kind === 'look', c => { c.quiz.options = ['a', 'a', 'b']; }, 'must all differ');
   need('starter card without image', 'cards', c => c.type === 'word', c => { delete c.image; }, 'image');
-  need('news out of order', 'news', all, (n, f) => { f.news.reverse(); }, 'sorted');
+  need('news out of order', 'news', (n, i, a) => a.length > 1, (n, f) => { f.news.reverse(); }, 'sorted');
   need('two new words on one card', 'cards', c => c.lang === 'th' && c.level === 'phrase', (c, f) => { f.cards.splice(f.cards.indexOf(c), 1); f.cards.unshift(c); }, 'at most 1 new word');
-  need('phrase with 5 words', 'cards', c => c.lang === 'th' && c.level === 'phrase', (c, f) => { c.words = f.words.filter(w => w.lang === 'th' && w.pos !== 'number' && w.pos !== 'verb').slice(0, 5).map(w => w.id); }, 'phrase level has 2 to 4');
-  need('start level with 2 words', 'cards', c => c.type === 'word' && c.lang === 'fa', (c, f) => { c.words.push(f.words.find(w => w.lang === 'fa' && w.id !== c.words[0]).id); }, 'start level has exactly 1');
-  need('quiz option not shown yet', 'cards', c => c.quiz?.kind === 'listen', (c, f) => { f.cards.splice(f.cards.indexOf(c), 1); f.cards.unshift(c); }, 'not shown yet');
+  need('phrase with 5 words', 'cards', c => c.lang === 'th' && c.level === 'phrase' && feed.words.filter(w => w.lang === 'th' && w.pos !== 'number' && w.pos !== 'verb').length >= 5, (c, f) => { c.words = f.words.filter(w => w.lang === 'th' && w.pos !== 'number' && w.pos !== 'verb').slice(0, 5).map(w => w.id); }, 'phrase level has 2 to 4');
+  need('start level with 2 words', 'cards', (c, i, a) => c.type === 'word' && c.lang === 'fa' && feed.words.filter(w => w.lang === 'fa').length > 1, (c, f) => { c.words.push(f.words.find(w => w.lang === 'fa' && w.id !== c.words[0]).id); }, 'start level has exactly 1');
+  need('quiz option not shown yet', 'cards', c => c.quiz?.kind === 'listen' && ['th', 'fa'].includes(c.lang), (c, f) => { f.cards.splice(f.cards.indexOf(c), 1); f.cards.unshift(c); }, 'not shown yet');
   need('spaces in Thai text', 'cards', c => c.lang === 'th' && c.type === 'read', c => { c.body.th = 'บ้าน กล่อง'; }, 'spaces between words');
   need('English word without IPA', 'words', w => w.lang === 'en', w => { delete w.rom; }, 'rom');
   need('number changed in Chinese', 'news', n => /\d/.test(n.summary?.[n.lang] ?? ''), n => { n.summary.zh = n.summary.zh.replace(/\d/g, d => String((+d + 1) % 10)); }, 'number');
-  need('three cards of one topic in a row', 'cards', all, (c, f) => { f.cards[0].topic = f.cards[1].topic = f.cards[2].topic = 'art'; }, 'in a row');
+  need('three cards of one topic in a row', 'cards', (c, i, a) => a.length >= 3, (c, f) => { f.cards[0].topic = f.cards[1].topic = f.cards[2].topic = 'art'; }, 'in a row');
   need('impossible date', 'news', all, n => { n.published = '2027-02-30T00:00:00Z'; }, 'published');
-  need('bad https link', 'cards', all, c => { c.source.url = 'https://a" onclick="x'; }, 'source');
+  need('bad https link', 'cards', all, c => { c.source.url = 'https://a" onclick="x'; }, 'source needs');
+  need('http link', 'cards', c => c.image, c => { c.image.url = c.image.url.replace('https:', 'http:'); }, 'image.url must be');
+  need('link with password', 'cards', all, c => { c.source.home = 'https://user:pw@example.com/'; }, 'source needs');
   need('infinite Kp', 'cards', c => c.type === 'sky', c => { c.sky.kp = Infinity; }, 'sky.kp');
+  cases.push(['weird id', f => { f.cards[0].id = { toString: 1 }; }, 'id missing']);
   cases.push(['null card', f => { f.cards.push(null); }, 'must be an object']);
   cases.push(['root is null', () => null, 'one JSON object']);
   let fails = 0;
+  console.log('selftest: run it on data/examples/feed.sample.json; a daily file may lack the samples some cases need');
   for (const [name, mut, expect] of cases) {
     let f = structuredClone(feed);
     if (mut(f) === null) f = null;
@@ -259,7 +274,8 @@ function main(argv) {
     if (statSync(file).size > MAX_BYTES) { console.log(`${file}: larger than ${MAX_BYTES} bytes, refused`); return 1; }
     feed = JSON.parse(readFileSync(file, 'utf8'));
   } catch (e) { console.log(`${file}: cannot read as JSON (${e.message})`); return 1; }
-  const errs = validate(feed);
+  let errs;
+  try { errs = validate(feed); } catch (e) { console.log(`${file}: validator crashed on this data (${e.message}); treat as invalid`); return 1; }
   const n = k => (Array.isArray(feed?.[k]) ? feed[k].length : 0);
   const counts = `${n('news')} news, ${n('cards')} cards, ${n('words')} words`;
   if (errs.length) { console.log(`${file}: ${errs.length} problem(s) (${counts})`); errs.forEach(e => console.log('  ' + e)); }
