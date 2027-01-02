@@ -31,6 +31,9 @@
 ## 2027-01-02 第 4 步通過
 - 過濾規則全在 config/filter-rules.json；程式 pipeline/lib/{rules,classify,decide,config}.mjs；測試 pipeline/test-filter.mjs（40 則，data/filter-testset.json）、test-rules.mjs（87 個）。
 - main 上 .github/workflows/gather-feed.yml：每天 06:23 台灣時間；gather 工作（唯讀＋金鑰）→ save 工作（寫入，不跑程式）→ feed-data 分支。
-- 要補驗：條件 3（卡片只談作品）在第 13、14 步；條件 4（不想看這類）在第 5、25 步。
+- 要補驗：條件 3（卡片只談作品）在第 6、7 步；條件 4（不想看這類）在第 5、25 步。
 - 記在報告、之後處理：normUrl 改寫連結、扣住超過 maxAgeDays 會漏、check-sources 計數和每日抓取不同、訃聞比例（第 5 步）、feed-data 上 2027-01-02 有過濾前的資料（第 13 步前重新過濾）。
 - 下一步：第 5 步多樣性排程；第 3 步泰文 30 則抽查等資料累積。
+
+## 工作規則（使用者要求，最優先）
+- 35 步做完前不結束回合；只有方向、合格條件、花費超出預估才問。詳見 mistakes.md 的檢討。

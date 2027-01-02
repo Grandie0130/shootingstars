@@ -139,7 +139,15 @@ const held = new Set();
 items = items.filter(it => {
   const d = decide(it, verdicts.get(it.id), cfg.filter);
   delete it.layer1; delete it.match;
-  if (d.keep) { it.check = d.check; return true; }
+  if (d.keep) {
+    it.check = d.check;
+    const v = verdicts.get(it.id) ?? {};
+    // One topic and region per item for the schedule: the model's if it gave one, else the source's first topic and region.
+    it.topic = v.topic ?? (it.topics ?? [])[0] ?? 'art';
+    it.region = v.region && v.region !== 'unknown' ? v.region : it.region ?? 'unknown';
+    it.obituary = v.obituary === true;
+    return true;
+  }
   filtered.push({ sourceId: it.sourceId, title: it.title, url: it.url, layer: d.layer, reason: d.reason });
   if (d.held) held.add(it.url);
   return false;

@@ -28,7 +28,17 @@
       "abuse",
       "advertising",
       "off-topic"
-    ]
+    ],
+    "topics": [
+      "art",
+      "interior",
+      "graphic",
+      "photo",
+      "architecture",
+      "film",
+      "sky"
+    ],
+    "describe": "For every item also give: topic, the one topic from the list that fits best; region, the country or area the work or story is about, as a short lowercase English name such as iran, afghanistan, thailand, japan, france, usa, or 'space' for astronomy and 'unknown' if not clear; obituary, true if the item is mainly a death notice or obituary."
   },
   "politicsWords": {
     "fa": "جنگ|جنگ‌های|حمله|حملات|اعدام|زندان|زندانی|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|معترضان|اعتراض|اعتراض‌ها|مجلس|رهبر جمهوری اسلامی|رهبری|رهبر طالبان|خامنه‌ای|ترامپ|پوتین|زلنسکی|کاخ سفید|پارلمان|رئیس‌جمهور|رئیس جمهور|هسته‌ای|نیروهای نظامی|حمله نظامی|عملیات نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|ممنوعه|بهائیان|بهاییان|جامعه بهائی|سیاسی|دولت(?! ?\\u200c?آباد)|حکومت|پناهجو|پناهجویان|تهاجم|اوکراین|کی‌یف|وزیر امور خارجه|وزیر کشور|وزیر دفاع|وزیران|وزرای|نخست‌وزیر|وزارت خارجه|وزارت کشور|وزارت دفاع|حمله روسیه|روسیه و اوکراین|سیاستمدار|دولتمردان|جنگ‌زده|بازداشتی|حوثی|پناهنده|پناهندگان|وزیر فرهنگ و ارشاد|وزارت ارشاد|لغو مجوز|مجوز .{0,20}لغو|ضدجنگ|جنگ‌طلب\\S*|بازداشت‌شد\\S*|آتش‌بس|درگیری",
