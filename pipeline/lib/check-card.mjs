@@ -1,0 +1,52 @@
+// Checks one written English/Japanese card against config/writing.json (step 6). Returns a list of problems.
+const words = s => (s.match(/[A-Za-z0-9’'-]+/g) ?? []).length;
+const chars = s => s.replace(/\s/g, '').length;
+const nums = s => (s.normalize('NFKC').replace(/(\d),(\d{3})/g, '$1$2').match(/\d+(?:\.\d+)?/g) ?? []);
+const norm = s => s.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ');
+
+// Longest run copied from the source: words for English, characters for Japanese.
+export function longestCopy(text, source, lang) {
+  const a = norm(text), b = norm(source);
+  if (lang === 'en') {
+    const t = a.split(/[^a-z0-9’'-]+/).filter(Boolean), s = ` ${b.split(/[^a-z0-9’'-]+/).filter(Boolean).join(' ')} `;
+    let best = 0;
+    for (let i = 0; i < t.length; i++) for (let j = i + best + 1; j <= t.length; j++) { if (s.includes(` ${t.slice(i, j).join(' ')} `)) best = j - i; else break; }
+    return best;
+  }
+  let best = 0;
+  for (let i = 0; i < a.length; i++) for (let j = i + best + 1; j <= a.length; j++) { if (b.includes(a.slice(i, j))) best = j - i; else break; }
+  return best;
+}
+
+export function checkCard(card, source, w) {
+  const out = [], lang = card.lang, text = card.body?.[lang] ?? '', zh = card.body?.zh ?? '';
+  const len = w.length[lang], n = len.unit === 'words' ? words(text) : chars(text);
+  if (n < len.min || n > len.max) out.push(`length ${n} ${len.unit}, must be ${len.min}-${len.max}`);
+  const ph = card.phrases ?? [];
+  if (ph.length < w.phrases.min || ph.length > w.phrases.max) out.push(`${ph.length} phrases, must be ${w.phrases.min}-${w.phrases.max}`);
+  for (const p of ph) {
+    if (!norm(text).includes(norm(p.text))) out.push(`phrase "${p.text}" is not in the text`);
+    if (!p.example || norm(p.example) === norm(text) || norm(text).includes(norm(p.example))) out.push(`phrase "${p.text}" needs its own example sentence`);
+    if (!p.note) out.push(`phrase "${p.text}" has no note`);
+  }
+  for (const b of w.bannedSentences) if (norm(text).includes(norm(b))) out.push(`filler "${b}"`);
+  if (/[!！]/.test(text)) out.push('exclamation mark');
+  // Facts: every number in the card must be in the source material (years, counts, sizes).
+  const srcNums = new Set(nums(source));
+  for (const x of nums(text)) if (!srcNums.has(x)) out.push(`number ${x} is not in the source`);
+  // Translation keeps the same numbers.
+  const zn = nums(zh).sort().join(','), tn = nums(text).sort().join(',');
+  if (zn !== tn) out.push(`numbers differ between ${lang} (${tn}) and zh (${zn})`);
+  // Copying: at most one short phrase word for word.
+  const copy = longestCopy(text, source, lang), limit = lang === 'en' ? 12 : 30;
+  if (copy > limit) out.push(`copies ${copy} ${lang === 'en' ? 'words' : 'characters'} in a row from the source (limit ${limit})`);
+  if (!/^https:\/\//.test(card.source?.url ?? '')) out.push('no https link to the original');
+  return out;
+}
+
+// Sentences that appear on more than one card (filler that repeats every day).
+export function repeatedSentences(cards) {
+  const seen = new Map();
+  for (const c of cards) for (const s of (c.body?.[c.lang] ?? '').split(/(?<=[.。!?！？])\s*/).map(norm).filter(s => s.length > 12)) seen.set(s, [...(seen.get(s) ?? []), c.id]);
+  return [...seen].filter(([, ids]) => new Set(ids).size > 1);
+}
