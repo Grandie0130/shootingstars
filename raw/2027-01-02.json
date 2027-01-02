@@ -1,12 +1,12 @@
 {
  "date": "2027-01-02",
- "generatedAt": "2027-01-02T07:20:53.039Z",
+ "generatedAt": "2027-01-02T07:25:08.812Z",
  "counts": {
   "articles": {
-   "en": 47,
-   "ja": 19,
-   "fa": 21,
-   "th": 26
+   "en": 59,
+   "ja": 21,
+   "fa": 23,
+   "th": 28
   },
   "museumObjects": {
    "fa": 12,
@@ -14,20 +14,20 @@
    "ja": 12,
    "en": 8
   },
-  "filteredOut": 76,
-  "modelCalls": 6
+  "filteredOut": 77,
+  "modelCalls": 13
  },
  "sources": [
   {
    "id": "dezeen",
    "ok": true,
    "fetched": 50,
-   "kept": 7,
+   "kept": 9,
    "dropped": {
     "advertising or sponsored": 1,
-    "too old": 42
+    "too old": 40
    },
-   "ms": 299
+   "ms": 371
   },
   {
    "id": "dezeen-interiors",
@@ -38,7 +38,7 @@
     "advertising or sponsored": 1,
     "too old": 49
    },
-   "ms": 256
+   "ms": 347
   },
   {
    "id": "itsnicethat",
@@ -48,7 +48,7 @@
    "dropped": {
     "too old": 20
    },
-   "ms": 159
+   "ms": 138
   },
   {
    "id": "casabrutus",
@@ -58,7 +58,7 @@
    "dropped": {
     "advertising or sponsored": 1
    },
-   "ms": 78
+   "ms": 119
   },
   {
    "id": "art4d",
@@ -68,7 +68,7 @@
    "dropped": {
     "too old": 8
    },
-   "ms": 1204
+   "ms": 1135
   },
   {
    "id": "baanlaesuan",
@@ -79,7 +79,7 @@
     "advertising or sponsored": 1,
     "too old": 7
    },
-   "ms": 2388
+   "ms": 2686
   },
   {
    "id": "readthecloud",
@@ -87,11 +87,11 @@
    "fetched": 100,
    "kept": 44,
    "dropped": {
-    "excluded category": 40,
+    "excluded category": 41,
     "politics or war words": 1,
-    "too old": 15
+    "too old": 14
    },
-   "ms": 231
+   "ms": 282
   },
   {
    "id": "farda-culture",
@@ -102,7 +102,7 @@
     "politics or war words": 1,
     "too old": 17
    },
-   "ms": 111
+   "ms": 366
   },
   {
    "id": "farda-culture-iran",
@@ -113,28 +113,28 @@
     "politics or war words": 1,
     "too old": 6
    },
-   "ms": 151
+   "ms": 372
   },
   {
    "id": "euronews-fa",
    "ok": true,
    "fetched": 50,
-   "kept": 19,
+   "kept": 22,
    "dropped": {
     "politics or war words": 3,
-    "too old": 28
+    "too old": 25
    },
-   "ms": 179
+   "ms": 297
   },
   {
    "id": "nasa-iotd",
    "ok": true,
    "fetched": 60,
-   "kept": 2,
+   "kept": 3,
    "dropped": {
-    "too old": 58
+    "too old": 57
    },
-   "ms": 134
+   "ms": 193
   },
   {
    "id": "nasa-science",
@@ -144,7 +144,7 @@
    "dropped": {
     "politics or war words": 1
    },
-   "ms": 157
+   "ms": 212
   },
   {
    "id": "esa",
@@ -154,7 +154,7 @@
    "dropped": {
     "too old": 15
    },
-   "ms": 161
+   "ms": 911
   },
   {
    "id": "esa-webb",
@@ -164,7 +164,7 @@
    "dropped": {
     "too old": 10
    },
-   "ms": 170
+   "ms": 282
   },
   {
    "id": "esa-hubble",
@@ -174,7 +174,7 @@
    "dropped": {
     "too old": 10
    },
-   "ms": 230
+   "ms": 436
   },
   {
    "id": "eso",
@@ -184,7 +184,7 @@
    "dropped": {
     "too old": 10
    },
-   "ms": 648
+   "ms": 1043
   },
   {
    "id": "noirlab",
@@ -194,27 +194,27 @@
    "dropped": {
     "too old": 10
    },
-   "ms": 558
+   "ms": 1292
   },
   {
    "id": "universetoday",
    "ok": true,
    "fetched": 20,
-   "kept": 13,
+   "kept": 17,
    "dropped": {
-    "too old": 7
+    "too old": 3
    },
-   "ms": 195
+   "ms": 968
   },
   {
    "id": "space-com",
    "ok": true,
    "fetched": 50,
-   "kept": 16,
+   "kept": 22,
    "dropped": {
-    "too old": 34
+    "too old": 28
    },
-   "ms": 208
+   "ms": 952
   },
   {
    "id": "pansci",
@@ -225,7 +225,7 @@
     "not in wanted categories": 4,
     "too old": 6
    },
-   "ms": 540
+   "ms": 1694
   },
   {
    "id": "jaxa",
@@ -235,13 +235,17 @@
    "dropped": {
     "too old": 20
    },
-   "ms": 227
+   "ms": 959
   },
   {
    "id": "sorae",
-   "ok": false,
-   "error": "HTTP 403",
-   "ms": 179
+   "ok": true,
+   "fetched": 24,
+   "kept": 12,
+   "dropped": {
+    "too old": 12
+   },
+   "ms": 970
   },
   {
    "id": "met/fa",
@@ -2777,6 +2781,395 @@
    ],
    "image": null,
    "check": "model"
+  },
+  {
+   "id": "readthecloud:87fc897b0bb9c8475b85",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "The Rejected Casts โฆษณาเซ็ปเป้ บิวติ เล่าอะไร ใครกำกับ",
+   "url": "https://readthecloud.co/sour-sappe-the-rejected-casts",
+   "summary": "The Rejected Casts เป็นหนังโฆษณาของเซ็ปเป้ บิวติ ที่ออก … บทความ The Rejected Casts โฆษณาเซ็ปเป้ บิวติ เล่าอะไร ใครกำกับ เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-30T03:25:46.000Z",
+   "categories": [
+    "ธุรกิจ Business",
+    "The Rejected Casts",
+    "ความงามที่หลากหลาย",
+    "มาตรฐานความสวย",
+    "แคมเปญการตลาด",
+    "แบรนด์ไทย",
+    "โฆษณาความงาม"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "universetoday:03d8c4fca1602b4d9696",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "title": "Gravity Shapes Seafloor Volcanoes on Ocean Worlds",
+   "url": "https://universetoday.com/articles/gravity-shapes-seafloor-volcanoes-on-ocean-worlds",
+   "summary": "When we think of ocean worlds, we often think of Earth since that’s the only planet we know of that has oceans. However, while the Earth has surface oceans, there are several planetary bodies within our own solar system that have subsurface oceans that could potentially be teeming with life as we know it, or even as we don’t know it. This includes worlds like Jupiter’s moon Europa and Saturn’s moon Enceladus, which booth harbor vast subsurface oceans whose liquid water volumes both dwarf Earth’s. But could the seafloors of these intriguing worlds have the volcanic and geologic similarities to Earth’s, and what processes could be responsible for forming them?",
+   "published": "2026-12-29T21:46:38.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "universetoday:e35829b98c043fc6c661",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "title": "JWST Spies More of the Earliest Stars in the Universe",
+   "url": "https://universetoday.com/articles/jwst-spies-more-of-the-earliest-stars-in-the-universe",
+   "summary": "The hunt for the first stars to form in the Universe continues to heat up with new data from the James Webb Space Telescope (Webb/JWST). They show up in a study of an ancient galaxy named Hebe that appears as it looked when the Universe was a scant 440 million years old. It seems to have a huge number of stars that very much fit the appearance and models of what the earliest stars should look like.",
+   "published": "2026-12-29T20:38:59.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "space-com:fba002e84df7b875dd24",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "title": "On this day in space! Dec. 29, 1777: Captain James Cook observes an annular solar eclipse while searching for the Northwest Passage",
+   "url": "https://space.com/space-exploration/on-this-day-in-space-december-29-2026",
+   "summary": "On Dec. 29, 1777, Captain James Cook observed an annular solar eclipse, also known as a ring of fire in the sky. Here's why it mattered.",
+   "published": "2026-12-29T20:11:35.000Z",
+   "categories": [
+    "Space Exploration"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "dezeen:2b6f25e06c4df5bcaa75",
+   "sourceId": "dezeen",
+   "source": "Dezeen",
+   "home": "https://www.dezeen.com/",
+   "lang": "en",
+   "topics": [
+    "architecture",
+    "interior",
+    "graphic"
+   ],
+   "region": "world",
+   "title": "Baird Architects creates \"uplifting work spaces\" at artist campus in Maine",
+   "url": "https://dezeen.com/2026/12/29/baird-architects-ellis-beauregard-foundation-maine",
+   "summary": "Green roofs and large skylights are featured at the net-zero campus for the Ellis-Beauregard Foundation, which US studio Baird Architects designed to generate more energy than it needs.",
+   "published": "2026-12-29T18:00:00.000Z",
+   "categories": [
+    "all",
+    "Architecture",
+    "USA",
+    "Solar power",
+    "Art centres",
+    "Green roofs",
+    "Skylights",
+    "Cross-laminated timber",
+    "Maine",
+    "Campuses",
+    "Carbon-neutral design",
+    "Net-zero"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "nasa-iotd:6dd0ef4b7bd45b0e5ab1",
+   "sourceId": "nasa-iotd",
+   "source": "NASA Image of the Day",
+   "home": "https://www.nasa.gov/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "title": "Dramatic, Colorful Scene in Orion A",
+   "url": "https://nasa.gov/image-detail/chandra-orion-a",
+   "summary": "Orion A is a star-forming region that resembles icicles.",
+   "published": "2026-12-29T15:25:00.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "space-com:4ba83ef66d8f63298649",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "title": "Birds of a different feather | Space photo of the day for Dec. 29, 2026",
+   "url": "https://space.com/space-exploration/artemis/birds-of-a-different-feather-space-photo-of-the-day-for-dec-29-2026",
+   "summary": "An osprey rests in the grass as NASA's Artemis III SLS (Space Launch System) \"short stack\" rocket rolls out to Kennedy Space Center's Launch Pad 39B in Florida on Dec. 28, 2026.",
+   "published": "2026-12-29T14:47:07.000Z",
+   "categories": [
+    "Artemis",
+    "Space Exploration",
+    "Missions"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "space-com:fe71f384bf2c5e9c5019",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "title": "The 10 best sci-fi TV shows of 2026: Star Trek, Fallout, For All Mankind & more",
+   "url": "https://space.com/entertainment/space-movies-shows/the-10-best-sci-fi-tv-shows-of-2026-star-trek-fallout-for-all-mankind-and-more",
+   "summary": "Blast into the new year with our roundup of 2026's science fiction favorites and see who heads the list!",
+   "published": "2026-12-29T14:00:00.000Z",
+   "categories": [
+    "Space Movies & Shows",
+    "Entertainment"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "universetoday:dbed05cbfb5f1e63b259",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "title": "NASA’s New Fleet of Rocket Drones and Mars Helicopters Will Scout Ahead for Future Astronauts",
+   "url": "https://universetoday.com/articles/nasas-new-fleet-of-rocket-drones-and-mars-helicopters-will-scout-ahead-for-future-astronauts",
+   "summary": "We’re beginning to ramp up the human exploration component of our move out into the wider solar system. But there are plenty of unmapped hazards that stand in the way of crewed missions on both the Moon and Mars. To map those out, and protect the lives of the astronauts, NASA plans to send robot scouts first, and a presentation by Shaun Ryan, a system safety engineer at NASA’s Jet Propulsion Laboratory (JPL), outlined two mission concepts to do just that—Moonfall (for the Moon) and Skyfall (for Mars).",
+   "published": "2026-12-29T13:39:01.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "sorae:14ea7f2c0cf559a74a88",
+   "sourceId": "sorae",
+   "source": "sorae",
+   "home": "https://sorae.info/",
+   "lang": "ja",
+   "topics": [
+    "sky"
+   ],
+   "title": "寿命を終えた星の欠片は次の星へと ESOの望遠鏡が捉えた輝線星雲「えび星雲」の一角",
+   "url": "https://sorae.info/astronomy/20261229-gum-56.html",
+   "summary": "こちらは、ESO（ヨーロッパ南天天文台）のラ・シヤ天文台にあるMPG/ESO 2.2m望遠鏡で観測した輝線星雲「えび星雲（Prawn Nebula）」の一角。さそり座の方向、地球から約6000光年先にあります。 赤や紫に…",
+   "published": "2026-12-29T12:22:26.000Z",
+   "categories": [
+    "天文",
+    "ヨーロッパ南天天文台",
+    "星雲"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "dezeen:0ecf53e59e4494acb91a",
+   "sourceId": "dezeen",
+   "source": "Dezeen",
+   "home": "https://www.dezeen.com/",
+   "lang": "en",
+   "topics": [
+    "architecture",
+    "interior",
+    "graphic"
+   ],
+   "region": "world",
+   "title": "Dusapin & Associés Architectes unites stone farmhouse with oak extension in French countryside",
+   "url": "https://dezeen.com/2026/12/29/france-farmhouse-renovation-dusapin-associes-architectes",
+   "summary": "French studio Dusapin &#38; Associés Architectes has inserted an oak volume between two perpendicular farmhouse buildings to form this home in the countryside south of Paris. Originally built in 1930 to house farm animals, the farmhouse belongs to Line Sophie Dru, an architect at Dusapin &#38; Associés Architectes, who worked closely with studio founder Fabrice …",
+   "published": "2026-12-29T11:00:00.000Z",
+   "categories": [
+    "Architecture",
+    "Residential architecture and interiors",
+    "France",
+    "Oak",
+    "Extensions",
+    "Houses",
+    "Renovations",
+    "French houses",
+    "Farmhouses"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "space-com:1023a7898d3feadf3f8a",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "title": "Astronauts successfully finish cooling system fix on 3rd of 3 ISS spacewalks",
+   "url": "https://space.com/space-exploration/international-space-station/watch-live-as-2-astronauts-finish-coolant-pump-fix-on-iss-spacewalk-today",
+   "summary": "Two astronauts performed the third in a series of three spacewalks and replaced a failed coolant pump module outside of the International Space Station on Tuesday, Dec. 29, 2026.",
+   "published": "2026-12-29T11:00:00.000Z",
+   "categories": [
+    "International Space Station",
+    "Space Exploration",
+    "Missions"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "space-com:55007ee756740b6e416d",
+   "sourceId": "space-com",
+   "source": "Space.com",
+   "home": "https://www.space.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "title": "The top 10 astronomical discoveries of 2026",
+   "url": "https://space.com/astronomy/the-top-10-astronomical-discoveries-of-2026",
+   "summary": "From giant celestial surveys to myriad new exoplanets, and titanic galaxy mergers to cosmic explosions billions of light years away, 2026 had it all.",
+   "published": "2026-12-29T11:00:00.000Z",
+   "categories": [
+    "Astronomy"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "universetoday:0b82f4e3268cf7ed262c",
+   "sourceId": "universetoday",
+   "source": "Universe Today",
+   "home": "https://www.universetoday.com/",
+   "lang": "en",
+   "topics": [
+    "sky"
+   ],
+   "title": "Why E.T. Might Use Galactic Stellar Beacons To Attract Attention",
+   "url": "https://universetoday.com/articles/why-et-might-use-galactic-stellar-beacons-to-attract-attention",
+   "summary": "When searching for extraterrestrial intelligence, a civilization that felt particularly isolated might simply use a stellar beacon as a last-ditch effort to attract as much attention as possible. Or so says the author of a new independent paper.",
+   "published": "2026-12-29T10:09:41.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "sorae:5ed6bb8039cc609442ae",
+   "sourceId": "sorae",
+   "source": "sorae",
+   "home": "https://sorae.info/",
+   "lang": "ja",
+   "topics": [
+    "sky"
+   ],
+   "title": "NASAが無人月探査「ムーンフォール」ミッションのドローンを製造へ 3機で南極域の氷を探査",
+   "url": "https://sorae.info/space/20261229-nasa-moonfall.html",
+   "summary": "NASA（アメリカ航空宇宙局）は2026年12月23日付で、月の南極域に3機の小型探査機を送り込むミッション「MoonFall（ムーンフォール）」の最新の開発状況を発表しました。月面を跳躍移動する探査機の設計は完了してお…",
+   "published": "2026-12-29T08:59:51.000Z",
+   "categories": [
+    "宇宙開発",
+    "NASA",
+    "月探査"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "readthecloud:0a57e13a62eb2c0541e4",
+   "sourceId": "readthecloud",
+   "source": "The Cloud",
+   "home": "https://readthecloud.co/",
+   "lang": "th",
+   "topics": [
+    "interior",
+    "architecture",
+    "art",
+    "photo"
+   ],
+   "region": "thailand",
+   "title": "เที่ยวมุมไบ 1 วัน เดินเมืองเก่า ไปไหนบ้าง ค่าเข้า วีซ่าคนไทย",
+   "url": "https://readthecloud.co/one-day-trip-mumbai",
+   "summary": "เที่ยวมุมไบ 1 วันให้คุ้ม ควรอยู่ในเมืองเก่าทางใต้ของเมื … บทความ เที่ยวมุมไบ 1 วัน เดินเมืองเก่า ไปไหนบ้าง ค่าเข้า วีซ่าคนไทย เผยแพร่ครั้งแรกที่ CloudPang · คลาวด์ปัง",
+   "published": "2026-12-29T02:00:03.000Z",
+   "categories": [
+    "ท่องเที่ยว Travel",
+    "บอมเบย์",
+    "ประวัติศาสตร์อินเดีย",
+    "มุมไบ",
+    "สถาปัตยกรรมอาณานิคม",
+    "เที่ยวมุมไบ",
+    "เที่ยวอินเดีย",
+    "เมืองเก่าอินเดีย"
+   ],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "euronews-fa:b16a9f0bccf947468694",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "per item",
+   "title": "احمد طالبی‌نژاد به یورونیوز: بیضایی شکسپیر ایران است",
+   "url": "https://parsi.euronews.com/2026/12/26/exclusive-interview-ahmad-talebinejad-iran-cinema-bahram-bayzai",
+   "summary": "پنجم دی، روز تولد و مرگ بهرام بیضایی است؛ هنرمندی که احتمالا در تاریخ ایران بی‌تکرار خواهد بود. بیضایی با مجموعه آثار پرشمارش، بر غنای فرهنگ و هنر و ادبیات ایران افزود ولی دلخوری‌های عمیق و برحق او از آنچه در ایران بر او رفت، سبب شد نهایتا ترجیح دهد در خاکی غیر از خاک ایران دفن شود.",
+   "published": "2026-12-26T13:35:38.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model"
+  },
+  {
+   "id": "euronews-fa:b9fb10ab4c6378d0ab3a",
+   "sourceId": "euronews-fa",
+   "source": "Euronews Persian (culture)",
+   "home": "https://parsi.euronews.com/",
+   "lang": "fa",
+   "topics": [
+    "art",
+    "architecture",
+    "film"
+   ],
+   "region": "per item",
+   "title": "۱۸ اثر تاریخی دوره‌های سلجوقی و ایلخانی چطور از ترکیه به ایران بازگردانده شد؟",
+   "url": "https://parsi.euronews.com/2026/12/26/turkey-returns-18-iranian-seljuk-ilkhanid-artifacts-istanbul-private-collector",
+   "summary": "یک مجموعه‌دار در استانبول برای ثبت تعدادی از اشیای تاریخی در مجموعه شخصی خود به موزه باستان‌شناسی این شهر مراجعه کرد. اما بررسی کارشناسان سرنوشت دیگری برای این آثار رقم زد؛ آثاری که قدمت برخی از آنها به نزدیک هزار سال پیش می‌رسد.",
+   "published": "2026-12-26T13:30:17.000Z",
+   "categories": [],
+   "image": null,
+   "check": "model"
   }
  ],
  "museums": [
@@ -3706,13 +4099,6 @@
   },
   {
    "sourceId": "readthecloud",
-   "title": "The Rejected Casts โฆษณาเซ็ปเป้ บิวติ เล่าอะไร ใครกำกับ",
-   "url": "https://readthecloud.co/sour-sappe-the-rejected-casts",
-   "layer": 2,
-   "reason": "advertising: Covers a beauty brand's marketing campaign film, a promotional item."
-  },
-  {
-   "sourceId": "readthecloud",
    "title": "Växjö สวีเดน เมืองริมทะเลสาบที่ลดคาร์บอนได้กว่า 60% เที่ยวอะไรดี",
    "url": "https://readthecloud.co/travelogue-vaxjo",
    "layer": 2,
@@ -3773,13 +4159,6 @@
    "url": "https://readthecloud.co/itax",
    "layer": 2,
    "reason": "off-topic: Tax calculator app and finance news."
-  },
-  {
-   "sourceId": "readthecloud",
-   "title": "เที่ยวมุมไบ 1 วัน เดินเมืองเก่า ไปไหนบ้าง ค่าเข้า วีซ่าคนไทย",
-   "url": "https://readthecloud.co/one-day-trip-mumbai",
-   "layer": 2,
-   "reason": "off-topic: Travel itinerary with fees and visa information."
   },
   {
    "sourceId": "readthecloud",
@@ -3885,6 +4264,27 @@
    "url": "https://readthecloud.co/turkish-tea-culture",
    "layer": 2,
    "reason": "off-topic: How to brew and serve Turkish tea and etiquette; food and lifestyle, not aesthetics."
+  },
+  {
+   "sourceId": "readthecloud",
+   "title": "เรือรบสหรัฐฯ ถูกพบใกล้ชายฝั่งคิวบา ผู้โดยสารเรือสำราญบันทึกวิดีโอ",
+   "url": "https://readthecloud.co/%e0%b9%80%e0%b8%a3%e0%b8%b7%e0%b8%ad%e0%b8%a3%e0%b8%9a%e0%b8%aa%e0%b8%ab%e0%b8%a3%e0%b8%b1%e0%b8%90%e0%b8%af",
+   "layer": 1,
+   "reason": "excluded category \"ข่าวมาแรง\""
+  },
+  {
+   "sourceId": "space-com",
+   "title": "What has SpaceX become? How Elon Musk's company changed in a transformative 2026",
+   "url": "https://space.com/space-exploration/launches-spacecraft/what-has-spacex-become-how-elon-musks-company-changed-in-a-transformative-2026",
+   "layer": 2,
+   "reason": "off-topic: Business news about SpaceX going public and its revenue from AI; finance rather than space science."
+  },
+  {
+   "sourceId": "euronews-fa",
+   "title": "از بوم نقاشی تا لباس؛ همکاری دو هنرمند استونیایی در دوسالانه ونیز",
+   "url": "https://parsi.euronews.com/2026/12/26/estonian-designer-painter-fashion-collection-venice-biennale-2026",
+   "layer": 2,
+   "reason": "held: news-type source and model check not available (no verdict returned for this id); tried again next run"
   }
  ],
  "runs": [
@@ -3922,6 +4322,25 @@
     },
     "filteredOut": 83,
     "modelCalls": 6
+   }
+  },
+  {
+   "generatedAt": "2027-01-02T07:25:08.812Z",
+   "counts": {
+    "articles": {
+     "en": 57,
+     "ja": 20,
+     "fa": 21,
+     "th": 26
+    },
+    "museumObjects": {
+     "fa": 12,
+     "th": 12,
+     "ja": 12,
+     "en": 8
+    },
+    "filteredOut": 84,
+    "modelCalls": 7
    }
   }
  ]
