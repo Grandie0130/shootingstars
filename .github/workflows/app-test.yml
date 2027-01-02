@@ -1,0 +1,32 @@
+name: app-test
+# Step 10 onward: the web app in a real browser (install, speed, contrast, tabs, old links) and HTTPS on GitHub Pages.
+on:
+  push:
+    branches: [claude/plan-feed-redesign]
+    paths: [site/**, pipeline/test-app.mjs, pipeline/serve.mjs, data/examples/feed.sample.json, .github/workflows/app-test.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts
+      - name: Install Playwright with Chromium (not saved to package.json)
+        run: npm install --no-save --ignore-scripts playwright@1 && npx playwright install --with-deps chromium
+      - name: Browser checks
+        run: node pipeline/test-app.mjs --shots shots
+      - name: The site is served over HTTPS only (plain HTTP redirects)
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://grandie0130.github.io/shootingstars/)
+          echo "http → $code"
+          case "$code" in 301\ https://*) echo ok;; *) echo "::error::plain HTTP is not redirected to HTTPS"; exit 1;; esac
+          curl -sfI https://grandie0130.github.io/shootingstars/ | head -1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with: { name: app-shots, path: shots/ }

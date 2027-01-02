@@ -1,0 +1,45 @@
+/* SIDEREAL app shell (step 10). Light and dark follow the phone's setting; every text colour passes 4.5:1 (test-app.mjs measures it). */
+:root {
+  color-scheme: light dark;
+  --bg: #FAF7F2; --card: #FFFFFF; --fg: #1B1E2B; --muted: #545A6B; --line: #DDD6C8; --link: #7A5518; --tab-on: #1B1E2B; --tab-off: #545A6B;
+  --serif: "Noto Serif TC", "Songti TC", "Noto Serif CJK TC", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+  --pad: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0B1026; --card: #141A33; --fg: #F2EDE4; --muted: #AEB3C4; --line: #2C3454; --link: #D9BC85; --tab-on: #F2EDE4; --tab-off: #AEB3C4; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.7 var(--sans); overflow-x: hidden; }
+a { color: var(--link); }
+.skip { position: absolute; left: -999px; top: 0; background: var(--card); color: var(--fg); padding: 12px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 0 var(--pad); padding-top: env(safe-area-inset-top); background: var(--bg); border-bottom: 1px solid var(--line); }
+.logo { font: 600 18px/1 var(--serif); letter-spacing: .12em; color: var(--fg); text-decoration: none; min-height: 48px; display: flex; align-items: center; }
+.tabs { display: flex; margin-left: auto; }
+.tabs a { min-height: 48px; min-width: 44px; display: flex; align-items: center; padding: 0 12px; font-size: 16px; color: var(--tab-off); text-decoration: none; border-bottom: 3px solid transparent; }
+.tabs a[aria-selected="true"] { color: var(--tab-on); border-bottom-color: var(--link); font-weight: 600; }
+
+main { max-width: 640px; margin: 0 auto; padding: 12px var(--pad) 40px; }
+main:focus { outline: none; }
+.state { color: var(--muted); font-size: 16px; padding: 32px 0; text-align: center; }
+
+/* News list */
+.news { list-style: none; margin: 0; padding: 0; }
+.news li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.news h2 { font: 600 18px/1.5 var(--serif); margin: 0 0 6px; }
+.news p { margin: 0 0 8px; }
+.meta { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.meta a { color: var(--link); }
+
+/* Cards */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin: 0 0 16px; overflow: hidden; }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); }
+.card .in { padding: 16px; }
+.card .text { font-size: 17px; line-height: 1.75; margin: 0 0 12px; overflow-wrap: anywhere; }
+.card .text[dir="rtl"] { text-align: right; }
+
+.foot { text-align: center; padding: 24px var(--pad) 40px; font-size: 14px; }
+.foot a { display: inline-flex; min-height: 44px; align-items: center; padding: 0 8px; }

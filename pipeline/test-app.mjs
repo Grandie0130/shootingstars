@@ -1,0 +1,134 @@
+// Step 10 checks in a real browser: install manifest, first card on slow 4G, contrast and text size in light and dark,
+// no sideways scrolling at 360 px, old journal links. node pipeline/test-app.mjs [--shots DIR]
+import { spawn } from 'node:child_process';
+import { readFileSync, mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');   // the runner's copy (preinstalled here, npx playwright in CI)
+
+const args = process.argv.slice(2);
+const shots = args.includes('--shots') ? args[args.indexOf('--shots') + 1] : '';
+if (shots) mkdirSync(shots, { recursive: true });
+const PORT = 8123, BASE = `http://localhost:${PORT}/`;
+const sample = readFileSync('data/examples/feed.sample.json', 'utf8');
+let bad = 0;
+const ok = (cond, what) => { if (!cond) bad++; console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); };
+
+const server = spawn(process.execPath, ['pipeline/serve.mjs'], { env: { ...process.env, PORT: String(PORT) }, stdio: 'ignore' });
+await new Promise(r => setTimeout(r, 800));
+const launch = process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: 'localhost' } } : {};
+const browser = await chromium.launch(launch);
+
+async function page(opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 1, ...opts });
+  await ctx.route('**/data/feed/latest.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: sample }));
+  await ctx.route(u => !u.hostname.includes('localhost'), r => r.abort());   // pictures are not needed for these checks
+  return [ctx, await ctx.newPage()];
+}
+
+try {
+  // 1. Manifest and icons.
+  const m = JSON.parse(readFileSync('site/manifest.webmanifest', 'utf8'));
+  ok(m.name && m.short_name && m.start_url && m.display === 'standalone', `manifest: name, start_url, display standalone (${m.display})`);
+  const size = f => { const b = readFileSync(`site/${f}`); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+  for (const want of ['192x192', '512x512']) {
+    const ic = m.icons.find(i => i.sizes === want);
+    ok(ic && size(ic.src).join('x') === want, `icon ${want} exists and really is ${want}`);
+  }
+  {
+    const [ctx, p] = await page();
+    await p.goto(BASE);
+    const cdp = await ctx.newCDPSession(p);
+    const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors');
+    ok(installabilityErrors.length === 0, `Chrome installability errors: ${JSON.stringify(installabilityErrors.map(e => e.errorId))}`);
+    const { url, errors } = await cdp.send('Page.getAppManifest');
+    ok(url.endsWith('manifest.webmanifest') && errors.length === 0, `Chrome reads the manifest without errors (${errors.length})`);
+    await ctx.close();
+  }
+
+  // 2. First screen on slow 4G (Lighthouse mobile: 150 ms round trip, 1.6 Mbps down), cold cache.
+  for (const [hash, sel, label] of [['#/', '.news li', 'first news item'], ['#/play', '.card', 'first card']]) {
+    const [ctx, p] = await page();
+    const cdp = await ctx.newCDPSession(p);
+    await cdp.send('Network.enable');
+    await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8 });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const t0 = Date.now();
+    await p.goto(BASE + hash);
+    await p.locator(sel).first().waitFor({ state: 'visible', timeout: 10000 });
+    const ms = Date.now() - t0;
+    ok(ms < 3000, `${label} visible after ${ms} ms on slow 4G with 4x slower CPU (limit 3000)`);
+    await ctx.close();
+  }
+
+  // 3. Contrast and size of every visible text, light and dark; no sideways scrolling at 360 px.
+  for (const scheme of ['light', 'dark']) {
+    for (const hash of ['#/', '#/play']) {
+      const [ctx, p] = await page({ colorScheme: scheme });
+      await p.goto(BASE + hash);
+      await p.waitForSelector(hash === '#/' ? '.news li' : '.card');
+      const res = await p.evaluate(() => {
+        const rgb = s => (s.match(/[\d.]+/g) || []).map(Number);
+        const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+        const bgOf = el => { for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length >= 3 && (c[3] ?? 1) > 0.9) return c; } return [255, 255, 255]; };
+        const out = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const seen = new Set();
+        while (walker.nextNode()) {
+          const el = walker.currentNode.parentElement;
+          if (!walker.currentNode.textContent.trim() || seen.has(el)) continue;
+          seen.add(el);
+          const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+          if (!r.width || !r.height || cs.visibility === 'hidden' || el.closest('[hidden]') || r.left < -100) continue;
+          const a = lum(rgb(cs.color)), b = lum(bgOf(el)), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+          const px = parseFloat(cs.fontSize), large = px >= 24 || (px >= 18.66 && Number(cs.fontWeight) >= 700);
+          out.push({ text: el.textContent.trim().slice(0, 30), ratio: Math.round(ratio * 100) / 100, px, need: large ? 3 : 4.5, body: el.matches('p, li > p, .text') });
+        }
+        return { out, wide: document.documentElement.scrollWidth > window.innerWidth };
+      });
+      const low = res.out.filter(x => x.ratio < x.need), small = res.out.filter(x => x.px < 14 || (x.body && x.px < 16));
+      ok(!low.length, `${scheme} ${hash}: all ${res.out.length} texts reach their contrast (lowest ${Math.min(...res.out.map(x => x.ratio))})${low.length ? ' ' + JSON.stringify(low.slice(0, 3)) : ''}`);
+      ok(!small.length, `${scheme} ${hash}: body text ≥ 16 px, other text ≥ 14 px${small.length ? ' ' + JSON.stringify(small.slice(0, 3)) : ''}`);
+      ok(!res.wide, `${scheme} ${hash}: no sideways scrolling at 360 px`);
+      const tapSmall = await p.evaluate(() => [...document.querySelectorAll('a, button')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && !e.closest('.news, .card, .meta') && !e.classList.contains('skip') && (r.height < 44 || r.width < 44); }).map(e => e.textContent.trim()));
+      ok(!tapSmall.length, `${scheme} ${hash}: tabs and buttons at least 44 px${tapSmall.length ? ' ' + JSON.stringify(tapSmall) : ''}`);
+      if (shots) await p.screenshot({ path: `${shots}/${scheme}-${hash === '#/' ? 'news' : 'play'}.png`, fullPage: false });
+      await ctx.close();
+    }
+  }
+
+  // 4. Tabs: logged-out visitors land on 最新消息; the tab switch works.
+  {
+    const [ctx, p] = await page();
+    await p.goto(BASE);
+    ok(await p.getAttribute('#tab-news', 'aria-selected') === 'true' && await p.isVisible('#panel-news') && !(await p.isVisible('#panel-play')), 'opening the site shows 最新消息');
+    await p.click('#tab-play');
+    await p.waitForSelector('.card');
+    ok(p.url().endsWith('#/play') && await p.getAttribute('#tab-play', 'aria-selected') === 'true', 'tapping 遊戲 switches tab');
+    await ctx.close();
+  }
+
+  // 5. Old journal links still open.
+  for (const old of ['#/issue/2027-01-02', '#/archive', '#/sky', '#/topics']) {
+    const [ctx, p] = await page();
+    await p.goto(BASE + old);
+    await p.waitForURL(u => u.pathname.endsWith('/journal/'), { timeout: 5000 }).catch(() => {});
+    const url = new URL(p.url());
+    const rendered = await p.waitForSelector('#main *', { timeout: 8000 }).then(() => true, () => false);
+    ok(url.pathname.endsWith('/journal/') && url.hash === old && rendered, `old link ${old} opens the journal (${url.pathname}${url.hash})`);
+    await ctx.close();
+  }
+  {
+    const [ctx, p] = await page();
+    const failed = [];
+    p.on('response', r => { if (r.url().includes('/data/') && r.status() >= 400) failed.push(r.url()); });
+    await p.goto(BASE + 'journal/#/');
+    await p.waitForTimeout(1500);
+    ok(!failed.length && (await p.locator('#main').innerText()).trim().length > 50, `journal front page loads its data from ../data${failed.length ? ' ' + failed : ''}`);
+    await ctx.close();
+  }
+} finally {
+  await browser.close();
+  server.kill();
+}
+console.log(bad ? `${bad} failed` : 'all passed');
+process.exit(bad ? 1 : 0);

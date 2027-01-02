@@ -34,9 +34,9 @@
     if (!res.ok) throw new Error(path + ' ' + res.status);
     return res.json();
   }
-  async function loadIndex(fresh) { if (!cache.index || fresh) cache.index = await getJson('data/index.json', true).catch(() => ({ issues: [] })); return cache.index; }
-  async function loadIssue(date) { if (!cache.issues[date]) cache.issues[date] = await getJson(`data/issues/${date}.json`); return cache.issues[date]; }
-  async function loadTopics() { if (!cache.topics) cache.topics = await getJson('data/topics.json').catch(() => ({ topics: [] })); return cache.topics; }
+  async function loadIndex(fresh) { if (!cache.index || fresh) cache.index = await getJson('../data/index.json', true).catch(() => ({ issues: [] })); return cache.index; }
+  async function loadIssue(date) { if (!cache.issues[date]) cache.issues[date] = await getJson(`../data/issues/${date}.json`); return cache.issues[date]; }
+  async function loadTopics() { if (!cache.topics) cache.topics = await getJson('../data/topics.json').catch(() => ({ topics: [] })); return cache.topics; }
 
   // ---------- settings / chrome ----------
   function applySettings() {
@@ -356,7 +356,7 @@
   // New issue check every 5 minutes, so friends see updates without refreshing.
   async function checkLatest() {
     try {
-      const l = await getJson('data/latest.json', true);
+      const l = await getJson('../data/latest.json', true);
       if (cache.latest && l.generatedAt !== cache.latest.generatedAt) {
         const b = $('#banner'); b.hidden = false;
         b.innerHTML = `<button class="banner" style="cursor:pointer">✦ ${esc(u('newIssue'))}</button>`;

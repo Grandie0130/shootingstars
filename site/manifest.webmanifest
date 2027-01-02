@@ -1,0 +1,17 @@
+{
+  "name": "SIDEREAL 星辰日誌",
+  "short_name": "SIDEREAL",
+  "description": "美術、設計、建築、攝影和星空的每日卡片，順便學英、日、泰、波斯語。",
+  "lang": "zh-Hant",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1026",
+  "theme_color": "#0B1026",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
