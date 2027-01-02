@@ -1,5 +1,5 @@
 {
-  "_note": "Diversity schedule (step 5). The owner can change langRatio in the app's settings; the next round uses the new values. topicBoost comes from 'more / less' taps (step 25) and can only raise a topic's share by boostCapPoints.",
+  "_note": "Diversity schedule (step 5). The owner can change langRatio in the app's settings; the next round uses the new values. topicBoost from 'more / less' taps (step 25) is -1..1: positive brings a topic forward (at most boostCapPoints above its even share), negative pushes it back. museumMax limits museum objects per round.",
   "roundSize": 15,
   "langRatio": {
     "en": 0.3,
@@ -24,5 +24,6 @@
     "international",
     "per item"
   ],
-  "avoidRepeatRounds": 8
+  "avoidRepeatRounds": 8,
+  "museumMax": 4
 }

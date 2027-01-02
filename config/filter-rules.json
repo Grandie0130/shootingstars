@@ -6,7 +6,8 @@
       "elections, parties, governments, politicians, protests, sanctions, courts and prisoners; the state of an industry or of artists under censorship, sanctions or economic crisis when that is the main subject",
       "abuse, insults, harassment, hate",
       "advertising: posts marked as sponsored, paid, advertorial or promotion, giveaways, discount offers, and shopping guides whose main subject is what to buy and where",
-      "off-topic for an aesthetics feed: lottery, horoscopes, sport results, business and finance news, celebrity gossip"
+      "off-topic for an aesthetics feed: lottery, horoscopes, sport results, business and finance news, celebrity gossip",
+      "artworks and museum objects whose main subject is killing, corpses, executions, massacres, torture or battle"
     ],
     "keep": [
       "art, exhibitions, museums, artists and their work",
@@ -83,7 +84,7 @@
     }
   },
   "whenModelUnavailable": {
-    "_note": "If layer 2 gives no verdict (no key, API error, over the cap): items flagged by politics or abuse words are dropped; items from the news-type sources below are held back (dropped for that run and tried again next run); items from specialist art, design and astronomy sources are kept on the word lists alone.",
+    "_note": "If layer 2 gives no verdict (no key, API error, over the cap): items flagged by politics or abuse words are dropped; items from the news-type sources below are held back (dropped for that run and tried again next run); items from specialist art, design and astronomy sources are kept on the word lists alone. Museum objects count as source 'museum' and are held too.",
     "holdSources": [
       "readthecloud",
       "farda-culture",
@@ -93,7 +94,8 @@
       "space-com",
       "universetoday",
       "sorae",
-      "pansci"
+      "pansci",
+      "museum"
     ]
   },
   "limits": {
@@ -102,5 +104,55 @@
     "itemsPerCall": 25,
     "maxCallsPerDay": 10,
     "note": "per run. The daily gather (.github/workflows/gather-feed.yml on main, once a day at 06:23 Taiwan time) runs it once; the old daily.yml is unchanged and does not use it. About 4-8 calls. Over the cap, items follow whenModelUnavailable."
+  },
+  "museumRegions": {
+    "_note": "A museum object only becomes a card in a language if it comes from that language's area (matched on its place or culture). English takes any place.",
+    "fa": [
+      "iran",
+      "persia",
+      "persian",
+      "afghanistan",
+      "afghan",
+      "tajikistan",
+      "tajik",
+      "central asia",
+      "uzbekistan",
+      "bukhara",
+      "samarkand",
+      "herat",
+      "isfahan",
+      "tabriz",
+      "shiraz",
+      "qajar",
+      "safavid",
+      "timurid",
+      "sasanian",
+      "achaemenid",
+      "mughal"
+    ],
+    "th": [
+      "thailand",
+      "thai",
+      "siam",
+      "ayutthaya",
+      "sukhothai",
+      "lan na",
+      "lanna",
+      "bangkok",
+      "chiang mai"
+    ],
+    "ja": [
+      "japan",
+      "japanese",
+      "edo",
+      "meiji",
+      "momoyama",
+      "kamakura",
+      "heian",
+      "muromachi",
+      "kyoto",
+      "tokyo"
+    ],
+    "en": null
   }
 }

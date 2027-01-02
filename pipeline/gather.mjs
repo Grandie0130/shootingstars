@@ -109,6 +109,7 @@ async function museumObjects(m, lang, q, n) {
 const started = Date.now();
 const logs = [];
 let items = [];
+const held = new Set();
 const feedResults = await Promise.all([...cfg.text, ...(cfg.sky ?? []).filter(s => s.type === 'rss')].map(gatherFeed));
 for (const r of feedResults) { logs.push(r.log); items.push(...r.items); }
 
@@ -134,9 +135,28 @@ const byUrl = new Map();
 for (const it of items) if (!byUrl.has(it.url)) byUrl.set(it.url, it);
 items = [...byUrl.values()].sort((a, b) => b.published.localeCompare(a.published));
 
+// ---- museum objects: only from the language's own area (English takes any), then the same content check ----
+const inArea = (o) => { const want = cfg.filter.museumRegions?.[o.lang]; if (!want) return true; const place = `${o.region ?? ''} ${o.author ?? ''}`.toLowerCase(); return want.some(w => place.includes(w)); };
+const museumSrc = { id: 'museum', lang: 'en' };
+const museumChecks = [];
+for (const o of museums.splice(0)) {
+  if (!inArea(o)) { filtered.push({ sourceId: `museum/${o.museum}`, title: o.title, url: o.source, layer: 1, reason: `museum object not from a ${o.lang} area (${o.region ?? 'no place'})` }); continue; }
+  const detail = {};
+  const r = dropReason(museumSrc, { title: o.title, summary: '', categories: [] }, cfg, detail);
+  museumChecks.push({ o, check: { id: o.id, sourceId: 'museum', lang: 'en', title: o.title, summary: `Museum object. Maker: ${o.author ?? 'unknown'}. Date: ${o.era ?? 'unknown'}. Place: ${o.region ?? 'unknown'}.`, categories: [], layer1: r, match: detail.match } });
+}
+
 // ---- content filter layer 2: the model judges the main subject (config/filter-rules.json) ----
-const { verdicts, calls: modelCalls } = await classify(items, cfg.filter);
-const held = new Set();
+const toCheck = [...items, ...museumChecks.filter(m => !m.check.layer1 || FLAG_REASONS.has(m.check.layer1)).map(m => m.check)];
+const { verdicts, calls: modelCalls } = await classify(toCheck, cfg.filter);
+for (const { o, check } of museumChecks) {
+  const d = decide(check, verdicts.get(o.id), cfg.filter);
+  if (!d.keep) { filtered.push({ sourceId: `museum/${o.museum}`, title: o.title, url: o.source, layer: d.layer, reason: d.reason }); if (d.held) held.add(o.source); continue; }
+  const v = verdicts.get(o.id) ?? {};
+  o.check = d.check; o.placeRegion = o.region;
+  if (v.region && v.region !== 'unknown') o.region = v.region;
+  museums.push(o);
+}
 items = items.filter(it => {
   const d = decide(it, verdicts.get(it.id), cfg.filter);
   delete it.layer1; delete it.match;

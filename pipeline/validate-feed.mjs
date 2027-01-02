@@ -134,7 +134,9 @@ export function validate(feed) {
     }
     if (c.about !== undefined && !str(c.about?.zh)) bad(at, 'about needs zh');
     for (const k of ['bodyRom', 'titleRom', 'summaryRom']) if (c[k] !== undefined && !str(c[k])) bad(at, `${k} must be text`);
-    if (c.phrases !== undefined && (!Array.isArray(c.phrases) || !c.phrases.every(p => isObj(p) && str(p.text) && str(p.note)))) bad(at, 'phrases must be a list of {text, note}');
+    if (c.phrases !== undefined && (!Array.isArray(c.phrases) || !c.phrases.every(p => isObj(p) && str(p.text) && str(p.note) && (p.example === undefined || str(p.example))))) bad(at, 'phrases must be a list of {text, note, example?}');
+    // English and Japanese reading cards teach 1 to 3 idiomatic phrases, each with an example sentence (step 6).
+    if (c.type === 'read' && (c.lang === 'en' || c.lang === 'ja') && (!Array.isArray(c.phrases) || c.phrases.length < 1 || c.phrases.length > 3 || !c.phrases.every(p => str(p?.example)))) bad(at, 'English and Japanese reading cards need 1 to 3 phrases, each with an example');
     if (c.series !== undefined) {
       const s = c.series;
       if (!isObj(s) || !str(s.id) || !Number.isInteger(s.ep) || !Number.isInteger(s.of) || s.ep < 1 || s.ep > s.of || s.of < 3 || s.of > 7) bad(at, 'series needs id, ep and of (3 to 7 episodes)');
@@ -226,6 +228,8 @@ function selftest(feed) {
   for (const k of ['id', 'type', 'lang', 'level', 'topic', 'region', 'source', 'text', 'words', 'published', 'title', 'summary']) need(`news without ${k}`, 'news', all, n => { delete n[k]; }, E[k]);
   for (const k of ['id', 'type', 'lang', 'level', 'topic', 'region', 'source', 'text', 'words']) need(`card without ${k}`, 'cards', c => c.type !== 'quiz', c => { delete c[k]; }, E[k]);
   need('Persian without dir', 'cards', c => c.lang === 'fa', c => { delete c.dir; }, 'dir');
+  need('English reading card phrase without example', 'cards', c => c.type === 'read' && c.lang === 'en' && c.phrases?.length, c => { delete c.phrases[0].example; }, 'each with an example');
+  need('Japanese reading card without phrases', 'cards', c => c.type === 'read' && c.lang === 'ja', c => { delete c.phrases; }, 'each with an example');
   need('image without licence', 'cards', c => c.image, c => { delete c.image.license; }, 'image.license');
   need('image with unknown licence', 'cards', c => c.image, c => { c.image.license = 'all-rights-reserved'; }, 'image.license');
   need('image without author', 'cards', c => c.image, c => { delete c.image.author; }, 'image.author');

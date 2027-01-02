@@ -39,7 +39,7 @@
 | 類型 | 說明 | 額外欄位 |
 | --- | --- | --- |
 | `word` | 起點卡：一個字加圖加發音（任何語言都要有圖） | `body`（外語和 `zh`）、`image` |
-| `read` | 閱讀卡：短語、句子或英日的道地短文 | `body`；可加 `phrases`：`[{text, note}]`，值得學的說法和中文說明 |
+| `read` | 閱讀卡：短語、句子或英日的道地短文 | `body`；`phrases`：`[{text, note, example}]`，值得學的說法、中文說明和例句。英日閱讀卡必須有 1～3 個，每個都要有例句 |
 | `art` | 作品卡：一定要有開放授權圖 | `body`、`image` |
 | `quiz` | 遊戲卡 | `quiz.kind`：`pick-image`（看圖選字，要有圖）、`listen`（聽音選字）、`cloze`（挖空）、`look`（美感題，看的任務）；`quiz.prompt`（`en`、`zh`）；`quiz.options` 剛好 3 個、不能重複、不能是空的；`quiz.answer` 是 0～2；`quiz.after` 是答完才顯示的說明，美感題（`look`）一定要有，至少含 `zh`。看圖和聽音的選項是生字 `id`，也要列在 `words` 裡。 |
 | `sky` | 今晚星空 | `body`、`sky.kp`（0～9）；`sky.kpSource` 是資料來源網址（可選） |

@@ -4,13 +4,15 @@ import { readFileSync } from 'node:fs';
 import { nextRound, normRegion } from './lib/schedule.mjs';
 import { museumTopic } from './lib/museum-topic.mjs';
 const settings = JSON.parse(readFileSync(new URL('../config/schedule.json', import.meta.url), 'utf8'));
-const files = process.argv.slice(2);
+const files = process.argv.slice(2).filter(a => !a.startsWith('--'));
+// Only items that passed the content check (they carry `check`); --include-unchecked for data gathered before the check existed.
+const anyCheck = process.argv.includes('--include-unchecked');
 if (!files.length) { console.error('give one or more raw day files'); process.exit(2); }
 const pool = [];
 for (const f of files) {
   const d = JSON.parse(readFileSync(f, 'utf8'));
-  for (const it of d.items ?? []) pool.push({ id: it.id, lang: it.lang, topic: it.topic ?? it.topics?.[0] ?? 'art', region: it.region ?? 'unknown', obituary: !!it.obituary, title: it.title });
-  for (const m of d.museums ?? []) pool.push({ id: m.id, lang: m.lang, topic: museumTopic(m.title), region: m.region ?? 'unknown', title: m.title });
+  for (const it of (d.items ?? []).filter(x => anyCheck || x.check)) pool.push({ id: it.id, lang: it.lang, topic: it.topic ?? it.topics?.[0] ?? 'art', region: it.region ?? 'unknown', obituary: !!it.obituary, title: it.title });
+  for (const m of (d.museums ?? []).filter(x => anyCheck || x.check)) pool.push({ museum: true, id: m.id, lang: m.lang, topic: museumTopic(m.title), region: m.region ?? 'unknown', title: m.title });
 }
 const ids = new Set(); const uniq = pool.filter(c => !ids.has(c.id) && ids.add(c.id));
 const count = (a, k) => a.reduce((m, c) => (m[c[k]] = (m[c[k]] ?? 0) + 1, m), {});
@@ -38,6 +40,9 @@ rounds.forEach(({ r, s }, i) => {
   const langs = count(r, 'lang');
   for (const [l, want] of Object.entries(s.langRatio)) { const got = (langs[l] ?? 0) / r.length; if (Math.abs(got - want) > 0.1 + 1e-9) fail(`round ${i + 1}: ${l} ${(got * 100).toFixed(0)}%, want ${want * 100}% ±10`); }
   if (r.filter(c => c.obituary).length > s.obituaryMax) fail(`round ${i + 1}: too many obituaries`);
+  if (r.filter(c => c.museum).length > s.museumMax) fail(`round ${i + 1}: ${r.filter(c => c.museum).length} museum objects, at most ${s.museumMax}`);
+  const tl = r.map(c => String(c.title).toLowerCase()); if (new Set(tl).size < tl.length) fail(`round ${i + 1}: two cards with the same title`);
+  if (i > 0) { const seq = [...rounds[i - 1].r.slice(-s.maxRun), ...r.slice(0, s.maxRun)]; for (let k = s.maxRun; k < seq.length; k++) if (seq.slice(k - s.maxRun, k + 1).every(c => c.topic === seq[k].topic)) fail(`rounds ${i}→${i + 1}: topic ${seq[k].topic} more than ${s.maxRun} in a row across the stop point`); }
 });
 for (let i = 0; i + 5 <= rounds.length; i++) {
   const other = new Set(rounds.slice(i, i + 5).flatMap(x => x.r).map(c => normRegion(c.region)).filter(g => !home.has(g) && !none.has(g)));
@@ -53,6 +58,13 @@ for (const t of Object.keys(count(uniq, 'topic'))) {
   if (liked - base > settings.boostCapPoints + 1e-9) fail(`liking ${t} raised its share by ${((liked - base) * 100).toFixed(0)} points`);
   if (perRoundMax > even + settings.boostCapPoints + 1e-9) fail(`liking ${t}: one round has ${(perRoundMax * 100).toFixed(0)}%`);
 }
+// "Less of this" (taste -1) must lower a topic's share.
+for (const t of Object.keys(count(uniq, 'topic'))) {
+  const share = rs => rs.flatMap(x => x.r).filter(c => c.topic === t).length / rs.flatMap(x => x.r).length;
+  const base = share(rounds), less = share(run(30, settings, { [t]: -1 }));
+  console.log(`less ${t}: share ${(base * 100).toFixed(0)}% → ${(less * 100).toFixed(0)}%`);
+  if (base > 0.05 && less >= base) fail(`"less" of ${t} did not lower its share`);
+}
 // The owner changes the language ratio after round 10: round 11 must follow it.
 const changed = { en: 0.1, ja: 0.1, th: 0.4, fa: 0.4 };
 const after = run(12, settings, {}, { at: 10, settings: { langRatio: changed } });
@@ -60,7 +72,9 @@ const l11 = count(after[10].r, 'lang');
 console.log(`after the owner changes the ratio to ${JSON.stringify(changed)}: round 10 ${JSON.stringify(count(after[9].r, 'lang'))}, round 11 ${JSON.stringify(l11)}`);
 for (const [l, want] of Object.entries(changed)) if (Math.abs((l11[l] ?? 0) / after[10].r.length - want) > 0.1 + 1e-9) fail(`round 11 after the change: ${l} not at ${want * 100}% ±10`);
 { const seen = new Set(); let rep = 0; for (const { r } of rounds) { for (const c of r) { if (seen.has(c.id)) rep++; seen.add(c.id); } }
-  console.log(`repeats: ${rep} of ${rounds.length * settings.roundSize} cards over 30 rounds were shown before (pool ${uniq.length} cards)`); }
+  const never = uniq.filter(c => !seen.has(c.id) && Object.keys(settings.langRatio).includes(c.lang)).length;
+  console.log(`repeats: ${rep} of ${rounds.length * settings.roundSize} cards over 30 rounds were shown before (pool ${uniq.length} cards); cards in the pool never shown: ${never}`);
+  if (never > 0 && rep > 0) fail(`${never} cards were never shown while ${rep} repeats were used`); }
 console.log('sample round 1:'); for (const c of rounds[0].r) console.log(`  ${c.lang} ${c.topic.padEnd(12)} ${normRegion(c.region).padEnd(12)} ${String(c.title).slice(0, 60)}`);
 console.log(`${fails ? 'FAILED' : 'ok'}: 30 rounds checked, ${fails} problem(s)`);
 process.exitCode = fails ? 1 : 0;

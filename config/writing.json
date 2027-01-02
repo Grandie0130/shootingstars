@@ -1,0 +1,51 @@
+{
+  "_note": "Rules for writing cards (steps 6 and 7), all in one place. pipeline/lib/write.mjs builds the prompt only from this file; pipeline/check-cards.mjs checks the results with the limits below.",
+  "model": "claude-haiku-5-5",
+  "maxCardsPerRun": {
+    "en": 20,
+    "ja": 20
+  },
+  "length": {
+    "en": {
+      "unit": "words",
+      "min": 60,
+      "max": 120
+    },
+    "ja": {
+      "unit": "chars",
+      "min": 100,
+      "max": 200
+    }
+  },
+  "phrases": {
+    "min": 1,
+    "max": 3
+  },
+  "reader": "a Taiwanese adult at C1 level in English and Japanese who reads these cards on a phone in short breaks to train their eye for art, design, architecture, interiors, photography, film and astronomy",
+  "style": {
+    "en": "Write like a good design or culture magazine (Dezeen, It's Nice That, Wallpaper*, The Guardian's arts pages): concrete, idiomatic, the way professionals talk about the work. No textbook sentences, no hype, no rhetorical questions, no exclamation marks.",
+    "ja": "カーサ ブルータスや美術手帖のような、専門誌の自然な日本語で書く。文体はだ・である調に統一し、です・ます調と混ぜない。教科書的な例文、あおり、感嘆符は使わない。"
+  },
+  "rules": [
+    "Use only facts in the source. Do not add names, dates, numbers, titles, places or claims that are not there. If the source is thin, write less (but stay within the length).",
+    "Say what the work is and what is worth noticing about how it looks or is made: material, light, form, layout, composition, scale.",
+    "If the source mentions censorship, sanctions, war or politics in passing, leave it out and talk only about the work.",
+    "Do not copy the source: at most one short phrase of it may appear word for word.",
+    "Never write greetings, motivation or filler such as 'Let's learn together', 'Today we look at', 'Stay tuned'.",
+    "phrases: 1 to 3 expressions from YOUR text that a C1 learner would want to reuse: idiomatic verbs, collocations, professional terms used naturally (for example 'to be lingered on', 'pared-back palette', '抜け感', '余白を生かす'). Not single common words, not names.",
+    "For each phrase: note = a short explanation in Traditional Chinese as used in Taiwan (繁體中文，台灣用語) of meaning and nuance; example = one new natural example sentence in the same language on a different subject; gloss.en and gloss.ja = short plain definitions; gloss.zh = a short Traditional Chinese gloss; rom = IPA for English, Hepburn romaji for Japanese.",
+    "zh = a faithful translation of your text into Traditional Chinese as used in Taiwan, sentence by sentence, with the same numbers. Nothing added.",
+    "Set skip to true (and say why in skipReason) if the source is not really about the work (a shopping list, an event schedule), is too thin to say anything true, or a museum record has no title or author."
+  ],
+  "museum": "For a museum object you only have its record (title, maker, date, place, museum). Write about what such an object is and what to look at, using only the record. Do not describe colours, figures or details you cannot know from the record. Mention the museum and that the image is public domain or CC0.",
+  "bannedSentences": [
+    "let's learn",
+    "let us learn",
+    "today we",
+    "stay tuned",
+    "一緒に学びましょう",
+    "今日は",
+    "さあ",
+    "いかがでしたか"
+  ]
+}
