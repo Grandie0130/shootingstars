@@ -33,3 +33,10 @@ step2 r5 code: check-sources.mjs failures no longer set exitCode 1
 - 目標使用者副本 step10r1-user：site/index.html 轉址規則拿掉 archive，舊連結 #/archive 不會轉到舊版日誌（合格條件 5）。
 - 程式碼審核員副本 step10r1-code：site/app/main.js 最新消息的「原文：」來源名稱沒有 esc() 就放進 innerHTML（程式碼條件 6）。
 
+
+# 第 10 步第 2 輪、第 10B 步第 1 輪故意放的錯（已公開：四位都抓到）
+- UI 設計師副本 step10b-ui：site/app/app.css 配色表「使用中」文字拿掉，目前的配色只用淡淡的底色標示（只靠顏色，違反 10B-3、W-color）。
+- 目標使用者副本 step10b-user：site/app/main.js 選配色後不存起來，重新打開又回到預設（10B-3「會記得」）。
+- 美術設計教授副本 step10b-art：site/app/app.css 遊戲卡的圖改成固定正方形、object-fit: fill，作品被拉伸變形（美術條件 12）。
+- 程式碼審核員副本 step10b-code：site/app/main.js link() 不再限制 https，javascript: 連結會被放進頁面（程式碼條件：XSS）。
+
