@@ -3,7 +3,7 @@
 // Needs ANTHROPIC_API_KEY. Only items that passed the content check (check field) are used.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { makeClient, writeCard } from './lib/write.mjs';
+import { makeClient, writeCard, reviewCard } from './lib/write.mjs';
 import { checkCard, repeatedSentences } from './lib/check-card.mjs';
 import { loadConfig } from './lib/config.mjs';
 import { recheck } from './lib/recheck.mjs';
@@ -47,15 +47,16 @@ const uniq = pool.filter(p => { const k = p.kind === 'museum' ? p.source : p.url
 
 const client = makeClient();
 const cards = [], words = [], skipped = [], failed = [];
-let calls = 0;
+let calls = 0, reviews = 0, reviewFound = 0;
 for (const lang of ['en', 'ja']) {
   // Mix topics: round-robin over topics so one busy source does not fill the batch.
   const byTopic = new Map();
   for (const p of uniq.filter(p => p.lang === lang)) byTopic.set(p.topic ?? 'art', [...(byTopic.get(p.topic ?? 'art') ?? []), p]);
   const order = []; for (let i = 0; order.length < uniq.length && [...byTopic.values()].some(v => v.length > i); i++) for (const v of byTopic.values()) if (v[i]) order.push(v[i]);
   let made = 0, langCalls = 0;
+  const callLimit = w.maxCardsPerRun[lang] * 5;   // up to 3 writes and their reviews per card, capped per language
   for (const src of order) {
-    if (made >= perLang || langCalls >= w.maxCardsPerRun[lang] * 3) break;
+    if (made >= perLang || langCalls >= callLimit) break;
     let material = '';
     if (src.kind === 'article') {
       const body = await articleText(src.url);
@@ -87,6 +88,11 @@ for (const lang of ['en', 'ja']) {
         _words: r.phrases.map((p, i) => ({ id: `${id}-p${i + 1}`, lang, text: p.text, rom: p.rom, pos: p.pos, tts: lang === 'en' ? 'en-US' : 'ja-JP', gloss: { [lang === 'en' ? 'ja' : 'en']: p.gloss } })),
       };
       problems = checkCard(card, material, w);
+      if (!problems.length && langCalls < callLimit) {
+        calls++; langCalls++; reviews++;
+        try { const found = await reviewCard(client, w, lang, material, card); if (found.length) { reviewFound++; problems = found.map(x => `reviewer: ${x}`); console.log(`  review found in ${safe(src.title).slice(0, 50)}: ${safe(found.join(" / ")).slice(0, 300)}`); } }
+        catch (e) { console.log(`  review call failed (card kept on the program checks): ${safe(e.message).slice(0, 100)}`); }
+      }
       for (const ph of card.phrases) delete ph.gloss;   // the gloss lives in words
       if (!problems.length) break;
       extra = `Your previous card had these problems, fix all of them:\n- ${problems.join('\n- ')}`;
@@ -113,7 +119,7 @@ cards.splice(0, cards.length, ...ordered);
 const feed = { version: 1, date: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' }), generatedAt: new Date().toISOString(), words, news: [], cards: cards.map(({ _source, ...c }) => c) };
 writeFileSync(out.replace(/\.json$/, '') + '.feed.json', JSON.stringify(feed, null, 1));
 writeFileSync(out, JSON.stringify({ cards, words, skipped, failed, repeated: rep, calls }, null, 1));
-console.log(`wrote ${cards.length} cards (${cards.filter(c => c.lang === 'en').length} en, ${cards.filter(c => c.lang === 'ja').length} ja), ${words.length} phrases; skipped ${skipped.length}; failed checks ${failed.length}; model calls ${calls}; repeated sentences ${rep.length}`);
+console.log(`wrote ${cards.length} cards (${cards.filter(c => c.lang === 'en').length} en, ${cards.filter(c => c.lang === 'ja').length} ja), ${words.length} phrases; skipped ${skipped.length}; failed checks ${failed.length}; model calls ${calls} (reviews ${reviews}, problems found by review ${reviewFound}); repeated sentences ${rep.length}`);
 for (const s of skipped) console.log(`  skipped ${safe(s.title).slice(0, 80)}: ${safe(s.why)}`);
 for (const f of failed) console.log(`  FAILED ${safe(f.title).slice(0, 80)}: ${safe(f.problems.join('; '))}`);
 for (const c of cards) console.log(`\n[${c.id}] ${c.topic} | ${c.source.url}\n${safe(c.body[c.lang])}\n  phrases: ${c.phrases.map(p => `${safe(p.text)} — ${safe(p.note)} | e.g. ${safe(p.example)}`).join(' / ')}`);
