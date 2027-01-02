@@ -1,7 +1,8 @@
 // Checks a daily feed file against docs/format.md.
 // Usage: node pipeline/validate-feed.mjs <feed.json> [--selftest]
-// Exits 1 and lists every problem when the file does not match.
-import { readFileSync } from 'node:fs';
+// Prints every problem and exits 1 when the file does not match; exits 0 when it does.
+import { readFileSync, statSync, realpathSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 const LANGS = ['en', 'ja', 'th', 'fa'];
 const LEVELS = { en: ['c1'], ja: ['c1'], th: ['start', 'phrase', 'sentence', 'short'], fa: ['start', 'phrase', 'sentence', 'short'] };
@@ -11,26 +12,61 @@ const QUIZ_KINDS = ['pick-image', 'listen', 'cloze', 'look'];
 const IMAGE_LICENSES = ['cc0', 'public-domain', 'cc-by', 'cc-by-sa'];
 const TEXT_KINDS = ['original', 'summary-link'];
 const TTS = { en: 'en-US', ja: 'ja-JP', th: 'th-TH', fa: 'fa-IR' };
-const SECRET_KEY = /pass(word)?|secret|token|api[-_]?key/i;
+const POS = ['noun', 'verb', 'adjective', 'adverb', 'number', 'classifier', 'particle', 'pronoun', 'preposition', 'conjunction', 'phrase'];
+const SECRET_KEY = /pass(word)?|secret|token|api[-_ ]?key/i;
+const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_DEPTH = 32;
+const ISO_DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
+
+const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const str = v => typeof v === 'string' && v.trim() !== '';
+function httpsUrl(v) {
+  if (!str(v) || /[\s"'<>`]/.test(v)) return false;
+  try { const u = new URL(v); return u.protocol === 'https:' && u.hostname.includes('.'); } catch { return false; }
+}
+function realDate(y, m, d) { const t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d; }
+function isoDateTime(v) {
+  if (typeof v !== 'string' || !ISO_DATETIME.test(v)) return false;
+  const [y, m, d] = v.slice(0, 10).split('-').map(Number);
+  return realDate(y, m, d) && !isNaN(Date.parse(v));
+}
+// Digits in any script used here, as plain ASCII numbers; thousands separators removed.
+function numbers(text) {
+  const ascii = text.replace(/[۰-۹]/g, c => String(c.charCodeAt(0) - 0x06F0))
+    .replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 0x0660))
+    .replace(/[๐-๙]/g, c => String(c.charCodeAt(0) - 0x0E50))
+    .replace(/[０-９]/g, c => String(c.charCodeAt(0) - 0xFF10))
+    .replace(/[٫．]/g, '.')
+    .replace(/(\d)[,٬，](?=\d{3}\b)/g, '$1');
+  return ascii.match(/\d+(?:\.\d+)?/g) ?? [];
+}
+const THAI_SPACE = /[\u0E00-\u0E7F] +[\u0E00-\u0E7F]/;
 
 export function validate(feed) {
   const errs = [];
   const bad = (where, msg) => errs.push(`${where}: ${msg}`);
-  const str = v => typeof v === 'string' && v.trim() !== '';
-  const url = v => str(v) && /^https:\/\//.test(v);
 
-  // No secret-looking keys anywhere in the data.
-  (function walk(v, path) {
+  if (!isObj(feed)) return ['feed: the file must hold one JSON object'];
+
+  // Secret-looking keys and over-deep nesting, walked without recursion.
+  const stack = [[feed, 'feed', 0]];
+  while (stack.length) {
+    const [v, path, depth] = stack.pop();
+    if (depth > MAX_DEPTH) { bad(path, `nested deeper than ${MAX_DEPTH} levels`); continue; }
     if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) {
-      if (!Array.isArray(v) && SECRET_KEY.test(k)) bad(path + '.' + k, 'key name looks like a secret; data must not hold credentials');
-      walk(x, path + (Array.isArray(v) ? `[${k}]` : '.' + k));
+      if (!Array.isArray(v) && SECRET_KEY.test(k)) bad(`${path}.${k}`, 'key name looks like a secret; data must not hold credentials');
+      stack.push([x, Array.isArray(v) ? `${path}[${k}]` : `${path}.${k}`, depth + 1]);
     }
-  })(feed, 'feed');
+  }
 
   if (feed.version !== 1) bad('feed', 'version must be 1');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(feed.date ?? '')) bad('feed', 'date must be YYYY-MM-DD');
-  if (isNaN(Date.parse(feed.generatedAt))) bad('feed', 'generatedAt must be a date-time');
+  if (typeof feed.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(feed.date) || !realDate(...feed.date.split('-').map(Number))) bad('feed', 'date must be a real date, YYYY-MM-DD');
+  if (!isoDateTime(feed.generatedAt)) bad('feed', 'generatedAt must be an ISO 8601 date-time with a time zone');
   for (const k of ['words', 'news', 'cards']) if (!Array.isArray(feed[k])) bad('feed', `${k} must be a list`);
+  if (errs.length) return errs;
+  if (!feed.cards.length) bad('feed', 'cards must not be empty');
+  if (!feed.words.length) bad('feed', 'words must not be empty');
+  for (const k of ['words', 'news', 'cards']) feed[k].forEach((x, i) => { if (!isObj(x)) bad(`${k}[${i}]`, 'must be an object'); });
   if (errs.length) return errs;
 
   const words = new Map();
@@ -43,6 +79,8 @@ export function validate(feed) {
     if (!str(w.text)) bad(at, 'text missing');
     if (w.tts !== TTS[w.lang]) bad(at, `tts must be ${TTS[w.lang]}`);
     if (!str(w.rom)) bad(at, 'rom (romanization, or IPA for English) missing');
+    if (['th', 'fa'].includes(w.lang) && !POS.includes(w.pos)) bad(at, `pos is required for Thai and Persian and must be one of ${POS}`);
+    else if (w.pos !== undefined && !POS.includes(w.pos)) bad(at, `pos must be one of ${POS}`);
     for (const g of ['en', 'ja', 'zh']) if (!str(w.gloss?.[g])) bad(at, `gloss.${g} missing`);
   });
 
@@ -54,135 +92,182 @@ export function validate(feed) {
     else if (!LEVELS[c.lang].includes(c.level)) bad(at, `level for ${c.lang} must be one of ${LEVELS[c.lang]}`);
     if (!TOPICS.includes(c.topic)) bad(at, `topic must be one of ${TOPICS}`);
     if (!str(c.region)) bad(at, 'region missing');
+    if (c.era !== undefined && !str(c.era)) bad(at, 'era must be text');
     if (c.lang === 'fa' && c.dir !== 'rtl') bad(at, 'Persian items need dir: "rtl"');
     if (c.lang !== 'fa' && c.dir !== undefined) bad(at, 'dir is only for Persian');
-    if (!str(c.source?.name) || !url(c.source?.url) || !url(c.source?.home)) bad(at, 'source needs name, url and home (https)');
+    if (!isObj(c.source) || !str(c.source.name) || !httpsUrl(c.source.url) || !httpsUrl(c.source.home)) bad(at, 'source needs name, url and home (valid https links)');
     if (!TEXT_KINDS.includes(c.text?.kind)) bad(at, `text.kind must be one of ${TEXT_KINDS}`);
-    if (!Array.isArray(c.words)) bad(at, 'words must be a list');
-    else for (const id of c.words) {
-      const w = words.get(id);
-      if (!w) bad(at, `word ${id} is not in the word list`);
-      else if (c.type !== 'quiz' && w.lang !== c.lang) bad(at, `word ${id} is ${w.lang}, item is ${c.lang}`);
+    if (!Array.isArray(c.words) || !c.words.every(str)) bad(at, 'words must be a list of word ids');
+    else {
+      if (new Set(c.words).size !== c.words.length) bad(at, 'words lists the same id twice');
+      for (const id of c.words) {
+        const w = words.get(id);
+        if (!w) bad(at, `word ${id} is not in the word list`);
+        else if (c.type !== 'quiz' && w.lang !== c.lang) bad(at, `word ${id} is ${w.lang}, item is ${c.lang}`);
+      }
+      // Levels for Thai and Persian, counted from the word list (numbers do not count).
+      if (['th', 'fa'].includes(c.lang) && c.type !== 'quiz') {
+        const ws = c.words.map(id => words.get(id)).filter(Boolean);
+        const n = ws.filter(w => w.pos !== 'number').length;
+        const hasVerb = ws.some(w => w.pos === 'verb');
+        const hasPredicate = ws.some(w => w.pos === 'verb' || w.pos === 'adjective');
+        if (c.level === 'start' && c.words.length !== 1) bad(at, `start level has exactly 1 word (has ${c.words.length})`);
+        if (c.level === 'phrase' && (n < 2 || n > 4)) bad(at, `phrase level has 2 to 4 words besides numbers (has ${n})`);
+        if (c.level === 'phrase' && hasVerb) bad(at, 'phrase level has no verb; use sentence');
+        if (c.level === 'sentence' && (n > 8 || !hasPredicate)) bad(at, 'sentence level has a verb or predicate adjective and at most 8 words');
+      }
     }
+    if (c.type === 'word' && Array.isArray(c.words) && c.words.length !== 1) bad(at, 'word cards teach exactly 1 word');
+    if (c.level === 'start' && c.type !== 'quiz' && !c.image) bad(at, 'start level cards need an open-licence image');
     if (c.image !== undefined) {
       const im = c.image;
-      for (const k of ['title', 'author']) if (!str(im?.[k])) bad(at, `image.${k} missing (title, author, source, license all required)`);
-      if (!url(im?.url)) bad(at, 'image.url must be https');
-      if (!url(im?.source)) bad(at, 'image.source must be an https link to the original');
-      if (!IMAGE_LICENSES.includes(im?.license)) bad(at, `image.license must be one of ${IMAGE_LICENSES}; other images are never shown`);
+      if (!isObj(im)) bad(at, 'image must be an object');
+      else {
+        for (const k of ['title', 'author']) if (!str(im[k])) bad(at, `image.${k} missing (title, author, source, license all required)`);
+        if (!httpsUrl(im.url)) bad(at, 'image.url must be a valid https link');
+        if (!httpsUrl(im.source)) bad(at, 'image.source must be a valid https link to the original');
+        if (!IMAGE_LICENSES.includes(im.license)) bad(at, `image.license must be one of ${IMAGE_LICENSES}; other images are never shown`);
+      }
     }
     if (c.about !== undefined && !str(c.about?.zh)) bad(at, 'about needs zh');
     for (const k of ['bodyRom', 'titleRom', 'summaryRom']) if (c[k] !== undefined && !str(c[k])) bad(at, `${k} must be text`);
-    // Numbers in the foreign text must appear in the Chinese translation too.
-    for (const k of ['body', 'title', 'summary']) {
-      const fx = c[k]?.[c.lang], zh = c[k]?.zh;
-      if (!str(fx) || !str(zh)) continue;
-      const nums = t => (t.match(/\d+(?:\.\d+)?/g) ?? []);
-      for (const n of nums(fx)) if (!nums(zh).includes(n)) bad(at, `${k}: number ${n} is in the ${c.lang} text but not in the Chinese`);
-    }
-    if (['th', 'fa'].includes(c.lang) && Array.isArray(c.words) && c.type !== 'quiz') {
-      const n = c.words.length, L = c.level;
-      if (L === 'start' && n !== 1) bad(at, `start level has exactly 1 word (has ${n})`);
-      if (L === 'phrase' && (n < 2 || n > 6)) bad(at, `phrase level has 2 to 4 words plus numbers (has ${n})`);
-      if (L === 'sentence' && n > 8) bad(at, `sentence level has at most 8 words (has ${n})`);
-      for (const k of Object.keys(c.body ?? {})) if (k === 'th' && /\S \S/.test(c.body.th)) bad(at, 'Thai text does not put spaces between words');
-    }
+    if (c.phrases !== undefined && (!Array.isArray(c.phrases) || !c.phrases.every(p => isObj(p) && str(p.text) && str(p.note)))) bad(at, 'phrases must be a list of {text, note}');
     if (c.series !== undefined) {
       const s = c.series;
-      if (!str(s?.id) || !Number.isInteger(s?.ep) || !Number.isInteger(s?.of) || s.ep < 1 || s.ep > s.of || s.of < 3 || s.of > 7) bad(at, 'series needs id, ep and of (3 to 7 episodes)');
+      if (!isObj(s) || !str(s.id) || !Number.isInteger(s.ep) || !Number.isInteger(s.of) || s.ep < 1 || s.ep > s.of || s.of < 3 || s.of > 7) bad(at, 'series needs id, ep and of (3 to 7 episodes)');
+    }
+    for (const k of ['body', 'title', 'summary']) {
+      const fx = c[k]?.[c.lang], zh = c[k]?.zh;
+      if (c.lang === 'th' && typeof fx === 'string' && THAI_SPACE.test(fx)) bad(at, `${k}.th: Thai text does not put spaces between words (spaces next to numbers are fine)`);
+      if (!str(fx) || !str(zh)) continue;
+      const zhNums = numbers(zh);
+      for (const n of numbers(fx)) if (!zhNums.includes(n)) bad(at, `${k}: number ${n} is in the ${c.lang} text but not in the Chinese`);
     }
   };
-
-  for (let i = 1; i < feed.news.length; i++) if (Date.parse(feed.news[i].published) > Date.parse(feed.news[i - 1].published)) bad(`news[${i}] ${feed.news[i].id}`, 'news must be sorted newest first');
 
   feed.news.forEach((n, i) => {
     const at = `news[${i}] ${n.id ?? ''}`;
     common(n, at, ['news']);
-    if (isNaN(Date.parse(n.published))) bad(at, 'published must be a date-time');
+    if (!isoDateTime(n.published)) bad(at, 'published must be an ISO 8601 date-time with a time zone');
     for (const k of ['title', 'summary']) {
       if (!str(n[k]?.zh)) bad(at, `${k}.zh missing (viewers read Chinese)`);
       if (!str(n[k]?.[n.lang])) bad(at, `${k}.${n.lang} missing`);
     }
   });
+  for (let i = 1; i < feed.news.length; i++) {
+    const a = Date.parse(feed.news[i - 1].published), b = Date.parse(feed.news[i].published);
+    if (b > a) bad(`news[${i}] ${feed.news[i].id}`, 'news must be sorted newest first');
+  }
 
   for (let i = 2; i < feed.cards.length; i++) {
     const t = feed.cards[i].topic;
     if (t && t === feed.cards[i - 1].topic && t === feed.cards[i - 2].topic) bad(`cards[${i}] ${feed.cards[i].id}`, `three ${t} cards in a row`);
   }
+
   const seen = new Set();
   feed.cards.forEach((c, i) => {
     const at = `cards[${i}] ${c.id ?? ''}`;
     common(c, at, CARD_TYPES);
-    if (c.type === 'word' && !c.image) bad(at, 'word (starter) cards need an open-licence image');
-    if (Array.isArray(c.words) && ['th', 'fa'].includes(c.lang)) {
-      const fresh = c.words.filter(id => !seen.has(id));
-      if (c.type === 'quiz' && fresh.length) bad(at, `quiz uses words not shown yet: ${fresh}`);
-      if (c.type !== 'quiz' && fresh.length > 1) bad(at, `at most 1 new word per card; new here: ${fresh}`);
-      c.words.forEach(id => seen.add(id));
-    }
     if (c.type === 'quiz') {
       const q = c.quiz;
-      if (!QUIZ_KINDS.includes(q?.kind)) bad(at, `quiz.kind must be one of ${QUIZ_KINDS}`);
-      if (!str(q?.prompt?.zh) || !str(q?.prompt?.en)) bad(at, 'quiz.prompt needs en and zh');
-      if (!Array.isArray(q?.options) || q.options.length !== 3) bad(at, 'quiz needs exactly 3 options');
-      else if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 2) bad(at, 'quiz.answer must be 0, 1 or 2');
-      if (q?.kind === 'pick-image' && !c.image) bad(at, 'pick-image quiz needs an image');
-      if (['pick-image', 'listen'].includes(q?.kind) && Array.isArray(q?.options)) for (const o of q.options) if (!words.has(o)) bad(at, `option ${o} is not in the word list`);
+      if (!isObj(q)) { bad(at, 'quiz missing'); return; }
+      if (!QUIZ_KINDS.includes(q.kind)) bad(at, `quiz.kind must be one of ${QUIZ_KINDS}`);
+      if (!str(q.prompt?.zh) || !str(q.prompt?.en)) bad(at, 'quiz.prompt needs en and zh');
+      if (!Array.isArray(q.options) || q.options.length !== 3 || !q.options.every(str)) bad(at, 'quiz needs exactly 3 non-empty options');
+      else {
+        if (new Set(q.options).size !== 3) bad(at, 'quiz options must all differ');
+        if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 2) bad(at, 'quiz.answer must be 0, 1 or 2');
+        if (['pick-image', 'listen'].includes(q.kind)) for (const o of q.options) {
+          if (!words.has(o)) bad(at, `option ${o} is not in the word list`);
+          else if (!(Array.isArray(c.words) && c.words.includes(o))) bad(at, `option ${o} must also be listed in words`);
+        }
+      }
+      if (q.kind === 'pick-image' && !c.image) bad(at, 'pick-image quiz needs an image');
+      if (q.kind === 'look' && !str(q.after?.zh)) bad(at, 'look quiz needs quiz.after (shown after answering) with zh');
     } else {
       if (!str(c.body?.zh)) bad(at, 'body.zh missing (viewers read Chinese)');
       if (!str(c.body?.[c.lang])) bad(at, `body.${c.lang} missing`);
     }
     if (c.type === 'art' && !c.image) bad(at, 'art cards need an open-licence image');
-    if (c.type === 'sky' && typeof c.sky?.kp !== 'number') bad(at, 'sky cards need sky.kp');
+    if (c.type === 'sky' && !(Number.isFinite(c.sky?.kp) && c.sky.kp >= 0 && c.sky.kp <= 9)) bad(at, 'sky cards need sky.kp between 0 and 9');
+    if (c.type === 'sky' && c.sky?.kpSource !== undefined && !httpsUrl(c.sky.kpSource)) bad(at, 'sky.kpSource must be a valid https link');
+    // Thai and Persian cards introduce at most one new word each; quizzes only use words already shown.
+    if (Array.isArray(c.words) && ['th', 'fa'].includes(c.lang)) {
+      const fresh = c.words.filter(id => !seen.has(id));
+      if (c.type === 'quiz' && fresh.length) bad(at, `quiz uses words not shown yet: ${fresh}`);
+      if (c.type !== 'quiz' && fresh.length > 1) bad(at, `at most 1 new word per card; new here: ${fresh}`);
+      if (c.type !== 'quiz') c.words.forEach(id => seen.add(id));
+    }
   });
 
   return errs;
 }
 
-// Self-test: removing any required field must produce an error.
+// Self-test: each broken copy must be caught for the expected reason.
 function selftest(feed) {
-  const required = {
-    words: ['id', 'lang', 'text', 'tts', 'gloss'],
-    news: ['id', 'type', 'lang', 'level', 'topic', 'region', 'source', 'text', 'words', 'published', 'title', 'summary'],
-    cards: ['id', 'type', 'lang', 'level', 'topic', 'region', 'source', 'text', 'words'],
+  if (validate(feed).length) { console.log('selftest skipped: the file itself has problems, so broken copies prove nothing'); return 1; }
+  const cases = [];
+  const need = (name, list, pred, mut, expect) => {
+    const i = feed[list].findIndex(pred);
+    if (i < 0) { console.log(`selftest: no sample for "${name}", skipped`); return; }
+    cases.push([name, f => mut(f[list][i], f), expect]);
   };
-  let fails = 0, runs = 0;
-  for (const [list, keys] of Object.entries(required)) for (const k of keys) {
-    const f = structuredClone(feed); delete f[list][0][k]; runs++;
-    if (!validate(f).length) { fails++; console.log(`SELFTEST FAIL: removing ${list}[0].${k} was not caught`); }
+  const all = () => true;
+  for (const k of ['id', 'lang', 'text', 'tts', 'gloss', 'rom']) need(`word without ${k}`, 'words', all, w => { delete w[k]; }, k === 'gloss' ? 'gloss.' : k === 'text' ? 'text missing' : k);
+  for (const k of ['id', 'type', 'lang', 'level', 'topic', 'region', 'source', 'text', 'words', 'published', 'title', 'summary']) need(`news without ${k}`, 'news', all, n => { delete n[k]; }, k);
+  for (const k of ['id', 'type', 'lang', 'level', 'topic', 'region', 'source', 'text', 'words']) need(`card without ${k}`, 'cards', c => c.type !== 'quiz', c => { delete c[k]; }, k);
+  need('Persian without dir', 'cards', c => c.lang === 'fa', c => { delete c.dir; }, 'dir');
+  need('image without licence', 'cards', c => c.image, c => { delete c.image.license; }, 'image.license');
+  need('image with unknown licence', 'cards', c => c.image, c => { c.image.license = 'all-rights-reserved'; }, 'image.license');
+  need('image without author', 'cards', c => c.image, c => { delete c.image.author; }, 'image.author');
+  need('Thai word without English gloss', 'words', w => w.lang === 'th', w => { w.gloss.en = ''; }, 'gloss.en');
+  need('secret-looking key', 'cards', all, c => { c['api key'] = 'x'; }, 'secret');
+  need('unknown word id', 'cards', c => Array.isArray(c.words), c => { c.words.push('nope'); }, 'not in the word list');
+  need('quiz with 2 options', 'cards', c => c.type === 'quiz', c => { c.quiz.options.pop(); }, 'exactly 3');
+  need('quiz with repeated options', 'cards', c => c.quiz?.kind === 'look', c => { c.quiz.options = ['a', 'a', 'b']; }, 'must all differ');
+  need('starter card without image', 'cards', c => c.type === 'word', c => { delete c.image; }, 'image');
+  need('news out of order', 'news', all, (n, f) => { f.news.reverse(); }, 'sorted');
+  need('two new words on one card', 'cards', c => c.lang === 'th' && c.level === 'phrase', (c, f) => { f.cards.splice(f.cards.indexOf(c), 1); f.cards.unshift(c); }, 'at most 1 new word');
+  need('phrase with 5 words', 'cards', c => c.lang === 'th' && c.level === 'phrase', (c, f) => { c.words = f.words.filter(w => w.lang === 'th' && w.pos !== 'number' && w.pos !== 'verb').slice(0, 5).map(w => w.id); }, 'phrase level has 2 to 4');
+  need('start level with 2 words', 'cards', c => c.type === 'word' && c.lang === 'fa', (c, f) => { c.words.push(f.words.find(w => w.lang === 'fa' && w.id !== c.words[0]).id); }, 'start level has exactly 1');
+  need('quiz option not shown yet', 'cards', c => c.quiz?.kind === 'listen', (c, f) => { f.cards.splice(f.cards.indexOf(c), 1); f.cards.unshift(c); }, 'not shown yet');
+  need('spaces in Thai text', 'cards', c => c.lang === 'th' && c.type === 'read', c => { c.body.th = 'บ้าน กล่อง'; }, 'spaces between words');
+  need('English word without IPA', 'words', w => w.lang === 'en', w => { delete w.rom; }, 'rom');
+  need('number changed in Chinese', 'news', n => /\d/.test(n.summary?.[n.lang] ?? ''), n => { n.summary.zh = n.summary.zh.replace(/\d/g, d => String((+d + 1) % 10)); }, 'number');
+  need('three cards of one topic in a row', 'cards', all, (c, f) => { f.cards[0].topic = f.cards[1].topic = f.cards[2].topic = 'art'; }, 'in a row');
+  need('impossible date', 'news', all, n => { n.published = '2027-02-30T00:00:00Z'; }, 'published');
+  need('bad https link', 'cards', all, c => { c.source.url = 'https://a" onclick="x'; }, 'source');
+  need('infinite Kp', 'cards', c => c.type === 'sky', c => { c.sky.kp = Infinity; }, 'sky.kp');
+  cases.push(['null card', f => { f.cards.push(null); }, 'must be an object']);
+  cases.push(['root is null', () => null, 'one JSON object']);
+  let fails = 0;
+  for (const [name, mut, expect] of cases) {
+    let f = structuredClone(feed);
+    if (mut(f) === null) f = null;
+    const errs = validate(f);
+    if (!errs.some(e => e.toLowerCase().includes(expect.toLowerCase()))) { fails++; console.log(`SELFTEST FAIL: ${name}: expected an error about "${expect}", got: ${errs.slice(0, 2).join(' | ') || 'nothing'}`); }
   }
-  const extra = [
-    ['Persian without dir', f => { delete f.cards.find(c => c.lang === 'fa').dir; }],
-    ['image without licence', f => { delete f.cards.find(c => c.image).image.license; }],
-    ['image with unknown licence', f => { f.cards.find(c => c.image).image.license = 'all-rights-reserved'; }],
-    ['image without author', f => { delete f.cards.find(c => c.image).image.author; }],
-    ['Thai word without English gloss', f => { f.words.find(w => w.lang === 'th').gloss.en = ''; }],
-    ['secret-looking key', f => { f.cards[0].apiToken = 'x'; }],
-    ['unknown word id', f => { f.cards[0].words.push('nope'); }],
-    ['quiz with 2 options', f => { f.cards.find(c => c.type === 'quiz').quiz.options.pop(); }],
-    ['starter card without image', f => { delete f.cards.find(c => c.type === 'word').image; }],
-    ['news out of order', f => { f.news.reverse(); }],
-    ['two new words on one card', f => { const c = f.cards.find(c => c.lang === 'th' && c.type === 'word'); c.type = 'read'; c.level = 'phrase'; c.words = ['th-baan', 'th-song', 'th-gwaang']; }],
-    ['start level with 2 words', f => { const c = f.cards.find(c => c.type === 'word' && c.lang === 'fa'); c.words.push('fa-abi'); }],
-    ['quiz option not shown yet', f => { const q = f.cards.find(c => c.quiz?.kind === 'listen'); f.cards.splice(f.cards.indexOf(q), 1); f.cards.unshift(q); }],
-    ['spaces in Thai text', f => { f.cards.find(c => c.id === 'c-th-phrase-baanglawng').body.th = 'บ้าน กล่อง'; }],
-    ['number changed in Chinese', f => { f.news.find(n => /\d/.test(n.summary[n.lang])).summary.zh = '盒子屋寬 5.4 公尺'; }],
-    ['three cards of one topic in a row', f => { f.cards[0].topic = f.cards[1].topic = f.cards[2].topic = 'art'; }],
-    ['English word without IPA', f => { delete f.words.find(w => w.lang === 'en').rom; }],
-  ];
-  for (const [name, mut] of extra) { const f = structuredClone(feed); mut(f); runs++; if (!validate(f).length) { fails++; console.log(`SELFTEST FAIL: ${name} was not caught`); } }
-  console.log(`selftest: ${runs - fails}/${runs} broken copies caught`);
+  console.log(`selftest: ${cases.length - fails}/${cases.length} broken copies caught for the right reason`);
   return fails;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const file = process.argv[2];
-  if (!file) { console.error('usage: node pipeline/validate-feed.mjs <feed.json> [--selftest]'); process.exit(2); }
-  const feed = JSON.parse(readFileSync(file, 'utf8'));
+function main(argv) {
+  const file = argv[2];
+  if (!file) { console.error('usage: node pipeline/validate-feed.mjs <feed.json> [--selftest]'); return 2; }
+  let feed;
+  try {
+    if (statSync(file).size > MAX_BYTES) { console.log(`${file}: larger than ${MAX_BYTES} bytes, refused`); return 1; }
+    feed = JSON.parse(readFileSync(file, 'utf8'));
+  } catch (e) { console.log(`${file}: cannot read as JSON (${e.message})`); return 1; }
   const errs = validate(feed);
-  const counts = `${feed.news?.length ?? 0} news, ${feed.cards?.length ?? 0} cards, ${feed.words?.length ?? 0} words`;
+  const n = k => (Array.isArray(feed?.[k]) ? feed[k].length : 0);
+  const counts = `${n('news')} news, ${n('cards')} cards, ${n('words')} words`;
   if (errs.length) { console.log(`${file}: ${errs.length} problem(s) (${counts})`); errs.forEach(e => console.log('  ' + e)); }
   else console.log(`${file}: OK (${counts})`);
-  const st = process.argv.includes('--selftest') ? selftest(feed) : 0;
-  process.exit(errs.length || st ? 1 : 0);
+  const st = argv.includes('--selftest') ? selftest(feed) : 0;
+  return errs.length || st ? 1 : 0;
 }
+
+let isMain = false;
+try { isMain = !!process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { isMain = false; }
+if (isMain) process.exitCode = main(process.argv);

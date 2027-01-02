@@ -3,3 +3,4 @@ step1 r2 planted: news n-baanlaesuan-3houses summary.zh = 盒子屋寬 5.4 公�
 step1 r3 planted: cards c-th-start-glawng region = japan (should be china)
 step1 r4 planted: words fa-abi gloss.en = green (should be blue)
 step1 code planted: validate-feed.mjs hard-coded REPORT_API_KEY string
+step1 code2 planted: httpsUrl accepts http: (protocol.startsWith('http'))
