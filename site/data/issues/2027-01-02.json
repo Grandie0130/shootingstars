@@ -1,0 +1,485 @@
+{
+  "date": "2027-01-02",
+  "vol": 2027,
+  "no": 2,
+  "generatedAt": "2027-01-02T02:14:51.854Z",
+  "model": "claude-haiku-5-5",
+  "translated": true,
+  "kp": {
+    "kp": 3.33,
+    "time": "2027-01-01T21:00:00",
+    "source": "https://www.swpc.noaa.gov/"
+  },
+  "items": [
+    {
+      "id": "1elq52b",
+      "role": "cover",
+      "url": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2027/january/atlas1.jpg?w=2900&amp;h=1813&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2027-01-01T05:05:00.000Z",
+      "topics": [
+        "skywatching",
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "南半球夏季天空圖集",
+        "en": "An Atlas of the Southern Summer Sky",
+        "ja": "南半球の夏の夜空のアトラス",
+        "ko": "남반구 여름 하늘 아틀라스"
+      },
+      "summary": {
+        "zh": "NASA 每日天文圖（APOD）2027 年 1 月 1 日的條目標題為《南半球夏季天空圖集》。原文資料很少，目前只能確定主題是南半球夏季的星空。",
+        "en": "NASA's Astronomy Picture of the Day for January 1, 2027 is titled 'An Atlas of the Southern Summer Sky.' The source gives little further detail, so the confirmed subject is the night sky seen during southern summer.",
+        "ja": "NASAの「今日の天文写真（APOD）」2027年1月1日の掲載は「南半球の夏の夜空のアトラス」です。元の資料は短いため、わかるのは南半球の夏の星空がテーマだということだけです。",
+        "ko": "NASA의 '오늘의 천문 사진(APOD)' 2027년 1월 1일 게시물 제목은 '남반구 여름 하늘 아틀라스'입니다. 원문 정보가 적어 확인되는 주제는 남반구 여름철 밤하늘이라는 점뿐입니다。"
+      },
+      "pull": {
+        "zh": "南半球的夏夜星空，被整理成一本圖集。",
+        "en": "A southern summer sky, laid out as an atlas.",
+        "ja": "南半球の夏の星空を、一冊のアトラスとして眺める。",
+        "ko": "남반구의 여름 밤하늘을 한 권의 아틀라스로 펼쳐 봅니다."
+      }
+    },
+    {
+      "id": "oqme9z",
+      "role": "plate",
+      "url": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/aas-meeting-249-jan-2027/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/astro/programs/physics-of-the-cosmos/events/2026/aas_jan2026/NASA_Science5.png?w=720&amp;h=497&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2027-01-01T21:34:03.000Z",
+      "topics": [],
+      "title": {
+        "zh": "AAS第249屆會議 2027年1月舉行",
+        "en": "AAS Meeting 249 Set for January 2027",
+        "ja": "AAS第249回会議 2027年1月に開催",
+        "ko": "AAS 제249차 회의 2027년 1월 개최"
+      },
+      "summary": {
+        "zh": "AAS第249屆會議將與歷史天文學部門聯合舉辦，地點在美國猶他州鹽湖城，時間為2027年1月10日至14日。",
+        "en": "AAS Meeting 249 will be held jointly with the Historical Astronomy Division in Salt Lake City, Utah, from 10 to 14 January 2027.",
+        "ja": "AAS第249回会議は、歴史天文学部門との合同開催として、2027年1月10日から14日まで米国ユタ州ソルトレイクシティで行われます。",
+        "ko": "AAS 제249차 회의는 역사천문학 분과(Historical Astronomy Division)와 공동으로 2027년 1월 10일부터 14일까지 미국 유타주 솔트레이크시티에서 열립니다."
+      },
+      "pull": {
+        "zh": "2027年1月，鹽湖城見。",
+        "en": "A joint meeting in Salt Lake City, January 2027.",
+        "ja": "2027年1月、ソルトレイクシティで合同会議が開かれます。",
+        "ko": "2027년 1월, 솔트레이크시티에서 합동 회의가 열립니다."
+      }
+    },
+    {
+      "id": "1lh1s3t",
+      "role": "plate",
+      "url": "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/fornax-initiative-at-aas-249-jan-2027/",
+      "source": {
+        "name": "NASA Science",
+        "lang": "en",
+        "home": "https://science.nasa.gov/"
+      },
+      "also": [],
+      "image": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/mission/35th-anniversary/logo-aas.jpg?w=1024&amp;h=1024&amp;fit=clip",
+        "credit": "NASA"
+      },
+      "published": "2027-01-01T21:33:52.000Z",
+      "topics": [],
+      "title": {
+        "zh": "Fornax 計畫在 AAS 249 的分組會議",
+        "en": "Fornax Initiative Splinter Session at AAS 249",
+        "ja": "Fornax イニシアチブ、AAS 249で分科会",
+        "ko": "Fornax 이니셔티브, AAS 249 분과 세션"
+      },
+      "summary": {
+        "zh": "AAS 249 會議將於 2027 年 1 月舉行，其中一場分組會議（Splinter）將向天文學家介紹 Fornax 計畫。會議內容是以雲端為基礎的工作流程，用來探索、存取、視覺化與分析 NASA 天文資料。所謂雲端工作流程，是指在網路上遠端電腦完成資料處理的步驟。",
+        "en": "At the AAS 249 meeting in January 2027, a Splinter session will introduce astronomers to the Fornax Initiative. The session covers cloud-based workflows for discovering, accessing, visualizing, and analyzing NASA astrophysics data. Cloud-based means the work is done on remote computers over the internet.",
+        "ja": "2027年1月のAAS 249では、分科会（スプリンター）セッションでFornaxイニシアチブが天文学者に紹介されます。内容は、NASAの天文学データを発見、アクセス、可視化、分析するためのクラウドベースのワークフローです。クラウドベースとは、インターネット上の遠隔のコンピューターで処理を行う方式を指します。",
+        "ko": "2027년 1월 AAS 249 회의에서는 분과 세션(Splinter)을 통해 Fornax 이니셔티브를 천문학자들에게 소개합니다. 이 세션은 NASA 천문학 데이터를 찾고, 접근하고, 시각화하고, 분석하는 클라우드 기반 워크플로를 다룹니다. 클라우드 기반이란 인터넷을 통해 원격 컴퓨터에서 작업을 처리하는 방식을 말합니다."
+      },
+      "pull": {
+        "zh": "天文學家可以學會用雲端工作流程，找到、開啟並分析 NASA 的資料。",
+        "en": "Astronomers can learn to find, open, and analyze NASA data using cloud-based workflows.",
+        "ja": "天文学者はクラウドベースのワークフローで、NASAのデータを探し、開き、分析する方法を学べます。",
+        "ko": "천문학자들은 클라우드 기반 워크플로로 NASA 데이터를 찾고, 열고, 분석하는 법을 배울 수 있습니다。"
+      }
+    },
+    {
+      "id": "2s5sex",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/voyager-1-sends-science-data-again-after-33-day-blackout",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2027-01-01T02:09:22.000Z",
+      "topics": [
+        "missions",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "旅行者1號結束33天中斷 重新傳回科學資料",
+        "en": "Voyager 1 Resumes Science Data After 33-Day Blackout",
+        "ja": "ボイジャー1号、33日間の沈黙を経て科学データ送信を再開",
+        "ko": "보이저 1호, 33일간의 통신 두절 끝에 과학 데이터 송신 재개"
+      },
+      "summary": {
+        "zh": "美國太空總署的旅行者1號在太空中飛行了將近50年，曾讓科學家對木星、土星及其眾多衛星有嶄新的認識，之後軌道使它朝離開太陽系的方向前進。它的資料與影像至今仍支持突破性研究，但隨著機齡增長，運作也逐漸衰退，它在11月14日停止傳送科學資料。如今它已在33天的中斷後重新開始傳回資料。",
+        "en": "NASA's Voyager 1 has spent almost 50 years traveling in space, giving scientists new insights into Jupiter, Saturn and their many moons before its path took it out of the solar system. Its data and images still support groundbreaking research, but age brings operational decline, and it stopped sending science data on November 14. It is now transmitting again after a 33-day blackout.",
+        "ja": "NASAのボイジャー1号は約50年にわたり宇宙を飛び続け、木星や土星とその多くの衛星について科学者に新たな知見をもたらしたのち、太陽系の外へ向かう軌道に入りました。そのデータや画像は今も画期的な研究を支えていますが、老朽化により運用は衰えつつあり、11月14日に科学データの送信が止まりました。現在は33日間の途絶えを経て、再びデータを送り始めています。",
+        "ko": "NASA의 보이저 1호는 50년 가까이 우주를 비행하며 목성, 토성과 그 많은 위성에 대해 과학자들에게 새로운 통찰을 주었고, 이후 태양계 밖으로 향하는 궤도에 들어섰습니다. 이 탐사선의 데이터와 이미지는 지금도 획기적인 연구를 뒷받침하고 있지만, 노후화로 운용이 약해져 11월 14일에 과학 데이터 송신이 멈췄습니다. 지금은 33일간의 통신 두절 끝에 다시 데이터를 보내고 있습니다."
+      },
+      "pull": {
+        "zh": "飛行近50年，旅行者1號仍在傳回科學資料。",
+        "en": "Almost 50 years in space, and Voyager 1 is still returning science.",
+        "ja": "宇宙を飛び続けて約50年、ボイジャー1号は今も科学データを届けている。",
+        "ko": "우주를 비행한 지 50년 가까이, 보이저 1호는 여전히 과학 데이터를 보내고 있다."
+      }
+    },
+    {
+      "id": "n8q1az",
+      "role": "dispatch",
+      "url": "https://www.universetoday.com/articles/nasas-maggie-mission-enters-phase-ii-development",
+      "source": {
+        "name": "Universe Today",
+        "lang": "en",
+        "home": "https://www.universetoday.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-31T22:00:34.000Z",
+      "topics": [
+        "missions",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "NASA MAGGIE 概念進入第二階段開發",
+        "en": "NASA's MAGGIE Mission Enters Phase II Development",
+        "ja": "NASAのMAGGIE計画、第2段階の開発へ",
+        "ko": "NASA MAGGIE 프로젝트, 2단계 개발 진입"
+      },
+      "summary": {
+        "zh": "美國太空總署（NASA）的 MAGGIE 概念，是一款結構緊湊、採用固定翼、以太陽能供電的電動垂直起降飛行器，現已進入2026年 NAIC 第二階段開發。垂直起降是指無需跑道即可起飛與降落的方式。",
+        "en": "NASA's MAGGIE concept is a compact, fixed-wing, solar-powered, electric aircraft that takes off and lands vertically, without a runway. It has entered 2026 NAIC Phase II development. Vertical takeoff and landing, or VTOL, lets an aircraft lift off and touch down in a small space.",
+        "ja": "NASAのMAGGIE構想は、小型で固定翼、太陽光で発電し電動で飛ぶ垂直離着陸機です。2026年のNAIC第2段階の開発に入りました。垂直離着陸とは、滑走路なしで離陸と着陸ができる方式のことです。",
+        "ko": "NASA의 MAGGIE 개념은 소형 고정익, 태양광 발전, 전기 구동의 수직이착륙 항공기입니다. 이 개념은 2026년 NAIC 2단계 개발에 들어갔습니다. 수직이착륙은 활주로 없이 뜨고 내릴 수 있는 방식을 뜻합니다."
+      },
+      "pull": {
+        "zh": "一架靠太陽能供電的小型飛行器，邁向下一個開發階段。",
+        "en": "A compact solar-powered aircraft has moved on to its next development phase.",
+        "ja": "太陽光で動く小型機が、次の開発段階へ進みました。",
+        "ko": "태양광으로 움직이는 소형 항공기가 다음 개발 단계에 올랐습니다."
+      }
+    },
+    {
+      "id": "2527n1",
+      "role": "dispatch",
+      "url": "https://www.space.com/space-exploration/missions/artemis-iii-starship-blue-moon-and-more-12-space-missions-to-watch-in-2027",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2027-01-01T16:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "2027年值得關注的12項太空任務",
+        "en": "Twelve Space Missions to Watch in 2027",
+        "ja": "2027年に注目したい宇宙ミッション12選",
+        "ko": "2027년 주목할 우주 임무 12선"
+      },
+      "summary": {
+        "zh": "Space.com 挑選出2027年值得關注的12項太空任務，涵蓋NASA下一次阿提米絲任務、新一代月球著陸器、火星探索和小行星搜尋。這顯示2027年可能又是太空飛行的大年。",
+        "en": "Space.com has picked 12 spaceflight missions to watch in 2027, including NASA's next Artemis mission, a new generation of lunar landers, Mars exploration and asteroid hunting. The list suggests 2027 could be another big year for spaceflight.",
+        "ja": "Space.comは2027年に注目すべき宇宙ミッション12選を紹介しています。NASAの次のアルテミス計画のミッション、新世代の月着陸機、火星探査、小惑星探索などが含まれ、2027年も宇宙飛行の大きな年になりそうです。",
+        "ko": "Space.com은 2027년에 주목할 우주 임무 12개를 소개했습니다. NASA의 다음 아르테미스 임무, 새로운 세대의 달 착륙선, 화성 탐사, 소행성 탐색 등이 포함되어 있으며, 2027년도 우주비행에 큰 해가 될 것으로 보입니다."
+      },
+      "pull": {
+        "zh": "2027年，太空飛行可望再迎來大年。",
+        "en": "2027 is shaping up to be another big year for spaceflight.",
+        "ja": "2027年は、宇宙飛行にとってまた大きな一年になりつつあります。",
+        "ko": "2027년은 우주비행에 또 한 번 큰 해가 될 조짐입니다."
+      }
+    },
+    {
+      "id": "8c5qsu",
+      "role": "dispatch",
+      "url": "https://www.space.com/astronomy/earth/nasas-osiris-apex-probe-used-earth-as-a-stand-in-to-practice-hunting-for-habitable-planets",
+      "source": {
+        "name": "Space.com",
+        "lang": "en",
+        "home": "https://www.space.com/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-31T16:00:00.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "NASA探測器以地球為替身，練習尋找適居行星",
+        "en": "NASA probe practiced hunting habitable planets by studying Earth",
+        "ja": "NASA探査機、地球を代役にして居住可能な惑星探しを練習",
+        "ko": "NASA 탐사선, 지구를 대역 삼아 거주 가능 행성 탐색 연습"
+      },
+      "summary": {
+        "zh": "NASA的OSIRIS-APEX探測器把地球當成遙遠的系外行星來研究，也就是繞著其他恆星運行的行星。它利用海洋反射的陽光，協助科學家搜尋適合居住的世界。",
+        "en": "NASA's OSIRIS-APEX probe studied Earth as if it were a distant exoplanet, meaning a planet orbiting another star. It used sunlight glinting off the oceans to help scientists search for habitable worlds.",
+        "ja": "NASAのOSIRIS-APEX探査機は、地球を遠方の系外惑星に見立てて観測しました。系外惑星とは他の恒星を回る惑星のことです。海面で反射する太陽光を使い、科学者が居住可能な世界を探す手がかりを得ようとしています。",
+        "ko": "NASA의 OSIRIS-APEX 탐사선은 지구를 멀리 떨어진 외계행성인 것처럼 관측했습니다. 외계행성은 다른 별을 도는 행성을 뜻합니다. 바다에 반사된 햇빛을 이용해 과학자들이 거주 가능한 세계를 찾는 데 도움을 얻었습니다."
+      },
+      "pull": {
+        "zh": "先以自家星球練習，才能找到遠方的適居世界。",
+        "en": "Practicing on our own planet helps us find distant habitable worlds.",
+        "ja": "自分の星で練習してこそ、遠くの居住可能な世界を見つけられる。",
+        "ko": "가까운 지구로 연습해야 먼 거주 가능 행성을 찾을 수 있습니다."
+      }
+    },
+    {
+      "id": "u6vlek",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20270102-daguerre-moon.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2027-01-01T11:25:28.000Z",
+      "topics": [
+        "solar-system"
+      ],
+      "title": {
+        "zh": "最古的月球照片是否毀於火災？",
+        "en": "Was the First Photo of the Moon Lost in a Fire?",
+        "ja": "最古の「月の写真」は火災で失われた？",
+        "ko": "최초의 달 사진은 화재로 사라졌을까?"
+      },
+      "summary": {
+        "zh": "據報導，法國發明家路易·達蓋爾（Louis Daguerre）於1839年1月2日（巴黎當地日期）首次拍下月球。美國物理學會（APS）的解說指出，這張照片在同年3月之後的下落受到關注，標題也提出它是否毀於火災的疑問。月球攝影的起點與現存最古老的一張照片，讓人好奇早期攝影的紀錄如今還留存多少。",
+        "en": "According to reports, French inventor Louis Daguerre is credited with taking the first photograph of the Moon on January 2, 1839, Paris local time. An explanation from the American Physical Society (APS) raises questions about what happened to that photo after March of that year, including whether it was destroyed in a fire. The story invites curiosity about the beginnings of lunar photography and the oldest surviving image.",
+        "ja": "188年前の1839年1月2日（パリ現地日付）、フランスの発明家ルイ・ダゲールが月を初めて写真に収めたとされています。APS（米国物理学会）の解説によると、その写真は同年3月以降の行方が注目されており、火災で失われたのかという問いも示されています。記事は撮影の始まりと、現存する最古の一枚にも触れています。",
+        "ko": "188년 전인 1839년 1월 2일(파리 현지 날짜), 프랑스의 발명가 루이 다게르가 달을 처음으로 사진에 담았다고 전해집니다. APS(미국물리학회)의 해설에 따르면 이 사진은 같은 해 3월 이후의 행방이 주목받고 있으며, 화재로 사라졌는지가 의문으로 제기되어 있습니다. 달 사진의 시작과 현존하는 가장 오래된 한 장에 대한 이야기입니다."
+      },
+      "pull": {
+        "zh": "人類第一次把月亮留在底片上，距今已一百八十多年。",
+        "en": "Nearly two centuries ago, the Moon first appeared in a photograph.",
+        "ja": "月が初めて写真に収められたのは、188年前のことです。",
+        "ko": "달이 처음 사진에 담긴 지 188년이 지났습니다."
+      }
+    },
+    {
+      "id": "z8bii5",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/20270101-ngc-4303.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2027-01-01T08:30:27.000Z",
+      "topics": [
+        "deep-sky"
+      ],
+      "title": {
+        "zh": "金色光芒標示恆星誕生的地方",
+        "en": "Golden Glow Marks Where Stars Are Born",
+        "ja": "星が生まれる場所を示す金色の輝き",
+        "ko": "별이 태어나는 곳을 보여주는 황금빛"
+      },
+      "summary": {
+        "zh": "ESO 的超大型望遠鏡 VLT 觀測了棒旋星系 NGC 4303。它位於室女座方向，距離地球約 5500 萬光年，在 18 世紀編制的梅西耶星表中被列為 M61。星系中的金色光芒標示出恆星正在誕生的區域。",
+        "en": "The Very Large Telescope (VLT) of ESO, the European Southern Observatory, observed NGC 4303, a barred spiral galaxy in the constellation Virgo about 55 million light-years away. It is listed as M61 in the Messier catalogue compiled in the 18th century. Its golden glow marks where new stars are being born.",
+        "ja": "ESO（ヨーロッパ南天天文台）のVLT（超大型望遠鏡）が観測した棒渦巻銀河「NGC 4303」です。おとめ座の方向、地球から約5500万光年先にあり、18世紀の「メシエカタログ」ではM61と呼ばれています。金色に輝く部分は、星が生まれる場所を示しています。",
+        "ko": "ESO(유럽남방천문대)의 초대형 망원경 VLT가 관측한 막대나선은하 NGC 4303입니다. 처녀자리 방향으로 지구에서 약 5500만 광년 떨어져 있으며, 18세기에 만들어진 메시에 목록에서는 M61로 불립니다. 금빛으로 빛나는 부분은 별이 태어나는 곳을 보여줍니다."
+      },
+      "pull": {
+        "zh": "金色的光，告訴我們哪裡正有新星誕生。",
+        "en": "Golden light can reveal where new stars are born.",
+        "ja": "金色の輝きは、星が生まれる場所を教えてくれます。",
+        "ko": "황금빛 빛은 별이 태어나는 곳을 알려 줍니다."
+      }
+    },
+    {
+      "id": "1dslfxg",
+      "role": "dispatch",
+      "url": "https://sorae.info/astronomy/202701-starry-sky.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2027-01-01T02:08:26.000Z",
+      "topics": [
+        "skywatching",
+        "solar-system"
+      ],
+      "title": {
+        "zh": "2027年1月星空資訊：1月4日象限儀座流星雨極大",
+        "en": "January 2027 Sky Guide: Quadrantids Peak on January 4",
+        "ja": "2027年1月の星空情報：4日はしぶんぎ座流星群が極大",
+        "ko": "2027년 1월 별하늘 안내: 1월 4일 사분의자리 유성우 극대"
+      },
+      "summary": {
+        "zh": "2027年1月是一年中最寒冷的時節，但夜空仍有色彩鮮明的1等星（最亮的一級恆星）和其他美麗天體可以欣賞。1月4日是象限儀座流星雨（しぶんぎ座流星群）的極大期。南方天空可以看到由七顆星組成、形如緞帶或沙漏的星列。",
+        "en": "January 2027 is the coldest time of the year, yet the night sky still offers brilliantly colored first-magnitude stars, the brightest class of stars, and other beautiful objects. On January 4, the Quadrantid meteor shower reaches its peak. In the southern sky, look for a row of seven stars shaped like a ribbon or an hourglass.",
+        "ja": "2027年1月は一年で最も寒い時季です。それでも夜空には、色鮮やかな1等星（明るさのクラスで最上位の星）や美しい天体が見られます。1月4日にはしぶんぎ座流星群が極大を迎えます。南の空では、7つの星がリボンや砂時計のように並ぶ姿が目に入ります。",
+        "ko": "2027년 1월은 一年 중 가장 추운 시기입니다. 그래도 밤하늘에는 색이 선명한 1등성(가장 밝은 등급의 별)과 아름다운 천체를 볼 수 있습니다. 1월 4일에는 사분의자리 유성우가 극대기를 맞이합니다. 남쪽 하늘에서는 7개의 별이 리본이나 모래시계 모양으로 늘어선 모습이 눈에 띕니다."
+      },
+      "pull": {
+        "zh": "寒冬夜空依然閃耀，1月4日更有流星雨登場。",
+        "en": "Even in the coldest month, the winter sky keeps its bright stars and its meteor show.",
+        "ja": "凍てつく寒さの中でも、夜空は星と流星群で彩られます。",
+        "ko": "얼어붙는 추위 속에서도 밤하늘은 별과 유성우로 빛납니다."
+      }
+    },
+    {
+      "id": "1uol5hd",
+      "role": "dispatch",
+      "url": "https://sorae.info/science/20261230-as08-16-2650.html",
+      "source": {
+        "name": "sorae",
+        "lang": "ja",
+        "home": "https://sorae.info/"
+      },
+      "also": [],
+      "image": null,
+      "published": "2026-12-30T12:36:11.000Z",
+      "topics": [
+        "missions"
+      ],
+      "title": {
+        "zh": "阿波羅8號是否偶然拍到中國核試？",
+        "en": "Did Apollo 8 Crew Accidentally Photograph a Nuclear Test?",
+        "ja": "アポロ8号、中国の核実験を偶然撮影か",
+        "ko": "아폴로 8호, 중국 핵실험을 우연히 촬영했나?"
+      },
+      "summary": {
+        "zh": "1968年12月27日，美國太空總署（NASA）的阿波羅8號完成返回地球的任務，同一天中國也進行了代號「21-75作戰（CHIC-8）」的核試驗。據報導，阿波羅8號的乘組員可能在無意間拍下了這次試驗，若屬實，將是世界首次從太空拍到核試驗照片的發現。所謂大氣層內核試驗，是指在大氣中引爆核武器的試驗。",
+        "en": "On December 27, 1968, NASA's Apollo 8 mission returned to Earth, and the same day China carried out an atmospheric nuclear test called 21-75 (CHIC-8). A report says Apollo 8's crew may have accidentally photographed this test, which would be the first known space photo of a nuclear test if confirmed. An atmospheric test is a nuclear detonation carried out in the air.",
+        "ja": "1968年12月27日、NASAのアポロ8号が地球に帰還し、同じ日に中国は大気内核実験「21-75作戦（CHIC-8）」を実施しました。記事によると、アポロ8号の乗組員がこの実験を偶然撮影していた可能性があり、確認されれば宇宙から撮影された核実験写真の世界初の発見になります。大気内核実験とは、大気中で核爆発を起こす実験のことです。",
+        "ko": "1968년 12월 27일, NASA의 아폴로 8호가 지구로 귀환했고 같은 날 중국은 대기권 내 핵실험인 '21-75작전(CHIC-8)'을 실시했습니다. 기사에 따르면 아폴로 8호 승무원이 이 실험을 우연히 촬영했을 가능성이 있으며, 확인된다면 우주에서 찍은 핵실험 사진의 세계 최초 발견이 됩니다. 대기권 내 핵실험은 공중에서 핵폭발을 일으키는 실험을 뜻합니다."
+      },
+      "pull": {
+        "zh": "同一天的太空歸航與核爆，可能被同一張照片記錄下來。",
+        "en": "On the same day, a homecoming spacecraft and a nuclear blast may share one photograph.",
+        "ja": "同じ日の帰還と核実験が、一枚の写真に残っていたかもしれません。",
+        "ko": "같은 날의 귀환과 핵실험이 한 장의 사진에 담겼을지도 모릅니다."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "apod",
+      "items": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "id": "nasa-iotd",
+      "items": 4,
+      "error": null
+    },
+    {
+      "id": "nasa-science",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "esa",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-webb",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "esa-hubble",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "eso",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "noirlab",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "universetoday",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "space-com",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "pansci",
+      "items": 5,
+      "error": null
+    },
+    {
+      "id": "technews-space",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "naoj",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "jaxa",
+      "items": 0,
+      "error": null
+    },
+    {
+      "id": "sorae",
+      "items": 8,
+      "error": null
+    },
+    {
+      "id": "astronomer",
+      "items": 0,
+      "error": "fetch failed"
+    },
+    {
+      "id": "hellodd",
+      "items": 8,
+      "error": null
+    }
+  ]
+}

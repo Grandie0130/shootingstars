@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2027-01-02",
+      "vol": 2027,
+      "no": 2,
+      "cover": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2027/january/atlas1.jpg?w=2900&amp;h=1813&amp;fit=clip",
+      "title": {
+        "zh": "南半球夏季天空圖集",
+        "en": "An Atlas of the Southern Summer Sky",
+        "ja": "南半球の夏の夜空のアトラス",
+        "ko": "남반구 여름 하늘 아틀라스"
+      }
+    },
+    {
       "date": "2027-01-01",
       "vol": 2027,
       "no": 1,
