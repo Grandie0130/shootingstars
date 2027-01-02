@@ -1,0 +1,30 @@
+{
+  "_note": "Candidate Japanese sources for art, design, architecture and photography (step 6: too few Japanese cards). Probed from GitHub runners by probe-feeds.yml.",
+  "urls": [
+    "https://bijutsutecho.com/rss",
+    "https://bijutsutecho.com/magazine/rss",
+    "https://www.japandesign.ne.jp/feed/",
+    "https://mag.tecture.jp/feed/",
+    "https://www.axismag.jp/feed",
+    "https://www.axismag.jp/posts/feed",
+    "https://www.tokyoartbeat.com/feed",
+    "https://www.tokyoartbeat.com/articles/feed",
+    "https://imaonline.jp/feed/",
+    "https://www.pen-online.jp/feed/",
+    "https://www.shinkenchiku.online/feed/",
+    "https://www.archi-hatch.com/feed/",
+    "https://dc.watch.impress.co.jp/data/rss/1.0/dcw/feed.rdf",
+    "https://www.designstoriesinc.com/feed/",
+    "https://www.fashion-press.net/news/rss",
+    "https://www.nao.ac.jp/atom.xml",
+    "https://sorae.info/feed",
+    "https://www.jaxa.jp/rss/press_j.rdf",
+    "https://artscape.jp/rss/index.xml",
+    "https://www.museum.or.jp/rss/news",
+    "https://www.nikkei-r.com/feed",
+    "https://design.jp/feed",
+    "https://www.houzz.jp/ideabooks/rss",
+    "https://www.kenchiku.co.jp/rss/index.xml",
+    "https://www.iwanami.co.jp/rss/news.xml"
+  ]
+}
