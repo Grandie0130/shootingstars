@@ -27,8 +27,12 @@ export function langQuota(settings, available, turn = 0) {
   const q = Object.fromEntries(raw.map(([l, x]) => [l, Math.floor(x)]));
   let left = n - Object.values(q).reduce((a, b) => a + b, 0);
   // Equal remainders (English and Japanese at 30% each) take the extra card in turns.
-  const order = raw.map(([l, x], i) => ({ l, frac: x % 1, rot: (i + turn) % raw.length }));
-  for (const { l } of order.sort((a, b) => (b.frac - a.frac) || (a.rot - b.rot))) { if (left <= 0) break; q[l]++; left--; }
+  const order = raw.map(([l, x]) => ({ l, frac: Math.round((x % 1) * 1e6) / 1e6 }));
+  order.sort((a, b) => b.frac - a.frac);
+  // Rotate only among languages with the same remainder, so each gets the extra card in turn.
+  const groups = []; for (const o of order) { const g = groups.at(-1); if (g && g[0].frac === o.frac) g.push(o); else groups.push([o]); }
+  const ranked = groups.flatMap(g => g.map((_, i) => g[(i + turn) % g.length]));
+  for (const { l } of ranked) { if (left <= 0) break; q[l]++; left--; }
   const have = l => available.filter(c => c.lang === l).length;
   let spare = 0;
   for (const l of Object.keys(q)) if (q[l] > have(l)) { spare += q[l] - have(l); q[l] = have(l); }
@@ -71,9 +75,11 @@ function buildRound(pool, settings, history, taste, seed) {
     const ok = c => !used.has(c.id) && (quota[c.lang] ?? 0) > 0 && (count[c.topic] ?? 0) < capOf(c.topic) && c.topic !== blocked && !(c.obituary && obits >= settings.obituaryMax) && !(c.museum && museumsIn >= (settings.museumMax ?? Infinity)) && !sameTitle(c);
     let cands = available.filter(ok);
     // When the rules cannot all be met, give way in this order: the topic cap (keeping the no-run rule), then the language quota.
-    if (!cands.length) cands = available.filter(c => !used.has(c.id) && (quota[c.lang] ?? 0) > 0 && c.topic !== blocked && !(c.obituary && obits >= settings.obituaryMax));
-    if (!cands.length) cands = available.filter(c => !used.has(c.id) && c.topic !== blocked && (count[c.topic] ?? 0) < capOf(c.topic));
-    if (!cands.length) cands = all.filter(c => !used.has(c.id) && c.topic !== blocked);
+    if (!cands.length) cands = available.filter(c => !used.has(c.id) && (quota[c.lang] ?? 0) > 0 && c.topic !== blocked && !(c.obituary && obits >= settings.obituaryMax) && !(c.museum && museumsIn >= (settings.museumMax ?? Infinity)) && !sameTitle(c));
+    // Fallbacks never break the obituary or museum limits or repeat a title: a shorter round is better.
+    const hard = c => !(c.obituary && obits >= settings.obituaryMax) && !(c.museum && museumsIn >= (settings.museumMax ?? Infinity)) && !sameTitle(c);
+    if (!cands.length) cands = available.filter(c => !used.has(c.id) && c.topic !== blocked && (count[c.topic] ?? 0) < capOf(c.topic) && hard(c));
+    if (!cands.length) cands = all.filter(c => !used.has(c.id) && c.topic !== blocked && hard(c));
     if (!cands.length) break;
     const roundRegions = new Set(round.map(c => c.region));
     const score = c => {

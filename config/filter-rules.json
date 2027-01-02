@@ -7,7 +7,7 @@
       "abuse, insults, harassment, hate",
       "advertising: posts marked as sponsored, paid, advertorial or promotion, giveaways, discount offers, and shopping guides whose main subject is what to buy and where",
       "off-topic for an aesthetics feed: lottery, horoscopes, sport results, business and finance news, celebrity gossip",
-      "artworks and museum objects whose main subject is killing, corpses, executions, massacres, torture or battle"
+      "artworks and museum objects whose main subject is corpses, executions, massacres or torture (historic battle paintings and Shahnama or kassen screens are fine)"
     ],
     "keep": [
       "art, exhibitions, museums, artists and their work",
@@ -55,10 +55,10 @@
     "fa": "توهین|فحاشی|ناسزا"
   },
   "adWords": {
-    "en": "Dezeen Showroom|\\bsponsored\\b|\\bpromotions?\\b|Dezeen Jobs|from Dezeen!|Dezeen Awards \\d{4} (?:set to )?open|horoscopes?|zodiac forecast",
-    "ja": "\\[PR\\]|【PR】|\\bPR\\b|(?<!画像|写真|図版|資料)提供：|タイアップ|Sponsored|運勢|星占い|占星術|星座占い",
-    "th": "advertorial|PR News|ประชาสัมพันธ์|โปรโมชั่น|เปิดตัวผลิตภัณฑ์|สินค้าใหม่|ลดราคา|ส่วนลด|ดูดวง|ดวงชะตา",
-    "fa": "آگهی|تبلیغ|رپرتاژ|فال حافظ|طالع‌بینی|طالع بینی",
+    "en": "Dezeen Showroom|\\bsponsored\\b|\\bpromotions?\\b|Dezeen Jobs|from Dezeen!|Dezeen Awards \\d{4} (?:set to )?open|(?:daily|weekly|monthly|your|\\d{4}) horoscopes?|zodiac forecast",
+    "ja": "\\[PR\\]|【PR】|\\bPR\\b|(?<!画像|写真|図版|資料)提供：|タイアップ|Sponsored|運勢|星占い|星座占い",
+    "th": "advertorial|PR News|ประชาสัมพันธ์|โปรโมชั่น|เปิดตัวผลิตภัณฑ์|สินค้าใหม่|ลดราคา|ส่วนลด|ดูดวง",
+    "fa": "آگهی|تبلیغ|رپرتاژ|طالع‌بینی|طالع بینی",
     "zh": "業配|廣告|Promo|贊助"
   },
   "adPhrases": "in partnership with|sponsored by|paid partnership|This article was written by .* as part of a partnership",

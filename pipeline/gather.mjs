@@ -136,7 +136,7 @@ for (const it of items) if (!byUrl.has(it.url)) byUrl.set(it.url, it);
 items = [...byUrl.values()].sort((a, b) => b.published.localeCompare(a.published));
 
 // ---- museum objects: only from the language's own area (English takes any), then the same content check ----
-const inArea = (o) => { const want = cfg.filter.museumRegions?.[o.lang]; if (!want) return true; const place = `${o.region ?? ''} ${o.author ?? ''}`.toLowerCase(); return want.some(w => place.includes(w)); };
+const inArea = (o) => { const want = cfg.filter.museumRegions?.[o.lang]; if (!want) return true; const place = `${o.region ?? ''} ${o.author ?? ''}`.toLowerCase(); return want.some(w => new RegExp(`(^|[^\\p{L}])${w}($|[^\\p{L}])`, 'u').test(place)); };   // whole words: 'edo' must not match 'Edouard'
 const museumSrc = { id: 'museum', lang: 'en' };
 const museumChecks = [];
 for (const o of museums.splice(0)) {
