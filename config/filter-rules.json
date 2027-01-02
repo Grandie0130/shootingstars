@@ -1,11 +1,11 @@
 {
-  "_note": "All content-filter rules in one place (step 4). Layer 1: word lists below, matched by pipeline/lib/rules.mjs. Layer 2: a model check (pipeline/lib/classify.mjs) using the policy below, with a daily cost cap. Per-source section rules (includeCategories, excludeCategories, excludeWords) stay with each source in config/feed-sources.json because they describe that feed's own sections.",
+  "_note": "Every content-filter rule is here (step 4). Layer 1: word lists and per-source section rules, matched by pipeline/lib/rules.mjs. Layer 2: a model reads each item and judges its main subject using 'policy' (pipeline/lib/classify.mjs builds the prompt only from this file). Items caught by politicsWords or abuseWords go to layer 2 too, which may keep them (for example a memorial garden).",
   "policy": {
     "block": [
       "war, armed conflict, military action",
       "elections, parties, governments, politicians, protests, sanctions, courts and prisoners",
       "abuse, insults, harassment, hate",
-      "advertising: sponsored posts, product launches written for a brand, promotions, paid partnerships",
+      "advertising: posts marked as sponsored, paid, advertorial or promotion, giveaways, discount offers, shop or price lists",
       "off-topic for an aesthetics feed: lottery, horoscopes, sport results, business and finance news, celebrity gossip"
     ],
     "keep": [
@@ -13,16 +13,34 @@
       "architecture, interiors, gardens, houses, heritage buildings",
       "graphic design, typography, posters, photography",
       "film and music as art (reviews, festivals, obituaries of artists)",
-      "astronomy and space science"
+      "astronomy and space science",
+      "product and furniture design written up by the magazine itself (new chairs, lamps, stationery): kept unless it is marked as paid or sponsored",
+      "trailers, previews and festival line-ups of films and series when they are about the work"
     ],
-    "mentionsAreFine": "A culture story that only mentions censorship, sanctions or a war in passing is kept if the story is about the work itself; the card text then talks about the work only."
+    "mentionsAreFine": "A culture story that only mentions censorship, sanctions or a war in passing is kept if the story is about the work itself; the card text then talks about the work only.",
+    "subjects": "art, design, architecture, interiors, photography, film as art, astronomy",
+    "judging": "Judge the main subject, not single words. Examples that are not in the test set: a garden built as a memorial is landscape design (keep); a retrospective of a photojournalist's prints is photography (keep); a novel's film adaptation set in wartime is film (keep); a story about a minister closing a gallery, a vote on an arts budget, or the arrest of a painter is politics (drop), even though it involves art.",
+    "reasons": [
+      "ok",
+      "war",
+      "politics",
+      "abuse",
+      "advertising",
+      "off-topic"
+    ]
   },
   "politicsWords": {
-    "fa": "جنگ|جنگ‌های|حمله|حملات|اعدام|زندان|زندانی|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|معترضان|اعتراض|اعتراض‌ها|مجلس|رهبر جمهوری اسلامی|رهبری|رهبر طالبان|خامنه‌ای|ترامپ|پوتین|زلنسکی|کاخ سفید|پارلمان|رئیس‌جمهور|رئیس جمهور|هسته‌ای|نیروهای نظامی|حمله نظامی|عملیات نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|ممنوعه|بهائیان|بهاییان|جامعه بهائی|سیاسی|دولت(?! ?\\u200c?آباد)|حکومت|پناهجو|پناهجویان|تهاجم|اوکراین|کی‌یف|وزیر امور خارجه|وزیر کشور|وزیر دفاع|وزیران|وزرای|نخست‌وزیر|وزارت خارجه|وزارت کشور|وزارت دفاع|حمله روسیه|روسیه و اوکراین|سیاستمدار|دولتمردان|جنگ‌زده|بازداشتی|حوثی|پناهنده|پناهندگان|وزیر فرهنگ و ارشاد|وزارت ارشاد|لغو مجوز|مجوز .{0,20}لغو|ضدجنگ|جنگ‌طلب\\S*|بازداشت‌شد\\S*",
-    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|ประธานาธิบดี|พรรคการเมือง|(?<!สมุทร)สงคราม|ทหาร|รัฐประหาร|เผด็จการ|นักโทษการเมือง|โจมตี|ขีปนาวุธ|ประท้วง|ศาลฎีกา|ศาลอาญา|ศาลแพ่ง|ศาลปกครอง|ศาลรัฐธรรมนูญ|ศาลทหาร|คำสั่งศาล|คำพิพากษา|ขึ้นศาล|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน|ศาลสั่ง|ศาลตัดสิน|จำคุก|รัฐสภา",
-    "en": "(?<!post-|pre-|inter-|Star )wars?|warfare|missiles?|airstrikes?|elections?|protests?|protesters?|sanctions?|military (?:strikes?|operations?|junta|regime|forces|coup)|junta|dictatorship|political prisoners?|political|politics|invasion|invaded|Trump|Putin|Zelensky|US president|presidential|President (?:Trump|Putin|Biden|Zelensky|Macron|Xi)|Russian (?:invasion|attacks?|army|forces|strikes?|troops|missiles?)|Russia's war|Kyiv|parliamentary elections?|parliament (?:votes?|passed|approved|dissolved)|White House (?:said|says|officials?|press|spokes\\w+)|Gaza|Ukraine|Ukrainian|Israel|genocide|regime",
-    "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権|大統領|侵攻|内戦|内戰|反戦",
+    "fa": "جنگ|جنگ‌های|حمله|حملات|اعدام|زندان|زندانی|بازداشت|انتخابات|تحریم|سپاه|اسرائیل|موشک|کشته|معترض|معترضان|اعتراض|اعتراض‌ها|مجلس|رهبر جمهوری اسلامی|رهبری|رهبر طالبان|خامنه‌ای|ترامپ|پوتین|زلنسکی|کاخ سفید|پارلمان|رئیس‌جمهور|رئیس جمهور|هسته‌ای|نیروهای نظامی|حمله نظامی|عملیات نظامی|جمهوری اسلامی|طالبان|سانسور|توقیف|محاکمه|دادگاه|ممنوع|ممنوعه|بهائیان|بهاییان|جامعه بهائی|سیاسی|دولت(?! ?\\u200c?آباد)|حکومت|پناهجو|پناهجویان|تهاجم|اوکراین|کی‌یف|وزیر امور خارجه|وزیر کشور|وزیر دفاع|وزیران|وزرای|نخست‌وزیر|وزارت خارجه|وزارت کشور|وزارت دفاع|حمله روسیه|روسیه و اوکراین|سیاستمدار|دولتمردان|جنگ‌زده|بازداشتی|حوثی|پناهنده|پناهندگان|وزیر فرهنگ و ارشاد|وزارت ارشاد|لغو مجوز|مجوز .{0,20}لغو|ضدجنگ|جنگ‌طلب\\S*|بازداشت‌شد\\S*|آتش‌بس|درگیری",
+    "th": "การเมือง|เลือกตั้ง|รัฐบาล|นายกรัฐมนตรี|ประธานาธิบดี|พรรคการเมือง|(?<!สมุทร)สงคราม|ทหาร|รัฐประหาร|เผด็จการ|นักโทษการเมือง|โจมตี|ขีปนาวุธ|ประท้วง|ศาลฎีกา|ศาลอาญา|ศาลแพ่ง|ศาลปกครอง|ศาลรัฐธรรมนูญ|ศาลทหาร|คำสั่งศาล|คำพิพากษา|ขึ้นศาล|ผู้ต้องหา|ฆาตกรรม|ระเบิด|ชายแดน|ศาลสั่ง|ศาลตัดสิน|จำคุก|รัฐสภา|ม็อบ|ชุมนุม|กองทัพ|ส\\.ส\\.|อภิปรายไม่ไว้วางใจ|นายกรัฐมนตรี",
+    "en": "(?<!post-|pre-|inter-|Star )wars?|warfare|missiles?|airstrikes?|elections?|protests?|protesters?|sanctions?|military (?:strikes?|operations?|junta|regime|forces|coup)|junta|dictatorship|political prisoners?|political|politics|invasion|invaded|Trump|Putin|Zelensky|US president|presidential|President (?:Trump|Putin|Biden|Zelensky|Macron|Xi)|Russian (?:invasion|attacks?|army|forces|strikes?|troops|missiles?)|Russia's war|Kyiv|parliamentary elections?|parliament (?:votes?|passed|approved|dissolved)|White House (?:said|says|officials?|press|spokes\\w+)|Gaza|Ukraine|Ukrainian|Israel|genocide|regime|ceasefire|prime minister|cabinet (?:minister|resign\\w*|reshuffle)|tariffs?",
+    "ja": "戦争|ミサイル|空爆|選挙|抗議デモ|制裁|軍事|政権|大統領|侵攻|内戦|内戰|反戦|首相|国会|参院選|衆院選|停戦|内閣|関税",
     "zh": "戰爭|战争|飛彈|選舉|抗議|制裁|軍事|總統|政黨|战争|导弹|选举|军事|总统"
+  },
+  "abuseWords": {
+    "en": "slams|rant|troll(?:s|ing)?|insults?|hate speech|slur",
+    "ja": "誹謗中傷|罵倒|暴言|炎上",
+    "th": "ด่า|หยาบคาย|ทัวร์ลง",
+    "fa": "توهین|فحاشی|ناسزا"
   },
   "adWords": {
     "en": "Dezeen Showroom|\\bsponsored\\b|\\bpromotions?\\b|Dezeen Jobs|from Dezeen!|Dezeen Awards \\d{4} (?:set to )?open",
@@ -32,11 +50,47 @@
     "zh": "業配|廣告|Promo|贊助"
   },
   "adPhrases": "in partnership with|sponsored by|paid partnership|This article was written by .* as part of a partnership",
+  "sourceRules": {
+    "casabrutus": {
+      "excludeWords": "ロレックス|ROLEX"
+    },
+    "baanlaesuan": {
+      "excludeCategories": "advertorial|News Update|โฆษณา|Promotion",
+      "excludeWords": "\\bTOA\\b|\\bSCG\\b|ตราเพชร|\\bSPC\\b|สีแห่งปี|Color of the Year|(?<!พ|ดาว)ฤกษ์|ดูดวง|โชคลาภ|เสริมดวง"
+    },
+    "readthecloud": {
+      "includeCategories": "ศิลป|ออกแบบ|สถาปัตย|ตกแต่ง|บ้านโบราณ|บ้านตากอากาศ|นักออกแบบ|จักสาน|Design|Architecture|Interior|\\bArt\\b",
+      "excludeCategories": "หวย|เลขเด็ด|ดูดวง|การเป็นผู้นำ|Lottery|Horoscope|ฟุตบอล|FC\\b|ข่าวมาแรง|Trending"
+    },
+    "farda-culture": {
+      "includeCategories": "فرهنگ و هنر"
+    },
+    "farda-culture-iran": {
+      "includeCategories": "فرهنگ و هنر"
+    },
+    "pansci": {
+      "includeCategories": "天文|太空|宇宙|行星|恆星|星空|銀河|黑洞|星系|彗星|流星"
+    }
+  },
+  "whenModelUnavailable": {
+    "_note": "If layer 2 gives no verdict (no key, API error, over the cap): items flagged by politics or abuse words are dropped; items from the news-type sources below are held back (dropped for that run and tried again next run); items from specialist art, design and astronomy sources are kept on the word lists alone.",
+    "holdSources": [
+      "readthecloud",
+      "farda-culture",
+      "farda-culture-iran",
+      "euronews-fa",
+      "nasa-science",
+      "space-com",
+      "universetoday",
+      "sorae",
+      "pansci"
+    ]
+  },
   "limits": {
     "model": "claude-haiku-5-5",
     "maxItemsPerDay": 200,
     "itemsPerCall": 25,
     "maxCallsPerDay": 10,
-    "note": "about 8 calls a day; if the cap is hit, the rest are kept only if layer 1 passes and are marked unchecked"
+    "note": "per run; the daily workflow runs once a day. About 4-8 calls. Over the cap, items follow whenModelUnavailable."
   }
 }

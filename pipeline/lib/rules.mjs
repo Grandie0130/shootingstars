@@ -29,6 +29,7 @@ export function checkRules(cfg) {
   const errors = [];
   const tryIt = (what, src, whole) => { try { compile(src, whole); } catch (e) { errors.push(`${what}: ${e.message}`); } };
   for (const [lang, v] of Object.entries(cfg.politicsWords ?? {})) try { polRule(cfg, lang); } catch (e) { errors.push(`politicsWords.${lang}: ${e.message}`); }
+  for (const lang of Object.keys(cfg.abuseWords ?? {})) try { abuseRule(cfg, lang); } catch (e) { errors.push(`abuseWords.${lang}: ${e.message}`); }
   for (const [lang, v] of Object.entries(cfg.adWords ?? {})) tryIt(`adWords.${lang}`, v, false);
   for (const s of cfg.text ?? []) tryIt(`${s.id}.adWords+excludeWords`, [cfg.adWords?.[s.lang], s.excludeWords].filter(Boolean).join('|'), false);
   tryIt('adPhrases', cfg.adPhrases, false);
@@ -37,24 +38,33 @@ export function checkRules(cfg) {
 }
 
 const polRule = (cfg, lang) => compile(cfg.politicsWords?.[lang], WHOLE_WORD.has(lang), lang === 'fa' ? FA_ENDINGS : '');
+const abuseRule = (cfg, lang) => compile(cfg.abuseWords?.[lang], WHOLE_WORD.has(lang), lang === 'fa' ? FA_ENDINGS : '');
+// Reasons that layer 2 may overturn (the word only suggests the subject).
+export const FLAG_REASONS = new Set(['politics or war words', 'abuse words']);
 
-export function dropReason(src, item, cfg) {
+// detail.match receives the text that matched, so a wrong drop can be traced to its word.
+export function dropReason(src, item, cfg, detail = {}) {
   const cats = (item.categories ?? []).map(c => norm(c).slice(0, 200));
   const title = norm(item.title).slice(0, 500);
   const body = norm(item.text ?? item.summary).slice(0, MAX_TEXT);
   const all = `${title} ${body} ${cats.join(' ')}`;
   const exc = compile(src.excludeCategories, false), inc = compile(src.includeCategories, false);
-  if (exc && cats.some(c => exc.test(c))) return 'excluded category';
+  const hit = (re, ...texts) => { for (const t of texts) { const m = re.exec(t); if (m) { detail.match = m[0]; return true; } } return false; };
+  if (exc && hit(exc, ...cats)) return 'excluded category';
   if (inc && !cats.some(c => inc.test(c))) return 'not in wanted categories';
   // Advertising: short markers are checked in the title and categories only; phrases anywhere.
   const adTitle = compile([cfg.adWords?.[src.lang], src.excludeWords].filter(Boolean).join('|'), false);
-  if (adTitle && (adTitle.test(title) || cats.some(c => adTitle.test(c)))) return 'advertising or sponsored';
+  if (adTitle && hit(adTitle, title, ...cats)) return 'advertising or sponsored';
   const adText = compile(cfg.adPhrases, false);
-  if (adText && adText.test(body)) return 'advertising or sponsored';
+  if (adText && hit(adText, body)) return 'advertising or sponsored';
   // Politics: the source's own language and English (feeds in any language often carry English tags).
   for (const lang of new Set([src.lang, 'en'])) {
     const pol = polRule(cfg, lang);
-    if (pol && pol.test(all)) return 'politics or war words';
+    if (pol && hit(pol, all)) return 'politics or war words';
+  }
+  for (const lang of new Set([src.lang, 'en'])) {
+    const ab = abuseRule(cfg, lang);
+    if (ab && hit(ab, all)) return 'abuse words';
   }
   return null;
 }

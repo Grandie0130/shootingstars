@@ -6,7 +6,8 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { get, parseFeed, fetchKp } from './lib/feeds.mjs';
-import { dropReason, checkRules } from './lib/rules.mjs';
+import { dropReason, checkRules, FLAG_REASONS } from './lib/rules.mjs';
+import { decide } from './lib/decide.mjs';
 import { classify } from './lib/classify.mjs';
 import { loadConfig } from './lib/config.mjs';
 
@@ -48,9 +49,10 @@ function applyRules(src, items) {
     if (!Number.isFinite(ts)) return drop('no date');
     if (now - ts > maxAge || ts - now > 864e5) return drop('too old');
     if (seen[key(it.url)] && seen[key(it.url)] !== date) return drop('already gathered earlier');
-    const r = dropReason(src, it, cfg);
-    if (r === 'politics or war words') { flagged.push(it); return drop(r); }
-    if (r) { filtered.push({ sourceId: src.id, title: String(it.title).slice(0, 300), url: normUrl(it.url), layer: 1, reason: r }); return drop(r); }
+    const detail = {};
+    const r = dropReason(src, it, cfg, detail);
+    if (FLAG_REASONS.has(r)) { flagged.push({ ...it, layer1: r, match: detail.match }); return drop(r); }
+    if (r) { const d = decide({ sourceId: src.id, layer1: r, match: detail.match }, null, cfg.filter); filtered.push({ sourceId: src.id, title: String(it.title).slice(0, 300), url: normUrl(it.url), layer: d.layer, reason: d.reason }); return drop(r); }
     return true;
   });
   return { kept, dropped, flagged };
@@ -63,8 +65,8 @@ async function gatherFeed(src) {
     const { kept, dropped, flagged } = applyRules(src, items);
     return {
       log: { id: src.id, ok: true, fetched: items.length, kept: kept.length, dropped, ms: Date.now() - started },
-      items: [...kept, ...flagged].map((it, i) => ({
-        flaggedByWords: i >= kept.length,
+      items: [...kept, ...flagged].map(it => ({
+        layer1: it.layer1 ?? null, match: it.match ?? null,
         id: `${src.id}:${key(it.url)}`, sourceId: src.id, source: src.name, home: src.home, lang: src.lang, topics: src.topics, region: src.region,
         title: it.title, url: normUrl(it.url), summary: (it.text || '').slice(0, 900), published: new Date(Date.parse(it.published)).toISOString(),
         categories: it.categories ?? [],
@@ -129,21 +131,18 @@ items = [...byUrl.values()].sort((a, b) => b.published.localeCompare(a.published
 
 // ---- content filter layer 2: the model judges the main subject (config/filter-rules.json) ----
 const { verdicts, calls: modelCalls } = await classify(items, cfg.filter);
+const held = new Set();
 items = items.filter(it => {
-  const v = verdicts.get(it.id) ?? { keep: true, reason: 'unchecked', note: 'not sent' };
-  const checked = v.reason !== 'unchecked';
-  const keep = it.flaggedByWords ? checked && v.keep : v.keep;
-  if (!keep) {
-    filtered.push({ sourceId: it.sourceId, title: it.title, url: it.url, layer: it.flaggedByWords ? (checked ? '1+2' : 1) : 2,
-      reason: it.flaggedByWords && !checked ? 'politics or war words (model check not available)' : `${v.reason}: ${v.note}` });
-    return false;
-  }
-  it.check = checked ? (it.flaggedByWords ? 'model kept it after the word list flagged it' : 'model') : 'word list only';
-  delete it.flaggedByWords;
-  return true;
+  const d = decide(it, verdicts.get(it.id), cfg.filter);
+  delete it.layer1; delete it.match;
+  if (d.keep) { it.check = d.check; return true; }
+  filtered.push({ sourceId: it.sourceId, title: it.title, url: it.url, layer: d.layer, reason: d.reason });
+  if (d.held) held.add(it.url);
+  return false;
 });
 
 for (const it of items) seen[key(it.url)] ??= date;
+for (const f of filtered) if (f.layer !== 1 && !held.has(f.url)) seen[key(f.url)] ??= date;   // judged by the model: do not judge again
 for (const o of museums) seen[key(o.source)] ??= date;
 const cutoff = new Date(Date.parse(date) - KEEP_DAYS * 864e5).toISOString().slice(0, 10);
 for (const [k, d] of Object.entries(seen)) if (d < cutoff) delete seen[k];

@@ -80,6 +80,11 @@ const cases = [
   ['baanlaesuan', 'บ้านสวนใต้ต้นราชพฤกษ์', KEEP],
   ['farda-culture', 'باغ دولت آباد یزد', KEEP],
   ['farda-culture', 'جنبش ضدجنگ و هنر', 'politics'],
+  ['casabrutus', '首相が国会で答弁、野党は反発', 'politics'],
+  ['baanlaesuan', 'ม็อบชุมนุมหน้าทำเนียบ', 'politics'],
+  ['euronews-fa', 'آتش‌بس شکست خورد؛ درگیری‌ها از سر گرفته شد', 'politics'],
+  ['casabrutus', 'SNSで建築家への誹謗中傷が炎上', 'abuse'],
+  ['dezeen', 'Critic slams architect in furious rant', 'abuse'],
   ['pansci', '咖啡的化學', 'not in wanted', '', ['生活']],
   ['pansci', '黑洞合併的新觀測', KEEP, '', ['天文']],
 ];

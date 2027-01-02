@@ -9,19 +9,20 @@ const Verdicts = z.object({
   verdicts: z.array(z.object({
     id: z.string(),
     keep: z.boolean(),
-    reason: z.enum(['ok', 'war', 'politics', 'abuse', 'advertising', 'off-topic']),
+    reason: z.string(),
     note: z.string(),
   })),
 });
 
+// The prompt is built only from config/filter-rules.json (policy); no rule text lives here.
 function system(policy) {
-  return `You screen items for an aesthetics and language-learning feed (art, design, architecture, interiors, photography, film as art, astronomy).
+  return `You screen items for a feed about ${policy.subjects}.
 Drop an item if its main subject is any of:
 ${policy.block.map(b => `- ${b}`).join('\n')}
 Keep items whose main subject is:
 ${policy.keep.map(k => `- ${k}`).join('\n')}
 ${policy.mentionsAreFine}
-Judge the main subject, not single words: a war memorial designed as architecture, a poster exhibition, or a film about history is kept; a news story about a war, a vote or an arrest is dropped even if it happens at a museum.
+${policy.judging}
 Items may be in English, Japanese, Thai or Persian. Return one verdict per id, reason "ok" when kept, and a short English note.`;
 }
 
@@ -48,7 +49,7 @@ export async function classify(items, filter, { apiKey = process.env.ANTHROPIC_A
       const got = new Map((resp.parsed_output?.verdicts ?? []).map(v => [v.id, v]));
       for (const it of batch) {
         const v = got.get(it.id);
-        out.set(it.id, v ? { keep: v.keep, reason: v.reason, note: String(v.note).slice(0, 200) } : { keep: true, reason: 'unchecked', note: 'no verdict returned' });
+        out.set(it.id, v && filter.policy.reasons.includes(v.reason) ? { keep: v.keep, reason: v.reason, note: String(v.note).slice(0, 200) } : { keep: true, reason: 'unchecked', note: 'no verdict returned' });
       }
     } catch (e) {
       for (const it of batch) out.set(it.id, { keep: true, reason: 'unchecked', note: `model call failed: ${String(e.message).slice(0, 120)}` });

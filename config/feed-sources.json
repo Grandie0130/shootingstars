@@ -68,7 +68,6 @@
       "images": "none",
       "licence": "copyright; summary and link",
       "tested": "2027-01-02 GitHub runner run 53245375769: ok (10 items, newest 2027-01-02T02:25:29.000Z; last 4 days 10, kept 9 (dropped: advertising or sponsored 1))",
-      "excludeWords": "ロレックス|ROLEX",
       "filter": "adWords.ja drops PR posts"
     },
     {
@@ -105,9 +104,7 @@
       "images": "none",
       "licence": "copyright; summary and link",
       "tested": "2027-01-02 GitHub runner run 53245375769: ok (10 items, newest 2026-12-31T01:00:00.000Z; last 7 days 3, kept 2 (dropped: advertising or sponsored 1))",
-      "excludeCategories": "advertorial|News Update|โฆษณา|Promotion",
-      "maxAgeDays": 7,
-      "excludeWords": "\\bTOA\\b|\\bSCG\\b|ตราเพชร|\\bSPC\\b|สีแห่งปี|Color of the Year|(?<!พ|ดาว)ฤกษ์|ดูดวง|โชคลาภ|เสริมดวง"
+      "maxAgeDays": 7
     },
     {
       "id": "readthecloud",
@@ -127,8 +124,6 @@
       "licence": "copyright; summary and link",
       "filter": "keep only items with a design, art, architecture or interior category (includeCategories); drop lottery, horoscope, football, travel and business",
       "tested": "2027-01-02 GitHub runner run 53245375769: ok (100 items, newest 2026-12-31T07:13:41.000Z; last 7 days 95, kept 3 (dropped: excluded category 77, politics or war words 1, not in wanted categories 14))",
-      "includeCategories": "ศิลป|ออกแบบ|สถาปัตย|ตกแต่ง|บ้านโบราณ|บ้านตากอากาศ|นักออกแบบ|จักสาน|Design|Architecture|Interior|\\bArt\\b",
-      "excludeCategories": "หวย|เลขเด็ด|ดูดวง|การเป็นผู้นำ|Lottery|Horoscope|ฟุตบอล|FC\\b|ท่องเที่ยว|Travel|ธุรกิจ|Business|ข่าวมาแรง|Trending",
       "maxAgeDays": 7
     },
     {
@@ -147,7 +142,6 @@
       "licence": "copyright RFE/RL; summary and link",
       "filter": "culture categories only (includeCategories) and the Persian politics words (politicsWords.fa)",
       "tested": "2027-01-02 GitHub runner run 53245375769: ok (20 items, newest 2026-12-29T16:51:36.000Z; last 7 days 3, kept 2 (dropped: politics or war words 1))",
-      "includeCategories": "فرهنگ و هنر",
       "maxAgeDays": 7
     },
     {
@@ -166,7 +160,6 @@
       "licence": "copyright RFE/RL; summary and link",
       "filter": "culture categories only (includeCategories) and the Persian politics words (politicsWords.fa)",
       "tested": "2027-01-02 GitHub runner run 53245375769: ok (7 items, newest 2026-12-29T07:54:32.000Z; last 7 days 1, kept 0 (dropped: politics or war words 1))",
-      "includeCategories": "فرهنگ و هنر",
       "maxAgeDays": 7
     },
     {
@@ -462,7 +455,6 @@
       "licence": "copyright; summary and link",
       "use": "background facts only (zh is not a learning language)",
       "tested": "2027-01-02 GitHub runner run 53245375769: ok (10 items, newest 2027-01-01T00:00:00.000Z; last 4 days 4, kept 0 (dropped: not in wanted categories 4))",
-      "includeCategories": "天文|太空|宇宙|行星|恆星|星空|銀河|黑洞|星系|彗星|流星",
       "filter": "whole-site feed: keep only astronomy categories"
     },
     {
@@ -515,6 +507,7 @@
     "politicsWords / adWords": "moved to config/filter-rules.json",
     "maxAgeDays": "only items published in the last N days (default 4)",
     "rules code": "pipeline/lib/rules.mjs",
-    "tests": "node pipeline/test-rules.mjs (examples reviewers found, kept and dropped)"
+    "tests": "node pipeline/test-rules.mjs (examples reviewers found, kept and dropped)",
+    "includeCategories / excludeCategories / excludeWords": "moved to config/filter-rules.json (sourceRules)"
   }
 }
