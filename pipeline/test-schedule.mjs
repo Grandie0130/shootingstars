@@ -2,29 +2,15 @@
 // Usage: node pipeline/test-schedule.mjs <raw day file> [more day files...]
 import { readFileSync } from 'node:fs';
 import { nextRound, normRegion } from './lib/schedule.mjs';
-import { museumTopic } from './lib/museum-topic.mjs';
 import { loadConfig } from './lib/config.mjs';
-import { recheck } from './lib/recheck.mjs';
-import { dropReason } from './lib/rules.mjs';
+import { buildPool } from './lib/pool.mjs';
 const cfg = loadConfig();
 const settings = JSON.parse(readFileSync(new URL('../config/schedule.json', import.meta.url), 'utf8'));
 const files = process.argv.slice(2).filter(a => !a.startsWith('--'));
 // Only items that passed the content check (they carry `check`); --include-unchecked for data gathered before the check existed.
 const anyCheck = process.argv.includes('--include-unchecked');
 if (!files.length) { console.error('give one or more raw day files'); process.exit(2); }
-// A newer day's "dropped" overrides an older day's "kept" for the same link (newest judgement wins).
-const droppedLater = new Map();
-for (const f of files) { const d = JSON.parse(readFileSync(f, 'utf8')); for (const x of d.filtered ?? []) if (x.url && !String(x.reason).startsWith('held:')) { const prev = droppedLater.get(x.url) ?? ''; if (String(d.date ?? '') > prev) droppedLater.set(x.url, String(d.date ?? '')); } }
-const newerDrop = (url, date) => droppedLater.has(url) && String(droppedLater.get(url)) >= String(date ?? '');
-const pool = [];
-for (const f of files) {
-  const d = JSON.parse(readFileSync(f, 'utf8'));
-  const { kept, dropped } = recheck((d.items ?? []).filter(x => (anyCheck || x.check) && !newerDrop(x.url, d.date)), cfg);
-  for (const x of dropped) console.log(`rechecked out: ${x.reason} "${x.match}" | ${String(x.title).slice(0, 70)}`);
-  for (const it of kept) pool.push({ id: it.id, lang: it.lang, topic: it.topic ?? it.topics?.[0] ?? 'art', region: it.region ?? 'unknown', obituary: !!it.obituary, title: it.title });
-  const museumSrc = { id: 'museum', lang: 'en' };
-  for (const m of (d.museums ?? []).filter(x => (anyCheck || x.check) && !newerDrop(x.source, d.date) && !dropReason(museumSrc, { title: x.title, summary: '', categories: [] }, cfg))) pool.push({ museum: true, id: m.id, lang: m.lang, topic: museumTopic(m.title), region: m.region ?? 'unknown', title: m.title });
-}
+const pool = buildPool(files.map(f => JSON.parse(readFileSync(f, 'utf8'))), cfg, { includeUnchecked: anyCheck, log: s => console.log(s) });
 const ids = new Set(); const uniq = pool.filter(c => !ids.has(c.id) && ids.add(c.id));
 const count = (a, k) => a.reduce((m, c) => (m[c[k]] = (m[c[k]] ?? 0) + 1, m), {});
 console.log(`pool: ${uniq.length} cards; languages ${JSON.stringify(count(uniq, 'lang'))}; topics ${JSON.stringify(count(uniq, 'topic'))}`);

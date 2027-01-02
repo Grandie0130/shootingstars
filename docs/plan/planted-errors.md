@@ -21,3 +21,4 @@ step2 r5 code: check-sources.mjs failures no longer set exitCode 1
 - 第 5 步第 2 輪（語言、使用者，部分重審）：送審的 schedule-report.md 把每輪藏品上限寫成 6 件（設定檔 museumMax 是 4）。
 - 第 5 步第 3 輪（最後完整審，語言、使用者）：送審的 schedule-report.md「做法」第 3 點寫成「最近 1 輪出現過的卡不會再出現」（程式是 c.ago > 2，最近 2 輪）。
 - 第 5 步第 4 輪（語言，部分重審）：送審報告寫平均卡池「英 5 日 4 有 20 輪、英 4 日 5 有 10 輪」（實際各 15 輪）。
+- 第 5 步第 5 輪（最後完整審，語言、使用者）：送審的 schedule.json 把 museumMax 寫成 5（repo 是 4，報告也寫 4）。
