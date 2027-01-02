@@ -16,7 +16,7 @@
       "home": "https://www.dezeen.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (50 items, newest 2027-01-01T06:00:00.000Z; last 4 days 10, kept 9 (dropped: advertising or sponsored 1))",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (50 items, newest 2027-01-01T06:00:00.000Z; last 4 days 10, kept 9 (dropped: advertising or sponsored 1))",
       "filter": "adWords.en drops Showroom, partnership and sponsored posts"
     },
     {
@@ -32,7 +32,7 @@
       "home": "https://www.dezeen.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (50 items, newest 2027-01-01T06:00:00.000Z; last 4 days 1, kept 0 (dropped: advertising or sponsored 1))",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (50 items, newest 2027-01-01T06:00:00.000Z; last 4 days 1, kept 0 (dropped: advertising or sponsored 1))",
       "filter": "adWords.en drops Showroom, partnership and sponsored posts"
     },
     {
@@ -50,7 +50,7 @@
       "home": "https://www.itsnicethat.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (20 items, newest 2026-12-14T15:00:00.000Z; last 4 days 0, kept 0)"
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (20 items, newest 2026-12-14T15:00:00.000Z; last 4 days 0, kept 0)"
     },
     {
       "id": "casabrutus",
@@ -67,7 +67,7 @@
       "home": "https://casabrutus.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (10 items, newest 2027-01-02T02:25:29.000Z; last 4 days 10, kept 9 (dropped: advertising or sponsored 1))",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (10 items, newest 2027-01-02T02:25:29.000Z; last 4 days 10, kept 9 (dropped: advertising or sponsored 1))",
       "excludeWords": "ロレックス|ROLEX",
       "filter": "adWords.ja drops PR posts"
     },
@@ -87,7 +87,7 @@
       "home": "https://art4d.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (10 items, newest 2026-12-28T14:20:09.000Z; last 7 days 2, kept 2)",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (10 items, newest 2026-12-28T14:20:09.000Z; last 7 days 2, kept 2)",
       "maxAgeDays": 7
     },
     {
@@ -104,7 +104,7 @@
       "home": "https://www.baanlaesuan.com/",
       "images": "none",
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (10 items, newest 2026-12-31T01:00:00.000Z; last 7 days 3, kept 2 (dropped: advertising or sponsored 1))",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (10 items, newest 2026-12-31T01:00:00.000Z; last 7 days 3, kept 2 (dropped: advertising or sponsored 1))",
       "excludeCategories": "advertorial|News Update|โฆษณา|Promotion",
       "maxAgeDays": 7,
       "excludeWords": "\\bTOA\\b|\\bSCG\\b|ตราเพชร|\\bSPC\\b|สีแห่งปี|Color of the Year|ฤกษ์|ดูดวง|โชคลาภ|เสริมดวง"
@@ -126,7 +126,7 @@
       "images": "none",
       "licence": "copyright; summary and link",
       "filter": "keep only items with a design, art, architecture or interior category (includeCategories); drop lottery, horoscope, football, travel and business",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (100 items, newest 2026-12-31T07:13:41.000Z; last 7 days 95, kept 3 (dropped: excluded category 77, politics or war words 1, not in wanted categories 14))",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (100 items, newest 2026-12-31T07:13:41.000Z; last 7 days 95, kept 3 (dropped: excluded category 77, politics or war words 1, not in wanted categories 14))",
       "includeCategories": "ศิลป|ออกแบบ|สถาปัตย|ตกแต่ง|บ้านโบราณ|บ้านตากอากาศ|นักออกแบบ|จักสาน|Design|Architecture|Interior|\\bArt\\b",
       "excludeCategories": "หวย|เลขเด็ด|ดูดวง|การเป็นผู้นำ|Lottery|Horoscope|ฟุตบอล|FC\\b|ท่องเที่ยว|Travel|ธุรกิจ|Business|ข่าวมาแรง|Trending",
       "maxAgeDays": 7
@@ -146,7 +146,7 @@
       "images": "none",
       "licence": "copyright RFE/RL; summary and link",
       "filter": "culture categories only (includeCategories) and the Persian politics words (politicsWords.fa)",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (20 items, newest 2026-12-29T16:51:36.000Z; last 7 days 3, kept 2 (dropped: politics or war words 1))",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (20 items, newest 2026-12-29T16:51:36.000Z; last 7 days 3, kept 2 (dropped: politics or war words 1))",
       "includeCategories": "فرهنگ و هنر",
       "maxAgeDays": 7
     },
@@ -165,7 +165,7 @@
       "images": "none",
       "licence": "copyright RFE/RL; summary and link",
       "filter": "culture categories only (includeCategories) and the Persian politics words (politicsWords.fa)",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (7 items, newest 2026-12-29T07:54:32.000Z; last 7 days 1, kept 0 (dropped: politics or war words 1))",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (7 items, newest 2026-12-29T07:54:32.000Z; last 7 days 1, kept 0 (dropped: politics or war words 1))",
       "includeCategories": "فرهنگ و هنر",
       "maxAgeDays": 7
     },
@@ -186,7 +186,7 @@
       "licence": "copyright; summary and link",
       "maxAgeDays": 7,
       "filter": "culture channel feed; politicsWords.fa",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (50 items, newest 2027-01-01T12:24:34.000Z; last 7 days 25, kept 22 (dropped: politics or war words 3))"
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (50 items, newest 2027-01-01T12:24:34.000Z; last 7 days 25, kept 22 (dropped: politics or war words 3))"
     }
   ],
   "museums": [
@@ -199,7 +199,7 @@
       "home": "https://www.metmuseum.org/",
       "licence": "cc0",
       "check": "open every object and keep it only if isPublicDomain is true; search results include non-public-domain objects",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (looked at 37; 30 kept with image; 30/30 public domain by their own record)",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (looked at 37; 30 kept with image; 30/30 public domain by their own record)",
       "lang": "en",
       "topics": [
         "art",
@@ -218,7 +218,7 @@
       "home": "https://www.clevelandart.org/",
       "licence": "cc0",
       "check": "keep only share_license_status == CC0",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (looked at 30; 30 kept with image; 30/30 public domain by their own record)",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (looked at 30; 30 kept with image; 30/30 public domain by their own record)",
       "lang": "en",
       "topics": [
         "art",
@@ -237,7 +237,7 @@
       "home": "https://www.artic.edu/",
       "licence": "cc0",
       "check": "keep only is_public_domain == true",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (looked at 30; 30 kept with image; 30/30 public domain by their own record)",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (looked at 30; 30 kept with image; 30/30 public domain by their own record)",
       "lang": "en",
       "topics": [
         "art",
@@ -308,7 +308,7 @@
         "sky"
       ],
       "licence": "per picture: show only when APOD gives no copyright line (NASA, public domain); pictures with a copyright line are link only",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (1 items, newest 2026-12-31T12:00:00.000Z)",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (1 items, newest 2026-12-31T12:00:00.000Z)",
       "url": "https://api.nasa.gov/planetary/apod",
       "imagesLater": "per-image licence check is built in step 5 (images); until then these are link only"
     },
@@ -325,7 +325,7 @@
         "sky"
       ],
       "licence": "public-domain for NASA-made images; third-party images inside NASA feeds are not, so check each credit line",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (60 items, newest 2026-12-31T15:38:00.000Z; last 4 days 3, kept 3)",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (60 items, newest 2026-12-31T15:38:00.000Z; last 4 days 3, kept 3)",
       "imagesLater": "per-image licence check is built in step 5 (images); until then these are link only"
     },
     {
@@ -341,7 +341,7 @@
         "sky"
       ],
       "licence": "public-domain for NASA-made images; check each credit line",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (10 items, newest 2027-01-01T21:34:20.000Z; last 4 days 10, kept 9 (dropped: politics or war words 1))",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (10 items, newest 2027-01-01T21:34:20.000Z; last 4 days 10, kept 9 (dropped: politics or war words 1))",
       "imagesLater": "per-image licence check is built in step 5 (images); until then these are link only"
     },
     {
@@ -357,7 +357,7 @@
         "sky"
       ],
       "licence": "per image: many ESA images are CC BY-SA 3.0 IGO, some are not; check each image before showing",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (15 items, newest 2027-01-02T00:00:54.000Z; last 4 days 0, kept 0)",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (15 items, newest 2027-01-02T00:00:54.000Z; last 4 days 0, kept 0)",
       "imagesLater": "per-image licence check is built in step 5 (images); until then these are link only"
     },
     {
@@ -373,7 +373,7 @@
         "sky"
       ],
       "licence": "cc-by",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (10 items, newest 2026-12-18T13:00:00.000Z; last 4 days 0, kept 0)"
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (10 items, newest 2026-12-18T13:00:00.000Z; last 4 days 0, kept 0)"
     },
     {
       "id": "esa-hubble",
@@ -388,7 +388,7 @@
         "sky"
       ],
       "licence": "cc-by",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (10 items, newest 2026-12-24T10:00:00.000Z; last 4 days 0, kept 0)"
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (10 items, newest 2026-12-24T10:00:00.000Z; last 4 days 0, kept 0)"
     },
     {
       "id": "eso",
@@ -403,7 +403,7 @@
         "sky"
       ],
       "licence": "cc-by",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (10 items, newest 2026-12-18T11:00:00.000Z; last 4 days 0, kept 0)"
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (10 items, newest 2026-12-18T11:00:00.000Z; last 4 days 0, kept 0)"
     },
     {
       "id": "noirlab",
@@ -418,7 +418,7 @@
         "sky"
       ],
       "licence": "cc-by",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (10 items, newest 2026-12-16T16:00:00.000Z; last 4 days 0, kept 0)"
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (10 items, newest 2026-12-16T16:00:00.000Z; last 4 days 0, kept 0)"
     },
     {
       "id": "universetoday",
@@ -432,7 +432,7 @@
         "sky"
       ],
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (20 items, newest 2027-01-01T21:37:00.000Z; last 4 days 18, kept 18)"
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (20 items, newest 2027-01-01T21:37:00.000Z; last 4 days 18, kept 18)"
     },
     {
       "id": "space-com",
@@ -446,7 +446,7 @@
         "sky"
       ],
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (50 items, newest 2027-01-01T16:33:36.000Z; last 4 days 22, kept 21 (dropped: politics or war words 1))"
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (50 items, newest 2027-01-01T16:33:36.000Z; last 4 days 22, kept 21 (dropped: politics or war words 1))"
     },
     {
       "id": "pansci",
@@ -461,7 +461,7 @@
       ],
       "licence": "copyright; summary and link",
       "use": "background facts only (zh is not a learning language)",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (10 items, newest 2027-01-01T00:00:00.000Z; last 4 days 4, kept 0 (dropped: not in wanted categories 4))",
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (10 items, newest 2027-01-01T00:00:00.000Z; last 4 days 4, kept 0 (dropped: not in wanted categories 4))",
       "includeCategories": "天文|太空|宇宙|行星|恆星|星空|銀河|黑洞|星系|彗星|流星",
       "filter": "whole-site feed: keep only astronomy categories"
     },
@@ -477,7 +477,7 @@
         "sky"
       ],
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (20 items, newest 2026-12-25T05:59:27.000Z; last 4 days 0, kept 0)"
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (20 items, newest 2026-12-25T05:59:27.000Z; last 4 days 0, kept 0)"
     },
     {
       "id": "sorae",
@@ -491,7 +491,7 @@
         "sky"
       ],
       "licence": "copyright; summary and link",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (24 items, newest 2027-01-01T11:25:28.000Z; last 4 days 12, kept 12)"
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (24 items, newest 2027-01-01T11:25:28.000Z; last 4 days 12, kept 12)"
     },
     {
       "id": "swpc",
@@ -505,7 +505,7 @@
         "sky"
       ],
       "licence": "US government data (public domain); observed values, not a forecast",
-      "tested": "2027-01-02 GitHub runner run 53245059613: ok (57 items, newest 2027-01-02T00:00:00, Kp 3.33)"
+      "tested": "2027-01-02 GitHub runner run 53245375769: ok (57 items, newest 2027-01-02T00:00:00, Kp 3.33)"
     }
   ],
   "_rules": {

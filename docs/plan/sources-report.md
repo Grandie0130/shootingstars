@@ -2,7 +2,7 @@
 
 - 清單：`config/feed-sources.json`（新的每日內容用；舊網站上線前還讀 `config/sources.json`，不動它）。
 - 實測方式：`pipeline/check-sources.mjs` 在 GitHub 的主機上跑（`.github/workflows/source-check.yml`，推到規劃分支時觸發，不碰 main）。它用和網站一樣的篩選規則（`pipeline/lib/rules.mjs`）和一樣的抓取天數（預設 4 天，泰文和波斯文來源 7 天），算出篩選後留下幾則。
-- 實測紀錄：2027-01-02 GitHub Actions 執行 53245059613（https://github.com/Grandie0130/shootingstars/actions/runs/53245059613，最新一次，全部成功）；之前的 53243970265、53244107305、53244642844 是修改過程中的紀錄。每個來源的 `tested` 欄是最新一次的結果。
+- 實測紀錄：2027-01-02 GitHub Actions 執行 53245375769（https://github.com/Grandie0130/shootingstars/actions/runs/53245375769，最新一次，全部成功，規則測試 61/61）；之前的 53243970265、53244107305、53244642844、53245059613 是修改過程中的紀錄。每個來源的 `tested` 欄是最新一次的結果。
 - 規則測試：`node pipeline/test-rules.mjs`，審核員找到的 61 個例子（該留的、該擋的）全部符合，每次在 GitHub 上先跑。
 
 ## 篩選規則（程式會執行，不只是說明）
@@ -41,7 +41,7 @@
 |---|---|---|
 | NASA APOD | **目前不顯示，只放連結。** 沒有版權行也可能是 ESA、ESO 的 CC BY 圖，要看署名行才能判斷；第 5 步（圖片）做逐張檢查後才開 | 成功（API 的示範金鑰被限流時改讀當天網頁）。每日抓取目前沒有收 APOD，第 5 步一起做 |
 | NASA Image of the Day、NASA Science | **目前不顯示，只放連結。** NASA 自己的圖是公有領域，但有第三方的圖；第 5 步逐張看署名後才開 | 成功 |
-| ESA | **目前不顯示，只放連結。** 只有標明 CC BY-SA 3.0 IGO 的圖可以顯示，ESA Standard Licence 不行；第 5 步逐張判斷後才開 | 成功（53245059613）；之前有一次逾時，第 3 步會看是不是常態 |
+| ESA | **目前不顯示，只放連結。** 只有標明 CC BY-SA 3.0 IGO 的圖可以顯示，ESA Standard Licence 不行；第 5 步逐張判斷後才開 | 成功（53245375769）；之前有一次逾時，第 3 步會看是不是常態 |
 | ESA/Webb、ESA/Hubble、ESO、NOIRLab | 顯示（CC BY，附署名） | 成功 |
 | Universe Today、Space.com | 不顯示 | 成功 |
 | 泛科學 PanSci | 不顯示；中文只當背景資料。全站 RSS，只留天文、太空分類 | 成功；最近 4 天 4 則都不是天文，留下 0 則 |
