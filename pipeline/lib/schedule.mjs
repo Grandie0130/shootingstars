@@ -150,10 +150,11 @@ export function nextRound(pool, settings, history = { rounds: [] }, taste = {}, 
   if (!liked.length) return pickBest(taste);
   // A like may bring a topic up to its cap, but never above what the same round would have without likes
   // (when the pool itself forces a topic over the cap, the like must not add to it).
-  const base = {}; for (const c of pickBest({})) base[c.topic] = (base[c.topic] ?? 0) + 1;
-  return pickBest(taste, (round, cap) => {
-    let p = 0;
-    for (const t of liked) { const k = round.filter(c => c.topic === t).length; if (k > Math.max(cap, base[t] ?? 0)) p += 20 * (k - Math.max(cap, base[t] ?? 0)); }
-    return p;
-  });
+  const plain = pickBest({});
+  const base = {}; for (const c of plain) base[c.topic] = (base[c.topic] ?? 0) + 1;
+  let capNow = Infinity;
+  const over = (round, cap) => { capNow = cap; let p = 0; for (const t of liked) { const k = round.filter(c => c.topic === t).length; if (k > Math.max(cap, base[t] ?? 0)) p += k - Math.max(cap, base[t] ?? 0); } return p; };
+  const withLikes = pickBest(taste, (round, cap) => 20 * over(round, cap));
+  // If no try keeps the liked topics within bounds, this round ignores the likes.
+  return over(withLikes, capNow) ? plain : withLikes;
 }
