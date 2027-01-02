@@ -3,6 +3,7 @@
 // day, and writes data/raw/<date>.json for the card builder.
 // A failing source never stops the run; its error is recorded in the output.
 // Usage: node pipeline/gather.mjs [--date YYYY-MM-DD] [--out DIR] [--broken-source-test] [--museums N]
+import { mergeDay } from './lib/merge-day.mjs';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { get, parseFeed, fetchKp } from './lib/feeds.mjs';
@@ -197,20 +198,7 @@ const dayFile = `${OUT}/raw/${date}.json`;
 if (existsSync(dayFile)) {
   try {
     const prev = JSON.parse(readFileSync(dayFile, 'utf8'));
-    const add = (a, b, k) => { const have = new Set(a.map(k)); return [...a, ...b.filter(x => !have.has(k(x)))]; };
-    // Same item in both runs: keep the model-checked version (a rerun without the key must not replace
-    // the model's topic, region and obituary flag); otherwise this run's version, which may carry newer fields.
-    const byModel = x => String(x?.check ?? '').startsWith('model');
-    const better = (cur, old) => (byModel(old) && !byModel(cur) ? old : cur);
-    const mKey = x => `${x.source}#${x.lang}`;   // a museum object can be kept for one language and not another
-    const fKey = x => (x.lang && String(x.sourceId).startsWith('museum/') ? `${x.url}#${x.lang}` : x.url);
-    // What the model dropped in THIS run (not held) also removes an older, unchecked "kept" copy.
-    const modelDropped = new Set(out.filtered.filter(x => (x.layer === 2 || x.layer === '1+2') && !String(x.reason).startsWith('held:')).map(fKey));
-    const merge = (now, before, k) => { const old = new Map(before.map(x => [k(x), x])); const have = new Set(now.map(k)); return [...now.map(x => better(x, old.get(k(x)))), ...before.filter(x => !have.has(k(x)) && !modelDropped.has(k(x)))]; };
-    out.items = merge(out.items, prev.items ?? [], x => x.url);
-    out.museums = merge(out.museums, prev.museums ?? [], mKey);
-    const kept = new Set([...out.items.map(x => x.url), ...out.museums.map(mKey)]);
-    out.filtered = add(prev.filtered ?? [], out.filtered, fKey).filter(x => !kept.has(fKey(x)));
+    Object.assign(out, mergeDay(prev, out));   // rules and tests: lib/merge-day.mjs, test-merge.mjs
     out.runs = [...(prev.runs ?? [{ generatedAt: prev.generatedAt, counts: prev.counts }]), { generatedAt: out.generatedAt, counts: out.counts }];
     const byLang = list => list.reduce((m, x) => (m[x.lang] = (m[x.lang] ?? 0) + 1, m), {});
     out.counts = { ...out.counts, filteredOut: out.filtered.length, articles: byLang(out.items), museumObjects: byLang(out.museums), modelCalls: (prev.runs ?? [{ counts: prev.counts }]).reduce((n, r) => n + (r.counts?.modelCalls ?? 0), 0) + modelCalls };

@@ -18,6 +18,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci --ignore-scripts
       - run: node pipeline/test-rules.mjs
+      - run: node pipeline/test-merge.mjs
       - name: Sample for people to check (Thai ads, Persian politics)
         run: |
           node pipeline/sample-kept.mjs 30 baanlaesuan readthecloud art4d
