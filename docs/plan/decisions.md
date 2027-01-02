@@ -177,13 +177,13 @@
 - 泰語、波斯語用 Sonnet 寫（英日卡用 Haiku）：泰語、波斯語的自然度 AI 比較沒把握，用好一點的模型，另外再用同一個模型以「母語老師」的指示二讀；二讀有問題就重寫一次，還有問題的卡丟掉。
 - 來源連結：每張卡都連到它取材的那篇原文。
 
-## 2027-01-02 約 11:45 UTC　Anthropic API 額度用完（等使用者加值）
+## 2027-01-02 約 11:45 UTC　Anthropic API 額度用完（Claude 的測試造成；之後改為開發不用 API，見後面的檢討）
 - GitHub secret 裡的 ANTHROPIC_API_KEY 回「credit balance is too low」（write-test 53291972346 的 70 次呼叫都失敗）。
 - 影響：
   - 舊網站每天的「Daily issue」要用它寫內容，額度不夠時會失敗並保留前一天的內容（build-issue.mjs：Nothing written; keeping yesterday's issue）。
   - 新版每日蒐集（gather-feed）的內容檢查會把文章標成「未檢查」，不會當掉。
   - 第 6～9 步寫卡要用模型，暫停。
-- 只有使用者能加值（console.anthropic.com 的 Plans & Billing），已在對話裡問。
+- （已作廢）原本寫「等使用者加值」。使用者決定不為開發加值，API 由使用者在 Console 關掉；開發改用手寫答案。
 - 等的期間先做不用模型的第 10 步（web app 骨架），順序變動記在這裡；加值後回到第 6 步送審。
 
 ## 2027-01-02　新 app 的外觀要照原本的網頁（使用者要求）
