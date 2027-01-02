@@ -146,6 +146,11 @@ try {
     await p.evaluate(async () => { for (const i of document.querySelectorAll('.plate img')) { i.loading = 'eager'; if (!i.complete) await new Promise(r => { i.onload = i.onerror = r; }); } });
     const plates = await p.evaluate(() => [...document.querySelectorAll('.plate')].map(a => { const img = a.querySelector('.mat img'); const r = a.getBoundingClientRect(); return { img: !!img, share: img ? img.getBoundingClientRect().height / r.height : 0, wide: img ? img.getBoundingClientRect().width / a.querySelector('.mat').getBoundingClientRect().width : 0 }; }));
     ok(plates[0]?.img, 'a round opens with a picture card');
+    const count = () => p.evaluate(() => document.querySelectorAll('.plate .more:not([hidden])').length);
+    const before = await count();
+    await p.goto(BASE + '#/'); await p.setViewportSize({ width: 740, height: 360 }); await p.waitForTimeout(300); await p.setViewportSize({ width: 360, height: 740 }); await p.waitForTimeout(300);
+    await p.goto(BASE + '#/play'); await p.waitForTimeout(300);
+    ok(before > 0 && await count() === before, `讀全文 survives turning the phone while on 最新消息 (${before} → ${await count()})`);
     const more = await p.evaluate(() => { const a = [...document.querySelectorAll('.plate')].find(x => x.querySelector('.more:not([hidden])')); if (!a) return null; const t = a.querySelector('.text.clamp'), h = t.clientHeight; a.querySelector('.more').click(); return { h, after: t.clientHeight }; });
     const low = plates.filter(x => x.img && (x.share < 0.5 || x.wide < 0.9));
     ok(plates.some(x => x.img) && !low.length, `on every picture card the picture is at least half the card's height and fills its width (lowest ${Math.min(...plates.filter(x => x.img).map(x => x.share)).toFixed(2)})`);

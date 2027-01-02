@@ -23,11 +23,11 @@ jobs:
         run: node pipeline/validate-feed.mjs data/examples/feed.sample.json --selftest
       - name: Gather fresh, content-checked items (no earlier 'seen' list, so recent articles come back)
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.ANTHROPIC_API_KEY || '' }}   # the model (and its cost) only on a manual run
         run: node pipeline/gather.mjs --out fresh
       - name: Write 10 English and 10 Japanese cards
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.ANTHROPIC_API_KEY || '' }}   # the model (and its cost) only on a manual run
         run: node pipeline/write-cards.mjs --out out/cards.json --per-lang 10 fresh/raw/*.json $(ls feed-data/raw/*.json | sort | tail -3)
       - name: Cards pass the format check
         run: node pipeline/validate-feed.mjs out/cards.feed.json

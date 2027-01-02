@@ -339,7 +339,8 @@
       renderIssue(issue, m && m[2]);
       maybeIntro(issue);
     } catch (err) {
-      main.innerHTML = `<div class="wrap page"><p class="empty">${esc(u('issueMissing'))}</p><p><a class="btn" href="#/">${esc(u('backToLatest'))}</a></p></div>`;   // never show a raw file error
+      const missing = /404/.test(String(err?.message || err)) && /^#\/issue\//.test(location.hash);
+      main.innerHTML = `<div class="wrap page"><p class="empty">${esc(u(missing ? 'issueMissing' : 'loadFailed'))}</p>${missing ? `<p><a class="btn" href="#/">${esc(u('backToLatest'))}</a></p>` : ''}</div>`;   // never show a raw file error
     }
   }
   window.addEventListener('hashchange', () => { toggleSettings(false); route(); });

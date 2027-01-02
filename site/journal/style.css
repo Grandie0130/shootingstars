@@ -99,7 +99,7 @@ img { max-width: 100%; }
 .pull .q { font-family: var(--display); font-size: 80px; line-height: .5; color: var(--gold); }
 .pull p { margin: 8px 0 0; font-family: var(--fdp); font-style: italic; font-size: clamp(21px, 2vw, 26px); line-height: 1.6; }
 .actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.btn { min-height: 44px; padding: 0 20px; background: transparent; border: .5px solid var(--line); font-size: 14px; letter-spacing: .06em; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; background: transparent; border: .5px solid var(--line); font-size: 14px; letter-spacing: .06em; }
 .btn.gold { border-color: var(--gold); }
 .btn[aria-pressed="true"] { background: var(--gold); color: var(--bg); border-color: var(--gold); }
 .src { font-size: 14px; color: var(--muted); line-height: 1.8; }

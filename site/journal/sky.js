@@ -101,11 +101,14 @@
     out += '</g><g fill="currentColor">';
     for (const st of s.stars) if (st.alt > 0) { const [x, y] = pos(st.alt, st.az); out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(0.8, 3.2 - st.mag * 0.8).toFixed(1)}"/>`; }
     out += '</g>';
+    const boxes = [];   // labels already placed, so names never sit on top of each other
+    const place = (x, y, w, tries) => { for (const ty of tries) { const b = [x - w / 2, ty - 15, x + w / 2, ty + 3]; if (!boxes.some(o => b[0] < o[2] && o[0] < b[2] && b[1] < o[3] && o[1] < b[3])) { boxes.push(b); return ty; } } const ty = tries[0] + 20 * boxes.length; boxes.push([x - w / 2, ty - 15, x + w / 2, ty + 3]); return ty; };
     for (const p of s.planets) if (p.alt > 0) {
       const [x, y] = pos(p.alt, p.az);
-      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="var(--accent)"/><text x="${x.toFixed(1)}" y="${(y - 10).toFixed(1)}" font-size="18" fill="currentColor" text-anchor="middle" font-family="Bodoni Moda, serif" letter-spacing="1">${p.name.toUpperCase()}</text>`;
+      const ly = place(x, y, p.name.length * 13, [y - 10, y + 24, y - 30, y + 44]);
+      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="var(--accent)"/><text x="${x.toFixed(1)}" y="${ly.toFixed(1)}" font-size="18" fill="currentColor" text-anchor="middle" font-family="Bodoni Moda, serif" letter-spacing="1">${p.name.toUpperCase()}</text>`;
     }
-    if (s.moon.alt > 0) { const [x, y] = pos(s.moon.alt, s.moon.az); out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="currentColor" opacity=".9"/><text x="${x.toFixed(1)}" y="${(y + 24).toFixed(1)}" font-size="18" fill="currentColor" text-anchor="middle" font-family="Bodoni Moda, serif" letter-spacing="1">MOON</text>`; }
+    if (s.moon.alt > 0) { const [x, y] = pos(s.moon.alt, s.moon.az); const ly = place(x, y, 56, [y + 24, y - 16, y + 44, y - 36]); out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="currentColor" opacity=".9"/><text x="${x.toFixed(1)}" y="${ly.toFixed(1)}" font-size="18" fill="currentColor" text-anchor="middle" font-family="Bodoni Moda, serif" letter-spacing="1">MOON</text>`; }
     return out + '</svg>';
   }
 

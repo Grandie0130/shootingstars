@@ -88,7 +88,7 @@ function newRound() {
   const pic = ids.findIndex(id => safeUrl(byId.get(id)?.image?.url));   // a round opens with a picture
   if (pic > 0) ids.unshift(...ids.splice(pic, 1));
   play.rounds.push(ids);
-  play.rounds = play.rounds.slice(-12);   // enough history for "not again soon"; keeps storage small
+  if (play.rounds.length > 12) { play.base = (play.base ?? 0) + play.rounds.length - 12; play.rounds = play.rounds.slice(-12); }   // enough history for "not again soon"; keeps storage small
   store.set(play);
   return ids;
 }
@@ -107,7 +107,7 @@ function stopHtml(ids, last, n) {
 }
 
 function roundHtml(ids, n, last) {
-  return `<div class="round" data-round="${n}"><div class="plates">${each(ids.map(id => byId.get(id)).filter(Boolean).map((c, i) => ({ c, i })), x => cardHtml(x.c, x.i))}</div>${stopHtml(ids, last, n)}</div>`;
+  return `<div class="round" data-round="${(play.base ?? 0) + n}"><div class="plates">${each(ids.map(id => byId.get(id)).filter(Boolean).map((c, i) => ({ c, i })), x => cardHtml(x.c, x.i))}</div>${stopHtml(ids, last, n)}</div>`;
 }
 
 function renderPlay() {
@@ -169,7 +169,7 @@ function route() {
   $('panel-news').hidden = isPlay; $('panel-play').hidden = !isPlay;
   $('tab-news').setAttribute('aria-selected', String(!isPlay));
   $('tab-play').setAttribute('aria-selected', String(isPlay));
-  if (isPlay) { const first = !rendered; renderPlay(); if (!first && scrollAt.play !== null) window.scrollTo(0, scrollAt.play); }
+  if (isPlay) { const first = !rendered; renderPlay(); markLong(); if (!first && scrollAt.play !== null) window.scrollTo(0, scrollAt.play); }
   else {
     const firstNews = feed && !newsShown; renderNews(); if (feed) newsShown = true;
     // Reopening: go back to the story that was at the top (by story, not by pixels, so pictures loading later do not move it).
@@ -177,7 +177,7 @@ function route() {
     if (back) {
       let live = true; const stop = () => { live = false; };
       ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, stop, { once: true, passive: true })); setTimeout(stop, 3000);
-      const go = () => { if (live) scrollTo(0, back.getBoundingClientRect().top + scrollY - savedNews.off); };
+      const go = () => { if (live && back.isConnected && !$('panel-news').hidden) scrollTo(0, back.getBoundingClientRect().top + scrollY - savedNews.off); };
       go();
       $('panel-news').querySelectorAll('img').forEach(i => { if (!i.complete && (i.compareDocumentPosition(back) & (Node.DOCUMENT_POSITION_FOLLOWING | Node.DOCUMENT_POSITION_CONTAINS))) i.addEventListener('load', go, { once: true }); });   // only pictures above the story, or in it, move it
     }
@@ -198,12 +198,12 @@ start();
 // Landscape pictures run edge to edge, so they stay large on a narrow phone.
 document.addEventListener('load', e => {
   const img = e.target;
-  if (img.tagName === 'IMG' && img.parentElement?.classList.contains('mat') && img.naturalWidth > img.naturalHeight * 1.15) img.parentElement.classList.add('wide');
+  if (img.tagName === 'IMG' && img.parentElement?.classList.contains('mat') && img.naturalWidth > img.naturalHeight * 1.15) { img.parentElement.classList.add('wide'); markLong(img.closest('.plate')?.parentElement ?? undefined); }
 }, true);
 
 
 // 讀全文: shown only when the text is really cut off.
-function markLong(root = $('panel-play')) { root.querySelectorAll('.plate').forEach(a => { const t = a.querySelector('.text.clamp'), b = a.querySelector('.more'); if (t && b) b.hidden = t.scrollHeight <= t.clientHeight + 2; }); }
+function markLong(root = $('panel-play')) { root.querySelectorAll('.plate').forEach(a => { const t = a.querySelector('.text.clamp'), b = a.querySelector('.more'); if (t && b && t.clientHeight) b.hidden = t.scrollHeight <= t.clientHeight + 2; }); }
 // Web fonts arrive later and the phone can turn: measure again then.
 document.fonts?.ready.then(() => markLong()); document.fonts?.addEventListener?.('loadingdone', () => markLong());
 let resizeTimer = 0; addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => markLong(), 150); });

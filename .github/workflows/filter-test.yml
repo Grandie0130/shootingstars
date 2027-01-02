@@ -2,6 +2,7 @@
 # Planning branch only; read-only; uses the repository's ANTHROPIC_API_KEY secret (the 36 items sent go in 2 calls of up to 25, at most 4 with retries).
 name: filter-test
 on:
+  workflow_dispatch:
   push:
     branches: [claude/plan-feed-redesign]
     paths: [config/filter-rules.json, data/filter-testset.json, pipeline/test-filter.mjs, pipeline/lib/**, pipeline/test-merge.mjs, .github/workflows/filter-test.yml]
@@ -25,5 +26,5 @@ jobs:
           grep -q 'drop items dropped: 20/20' nomodel.txt
       - name: Both layers
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.ANTHROPIC_API_KEY || '' }}   # the model (and its cost) only on a manual run
         run: node pipeline/test-filter.mjs

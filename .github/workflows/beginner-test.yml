@@ -25,7 +25,7 @@ jobs:
         run: node pipeline/validate-feed.mjs data/examples/feed.sample.json --selftest
       - name: Write Thai and Persian lessons from the last 3 gathered days
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.ANTHROPIC_API_KEY || '' }}   # the model (and its cost) only on a manual run
         run: node pipeline/write-beginner.mjs --out out/beginner.json $(ls feed-data/raw/*.json | sort | tail -3)
       - name: Cards pass the format check (levels, one new word per card, pictures)
         run: node pipeline/validate-feed.mjs out/beginner.feed.json --batch
