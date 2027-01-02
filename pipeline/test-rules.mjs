@@ -65,10 +65,17 @@ const cases = [
   ['farda-culture', 'شهر جنگ‌زده و معماری', 'politics'],
   ['dezeen', 'Russian-born designer unveils lamp', KEEP],
   ['casabrutus', '戦争と美術', 'politics'],
+  ['euronews-fa', 'حمله موشکی به شهر', 'politics'],
+  ['euronews-fa', 'موزه تازه در اصفهان', KEEP],
+  ['art4d', 'ศาลสั่งจำคุกนักกิจกรรม', 'politics'],
+  ['art4d', 'รัฐสภาเปิดประชุม', 'politics'],
   ['pansci', '咖啡的化學', 'not in wanted', '', ['生活']],
   ['pansci', '黑洞合併的新觀測', KEEP, '', ['天文']],
 ];
 let bad = 0;
+// Every source must be in one of the four learning languages (astronomy may also use zh as background).
+for (const s of cfg.text) if (!['en', 'ja', 'th', 'fa'].includes(s.lang)) { bad++; console.log(`BAD LANG ${s.id}: ${s.lang}`); }
+for (const s of cfg.sky) if (!['en', 'ja', 'th', 'fa', 'zh'].includes(s.lang)) { bad++; console.log(`BAD LANG ${s.id}: ${s.lang}`); }
 const ruleErrors = checkRules(cfg);
 for (const e of ruleErrors) { bad++; console.log(`BAD RULE ${e}`); }
 for (const [id, title, want, text = '', categories] of cases) {
