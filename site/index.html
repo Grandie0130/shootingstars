@@ -18,7 +18,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=EB+Garamond:ital@0;1&display=swap">
+<!-- Web fonts never hold up the first screen: the stylesheet loads as "print" and switches on when it arrives. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=EB+Garamond:ital@0;1&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="app/app.css">
 </head>
 <body>

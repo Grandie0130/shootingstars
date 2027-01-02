@@ -27,3 +27,9 @@ step2 r5 code: check-sources.mjs failures no longer set exitCode 1
 - 第 5 步程式碼審核第 2 輪：送審的 schedule.mjs 把「卡不夠時 2 輪前的卡可以回來」寫成 `c.ago >= 1`（上一輪的卡也會回來）。
 - 第 5 步程式碼審核第 3 輪：送審 gather.mjs 的 modelDropped 用 `x.url` 而不是 `fKey`（藏品的鍵是 url#lang，模型擋掉的藏品舊副本不會被移除）。
 - 第 5 步程式碼審核第 4 輪：送審 merge-day.mjs 同等級判斷用 `run > cur.run`（應為 `>=`：同一次執行裡重複出現的項目，後面那筆不會取代前面的）。
+
+# 第 10 步第 1 輪故意放的錯（已公開：三位都抓到）
+- UI 設計師副本 step10r1-ui：site/app/app.css 深色模式 --muted 改成 #5E6478（和 #0B1026 對比約 3.2:1），日期、來源、圖說在深色模式讀不清楚（共2、UI 條件 3、10）。
+- 目標使用者副本 step10r1-user：site/index.html 轉址規則拿掉 archive，舊連結 #/archive 不會轉到舊版日誌（合格條件 5）。
+- 程式碼審核員副本 step10r1-code：site/app/main.js 最新消息的「原文：」來源名稱沒有 esc() 就放進 innerHTML（程式碼條件 6）。
+
