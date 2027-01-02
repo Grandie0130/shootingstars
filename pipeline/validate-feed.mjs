@@ -12,7 +12,8 @@ const QUIZ_KINDS = ['pick-image', 'listen', 'cloze', 'look'];
 const IMAGE_LICENSES = ['cc0', 'public-domain', 'cc-by', 'cc-by-sa'];
 const TEXT_KINDS = ['original', 'summary-link'];
 const TTS = { en: 'en-US', ja: 'ja-JP', th: 'th-TH', fa: 'fa-IR' };
-const GLOSS_LANGS = l => l === 'en' ? ['en'] : l === 'ja' ? ['ja'] : ['en', 'ja'];
+// Explanation languages (owner's request 2027-01-02): English is explained in Japanese, Japanese in English, Thai and Persian in both.
+const GLOSS_LANGS = l => l === 'en' ? ['ja'] : l === 'ja' ? ['en'] : ['en', 'ja'];
 const POS = ['noun', 'verb', 'adjective', 'adverb', 'number', 'classifier', 'particle', 'pronoun', 'preposition', 'conjunction', 'phrase'];
 const SECRET_KEY = /pass(word)?|secret|token|api[-_ ]?key/i;
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -85,8 +86,8 @@ export function validate(feed) {
     if (!str(w.rom)) bad(at, 'rom (romanization, or IPA for English) missing');
     if (['th', 'fa'].includes(w.lang) && !POS.includes(w.pos)) bad(at, `pos is required for Thai and Persian and must be one of ${POS}`);
     else if (w.pos !== undefined && !POS.includes(w.pos)) bad(at, `pos must be one of ${POS}`);
-    // English words get an English gloss, Japanese words a Japanese one, Thai and Persian both side by side; no Chinese (2027-01-02).
-    for (const g of w.lang === 'en' ? ['en'] : w.lang === 'ja' ? ['ja'] : ['en', 'ja']) if (!str(w.gloss?.[g])) bad(at, `gloss.${g} missing`);
+    // English words get a Japanese gloss, Japanese words an English one, Thai and Persian both side by side; no Chinese (2027-01-02).
+    for (const g of GLOSS_LANGS(w.lang)) if (!str(w.gloss?.[g])) bad(at, `gloss.${g} missing`);
     if (w.gloss?.zh !== undefined) bad(at, 'gloss.zh: no Chinese glosses (English and Japanese only)');
   });
 
@@ -203,8 +204,9 @@ export function validate(feed) {
     for (const k of ['body', 'title', 'summary', 'about']) if (c[k]?.zh !== undefined) bad(at, `${k}.zh: cards carry no Chinese`);
     if (c.quiz && (c.quiz.prompt?.zh !== undefined || c.quiz.after?.zh !== undefined)) bad(at, 'quiz: cards carry no Chinese');
     if (Array.isArray(c.phrases)) for (const ph of c.phrases) {
-      if (c.lang === 'en' && /[\u3040-\u30ff\u4e00-\u9fff]/.test(`${ph?.note ?? ''}${ph?.example ?? ''}`)) bad(at, `phrase "${ph?.text}": English cards explain in English`);
-      if (c.lang === 'ja' && !/[\u3040-\u30ff]/.test(ph?.note ?? '')) bad(at, `phrase "${ph?.text}": Japanese cards explain in Japanese`);
+      // Notes: English cards explain in Japanese, Japanese cards in English. Examples stay in the card's language.
+      if (c.lang === 'en' && (!/[\u3040-\u30ff]/.test(ph?.note ?? '') || /[\u3040-\u30ff\u4e00-\u9fff]/.test(ph?.example ?? ''))) bad(at, `phrase "${ph?.text}": English cards explain in Japanese (example in English)`);
+      if (c.lang === 'ja' && (/[\u3040-\u30ff\u4e00-\u9fff]/.test(ph?.note ?? '') || !/[a-z]{3}/i.test(ph?.note ?? '') || !/[\u3040-\u30ff]/.test(ph?.example ?? ''))) bad(at, `phrase "${ph?.text}": Japanese cards explain in English (example in Japanese)`);
     }
     if (c.type === 'sky' && !(Number.isFinite(c.sky?.kp) && c.sky.kp >= 0 && c.sky.kp <= 9)) bad(at, 'sky cards need sky.kp between 0 and 9');
     if (c.type === 'sky' && c.sky?.kpSource !== undefined && !httpsUrl(c.sky.kpSource)) bad(at, 'sky.kpSource must be a valid https link');
@@ -239,8 +241,9 @@ function selftest(feed) {
   need('card with Chinese body', 'cards', c => c.body, c => { c.body.zh = '中文'; }, 'cards carry no Chinese');
   need('word with Chinese gloss', 'words', w => w.lang === 'th', w => { w.gloss.zh = '中文'; }, 'no Chinese glosses');
   need('Thai word without Japanese gloss', 'words', w => w.lang === 'th', w => { delete w.gloss.ja; }, 'gloss.ja missing');
-  need('English phrase explained in Chinese', 'cards', c => c.lang === 'en' && c.phrases?.length, c => { c.phrases[0].note = '中文說明'; }, 'explain in English');
-  need('Japanese phrase explained in Chinese only', 'cards', c => c.lang === 'ja' && c.phrases?.length, c => { c.phrases[0].note = '中文說明'; }, 'explain in Japanese');
+  need('English phrase explained in Chinese', 'cards', c => c.lang === 'en' && c.phrases?.length, c => { c.phrases[0].note = '中文說明'; }, 'explain in Japanese');
+  need('Japanese phrase explained in Chinese only', 'cards', c => c.lang === 'ja' && c.phrases?.length, c => { c.phrases[0].note = '中文說明'; }, 'explain in English');
+  need('English word with only an English gloss', 'words', w => w.lang === 'en', w => { w.gloss = { en: 'x' }; }, 'gloss.ja missing');
   need('look quiz without Japanese note', 'cards', c => c.quiz?.kind === 'look', c => { delete c.quiz.after.ja; }, 'with en and ja');
   need('English reading card phrase without example', 'cards', c => c.type === 'read' && c.lang === 'en' && c.phrases?.length, c => { delete c.phrases[0].example; }, 'each with an example');
   need('Japanese reading card without phrases', 'cards', c => c.type === 'read' && c.lang === 'ja', c => { delete c.phrases; }, 'each with an example');

@@ -130,7 +130,7 @@
    "pos": "verb",
    "tts": "en-US",
    "gloss": {
-    "en": "to stay somewhere longer than needed, usually because you enjoy it"
+    "ja": "（楽しくて）なかなか立ち去らずにとどまる"
    },
    "rom": "/ˈlɪŋɡər/"
   },
@@ -142,7 +142,7 @@
    "pos": "noun",
    "tts": "ja-JP",
    "gloss": {
-    "ja": "何も描かれていない部分。意図して残す空間"
+    "en": "blank space left on purpose in a picture, page or room"
    }
   },
   {
@@ -425,7 +425,7 @@
    "phrases": [
     {
      "text": "to be lingered on",
-     "note": "Passive of 'linger on': the design invites people to stay, not just pass through.",
+     "note": "linger on の受け身。通り過ぎるだけでなく「とどまってもらう」ための設計だと言っている。",
      "example": "The gallery was designed to be lingered in, with benches facing every window."
     }
    ],
@@ -513,7 +513,7 @@
    "phrases": [
     {
      "text": "〜としても使える",
-     "note": "本来の用途とは別の使い方もできる、という意味。「も」で用途が一つ増える感じを出す。",
+     "note": "Means it also works for another use besides its main one; the particle 'mo' adds that extra use.",
      "example": "このテーブルは、来客の多い日には作業台としても使える。"
     }
    ],

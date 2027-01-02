@@ -84,7 +84,7 @@ for (const lang of ['en', 'ja']) {
         source: src.kind === 'museum' ? { name: src.museumName, url: src.source, home: new URL(src.source).origin + '/' } : { name: src.sourceName, url: src.url, home: src.home },
         text: { kind: src.kind === 'museum' ? 'original' : 'summary-link' },
         ...(src.kind === 'museum' && src.url ? { image: { url: src.url, title: src.title, author: src.author ?? 'Unknown', source: src.source, license: src.license } } : {}),
-        _words: r.phrases.map((p, i) => ({ id: `${id}-p${i + 1}`, lang, text: p.text, rom: p.rom, pos: p.pos, tts: lang === 'en' ? 'en-US' : 'ja-JP', gloss: { [lang]: p.gloss } })),
+        _words: r.phrases.map((p, i) => ({ id: `${id}-p${i + 1}`, lang, text: p.text, rom: p.rom, pos: p.pos, tts: lang === 'en' ? 'en-US' : 'ja-JP', gloss: { [lang === 'en' ? 'ja' : 'en']: p.gloss } })),
       };
       problems = checkCard(card, material, w);
       for (const ph of card.phrases) delete ph.gloss;   // the gloss lives in words
