@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIDEREAL 事前調查</title>
+<meta name="claude:search" content="改版前的事前調查頁：列出八項要調查的題目，每項可以勾選要不要做、寫意見，另有十題關於使用習慣和學習目標的問卷。填完按儲存，答案會保存下來。以手機直式填寫為主，像一份線上問卷。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#20252a);--ink:light-dark(#0b0c0d,#eef1f3);--mute:light-dark(#4a535b,#a9b2ba);--line:light-dark(#b9c1c8,#3a424a);--red:#e8251a;--ok:light-dark(#1d6b3a,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans TC",sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,7vw,46px)}h2{font-size:22px;margin:32px 0 6px}h3{font-size:18px}
+.top{background:var(--ink);color:var(--bg);padding:22px 16px}
+.top>div,main{max-width:820px;margin:0 auto}
+.top p{margin:10px 0 0}
+main{padding:8px 16px 120px}
+.lead{color:var(--mute);margin:4px 0 12px}
+.item,.q{background:var(--panel);border-radius:6px;padding:14px 16px;margin:10px 0}
+.item.off{opacity:.62}
+.row{display:flex;gap:12px;align-items:flex-start}
+.row input[type=checkbox]{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--red)}
+.code{font-weight:700;color:var(--red);margin-inline-end:6px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;font-size:15px}
+dt{color:var(--mute);white-space:nowrap}dd{margin:0}
+label.chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+label.chk input{width:22px;height:22px;flex:none;accent-color:var(--red)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px;margin-top:4px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-top:8px}
+textarea{min-height:76px;resize:vertical}
+textarea:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible,label.chk:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.bar{position:fixed;inset:auto 0 0 0;background:var(--ink);color:var(--bg);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar>div{max-width:820px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar span{flex:1 1 160px;font-size:15px}
+button{min-height:44px;padding:0 18px;border-radius:6px;border:0;font:600 16px Inter,"Noto Sans TC",sans-serif;cursor:pointer}
+.save{background:var(--red);color:#fff}
+.ghost{background:transparent;color:var(--bg);border:1px solid currentColor}
+#copybox{display:none}
+a{color:inherit}
+@media(max-width:480px){dl{grid-template-columns:1fr;gap:0}dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<header class="top"><div>
+  <h1>改版前的事前調查</h1>
+  <p>下面是我打算先調查的 8 件事。不想做的取消勾選，有想法就寫在旁邊。第二部分是 10 題關於你的問題，幫我知道這個 app 要怎麼設計才適合你。都填完按最下面的「儲存」。</p>
+</div></header>
+<main>
+  <h2>第一部分：要調查哪些事</h2>
+  <p class="lead">預設全部都做。預估我自己的工作約 3～4 小時，約 10～20 美元（照 API 價格換算）。</p>
+  <div id="items"></div>
+
+  <h2>第二部分：關於你</h2>
+  <p class="lead">這就是調查項目 R1。可以只勾選，不用每題都寫。</p>
+  <div id="qs"></div>
+
+  <h2>其他想說的</h2>
+  <div class="q"><textarea id="general" placeholder="對整個改版、調查方式或任何事的意見"></textarea></div>
+  <textarea id="copybox" readonly aria-label="要複製的答案"></textarea>
+</main>
+<div class="bar"><div>
+  <span id="status">還沒儲存</span>
+  <button class="ghost" id="copy" type="button">複製答案</button>
+  <button class="save" id="save" type="button">儲存</button>
+</div></div>
+<script>
+{
+const ITEMS=[
+ {id:'R1',t:'你的使用習慣和期待',why:'決定卡片長度、一輪幾張、遊戲類型、主題比重',how:'就是下面第二部分的問題'},
+ {id:'R2',t:'越南在地來源：設計學者、設計師、獎項、刊物、博物館、設計學校',why:'越南文卡片用什麼素材、圖片和文字能不能合法使用',how:'用越南文搜尋，每個網站實際打開，記下授權、更新頻率、有沒有訂閱或資料介面',done:'每類至少 2 個可用來源，或寫清楚為什麼找不到'},
+ {id:'R3',t:'伊朗在地來源：同上',why:'波斯語卡片的素材',how:'用波斯語搜尋，其他同上',done:'同上'},
+ {id:'R4',t:'日本、英語圈的美術、設計、攝影、室內設計來源和開放授權圖庫',why:'英日卡片的素材；每個題材每天有沒有足夠的合法圖片',how:'查大都會、芝加哥、克里夫蘭、荷蘭國家博物館、史密森尼、維基共享資源、Unsplash 等的授權和資料介面',done:'每個題材算出每天大約有幾張合法圖'},
+ {id:'R5',t:'類似產品拆解（約 10 個）',why:'哪些做法留下、哪些避開',how:'LingQ、Readlang、Duolingo、Clozemaster、Beelinguapp、DailyArt、Artsy、Pinterest、Are.na 等；看官方說明和使用者評論',done:'每個產品寫出值得學和要避開的各至少 1 點'},
+ {id:'R6',t:'學術依據',why:'每個學習功能有沒有根據',how:'打開論文和專書原文確認：讀文章學單字、生字解釋用母語或目標語、間隔重複、遊戲化的效果和副作用、漢越詞、波斯文字；美感：慢看、視覺素養、專家和新手看作品的差別',done:'每個候選功能標上有根據、意見分歧或沒找到根據'},
+ {id:'R7',t:'技術測試',why:'發音怎麼做、登入怎麼做、每天花多少錢',how:'請你用手機打開 1 分鐘的測試頁，看能不能唸四種語言；確認 Cloudflare 免費額度；估算每天 AI 費用',done:'知道你的手機能唸哪些語言，登入和每日費用都有數字'},
+ {id:'R8',t:'小實驗：AI 寫的越南文、波斯語卡片',why:'判斷 AI 寫的卡片能不能用',how:'用找到的在地原文各做 3 張卡，和原文逐句比對',done:'列出錯誤和不自然的地方'}
+];
+const QS=[
+ {id:'when',t:'你通常會在什麼時候用？',multi:['通勤','睡前','休息空檔','專心學習的時段','排隊或等人']},
+ {id:'mins',t:'一次大概用幾分鐘？',one:['5 分鐘內','5～15 分鐘','15～30 分鐘','30 分鐘以上']},
+ {id:'phone',t:'主要用什麼裝置？',one:['iPhone','Android 手機','平板','電腦']},
+ {id:'aes',t:'美感方面最想加強什麼？',multi:['看懂藝術作品','拍照構圖和光線','居家佈置','平面設計和排版','配色','建築','產品和工藝']},
+ {id:'game',t:'你喜歡哪種遊戲感？',multi:['快問快答','收集圖鑑','解謎','和自己的紀錄比','慢慢看、慢慢想','有故事或角色']},
+ {id:'apps',t:'以前用過哪些學語言或看圖、看設計的 app？喜歡哪裡、為什麼停用？',text:true},
+ {id:'enja',t:'英文、日文（C1）想再加強什麼？',multi:['美術設計的專業詞彙','道地的說法和文體','讀得更快','聽力','寫作和表達'],text:true},
+ {id:'vifa',t:'越南文、波斯語想學到什麼程度、用在哪裡？',multi:['旅行會話','看懂招牌和菜單','讀短文','和人聊天','看懂當地的設計和藝術'],text:true},
+ {id:'share',t:'會分享給誰用？他們的外語程度大概如何？',text:true},
+ {id:'avoid',t:'有沒有你很討厭、一定不要出現的設計？（例如推播催促、排行榜）',text:true}
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('items').innerHTML=ITEMS.map(x=>`<div class="item" id="box-${x.id}"><div class="row"><input type="checkbox" id="do-${x.id}" checked aria-label="要做 ${x.id}"><div><h3><span class="code">${x.id}</span>${esc(x.t)}</h3>
+ <dl><dt>用來決定</dt><dd>${esc(x.why)}</dd><dt>怎麼查</dt><dd>${esc(x.how)}</dd>${x.done?`<dt>完成標準</dt><dd>${esc(x.done)}</dd>`:''}</dl></div></div>
+ <textarea id="note-${x.id}" placeholder="意見（可以不填）"></textarea></div>`).join('');
+$('qs').innerHTML=QS.map((q,i)=>`<div class="q"><h3>${i+1}. ${esc(q.t)}</h3>
+ ${q.multi||q.one?`<div class="opts">${(q.multi||q.one).map((o,k)=>`<label class="chk"><input type="${q.one?'radio':'checkbox'}" name="q-${q.id}" id="q-${q.id}-${k}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div>`:''}
+ ${q.text?`<textarea id="t-${q.id}" placeholder="${q.multi?'補充（可以不填）':'請寫在這裡'}"></textarea>`:''}</div>`).join('');
+const sync=()=>ITEMS.forEach(x=>$('box-'+x.id).classList.toggle('off',!$('do-'+x.id).checked));
+document.addEventListener('change',sync);
+
+function collect(){
+  const items={};ITEMS.forEach(x=>items[x.id]={do:$('do-'+x.id).checked,note:$('note-'+x.id).value.trim()});
+  const survey={};QS.forEach(q=>{const opts=[...document.querySelectorAll(`[name="q-${q.id}"]:checked`)].map(e=>e.value);survey[q.id]={picked:opts,text:q.text?$('t-'+q.id).value.trim():''}});
+  return {items,survey,general:$('general').value.trim(),savedAt:new Date().toISOString()};
+}
+function fill(a){
+  if(!a)return;
+  ITEMS.forEach(x=>{const v=a.items?.[x.id];if(v){$('do-'+x.id).checked=!!v.do;$('note-'+x.id).value=v.note||''}});
+  QS.forEach(q=>{const v=a.survey?.[q.id];if(!v)return;document.querySelectorAll(`[name="q-${q.id}"]`).forEach(e=>e.checked=(v.picked||[]).includes(e.value));if(q.text)$('t-'+q.id).value=v.text||''});
+  $('general').value=a.general||'';sync();
+}
+function asText(a){
+  const L=['SIDEREAL 事前調查答案',''];
+  ITEMS.forEach(x=>{const v=a.items[x.id];L.push(`${x.id} ${x.t}：${v.do?'要做':'不做'}${v.note?'；意見：'+v.note:''}`)});
+  L.push('');QS.forEach((q,i)=>{const v=a.survey[q.id];L.push(`${i+1}. ${q.t} ${[v.picked.join('、'),v.text].filter(Boolean).join('；')||'（沒填）'}`)});
+  if(a.general)L.push('','其他：'+a.general);return L.join('\n');
+}
+const when=iso=>new Date(iso).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+let db=null;
+try{const d=JSON.parse(localStorage.getItem('sid-survey')||'null');if(d)fill(d)}catch(e){}
+document.addEventListener('input',()=>{try{localStorage.setItem('sid-survey',JSON.stringify(collect()))}catch(e){}});
+document.addEventListener('change',()=>{try{localStorage.setItem('sid-survey',JSON.stringify(collect()))}catch(e){}});
+(async()=>{
+  try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  if(!db){$('status').textContent='這個畫面沒辦法直接儲存，請按「複製答案」貼給 Claude。';return}
+  try{const s=await db.doc('answers/owner').get();if(s.exists){const a=s.data();fill(a);$('status').textContent='已讀取上次儲存的答案（'+when(a.savedAt)+'）'}}catch(e){}
+})();
+let busy=false;
+$('save').addEventListener('click',async()=>{
+  const a=collect();
+  if(!db){$('status').textContent='這個畫面沒辦法直接儲存，請按「複製答案」貼給 Claude。';return}
+  if(busy)return;busy=true;$('status').textContent='儲存中…';
+  try{await db.doc('answers/owner').set(a);$('status').textContent='已儲存（'+when(a.savedAt)+'）。回到對話跟 Claude 說一聲就好。'}
+  catch(e){$('status').textContent='儲存失敗，請按「複製答案」貼給 Claude。'}
+  busy=false;
+});
+$('copy').addEventListener('click',async()=>{
+  const txt=asText(collect());
+  try{await navigator.clipboard.writeText(txt);$('status').textContent='已複製，貼到對話裡給 Claude。'}
+  catch(e){const b=$('copybox');b.style.display='block';b.value=txt;b.focus();b.select();$('status').textContent='沒辦法自動複製，請手動複製下方文字。'}
+});
+sync();
+}
+</script>
+</body>
+</html>

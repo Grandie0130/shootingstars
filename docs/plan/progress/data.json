@@ -1,20 +1,21 @@
 {
- "updated": "2027-01-02T02:13:45Z",
+ "updated": "2027-01-02T02:20:28Z",
  "state": "waiting",
  "stateText": "等你回覆",
- "doing": "已把你的回覆寫進計畫：加上擁有者帳號和主題管理，四種語言依你的程度分別設計。等你選規模。",
- "scale": "尚未決定（建議小型 14 步）",
+ "doing": "照你的意見改成先做事前調查：調查計畫寫好了，等你在「SIDEREAL 事前調查」頁勾選、寫意見和回答 10 個問題。調查完再做功能勾選頁決定規模。",
+ "scale": "調查後再決定",
  "cost": {
   "usd": null,
   "note": "規劃階段的花費這個環境量不到精確數字；開工後每一步記一次。"
  },
  "pending": [
-  "規模：小型 14 步（建議）、中型 27 步、大型 50 步以上",
-  "圖片沿用天文照片的做法：只顯示開放授權圖，其他只放連結",
-  "拿掉韓文來源、保留今晚星空，可以嗎",
-  "越南文、波斯語由 AI 根據英文資料寫，可以接受嗎"
+  "在「SIDEREAL 事前調查」頁勾選要調查的項目、寫意見、回答 10 個關於你的問題，然後按儲存"
  ],
  "docs": [
+  {
+   "name": "事前調查計畫",
+   "url": "https://github.com/Grandie0130/shootingstars/blob/claude/plan-feed-redesign/docs/plan/research-plan.md"
+  },
   {
    "name": "企劃書",
    "url": "https://github.com/Grandie0130/shootingstars/blob/claude/plan-feed-redesign/docs/plan/proposal.md"
@@ -26,12 +27,16 @@
   {
    "name": "研究紀錄",
    "url": "https://github.com/Grandie0130/shootingstars/blob/claude/plan-feed-redesign/docs/plan/research.md"
+  },
+  {
+   "name": "填寫事前調查",
+   "url": "https://claude.ai/artifact/RyXMWaDSC8nuZtGGT7ATdq"
   }
  ],
  "steps": [
   {
    "n": 0,
-   "name": "開工前：查資料、企劃書、甘特圖",
+   "name": "開工前：事前調查、企劃書、甘特圖",
    "status": "doing",
    "estMin": 90,
    "actMin": null,
@@ -39,7 +44,7 @@
    "actTok": null,
    "estRej": 0,
    "rej": 0,
-   "note": "研究、企劃書、決定紀錄、進度頁已完成；已加入帳號和各語言程度。品質保證等規模決定後再寫。"
+   "note": "甘特圖是草稿：調查完、你在功能勾選頁決定後才定案。"
   },
   {
    "n": 1,
