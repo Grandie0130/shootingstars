@@ -27,3 +27,10 @@
 - 第 3 步：pipeline/gather.mjs、pipeline/sample-kept.mjs、workflow gather-test（分支），報告草稿 docs/plan/gather-report.md。
 - 卡住：泰文 30 則抽查要累積資料，需要在 main 加每日抓取排程——已問使用者，等回覆。
 - 審核員 agent：語言 a7b069f41d5238370、使用者 a58f94a11e7ca926a、程式碼 a038300b21d2a5571（SendMessage 接續）。
+
+## 2027-01-02 第 4 步通過
+- 過濾規則全在 config/filter-rules.json；程式 pipeline/lib/{rules,classify,decide,config}.mjs；測試 pipeline/test-filter.mjs（40 則，data/filter-testset.json）、test-rules.mjs（87 個）。
+- main 上 .github/workflows/gather-feed.yml：每天 06:23 台灣時間；gather 工作（唯讀＋金鑰）→ save 工作（寫入，不跑程式）→ feed-data 分支。
+- 要補驗：條件 3（卡片只談作品）在第 13、14 步；條件 4（不想看這類）在第 5、25 步。
+- 記在報告、之後處理：normUrl 改寫連結、扣住超過 maxAgeDays 會漏、check-sources 計數和每日抓取不同、訃聞比例（第 5 步）、feed-data 上 2027-01-02 有過濾前的資料（第 13 步前重新過濾）。
+- 下一步：第 5 步多樣性排程；第 3 步泰文 30 則抽查等資料累積。
