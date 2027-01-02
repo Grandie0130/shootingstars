@@ -1,0 +1,25 @@
+{
+  "_note": "Sources for the new feed (news tab and game cards). Astronomy sources stay in sources.json. images: 'show' only for openly licensed images (each item's licence is checked again when fetched); 'none' = summary and link only, never copy the picture. tested = last time Claude fetched it by hand; results in docs/plan/research-report.md.",
+  "text": [
+    { "id": "dezeen", "name": "Dezeen", "lang": "en", "topics": ["architecture", "interior", "graphic"], "region": "world", "type": "rss", "url": "https://www.dezeen.com/feed/", "home": "https://www.dezeen.com/", "images": "none", "licence": "copyright; summary and link", "tested": "2027-01-02 ok" },
+    { "id": "dezeen-interiors", "name": "Dezeen Interiors", "lang": "en", "topics": ["interior"], "region": "world", "type": "rss", "url": "https://www.dezeen.com/interiors/feed/", "home": "https://www.dezeen.com/", "images": "none", "licence": "copyright; summary and link", "tested": "2027-01-01 ok" },
+    { "id": "itsnicethat", "name": "It's Nice That", "lang": "en", "topics": ["graphic", "photo", "art"], "region": "world", "type": "rss", "url": "https://feeds2.feedburner.com/itsnicethat/SlXC", "home": "https://www.itsnicethat.com/", "images": "none", "licence": "copyright; summary and link", "tested": "2027-01-01 ok" },
+    { "id": "casabrutus", "name": "Casa BRUTUS", "lang": "ja", "topics": ["interior", "architecture", "art"], "region": "japan", "type": "rss", "url": "https://casabrutus.com/feed", "home": "https://casabrutus.com/", "images": "none", "licence": "copyright; summary and link", "tested": "2027-01-02 ok" },
+    { "id": "art4d", "name": "art4d", "lang": "th", "topics": ["architecture", "interior", "art", "graphic"], "region": "thailand", "type": "rss", "url": "https://art4d.com/feed", "home": "https://art4d.com/", "images": "none", "licence": "copyright; summary and link", "tested": "2027-01-01 ok" },
+    { "id": "baanlaesuan", "name": "บ้านและสวน", "lang": "th", "topics": ["interior", "architecture"], "region": "thailand", "type": "rss", "url": "https://www.baanlaesuan.com/feed", "home": "https://www.baanlaesuan.com/", "images": "none", "licence": "copyright; summary and link", "exclude": { "categories": ["advertorial"] }, "tested": "2027-01-01 ok; has advertorials" },
+    { "id": "readthecloud", "name": "The Cloud", "lang": "th", "topics": ["interior", "architecture", "art", "photo"], "region": "thailand", "type": "rss", "url": "https://readthecloud.co/feed/", "home": "https://readthecloud.co/", "images": "none", "licence": "copyright; summary and link", "filter": "design, art, architecture and interior stories only", "tested": "2027-01-01 ok; mixed topics" },
+    { "id": "farda-culture", "name": "رادیو فردا · فرهنگ و هنر", "lang": "fa", "topics": ["film", "art"], "region": "iran", "type": "rss", "url": "https://www.radiofarda.com/api/zyoq_l-vomx-tpetkiy", "home": "https://www.radiofarda.com/", "images": "none", "licence": "copyright RFE/RL; summary and link", "filter": "culture feed still carries some political items; run the politics filter", "tested": "2027-01-02 ok, 20 items" },
+    { "id": "farda-culture-iran", "name": "رادیو فردا · فرهنگ و هنر ایران", "lang": "fa", "topics": ["film", "art"], "region": "iran", "type": "rss", "url": "https://www.radiofarda.com/api/zmqprl-vomx-tpeyu_q", "home": "https://www.radiofarda.com/", "images": "none", "licence": "copyright RFE/RL; summary and link", "filter": "run the politics filter", "tested": "2027-01-02 ok, 7 items" }
+  ],
+  "museums": [
+    { "id": "met", "name": "The Met", "type": "met", "search": "https://collectionapi.metmuseum.org/public/collection/v1.1/search", "object": "https://collectionapi.metmuseum.org/public/collection/v1/objects/", "home": "https://www.metmuseum.org/", "licence": "cc0", "check": "open every object and keep it only if isPublicDomain is true; search results include non-public-domain objects", "tested": "2027-01-02 ok" },
+    { "id": "cleveland", "name": "Cleveland Museum of Art", "type": "cleveland", "search": "https://openaccess-api.clevelandart.org/api/artworks/", "home": "https://www.clevelandart.org/", "licence": "cc0", "check": "keep only share_license_status == CC0", "tested": "2027-01-02 ok" },
+    { "id": "aic", "name": "Art Institute of Chicago", "type": "aic", "search": "https://api.artic.edu/api/v1/artworks/search", "home": "https://www.artic.edu/", "licence": "cc0", "check": "keep only is_public_domain == true", "tested": "2027-01-01 search ok" }
+  ],
+  "notInUse": [
+    { "name": "Honaronline, ISNA, Mehr, TMoCA", "why": "servers in Iran reset connections from abroad" },
+    { "name": "BBC Persian", "why": "home feed is almost all war and politics news; no culture-only feed found" },
+    { "name": "IranWire, BACC", "why": "refuse automated reading (HTTP 403)" },
+    { "name": "8am.media", "why": "feed is empty" }
+  ]
+}
