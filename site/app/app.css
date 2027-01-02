@@ -133,7 +133,8 @@ main:focus { outline: none; }
 .news .credit { margin: 4px 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; }
 
 /* Picture credit and source links sit on their own row: each is a whole 44 px target, none overlaps another. */
-.links { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 0.875rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 0.875rem; }
+.plate:has(.mat.wide) .links a span { display: inline-block; max-width: 9.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }   /* a wide card keeps its links on one row */
 .links a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--fg); text-decoration: none; }
 .links a span { border-bottom: .5px solid var(--gold); line-height: 1.3; }
 .plate .text.word { font-size: 1.5rem; line-height: 1.45; }
