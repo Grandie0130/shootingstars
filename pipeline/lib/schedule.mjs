@@ -38,11 +38,18 @@ export function langQuota(settings, available) {
 
 export function nextRound(pool, settings, history = { rounds: [] }, taste = {}, seed = 1) {
   const rand = rng(seed);
-  const recent = new Set(history.rounds.slice(-settings.avoidRepeatRounds).flat());
-  const available = pool.filter(c => !recent.has(c.id)).map(c => ({ ...c, region: normRegion(c.region) }));
-  const quota = langQuota(settings, available);
-  const topics = [...new Set(available.map(c => c.topic))];
-  // No topic may exceed its even share by more than boostCapPoints, however much it is liked.
+  // How many rounds ago each card was shown (Infinity = never). Cards shown in the last
+  // avoidRepeatRounds rounds come back only when their language has run out of fresh cards,
+  // oldest first: a repeat is a review, better than breaking the owner's language ratio.
+  const ago = new Map();
+  history.rounds.forEach((r, i) => r.forEach(id => ago.set(id, history.rounds.length - i)));
+  const all = pool.map(c => ({ ...c, region: normRegion(c.region), ago: ago.get(c.id) ?? Infinity }));
+  const fresh = all.filter(c => c.ago > settings.avoidRepeatRounds);
+  const quota = langQuota(settings, all);
+  const freshCount = l => fresh.filter(c => c.lang === l).length;
+  const available = all.filter(c => c.ago > settings.avoidRepeatRounds || freshCount(c.lang) < (quota[c.lang] ?? 0));
+  // Topic cap from every topic in the pool (not only the fresh ones), so it does not loosen as cards are used up.
+  const topics = [...new Set(all.map(c => c.topic))];
   const cap = Math.max(1, Math.floor(settings.roundSize * (1 / Math.max(topics.length, 1) + settings.boostCapPoints)));
   const recentRegions = new Set(history.rounds.slice(-4).flat().map(id => pool.find(c => c.id === id)?.region).filter(Boolean).map(normRegion));
   const home = new Set(settings.homeRegions), none = new Set(settings.noRegion);
@@ -53,7 +60,10 @@ export function nextRound(pool, settings, history = { rounds: [] }, taste = {}, 
     const blocked = last2.length === settings.maxRun && last2.every(t => t === last2[0]) ? last2[0] : null;
     const ok = c => !used.has(c.id) && (quota[c.lang] ?? 0) > 0 && (count[c.topic] ?? 0) < cap && c.topic !== blocked && !(c.obituary && obits >= settings.obituaryMax);
     let cands = available.filter(ok);
-    if (!cands.length) cands = available.filter(c => !used.has(c.id) && c.topic !== blocked && (count[c.topic] ?? 0) < cap);  // language quota cannot be met: keep topic rules
+    // When the rules cannot all be met, give way in this order: the topic cap (keeping the no-run rule), then the language quota.
+    if (!cands.length) cands = available.filter(c => !used.has(c.id) && (quota[c.lang] ?? 0) > 0 && c.topic !== blocked && !(c.obituary && obits >= settings.obituaryMax));
+    if (!cands.length) cands = available.filter(c => !used.has(c.id) && c.topic !== blocked && (count[c.topic] ?? 0) < cap);
+    if (!cands.length) cands = all.filter(c => !used.has(c.id) && c.topic !== blocked);
     if (!cands.length) break;
     const roundRegions = new Set(round.map(c => c.region));
     const score = c => {
@@ -61,6 +71,7 @@ export function nextRound(pool, settings, history = { rounds: [] }, taste = {}, 
       s += 1.2 * Math.min(1, Math.max(0, taste[c.topic] ?? 0));   // liked topics come a little earlier
       if (!none.has(c.region) && !home.has(c.region) && !recentRegions.has(c.region) && !roundRegions.has(c.region)) s += 2;  // a region not seen lately
       else if (!none.has(c.region) && !roundRegions.has(c.region)) s += 0.5;
+      if (c.ago <= settings.avoidRepeatRounds) s -= 3 - Math.min(2, c.ago / settings.avoidRepeatRounds * 2);  // repeats last, oldest first
       return s + rand();
     };
     const pick = cands.reduce((a, b) => (score(b) > score(a) ? b : a));
